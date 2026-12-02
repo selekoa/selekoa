@@ -27,7 +27,9 @@ import {
   sliceOf,
   startTrace,
   tracedDataset,
+  untraced,
 } from '../prerender/trace';
+import { selected } from '../domain/memo';
 import { checkSlice, renderSlice } from '../prerender/render';
 
 /**
@@ -471,6 +473,18 @@ describe('the neighbourhood of a slice', () => {
     }
     for (const e of data.evidence.filter((e) => near.evidence.has(e.id)))
       expect(near.sources.has(e.sourceId), e.sourceId).toBe(true);
+  });
+});
+
+describe('what the build computes for itself', () => {
+  it("counts for no page's slice", () => {
+    const trace = startTrace();
+    const claims = untraced(() => selected('claims', data.claims.slice(0, 3)));
+    expect(claims).toHaveLength(3);
+    expect(trace.read.claims.size).toBe(0);
+    // Selected while the page is traced, the same records count for it.
+    selected('claims', claims);
+    expect(trace.read.claims.size).toBe(3);
   });
 });
 

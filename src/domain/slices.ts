@@ -125,6 +125,9 @@ const slicedPages = new Set([
   'guide',
   'propositions',
   'predictions',
+  'labs',
+  'kinds',
+  'papers',
   'stances',
   'question',
   'year',
@@ -132,9 +135,17 @@ const slicedPages = new Set([
 
 /**
  * Pages without an ID built with a slice: About & method, the explorer, the
- * years, propositions by author.
+ * years, propositions by author, the People index and the A–Z lists.
  */
-const singlePages = new Set(['about', 'explore', 'years', 'stances']);
+const singlePages = new Set([
+  'about',
+  'explore',
+  'years',
+  'stances',
+  'people',
+  'organisations',
+  'documents-index',
+]);
 const hubs = new Set(['governance', 'ideas', 'institutions']);
 
 /** FNV-1a: a fixed, quick hash, the same in the build and the browser. */
@@ -175,12 +186,56 @@ export function slicePath(path: string): string | null {
 }
 
 /**
+ * The file holding what a dossier's map draws (`/dossier/<id>?view=map`).
+ * The page built at the dossier's path is the dossier itself, so its map
+ * has a slice of its own, traced from the map's address
+ * (`sliceAddresses` in src/prerender/render.tsx). It is the file of the
+ * map's stored layouts (`mapLayoutPath`), which then holds the slice as
+ * well, so that the map adds no file to the deployment and loads one.
+ */
+export const mapSlicePath = (dossierId: string) =>
+  `/slices/map/dossier/${dossierId}.json`;
+
+/**
+ * The map slice of an address that opens a dossier's map and nothing else
+ * (`?view=map`, no inspected claim), or null.
+ */
+export function dossierMapSlice(address: string): string | null {
+  const url = new URL(queryForm(address), 'https://site.invalid');
+  const [, kind, id, rest] = normalisePath(url.pathname).split('/');
+  const keys = [...url.searchParams.keys()];
+  return kind === 'dossier' &&
+    id &&
+    rest === undefined &&
+    keys.length === 1 &&
+    url.searchParams.get('view') === 'map'
+    ? mapSlicePath(id)
+    : null;
+}
+
+/**
+ * Whether the page built at an address's path does not draw the address: a
+ * dossier's map, whose path holds the dossier. The browser draws such an
+ * address afresh from its own slice rather than taking over the built page
+ * (src/main.tsx), and a link to it mounts the workspace at the whole address
+ * (src/ui/page-visits.ts).
+ */
+export const drawnApart = (address: string) => !!dossierMapSlice(address);
+
+/** The file of the slice an address is drawn from, or null. */
+export function sliceFileOf(address: string): string | null {
+  const map = dossierMapSlice(address);
+  if (map) return map;
+  return /[?#]/.test(address) ? null : slicePath(address);
+}
+
+/**
  * What the browser loads to draw a page at an address: the files of slices,
  * or the whole records. A page with a slice needs only it (and the relation
  * core when the slice says so), and the bucket of a claim inspected on it;
- * any other query (a section, an edition, a bookmarked claim) needs the whole
- * records, as do pages without a slice. The search page needs neither,
- * unless a claim is inspected.
+ * a dossier's map needs its map slice. Any other query (a section, an
+ * edition, a bookmarked claim) needs the whole records, as do pages without
+ * a slice. The search page needs neither, unless a claim is inspected.
  */
 export function dataNeeds(address: string): {
   records: boolean;
@@ -197,6 +252,8 @@ export function dataNeeds(address: string): {
   // of page from it use the whole records.
   if (path === '/search')
     return { records: others.length > 0 || !!inspect, parts: [] };
+  const map = dossierMapSlice(address);
+  if (map) return { records: false, parts: [map] };
   const own = slicePath(path);
   if (!own || others.length || url.searchParams.has('q'))
     return { records: true, parts: [] };
@@ -377,6 +434,7 @@ export function mergeIndexes(
   return {
     byClaim: once(list.flatMap((x) => x.byClaim)),
     marks: once(list.flatMap((x) => x.marks)),
+    texts: once(list.flatMap((x) => x.texts ?? [])),
     chronicle: {
       // The years and counts are the whole dataset's in every part.
       years: list[0].chronicle.years,
@@ -487,11 +545,11 @@ export function assemble(core: PlacedSlice, content: Content): Dataset {
 export function mapLayoutPath(
   entity: Pick<Dataset['entities'][number], 'id' | 'type'>,
 ) {
-  const kind =
-    entity.type === 'organisation'
-      ? 'dossier'
-      : entity.type === 'person'
-        ? 'person'
-        : null;
-  return kind && `/slices/map/${kind}/${entity.id}.json`;
+  // A person's layouts are written into the person page's own slice, which
+  // the page loads anyway: one file per person, not two (2026-11-28, file
+  // budget; backlog I21).
+  if (entity.type === 'person') return `/slices/person/${entity.id}.json`;
+  return entity.type === 'organisation'
+    ? `/slices/map/dossier/${entity.id}.json`
+    : null;
 }

@@ -42,7 +42,10 @@ import {
   frameworkChangesStarter,
   frameworkChangesStarterMarkdown,
 } from '../domain/framework-changes-starter';
-import type { QuestionStarterDefinition } from '../domain/question-starter';
+import type {
+  QuestionStarterDefinition,
+  StarterSources,
+} from '../domain/question-starter';
 import type { PropositionsCollection } from '../domain/propositions';
 import {
   propositionsStarter,
@@ -516,9 +519,12 @@ export function ExportPropositionsStarter({
 export function ExportQuestionStarter({
   data,
   definition,
+  sources,
 }: {
   data: Dataset;
   definition: QuestionStarterDefinition;
+  /** The collections whose open questions the page reuses, whole. */
+  sources: StarterSources;
 }) {
   return (
     <StarterDownload
@@ -526,7 +532,7 @@ export function ExportQuestionStarter({
       name={`${definition.id}-v${definition.version}-starter`}
       description="The chronology, every record in each part of this page, the open questions, the questions set aside and the list of what the records cannot answer. Each citation gives the original source and the place in it first, then the Selekoa claim and evidence identifiers. Stored paraphrases and permitted short quotes are included. Original documents are not."
       build={async () => {
-        const starter = await questionStarter(data, definition);
+        const starter = await questionStarter(data, definition, sources);
         return {
           md: questionStarterMarkdown(starter),
           json: starterJson(starter),

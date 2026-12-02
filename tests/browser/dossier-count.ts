@@ -45,12 +45,19 @@ const data = datasetSchema.parse(
  * stated in documents the dossiers may already list. The 2026-11-06 AI and
  * money admission (`am-` records) and its held items (among them the UK
  * government's launch of the AI Safety Institute, `uk-aisi-launched-2023`)
- * are left out too.
+ * are left out too, as are those of the 2026-11-24 release-terms admission
+ * (`rt-` records), whose developers issued the policies it adds. The
+ * 2026-11-27 held persons admission (`hp-` records) adds roles that place
+ * people, and with them their texts, in institutions' dossiers; like the key
+ * papers records, its records are taken out before the dossier is read.
  */
 const beforeKeyPapers = {
   ...data,
   claims: data.claims.filter(
-    (c) => !c.id.startsWith('kp-') && !c.id.startsWith('lg2-'),
+    (c) =>
+      !c.id.startsWith('kp-') &&
+      !c.id.startsWith('lg2-') &&
+      !c.id.startsWith('hp-'),
   ),
 };
 export function dossierCount(id: string, earlier: number) {
@@ -73,6 +80,7 @@ export function dossierCount(id: string, earlier: number) {
       !c.id.startsWith('lc-') &&
       !c.id.startsWith('pr-') &&
       !c.id.startsWith('am-') &&
+      !c.id.startsWith('rt-') &&
       c.id !== 'uk-aisi-launched-2023',
   ).length;
   if (before !== earlier)

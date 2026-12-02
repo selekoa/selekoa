@@ -18,6 +18,7 @@ import {
 } from '../editorial/pre-framework-evidence-data';
 import { preProvisionsRaw } from '../editorial/historical-views';
 import chinaLabs3 from '../../review/china-labs-3-admission-1-before-2026-10-31.json';
+import chinaLabs4 from '../../review/china-labs-4-admission-before-2026-11-19.json';
 
 const data = repository.data;
 // The schema 2.7 pass is checked against its own dataset state (before the
@@ -104,9 +105,24 @@ describe('schema 2.7 source language and archive captures', () => {
         .filter((s) => s.language === tag)
         .map((s) => s.id)
         .sort();
-    expect(byTag('zh-Hant')).toEqual([
-      'source-cn-alibaba-budget',
-      'source-cn-zhipu-prospectus',
+    // The held persons admission (2026-11-27, `source-hp-` sources) adds the
+    // Chinese-language versions of three Hong Kong annual reports, read for
+    // the Chinese forms of directors' names, and 360's annual report.
+    expect(
+      byTag('zh-Hant').filter((id) => !id.startsWith('source-hp-')),
+    ).toEqual(['source-cn-alibaba-budget', 'source-cn-zhipu-prospectus']);
+    expect(
+      data.sources
+        .filter(
+          (s) => s.id.startsWith('source-hp-') && s.language?.startsWith('zh'),
+        )
+        .map((s) => `${s.id} ${s.language}`)
+        .sort(),
+    ).toEqual([
+      'source-hp-adm-chinamobile-ar-2025-zh zh-Hant',
+      'source-hp-adm-meituan-ar-2025-zh zh-Hant',
+      'source-hp-adm-xiaomi-ar-2025-zh zh-Hant',
+      'source-hp-cn-360-ar-2025 zh-Hans',
     ]);
     // The second Chinese institutions collection (2026-10-27) keeps its own
     // pack-prefixed sources, all in Simplified Chinese where Chinese.
@@ -115,21 +131,29 @@ describe('schema 2.7 source language and archive captures', () => {
     // admission (2026-10-30) and the AI in biology admission (2026-10-31)
     // keep their own pack-prefixed sources, and so does the third Chinese
     // institutions collection (2026-10-31), whose sources its before-snapshot
-    // lists.
-    const thirdCollection = new Set(chinaLabs3.added.sources);
+    // lists, as does the fourth (2026-11-19).
+    const thirdCollection = new Set([
+      ...chinaLabs3.added.sources,
+      ...chinaLabs4.added.sources,
+    ]);
     expect(
       byTag('zh-Hans').filter(
         (id) =>
           !id.startsWith('c2-src-') &&
           !id.startsWith('source-cpo-') &&
           !id.startsWith('source-aib-') &&
+          !id.startsWith('source-hp-') &&
           !thirdCollection.has(id),
       ),
     ).toEqual([
+      // The second laws-compared round (2026-11-20) adds the two Chinese
+      // provisions as read on the Cyberspace Administration's site.
+      'source-cn-algorithmic-recommendation-provisions-2021',
       'source-cn-cac-genai-filings-2024',
       'source-cn-cac-genai-filings-2025',
       'source-cn-csl-amendment-2025',
       'source-cn-csl-presidential-order-61',
+      'source-cn-deep-synthesis-provisions-2022',
       'source-cn-gb-45438-2025-catalogue',
       'source-cn-gb-45438-2025-text',
       'source-cn-gbt-45654-2025-catalogue',
@@ -192,7 +216,9 @@ describe('schema 2.7 source language and archive captures', () => {
     const counted = new Set<string>();
     for (const e of data.evidence.filter((e) => e.passageType === 'quote')) {
       const words = e.passage.trim().split(/\s+/).length;
-      expect(words, e.id).toBeLessThanOrEqual(50);
+      // A source with a reuse basis (schema 2.37) has no 50-word cap.
+      if (!repository.sources.get(e.sourceId)!.reuse.basis)
+        expect(words, e.id).toBeLessThanOrEqual(50);
       const passage = `${e.sourceId} ${e.passage.trim().replace(/\s+/g, ' ')}`;
       if (counted.has(passage)) continue;
       counted.add(passage);

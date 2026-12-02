@@ -2,11 +2,12 @@ import { defineConfig } from '@playwright/test';
 export default defineConfig({
   testDir: './tests/browser',
   fullyParallel: false,
-  workers: 1,
+  workers: 3,
   retries: 0,
-  // One worker against one preview server; generous limits so a loaded
-  // machine slows the suite down rather than failing it. The axe scans of
-  // the longest pages took up to about three minutes at full CPU load.
+  // Three workers, one file each, against one preview server
+  // (docs/faster-checks-2026-11.md). Generous limits so a loaded machine slows the suite down rather than
+  // failing it. The axe scans of the longest pages took up to about three
+  // minutes at full CPU load. Override with --workers.
   timeout: 300_000,
   expect: { timeout: 15_000 },
   reporter: [['list']],

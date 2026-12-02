@@ -23,6 +23,9 @@ const pack = 'the research pack of 2026-10-31';
 /** The maintainer's answers of 2026-11-07 on the re-check sheet and the reads of that day. */
 const settled = '2026-11-07';
 
+/** The maintainer's answers of 2026-11-16 on the re-check retrieval (decision 1b). */
+const retrieval = '2026-11-16';
+
 export const machineSuccession: PropositionsCollection = {
   id: frame.id,
   version: frame.version,
@@ -44,7 +47,7 @@ export const machineSuccession: PropositionsCollection = {
         period: 'Named authors and texts',
         items: [
           'Hugo de Garis’s texts on artilects from 1989 onwards: journal and magazine articles, his own web pages and the posted text of The Artilect War.',
-          'Nick Land’s texts on machine intelligence, technology, capital and acceleration, read in retrievable copies: “Circuitries” (1992, read from page images), “Machinic Desire” (1993), “Meltdown” (dated 1997) and later essays and posts. His later political writing is outside the search, and only the passages on machine intelligence, technology and acceleration are recorded. Where a text contains other material, the record says that it was excluded. His posts of 2013–2014 on his blog Outside in (xenosystems.net), no longer served, were read in archive captures.',
+          'Nick Land’s texts on machine intelligence, technology, capital and acceleration, read in retrievable copies: “Circuitries” (1992, read from page images), “Machinic Desire” (1993), “Meltdown” (dated 1997) and later essays and posts. His later political writing is outside the search, and only the passages on machine intelligence, technology and acceleration are recorded. Where a text contains other material, the record says that it was excluded. His posts of 2013–2014 on his blog Outside in (xenosystems.net), no longer served, were read in archive captures. “Machine Lock” (27 October 2014), read in its capture of the next day, was added on 2026-11-18 with the extension of the collection on philosophy and AI, as bearing on W06; a cross-family machine check of that day read it blind the same way.',
           'Hans Moravec’s texts on his own site from 1979 to 2008. His texts of 1979 and 1989 that the dataset already held are recorded here on the new propositions only.',
           'Further texts that state or dispute a proposition, found from the named texts and by web search: among them Vernor Vinge (1993), Robin Hanson (1994), Marvin Minsky (1994), Ray Kurzweil (2001, 2011), Nick Bostrom (2003, 2004), David Chalmers (2010), Richard Sutton (2013, 2023), Martin Rees and Frank Tipler (2015) and Daniel Faggella (2023).',
           'Texts on acceleration and effective acceleration that name their predecessors: the #Accelerate manifesto (2013), the e/acc newsletter and its authors’ posts (from 2022), Marc Andreessen’s two essays of 2023, Vitalik Buterin’s essays of 2023 and 2025, and texts that answer them by name.',
@@ -480,6 +483,18 @@ export const machineSuccession: PropositionsCollection = {
       ],
       recordedAt: settled,
     },
+    {
+      propositionId: 'cosmic-expansion',
+      replaced:
+        'No earliest located headline: under re-check from 2026-11-02, and still under re-check after the witness check of 2026-11-07. Before that, de Garis’s article of 1989 was headlined.',
+      reason:
+        'Restored on 2026-11-16 to de Garis’s article of 1989 under the attested-date rule, by the maintainer’s decision on the re-check retrieval (decision 1b). Moravec’s essay in Analog, February 1979, places expanding machine societies in space, but no copy of the print that Selekoa can cite has been read; its wording is attested only from 2001. If a library read of the print confirms the passage, the headline moves to the essay as a correction.',
+      claimIds: [
+        'ht-w10-degaris-1989-what-if-ai-succeeds',
+        'ht-w10-moravec-1979-todays-computers',
+      ],
+      recordedAt: retrieval,
+    },
   ],
   limits: [
     '“Earliest located” means the earliest text found by the searches described under “How we searched”. It is not a claim of first use or first statement, and the order of texts records no influence.',
@@ -496,6 +511,11 @@ export const machineSuccession: PropositionsCollection = {
   earliestEmpty: frame.earliestEmpty,
   related: {
     'machine-succession': [
+      {
+        propositionId: 'humanity-brings-forth-machine-intelligence',
+        relation:
+          'A different claim in the collection on philosophy and AI: that humanity’s role is to bring machine intelligence into being, which need not involve succession.',
+      },
       {
         propositionId: 'machine-intelligence-exceeds-humans-in-all-domains',
         relation:
@@ -514,8 +534,20 @@ export const machineSuccession: PropositionsCollection = {
     ],
     'succession-acceptable': [
       {
+        propositionId: 'ai-should-remain-a-tool',
+        relation:
+          'A different claim in the collection on philosophy and AI: that AI systems should be built and treated as tools, not as persons.',
+      },
+      {
         propositionId: 'build-superintelligence-fast',
         relation: 'Recorded in Eliezer Yudkowsky’s texts only.',
+      },
+    ],
+    'cosmic-process': [
+      {
+        propositionId: 'humanity-brings-forth-machine-intelligence',
+        relation:
+          'A different claim in the collection on philosophy and AI: that humanity’s role is to bring machine intelligence into being.',
       },
     ],
     'vast-superiority': [

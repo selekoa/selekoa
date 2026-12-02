@@ -27,6 +27,9 @@ const collectionKinds: Record<CollectionKind, string> = {
   propositions: 'Propositions',
   guide: 'Guided reading',
   predictions: 'Predictions',
+  labs: 'People and labs',
+  kinds: 'Kinds of AI',
+  papers: 'Papers the record cites',
 };
 
 export type SearchCollection = {

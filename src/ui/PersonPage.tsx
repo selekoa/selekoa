@@ -22,6 +22,7 @@ import { ReviewMarkers } from './ReviewMarkers';
 import { RecordMarks, StatedReason } from './RecordMarks';
 import { ArchiveLink } from './SourceArchive';
 import { AppearsIn } from './AppearsIn';
+import { PersonTexts } from './PersonTexts';
 import {
   appearanceTotals,
   type AppearanceTotals,
@@ -303,6 +304,12 @@ export function PersonPage({
               </>
             )}
           </section>
+          <PersonTexts
+            data={repository.data}
+            personId={person.id}
+            onEntity={onEntity}
+            onCollection={onCollection}
+          />
           <section
             className="record-section record-limits"
             aria-labelledby="person-cannot"

@@ -1,7 +1,7 @@
 // Writes each comparison as a CSV file beside its page
 // (/compare/<id>.csv), from the same records and view as the page
 // (src/domain/comparison-csv.ts, src/domain/model-cards-csv.ts,
-// src/domain/law-comparison-csv.ts). Derived on every build; never tracked.
+// src/domain/law-comparison-csv.ts, src/domain/release-terms-csv.ts). Derived on every build; never tracked.
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { Plugin } from 'vite';
@@ -12,7 +12,7 @@ import { readSiteConfig } from './site-config.ts';
 const load = <T>(file: string): Promise<T> =>
   tsImport(pathToFileURL(path.resolve(file)).href, import.meta.url);
 
-/** Each file's published path and its text: Compare frameworks, model cards, laws, predictions, then AI and money. */
+/** Each file's published path and its text: Compare frameworks, model cards, laws, release terms, predictions, then AI and money. */
 export async function comparisonCsvFiles() {
   const data = await loadDataset();
   const { comparisonCsv } = await load<
@@ -30,6 +30,12 @@ export async function comparisonCsvFiles() {
   const { lawsCompared } = await load<
     typeof import('../src/reading/laws-compared')
   >('src/reading/laws-compared.ts');
+  const { releaseTermsCsv } = await load<
+    typeof import('../src/domain/release-terms-csv')
+  >('src/domain/release-terms-csv.ts');
+  const { releaseTerms } = await load<
+    typeof import('../src/reading/release-terms')
+  >('src/reading/release-terms.ts');
   const { modelCards } = await load<
     typeof import('../src/reading/model-cards')
   >('src/reading/model-cards.ts');
@@ -48,6 +54,30 @@ export async function comparisonCsvFiles() {
   const { aiAndMoney } = await load<
     typeof import('../src/reading/ai-and-money')
   >('src/reading/ai-and-money.ts');
+  const { peopleAndLabsCsv } = await load<
+    typeof import('../src/domain/people-and-labs-csv')
+  >('src/domain/people-and-labs-csv.ts');
+  const { peopleAndLabs } = await load<
+    typeof import('../src/reading/people-and-labs')
+  >('src/reading/people-and-labs.ts');
+  const { peopleAndLabsCsvPath } = await load<
+    typeof import('../src/reading/people-and-labs-page')
+  >('src/reading/people-and-labs-page.ts');
+  const { kindsCsv } = await load<
+    typeof import('../src/domain/kinds-of-ai-csv')
+  >('src/domain/kinds-of-ai-csv.ts');
+  const { technicalHistory } = await load<
+    typeof import('../src/reading/technical-history')
+  >('src/reading/technical-history.ts');
+  const { kindsOfAiCsvPath } = await load<
+    typeof import('../src/reading/kinds-of-ai-page')
+  >('src/reading/kinds-of-ai-page.ts');
+  const { keyPapersCsv } = await load<
+    typeof import('../src/domain/key-papers-csv')
+  >('src/domain/key-papers-csv.ts');
+  const { keyPapersCsvPath } = await load<
+    typeof import('../src/reading/key-papers-page')
+  >('src/reading/key-papers-page.ts');
   const { comparisonCsvPath } = await load<
     typeof import('../src/domain/addresses')
   >('src/domain/addresses.ts');
@@ -71,8 +101,24 @@ export async function comparisonCsvFiles() {
       source: lawsComparedCsv(data, lawsCompared, baseUrl),
     },
     {
+      fileName: comparisonCsvPath(releaseTerms.id).slice(1),
+      source: releaseTermsCsv(data, releaseTerms, baseUrl),
+    },
+    {
       fileName: predictionsCsvPath.slice(1),
       source: predictionsCsv(data, predictionsOnRecord, baseUrl),
+    },
+    {
+      fileName: peopleAndLabsCsvPath.slice(1),
+      source: peopleAndLabsCsv(data, peopleAndLabs, baseUrl),
+    },
+    {
+      fileName: kindsOfAiCsvPath.slice(1),
+      source: kindsCsv(data, technicalHistory, baseUrl),
+    },
+    {
+      fileName: keyPapersCsvPath.slice(1),
+      source: keyPapersCsv(data, baseUrl),
     },
     {
       fileName: propositionsCsvPath(aiAndMoney.id).slice(1),
@@ -93,7 +139,7 @@ export function comparisonCsvModule(): Plugin {
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         if (
-          !/^\/(compare|predictions|propositions)\/[^/]+\.csv$/.test(
+          !/^\/(compare|predictions|propositions|labs|kinds|papers)\/[^/]+\.csv$/.test(
             req.url ?? '',
           )
         )

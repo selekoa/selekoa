@@ -1,0 +1,200 @@
+{
+  "group": "provincial",
+  "searched": "Searched 18 November 2026 by web searches restricted to government domains (beijing.gov.cn and its bureaus; shanghai.gov.cn, sh.gov.cn and sheitc.sh.gov.cn) and one unrestricted search; retrieved directly, sequentially. Beijing: the Beijing Municipal Cyberspace Affairs Office (北京市委网信办, which signs as 北京市互联网信息办公室 on its WeChat account 网信北京) publishes periodic announcements of generative AI services filed (已备案) or registered (已登记) in Beijing. Its announcement of 14 March 2025 on registrations was retrieved directly from mp.weixin.qq.com (HTTP 200; the page's ct value 1741926733 dates it 2025-03-14). That post links seven earlier announcements (4 April to 27 December, read as 2024); the one of 2 April was requested and WeChat served a verification page (环境异常 … 去验证, HTTP 200, 44 words), which was not passed, so no other WeChat post was requested. The lists of services in these announcements are images in the WeChat posts (seven images in the March 2025 post) and were not transcribed; no row-level entry of any developer is recorded from a provincial list. The latest Beijing announcement located is that of 28 October 2026, read on the Beijing municipal government portal (www.beijing.gov.cn, page dated 2026-10-29, 来源：北京日报), which reproduces the announcement text in the first person (我市); its WeChat original was not retrieved. Two other portal pages were read for orientation and not drafted: kw.beijing.gov.cn of 16 May 2024 (a Xinhua report of 19 newly filed Beijing services, naming examples, none of them a covered developer) and www.beijing.gov.cn of 19 December 2025 (a 北京晚报 report quoting the office: 203 large models filed, 147 registrations; its count basis, 大模型 rather than services, differs from the announcements', so it is left out). Shanghai: no announcement or list of the Shanghai cyberspace office was found on a government domain; a 2025 municipal document gives a cumulative figure of 137 filed large models without a list, not drafted. Other provinces were not searched. Bound: this group records only the earliest and the latest Beijing announcements read, with the counts they state; their counts are the office's statements, not counted by the preparer.",
+  "existingUsed": ["cn-genai-measures-issued"],
+  "entities": [
+    {
+      "id": "beijing-municipal-cyberspace-office",
+      "type": "public_body",
+      "name": "Beijing Municipal Cyberspace Affairs Office (北京市委网信办 / 北京市互联网信息办公室)",
+      "aliases": [
+        "北京市委网信办",
+        "北京市互联网信息办公室",
+        "网信北京",
+        "中共北京市委网络安全和信息化委员会办公室"
+      ],
+      "description": "The Beijing municipal office for cyberspace affairs, which publishes announcements of generative AI services filed or registered in Beijing, including on its WeChat account 网信北京.",
+      "sourceIds": ["c4-src-bj-registrations-2025-03"]
+    },
+    {
+      "id": "bj-genai-registrations-2025-03-14",
+      "type": "document",
+      "documentKind": "announcement",
+      "name": "北京市生成式人工智能服务已登记信息公告（3月14日） — Beijing announcement of registered generative AI services, 14 March 2025",
+      "subtype": "Press release",
+      "aliases": ["北京市生成式人工智能服务已登记信息公告（3月14日）"],
+      "description": "Announcement of the Beijing Municipal Cyberspace Affairs Office of 14 March 2025 on generative AI applications and functions registered (已登记) in Beijing, with the list as images. A listing records completed procedures, not an assessment.",
+      "sourceIds": ["c4-src-bj-registrations-2025-03"]
+    },
+    {
+      "id": "bj-genai-filings-2026-10-28",
+      "type": "document",
+      "documentKind": "announcement",
+      "name": "Beijing announcement of filed generative AI services as of 28 October 2026 (北京新增6款已完成备案的生成式人工智能服务)",
+      "subtype": "Press release",
+      "aliases": ["北京新增6款已完成备案的生成式人工智能服务"],
+      "description": "Beijing's announcement that, as of 28 October 2026, six more generative AI services had completed filing in Beijing, 325 in all; read as reproduced on the Beijing municipal government portal.",
+      "sourceIds": ["c4-src-bj-filings-2026-10"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "c4-src-bj-registrations-2025-03",
+      "cacheKey": "prov-bj-wx-reg",
+      "title": "Beijing announcement of registered generative AI services (14 March), WeChat account 网信北京",
+      "originalTitle": "北京市生成式人工智能服务已登记信息公告（3月14日）",
+      "authors": ["北京市委网信办"],
+      "publisher": "网信北京 (WeChat official account of 北京市互联网信息办公室)",
+      "publicationDate": "2025-03-14",
+      "kind": "announcement",
+      "url": "https://mp.weixin.qq.com/s/i5yoxXyN2JUFJ4oT7Eajog",
+      "route": "direct",
+      "language": "zh-Hans",
+      "sourceClass": "primary",
+      "version": {
+        "kind": "mutable-page",
+        "note": "WeChat post read as served on 2026-11-18. The year is not printed in the text; the page's creation timestamp (ct 1741926733) is 14 March 2025, 12:32 Beijing time, and the post's links to earlier announcements run from 4月2日 to 12月27日. The list itself is in images, not read. The page ends 来源：北京市委网信办."
+      }
+    },
+    {
+      "id": "c4-src-bj-filings-2026-10",
+      "cacheKey": "prov-bj-2026-10",
+      "title": "Beijing adds six generative AI services that completed filing (Beijing municipal government portal)",
+      "originalTitle": "北京新增6款已完成备案的生成式人工智能服务",
+      "authors": ["北京日报"],
+      "publisher": "首都之窗 (Beijing municipal government portal, www.beijing.gov.cn), from 北京日报",
+      "publicationDate": "2026-10-29",
+      "kind": "article",
+      "url": "https://www.beijing.gov.cn/fuwu/lqfw/gggs/202610/t20261029_4922929.html",
+      "route": "direct",
+      "language": "zh-Hans",
+      "sourceClass": "reporting",
+      "version": {
+        "kind": "mutable-page",
+        "note": "Page dated 2026-10-29 10:18 with 来源：北京日报, read on 2026-11-18. It reproduces the announcement in the first person (我市, 'our city') but does not name the issuing office; the office's own post was not retrieved. Classed as reporting relayed by an official portal; the maintainer may class it otherwise."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "c4-prov-bj-registrations-2025-03-published",
+      "subject": "beijing-municipal-cyberspace-office",
+      "predicate": "published",
+      "object": {
+        "kind": "entity",
+        "entityId": "bj-genai-registrations-2025-03-14"
+      },
+      "topic": "governance",
+      "statement": "On 14 March 2025 the Beijing Municipal Cyberspace Affairs Office published, on its WeChat account 网信北京, an announcement of generative AI services registered (已登记) in Beijing.",
+      "time": {
+        "kind": "event",
+        "date": "2025-03-14",
+        "basis": "publication",
+        "note": "Day in the title (3月14日); year from the page's creation timestamp."
+      },
+      "derivation": "explicit",
+      "resolution": "supported",
+      "qualification": "Registration (登记) is the procedure the announcement describes for applications or functions that call an already filed (备案) model through an API or otherwise; it is distinct from filing. A registration is not an approval or assessment of a service.",
+      "evidence": [
+        {
+          "id": "c4-ev-prov-bj-registrations-2025-03-published",
+          "sourceId": "c4-src-bj-registrations-2025-03",
+          "sourceRole": "primary",
+          "support": "supports",
+          "locator": "Title and closing line",
+          "passageType": "paraphrase",
+          "passage": "The post, titled as an announcement of registered generative AI services of 14 March, ends with the attribution 来源：北京市委网信办 (source: Beijing Municipal Cyberspace Affairs Office).",
+          "anchor": "已登记信息公告（3月14日）",
+          "translation": {
+            "text": "announcement of registered information (14 March)",
+            "method": "machine",
+            "humanVerified": false,
+            "by": "Selekoa"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c4-prov-bj-registrations-2025-03-count",
+      "subject": "bj-genai-registrations-2025-03-14",
+      "predicate": "lists_participants",
+      "object": {
+        "kind": "literal",
+        "value": "46 registered generative AI services in Beijing (cumulative), 34 added"
+      },
+      "topic": "governance",
+      "statement": "The Beijing announcement of 14 March 2025 states that, as of 14 March, 34 more generative AI services had completed registration in Beijing, 46 in all.",
+      "time": {
+        "kind": "snapshot",
+        "date": "2025-03-14",
+        "note": "As of date stated in the announcement (截至3月14日)."
+      },
+      "derivation": "explicit",
+      "resolution": "supported",
+      "qualification": "Counts as the office states them, not counted by the preparer: the list is in images, which were not transcribed. The total is cumulative for Beijing registrations, not filings, and not national. No developer's entry is recorded from it. The announcement calls the 34 newly added (新增) without naming the date they are counted from; no reference period is recorded.",
+      "evidence": [
+        {
+          "id": "c4-ev-prov-bj-registrations-2025-03-count",
+          "sourceId": "c4-src-bj-registrations-2025-03",
+          "sourceRole": "primary",
+          "support": "supports",
+          "locator": "First paragraph",
+          "passageType": "paraphrase",
+          "passage": "As of 14 March, 34 more generative AI services in Beijing had completed registration, and 46 in all had done so.",
+          "anchor": "累计已完成46款生成式人工智能服务登记",
+          "translation": {
+            "text": "a cumulative total of 46 generative AI services have completed registration",
+            "method": "machine",
+            "humanVerified": false,
+            "by": "Selekoa"
+          }
+        }
+      ],
+      "attributes": {
+        "listing": { "count": 46, "countBasis": "stated" },
+        "countNote": "cumulative registrations (登记) of generative AI services in Beijing as of 14 March 2025, as stated; 34 stated as newly added (新增), without a baseline date"
+      }
+    },
+    {
+      "id": "c4-prov-bj-filings-2026-10-count",
+      "subject": "bj-genai-filings-2026-10-28",
+      "predicate": "lists_participants",
+      "object": {
+        "kind": "literal",
+        "value": "325 filed generative AI services in Beijing (cumulative), 6 added"
+      },
+      "topic": "governance",
+      "statement": "Beijing's announcement as of 28 October 2026, reproduced on the Beijing municipal government portal from Beijing Daily, states that six more generative AI services had completed filing in Beijing, 325 in all.",
+      "time": {
+        "kind": "snapshot",
+        "date": "2026-10-28",
+        "note": "As of date stated (截至2026年10月28日); the portal page is dated 2026-10-29."
+      },
+      "derivation": "explicit",
+      "resolution": "supported",
+      "qualification": "Rests on reporting relayed by the municipal portal (来源：北京日报); the issuing office's own post was not retrieved, so no publication record by the office is proposed. The total is cumulative for services filed in Beijing, as stated, not counted. It is not comparable without care with the national totals the CAC states, which count filings in all provinces. No list of services is on the page.",
+      "evidence": [
+        {
+          "id": "c4-ev-prov-bj-filings-2026-10-count",
+          "sourceId": "c4-src-bj-filings-2026-10",
+          "sourceRole": "secondary",
+          "support": "supports",
+          "locator": "First paragraph",
+          "passageType": "paraphrase",
+          "passage": "Under the Interim Measures, as of 28 October 2026 six more generative AI services in the city had completed filing, and 325 in all had done so.",
+          "anchor": "累计已完成325款生成式人工智能服务备案",
+          "translation": {
+            "text": "a cumulative total of 325 generative AI services have completed filing",
+            "method": "machine",
+            "humanVerified": false,
+            "by": "Selekoa"
+          }
+        }
+      ],
+      "attributes": {
+        "listing": { "count": 325, "countBasis": "stated" },
+        "countNote": "cumulative filings (备案) of generative AI services in Beijing as of 28 October 2026, as stated; 6 added"
+      }
+    }
+  ]
+}

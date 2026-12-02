@@ -26,6 +26,11 @@ import {
   type CollectionRecords,
 } from './appearances';
 import {
+  personTextsIndex,
+  seedPersonTexts,
+  type PersonTextsIndex,
+} from './person-texts';
+import {
   chronicleIndex,
   seedChronicleIndex,
   type ChronicleIndex,
@@ -43,6 +48,11 @@ export type CollectionIndex = {
   marks: [string, EarliestMark[]][];
   /** The chronicle's years, counts and stated dates (src/domain/chronicle.ts). */
   chronicle: ChronicleIndex;
+  /**
+   * Each person's texts in the record, with their collections
+   * (src/domain/person-texts.ts).
+   */
+  texts?: PersonTextsIndex;
 };
 
 export function collectionIndex(data: Dataset): CollectionIndex {
@@ -53,6 +63,7 @@ export function collectionIndex(data: Dataset): CollectionIndex {
     ]),
     marks: everyEarliestMark(data),
     chronicle: chronicleIndex(data),
+    texts: [...personTextsIndex(data)],
     collections: collections(data).map((c) => ({
       ...c,
       ...(c.records
@@ -98,6 +109,7 @@ export function indexFor(
   return {
     byClaim: index.byClaim.filter(([id]) => claims.has(id)),
     marks: index.marks.filter(([id]) => entities.has(id)),
+    texts: index.texts?.filter(([id]) => named.has(id)),
     chronicle: {
       years: index.chronicle.years,
       scheduled: index.chronicle.scheduled.filter((key) =>
@@ -129,4 +141,5 @@ export function seedCollectionIndex(data: Dataset, index: CollectionIndex) {
   seedCollections(data, index.collections);
   seedEarliestMarks(data, index.marks);
   seedChronicleIndex(data, index.chronicle);
+  if (index.texts) seedPersonTexts(data, index.texts);
 }

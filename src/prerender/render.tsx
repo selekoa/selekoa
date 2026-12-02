@@ -32,10 +32,17 @@ import {
   coreOf,
   corePath,
   mapLayoutPath,
+  sliceFileOf,
   slicePath,
   type PlacedSlice,
 } from '../domain/slices';
-import { readHooks, sliceOf, startTrace, tracedDataset } from './trace';
+import {
+  readHooks,
+  sliceOf,
+  startTrace,
+  tracedDataset,
+  untraced,
+} from './trace';
 import { setReadHooks } from '../domain/memo';
 import type { Dataset } from '../domain/schema';
 import { memorySearchSource } from '../ui/memory-search';
@@ -65,12 +72,21 @@ export { pageFile } from './page-html';
 
 // Values computed once per dataset count their reads for every page.
 setReadHooks(readHooks);
+// The map's drawing library (Sigma) reads WebGL constants when its modules
+// loads. The renderer draws a map's page only to trace its slice (a
+// dossier's map, `sliceAddresses`); the canvas is drawn in the browser, in
+// an effect, so an empty stand-in serves.
+for (const name of ['WebGLRenderingContext', 'WebGL2RenderingContext'])
+  (globalThis as Record<string, unknown>)[name] ??= {};
 // The renderer holds the whole dataset and searches it in memory. A page
 // drawn from slices names the collections their index entries give, as in
 // the browser; the traced dataset (the whole dataset) has the whole index.
 holdRecords(repository);
+// The whole index is the build's, not a page's: its reads count for no
+// page's slice, whichever page is drawn when it is first needed.
 let index: ReturnType<typeof collectionIndex> | undefined;
-const wholeIndex = () => (index ??= collectionIndex(repository.data));
+const wholeIndex = () =>
+  (index ??= untraced(() => collectionIndex(repository.data)));
 onPartsHeld((data, entries) =>
   seedCollectionIndex(data, entries ?? wholeIndex()),
 );
@@ -180,6 +196,11 @@ export async function renderPage(
     baseUrl,
     modules,
     data: slicePath(path) ? [slicePath(path)!] : null,
+    // A dossier's map fetches its own file, not the dossier's slice.
+    beside: sliceAddresses(path).map((address) => ({
+      query: address.slice(path.length),
+      file: sliceFileOf(address)!,
+    }))[0],
   });
 }
 
@@ -222,7 +243,7 @@ export async function renderSlice(
   html: Drawn;
   slice: PlacedSlice;
 } | null> {
-  if (!slicePath(path)) return null;
+  if (!sliceFileOf(path)) return null;
   traced ??= tracedDataset(repository.data);
   const trace = startTrace();
   // Held as a part, as the browser holds a slice: not the whole dataset.
@@ -255,6 +276,19 @@ export async function renderSlice(
       return { html, slice };
   }
   return { html, slice: indexed(sliceOf(repository.data, trace, 'core')) };
+}
+
+/**
+ * Addresses beside a built page that have slices of their own, though no
+ * page of their own: a dossier's map (`/dossier/<id>?view=map`), whose path
+ * holds the dossier. The build traces each from its address
+ * (`renderSlice`) and writes its slice (`sliceFileOf`).
+ */
+export function sliceAddresses(path: string): string[] {
+  const [, kind, id, rest] = path.split('/');
+  return kind === 'dossier' && id && rest === undefined
+    ? [`${path}?view=map`]
+    : [];
 }
 
 /**

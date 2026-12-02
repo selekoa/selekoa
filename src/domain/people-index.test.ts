@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createRepository, repository } from './repository';
 import { datasetSchema } from './schema';
 import { listedPerson, nameCollator, peopleIndex } from './people-index';
-import { landingSummary } from './landing';
+import { hubSummary, landingSummary } from './landing';
 import { preSortNameData } from '../editorial/pre-sort-name-data';
 import { preFrameworkEvidenceRaw } from '../editorial/pre-framework-evidence-data';
 
@@ -51,7 +51,10 @@ describe('person sort names', () => {
     );
     for (const g of groups)
       for (const p of g.people)
-        expect(p.sortName[0].toUpperCase()).toBe(g.letter);
+        // A diacritic is set aside for the initial (“Žídek” under Z, 2026-11-27).
+        expect(
+          p.sortName.normalize('NFD').replace(/\p{M}/gu, '')[0].toUpperCase(),
+        ).toBe(g.letter);
     for (const p of flat)
       expect(p.name).toBe(people.find((e) => e.id === p.id)!.name);
     const byName = (name: string) => flat.find((p) => p.name === name)!;
@@ -62,8 +65,12 @@ describe('person sort names', () => {
     ]);
   });
 
-  it('lists a person by name alone in the landing summary only when the identifier follows from it', () => {
-    const listed = landingSummary(data).people;
+  it('lists a person by name alone in the hub summary only when the identifier follows from it', () => {
+    const listed = hubSummary(data).people;
+    // The start page carries only the count (2026-11-19, page budgets).
+    expect(landingSummary(data).people).toBe(
+      listed.reduce((n, g) => n + g.people.length, 0),
+    );
     expect(
       listed.map((g) => ({
         letter: g.letter,

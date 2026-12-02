@@ -1,0 +1,810 @@
+{
+  "group": "legal-names",
+  "searched": "Searched and retrieved 18 November 2026, directly and sequentially. Registry-grade sources: the National Enterprise Credit Information Publicity System (gsxt.gov.cn) and the MIIT ICP filing search (beian.miit.gov.cn) were not used: both require an interactive verification step that this pack does not pass, so no registry extract is cited. Commercial registry aggregators (Qichacha, Tianyancha, Aiqicha) and app-store developer pages were not used as evidence. The official sources used are the CAC's filing lists (the generative AI attachments of April 2024 and August 2026, retrieved again from the URLs of the dataset's sources, and the deep-synthesis lists of this pack) and each company's own legal pages. Moonshot AI: kimi.com serves its agreement pages as text; read were the privacy policy (协议更新日期 2024-12-19), the model-service user agreement (undated), the paid-service agreement (updated 2026-08-24, effective 2026-08-31) and the algorithm and model filing disclosure (updated 2026-08-24). The 2024 privacy policy names 北京月之暗面科技有限公司; the 2026 disclosure and paid-service agreement name 北京月之暗面科技股份有限公司. No document read states a conversion between the two, and none is inferred. ByteDance: doubao.com's home page is a script shell; its legal pages /legal/terms (updated 2026-09-10) and /legal/privacy were read: the terms name 北京春田知韵科技有限公司 and/or affiliates as the provider of Doubao; neither page names ByteDance or 北京抖音信息服务有限公司. The privacy policy on ByteDance Seed's website (seed.bytedance.com/zh/privacy-policy, effective 2024-05-20) names 北京春田知韵科技有限公司 and its subsidiaries and affiliates, together the 豆包大模型团队. The CAC lists name 北京抖音信息服务有限公司 as filer of 云雀大模型 (April 2024) and of 豆包大模型算法 (deep-synthesis batch 2, a row listed as 云雀大模型算法 and renamed in August 2024, as its remarks state) and 北京春田知韵科技有限公司 as filer of 豆包手机助手 (August 2026). No ByteDance document read ties either company to ByteDance by name; no ownership or group relation is recorded. Volcano Engine's documentation page /docs/6561 was read and has no filing statement. Alibaba: the Qwen app's 'algorithm and model filing statement' on terms.alicdn.com (Alibaba's legal-terms host), read live and in its earliest Internet Archive capture (19 July 2025, then titled 通义算法及模型备案信息说明), names 阿里巴巴达摩院（杭州）科技有限公司 as filing entity of 通义千问大模型 under ZheJiang-TongYiQianWen-20230901, the number the CAC's April 2024 list prints, and gives the algorithm filing number of DAMO's deep-synthesis row in batch 1. The statement does not name its publisher. Qwen's user agreement and privacy policy were not located on tongyi.aliyun.com or qianwen.com (script shells, not retrieved). The deep-synthesis lists also name 通义云启（杭州）信息技术有限公司 (11 rows, Alibaba Cloud product names); no Alibaba text read names it, and it is not drafted. Left out: Alibaba Group's exchange filings (lists of subsidiaries; not specific to Qwen), the App Store developer pages, and 杭州深度求索人工智能基础技术研究有限公司 (DeepSeek's site operator in deep-synthesis batch 6; no DeepSeek text read names it).",
+  "existingUsed": [
+    "c3-governance-cac-genai-list-2024-04-published",
+    "c3-governance-cac-genai-list-2026-08-published",
+    "c3-governance-cac-deep-synthesis-list-2023-06-published",
+    "lg-cn-moonshot-founded-2023"
+  ],
+  "entities": [
+    {
+      "id": "moonshot-ai",
+      "existing": true
+    },
+    {
+      "id": "cn-cac-genai-service-list-2024-04",
+      "existing": true
+    },
+    {
+      "id": "cn-cac-genai-service-list-2026-08",
+      "existing": true
+    },
+    {
+      "id": "cn-cac-deep-synthesis-list-2023-06",
+      "existing": true
+    },
+    {
+      "id": "beijing-douyin-information-service",
+      "type": "organisation",
+      "name": "北京抖音信息服务有限公司 (Beijing Douyin Information Service Co., Ltd.)",
+      "aliases": ["北京抖音信息服务有限公司"],
+      "description": "A company named in the CAC's filing lists as the filing entity of the 云雀 (Skylark) large model and of the 豆包 (Doubao) large-model algorithm. Recorded under the name the lists print; no relation to ByteDance or another dataset record is recorded.",
+      "sourceIds": ["c4-src-cac-genai-list-2024-04", "c4-src-cac-ds-list02"]
+    },
+    {
+      "id": "beijing-chuntian-zhiyun",
+      "type": "organisation",
+      "name": "北京春田知韵科技有限公司 (Beijing Chuntian Zhiyun Technology Co., Ltd.)",
+      "aliases": ["北京春田知韵科技有限公司"],
+      "description": "A company named in Doubao's user agreement as providing the Doubao software and services (with its affiliates), and in the privacy policy on ByteDance Seed's website as, with its subsidiaries and affiliates, the 'Doubao large-model team'. No ownership relation is recorded.",
+      "sourceIds": ["c4-src-doubao-terms-2026", "c4-src-seed-privacy-2024"]
+    },
+    {
+      "id": "damo-academy-hangzhou",
+      "type": "organisation",
+      "name": "阿里巴巴达摩院（杭州）科技有限公司 (Alibaba DAMO Academy (Hangzhou) Technology Co., Ltd.)",
+      "aliases": [
+        "阿里巴巴达摩院（杭州）科技有限公司",
+        "Alibaba DAMO Academy (Hangzhou) Technology Co., Ltd."
+      ],
+      "description": "The company named in the CAC's April 2024 list and in the Qwen app's filing statement as the filing entity of 通义千问大模型 (Tongyi Qianwen). No ownership relation to Alibaba Group is recorded from these sources.",
+      "sourceIds": [
+        "c4-src-cac-genai-list-2024-04",
+        "c4-src-qwen-filing-statement"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "c4-src-kimi-privacy-2024",
+      "cacheKey": "ln-kimi-privacy",
+      "title": "Kimi user privacy agreement",
+      "originalTitle": "用户隐私协议",
+      "authors": ["北京月之暗面科技有限公司"],
+      "publisher": "Moonshot AI (kimi.com)",
+      "publicationDate": "2024-12-19",
+      "kind": "report",
+      "url": "https://www.kimi.com/user/agreement/zh/userPrivacy",
+      "route": "direct",
+      "language": "zh-Hans",
+      "sourceClass": "primary",
+      "version": {
+        "kind": "mutable-page",
+        "note": "Read as served on 2026-11-18; the page prints 协议发布及生效日期：2024 年 1 月 5 日起 and 协议更新日期：2024 年 12 月 19 日. No archive capture was checked."
+      }
+    },
+    {
+      "id": "c4-src-kimi-filing-disclosure-2026",
+      "cacheKey": "ln-kimi-algo",
+      "title": "Kimi algorithm and model filing disclosure",
+      "originalTitle": "Kimi算法及模型备案信息公示说明",
+      "authors": ["北京月之暗面科技股份有限公司"],
+      "publisher": "Moonshot AI (kimi.com)",
+      "publicationDate": "2026-08-24",
+      "kind": "announcement",
+      "url": "https://www.kimi.com/user/agreement/zh/algorithm-and-model",
+      "route": "direct",
+      "language": "zh-Hans",
+      "sourceClass": "primary",
+      "version": {
+        "kind": "mutable-page",
+        "note": "Read as served on 2026-11-18; the page prints 最近更新日期：2026年8月24日. No archive capture was checked."
+      }
+    },
+    {
+      "id": "c4-src-kimi-paid-2026",
+      "cacheKey": "ln-kimi-paid",
+      "title": "Kimi paid service agreement",
+      "originalTitle": "Kimi付费服务协议",
+      "authors": ["北京月之暗面科技股份有限公司"],
+      "publisher": "Moonshot AI (kimi.com)",
+      "publicationDate": "2026-08-24",
+      "kind": "report",
+      "url": "https://www.kimi.com/user/agreement/zh/paidServiceAgreement",
+      "route": "direct",
+      "language": "zh-Hans",
+      "sourceClass": "primary",
+      "version": {
+        "kind": "mutable-page",
+        "note": "Read as served on 2026-11-18; the page prints 版本生效日期：2026年8月31日 and 版本更新日期：2026年8月24日."
+      }
+    },
+    {
+      "id": "c4-src-doubao-terms-2026",
+      "cacheKey": "ln-doubao-terms",
+      "title": "Doubao user agreement",
+      "originalTitle": "用户协议",
+      "authors": ["北京春田知韵科技有限公司"],
+      "publisher": "Doubao (doubao.com)",
+      "publicationDate": "2026-09-10",
+      "kind": "report",
+      "url": "https://www.doubao.com/legal/terms",
+      "route": "direct",
+      "language": "zh-Hans",
+      "sourceClass": "primary",
+      "version": {
+        "kind": "mutable-page",
+        "note": "Read as served on 2026-11-18; the page prints 更新日期：2026年9月10日 and 生效日期：2026年9月17日."
+      }
+    },
+    {
+      "id": "c4-src-seed-privacy-2024",
+      "cacheKey": "ln-seed-privacy",
+      "title": "Privacy policy, ByteDance Seed website",
+      "originalTitle": "隐私政策",
+      "authors": ["北京春田知韵科技有限公司"],
+      "publisher": "ByteDance Seed (seed.bytedance.com)",
+      "publicationDate": "2024-05-20",
+      "kind": "report",
+      "url": "https://seed.bytedance.com/zh/privacy-policy",
+      "route": "direct",
+      "language": "zh-Hans",
+      "sourceClass": "primary",
+      "version": {
+        "kind": "mutable-page",
+        "note": "Read as served on 2026-11-18; the page prints 自[2024年5月20日]起生效 (effective from 20 May 2024) and describes the practices for team.doubao.com. Whether the text has changed since 2024 is not established."
+      }
+    },
+    {
+      "id": "c4-src-qwen-filing-statement",
+      "cacheKey": "ln-qwen-algo",
+      "title": "Qwen algorithm and model filing statement",
+      "originalTitle": "千问算法及模型备案信息说明",
+      "authors": [],
+      "publisher": "terms.alicdn.com (legal-terms host for Alibaba's apps)",
+      "publicationDate": null,
+      "kind": "announcement",
+      "url": "https://terms.alicdn.com/legal-agreement/terms/c_end_product_protocol/20250219162535398/20250219162535398.html",
+      "route": "direct",
+      "language": "zh-Hans",
+      "sourceClass": "primary",
+      "version": {
+        "kind": "mutable-page",
+        "id": "c_end_product_protocol/20250219162535398",
+        "note": "Undated statement read as served on 2026-11-18; the path carries 20250219162535398, which looks like a creation timestamp (19 February 2025) but is not a printed date. The statement names no publisher; it is the filing statement of the app it calls 千问 (earlier 通义). Its latest dated content is an app registration of 12 May 2025."
+      }
+    },
+    {
+      "id": "c4-src-qwen-filing-statement-2025",
+      "cacheKey": "ln-qwen-algo-2025-07",
+      "title": "Tongyi algorithm and model filing statement, Internet Archive capture of 19 July 2025",
+      "originalTitle": "通义算法及模型备案信息说明",
+      "authors": [],
+      "publisher": "terms.alicdn.com (legal-terms host for Alibaba's apps)",
+      "publicationDate": null,
+      "kind": "announcement",
+      "url": "https://web.archive.org/web/20250719074240id_/https://terms.alicdn.com/legal-agreement/terms/c_end_product_protocol/20250219162535398/20250219162535398.html",
+      "canonicalUrl": "https://terms.alicdn.com/legal-agreement/terms/c_end_product_protocol/20250219162535398/20250219162535398.html",
+      "archivedAt": "2025-07-19",
+      "route": "archive",
+      "language": "zh-Hans",
+      "sourceClass": "primary",
+      "version": {
+        "kind": "mutable-page",
+        "id": "web.archive.org 20250719074240",
+        "note": "Earliest capture listed by the Internet Archive for this address. Then titled 通义算法及模型备案信息说明, with Chinese and English text, listing three models; the line for 通义千问大模型 is the same as in the live page."
+      }
+    },
+    {
+      "id": "c4-src-cac-genai-list-2024-04",
+      "cacheKey": "ln-gov-cac-att01",
+      "datasetSourceId": "c3-src-cac-genai-list-2024-04",
+      "title": "Information on filed generative AI services (April 2024)",
+      "originalTitle": "生成式人工智能服务已备案信息（2024年4月）",
+      "authors": ["国家互联网信息办公室"],
+      "publisher": "国家互联网信息办公室 (cac.gov.cn, attachment to the announcement page of 2 April 2024)",
+      "publicationDate": "2024-04",
+      "kind": "report",
+      "url": "https://www.cac.gov.cn/cms/pub/interact/downloadfile.jsp?filepath=NUtqEIwGiCjGm2Bhl20cvHaciuAb2ebr7U8X1xV5925vz0vHSSJ6sATU6DtmcGo1wYjaLSPNhSkF5EQhi7RHdlAfqphfFn00jUfFRLdBE5I=&fText=%E7%94%9F%E6%88%90%E5%BC%8F%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E6%9C%8D%E5%8A%A1%E5%B7%B2%E5%A4%87%E6%A1%88%E4%BF%A1%E6%81%AF%EF%BC%882024%E5%B9%B44%E6%9C%88%EF%BC%89",
+      "route": "direct",
+      "language": "zh-Hans",
+      "sourceClass": "primary",
+      "documentWords": {
+        "count": 2868,
+        "basis": "As recorded for the dataset source (all words in the PDF text layer, each CJK character counted as one word, 2026-10-29)."
+      },
+      "version": {
+        "kind": "pdf",
+        "id": "附件1: 生成式人工智能服务已备案信息（2024年4月）",
+        "note": "The dataset's source, retrieved again on 2026-11-18 from the same URL."
+      }
+    },
+    {
+      "id": "c4-src-cac-genai-list-2026-08",
+      "cacheKey": "ln-gov-cac-att13",
+      "datasetSourceId": "c3-src-cac-genai-list-2026-08",
+      "title": "Information on filed and registered generative AI services (August 2026)",
+      "originalTitle": "生成式人工智能服务已备案和已登记信息（2026年8月）",
+      "authors": ["国家互联网信息办公室"],
+      "publisher": "国家互联网信息办公室 (cac.gov.cn, attachment to the announcement page of 2 April 2024)",
+      "publicationDate": "2026-08",
+      "kind": "report",
+      "url": "https://www.cac.gov.cn/cms/pub/interact/downloadfile.jsp?filepath=NUtqEIwGiCjGm2Bhl20cvGmT22KDqGR7FvHLiywcKRhvz0vHSSJ6sATU6DtmcGo1jaT2QSSyYLABPnQL~026zVAfqphfFn00jUfFRLdBE5I=&fText=%E7%94%9F%E6%88%90%E5%BC%8F%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E6%9C%8D%E5%8A%A1%E5%B7%B2%E5%A4%87%E6%A1%88%E5%92%8C%E5%B7%B2%E7%99%BB%E8%AE%B0%E4%BF%A1%E6%81%AF%EF%BC%882026%E5%B9%B48%E6%9C%88%EF%BC%89",
+      "route": "direct",
+      "language": "zh-Hans",
+      "sourceClass": "primary",
+      "version": {
+        "kind": "pdf",
+        "id": "附件13: 生成式人工智能服务已备案和已登记信息（2026年8月）",
+        "note": "The dataset's source, retrieved again on 2026-11-18 from the same URL. Its text layer breaks cells across lines; the row quoted is contiguous in it."
+      },
+      "documentWords": {
+        "count": 6274,
+        "basis": "As recorded for the dataset source: Approximate: all words in the retrieved PDF text layer (pdftotext), each CJK character counted as one word, counted on 2026-10-29; the default method (text blocks of ten or more words) excludes table cells, which are the whole of this document."
+      }
+    },
+    {
+      "id": "c4-src-cac-ds-list01",
+      "cacheKey": "ds-list01",
+      "datasetSourceId": "c3-src-cac-deep-synthesis-list-01",
+      "title": "List of filed domestic deep-synthesis service algorithms (June 2023)",
+      "originalTitle": "境内深度合成服务算法备案清单（2023年6月）",
+      "authors": ["国家互联网信息办公室"],
+      "publisher": "国家互联网信息办公室 (cac.gov.cn, attachment to the announcement page)",
+      "publicationDate": "2023-06",
+      "kind": "report",
+      "url": "https://www.cac.gov.cn/cms/pub/interact/downloadfile.jsp?filepath=ekdHFflbXTKqZLE43DV~bcUMEhfQ2ANCVVPSXPwADu0AhiLdlrABilHJi3N0XGU9dVbk8ExS~QTGjR1V8kqVAJ3MoQYVYfXaOeBYjB154YQ=&fText=%E5%A2%83%E5%86%85%E6%B7%B1%E5%BA%A6%E5%90%88%E6%88%90%E6%9C%8D%E5%8A%A1%E7%AE%97%E6%B3%95%E5%A4%87%E6%A1%88%E6%B8%85%E5%8D%95%EF%BC%882023%E5%B9%B46%E6%9C%88%EF%BC%89",
+      "route": "direct",
+      "language": "zh-Hans",
+      "sourceClass": "primary",
+      "version": {
+        "kind": "pdf",
+        "id": "境内深度合成服务算法备案清单（2023年6月）.docx (served by downloadfile.jsp; SHA-256 e8f111cba9dcd9d24d5ee99f0a42bef19ad9ecf89e64e73648f427f3ca211435)",
+        "note": "A Word (.docx) attachment, retrieved 2026-11-18 through the downloadfile.jsp link on the announcement page; its text layer was made with research/china-labs-4/docx2txt.py, one line per table row. version.kind 'pdf' is the tool's label for a fixed file."
+      },
+      "documentWords": {
+        "basis": "Approximate: words in text lines of ten or more words of the .docx text layer (each table row is one line), each CJK character counted as one word."
+      }
+    },
+    {
+      "id": "c4-src-cac-ds-list02",
+      "cacheKey": "ds-list02",
+      "title": "List of filed domestic deep-synthesis service algorithms (August 2023)",
+      "originalTitle": "境内深度合成服务算法备案清单（2023年8月）",
+      "authors": ["国家互联网信息办公室"],
+      "publisher": "国家互联网信息办公室 (cac.gov.cn, attachment to the announcement page)",
+      "publicationDate": "2023-08",
+      "kind": "report",
+      "url": "https://www.cac.gov.cn/cms/pub/interact/downloadfile.jsp?filepath=NUtqEIwGiCjGm2Bhl20cvAs3p3ZwolgZOTxYH1uY66sI1MtuxXVthi1ipH4LQnB4QdILYK7gr/L0rh7n9InyGjZS2/Bjnic3oqu3HpPj8kk=&fText=%E5%A2%83%E5%86%85%E6%B7%B1%E5%BA%A6%E5%90%88%E6%88%90%E6%9C%8D%E5%8A%A1%E7%AE%97%E6%B3%95%E5%A4%87%E6%A1%88%E6%B8%85%E5%8D%95%EF%BC%882023%E5%B9%B48%E6%9C%88%EF%BC%89",
+      "route": "direct",
+      "language": "zh-Hans",
+      "sourceClass": "primary",
+      "version": {
+        "kind": "pdf",
+        "id": "境内深度合成服务算法备案清单（2023年8月）.docx (served by downloadfile.jsp; SHA-256 52481d909afa38940a35805f79b8c71401d73a6b6655b6dd339709bd859f045f)",
+        "note": "A Word (.docx) attachment, retrieved 2026-11-18 through the downloadfile.jsp link on the announcement page; its text layer was made with research/china-labs-4/docx2txt.py, one line per table row. version.kind 'pdf' is the tool's label for a fixed file."
+      },
+      "documentWords": {
+        "basis": "Approximate: words in text lines of ten or more words of the .docx text layer (each table row is one line), each CJK character counted as one word."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "c4-legal-moonshot-name-2024",
+      "subject": "moonshot-ai",
+      "predicate": "has_legal_form",
+      "object": {
+        "kind": "literal",
+        "value": "北京月之暗面科技有限公司, a limited liability company, named in Kimi's privacy agreement as the company that processes users' information through Kimi"
+      },
+      "topic": "institutions",
+      "statement": "Kimi's user privacy agreement, updated 19 December 2024, names 北京月之暗面科技有限公司, a limited liability company (有限公司), as the company that collects, uses and protects users' personal information through the Kimi assistant.",
+      "time": {
+        "kind": "snapshot",
+        "date": "2024-12-19",
+        "note": "The update date printed on the agreement; read as served on 2026-11-18. The name is shown as of that version, not as a registration date."
+      },
+      "derivation": "explicit",
+      "resolution": "supported",
+      "qualification": "The company's own legal page, not a registry extract. The name is already an alias of the dataset record moonshot-ai; this record gives it a source. 有限公司 is rendered 'limited liability company'. A later company page names a joint-stock company (recorded separately); no conversion between the two names is recorded.",
+      "evidence": [
+        {
+          "id": "c4-ev-legal-moonshot-name-2024",
+          "sourceId": "c4-src-kimi-privacy-2024",
+          "sourceRole": "primary",
+          "support": "supports",
+          "locator": "Opening paragraph",
+          "passageType": "quote",
+          "passage": "以下协议详细介绍了北京月之暗面科技有限公司（以下简称“我们”）会如何通过 Kimi 智能助手",
+          "translation": {
+            "text": "The following agreement explains in detail how 北京月之暗面科技有限公司 (hereinafter 'we') will, through the Kimi assistant, …",
+            "method": "machine",
+            "humanVerified": false,
+            "by": "Selekoa"
+          }
+        },
+        {
+          "id": "c4-ev-legal-moonshot-name-2024-date",
+          "sourceId": "c4-src-kimi-privacy-2024",
+          "sourceRole": "primary",
+          "support": "supports",
+          "locator": "Heading",
+          "passageType": "quote",
+          "passage": "协议更新日期：2024 年 12 月 19 日",
+          "translation": {
+            "text": "Agreement updated: 19 December 2024",
+            "method": "machine",
+            "humanVerified": false,
+            "by": "Selekoa"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c4-legal-moonshot-name-2026",
+      "subject": "moonshot-ai",
+      "predicate": "has_legal_form",
+      "object": {
+        "kind": "literal",
+        "value": "北京月之暗面科技股份有限公司, a joint-stock company limited by shares, named as operating Kimi"
+      },
+      "topic": "institutions",
+      "statement": "Moonshot AI's Kimi algorithm and model filing disclosure, updated 24 August 2026, names 北京月之暗面科技股份有限公司, a joint-stock company limited by shares (股份有限公司), as operating Kimi's products and services; its paid-service agreement of the same update date names the same company.",
+      "time": {
+        "kind": "snapshot",
+        "date": "2026-08-24",
+        "note": "Update date printed on both pages; read as served on 2026-11-18."
+      },
+      "derivation": "explicit",
+      "resolution": "supported",
+      "qualification": "The company's own pages, not a registry extract. Earlier pages and the CAC's lists of 2024 name 北京月之暗面科技有限公司 (a limited liability company); a change of form is possible but no document read states one, and none is recorded. (For StepFun, by contrast, a remark in the CAC's deep-synthesis list states an undated change of the filing's entity name from the limited to the joint-stock company; no date of change is recorded there either.) The name is not yet an alias of moonshot-ai; whether to add it is a maintainer decision. 股份有限公司 is rendered 'joint-stock company limited by shares'.",
+      "evidence": [
+        {
+          "id": "c4-ev-legal-moonshot-name-2026",
+          "sourceId": "c4-src-kimi-filing-disclosure-2026",
+          "sourceRole": "primary",
+          "support": "supports",
+          "locator": "一、公示目的 (Purpose), first sentence",
+          "passageType": "quote",
+          "passage": "北京月之暗面科技股份有限公司（以下简称“月之暗面”或“我们”）运营Kimi相应产品和服务",
+          "translation": {
+            "text": "北京月之暗面科技股份有限公司 (hereinafter 'Moonshot' or 'we') operates the corresponding Kimi products and services",
+            "method": "machine",
+            "humanVerified": false,
+            "by": "Selekoa"
+          }
+        },
+        {
+          "id": "c4-ev-legal-moonshot-name-2026-paid",
+          "sourceId": "c4-src-kimi-paid-2026",
+          "sourceRole": "primary",
+          "support": "supports",
+          "locator": "Preamble",
+          "passageType": "quote",
+          "passage": "适用于北京月之暗面科技股份有限公司及其关联公司（“我们”或“月之暗面”）为您提供Kimi的会员、订阅及相关增值功能与服务",
+          "translation": {
+            "text": "applies where 北京月之暗面科技股份有限公司 and its affiliated companies ('we' or 'Moonshot') provide you with Kimi membership, subscription and related value-added functions and services",
+            "method": "machine",
+            "humanVerified": false,
+            "by": "Selekoa"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c4-legal-cac-genai-2024-04-entry-moonshot",
+      "subject": "cn-cac-genai-service-list-2024-04",
+      "predicate": "lists_participants",
+      "object": {
+        "kind": "literal",
+        "value": "Moonshot — 北京月之暗面科技有限公司 — Beijing-MoonShot-20231016"
+      },
+      "topic": "governance",
+      "statement": "The April 2024 CAC list of filed generative AI services includes, as row 16, the model Moonshot, with 北京月之暗面科技有限公司 as filing entity (备案单位) and filing number Beijing-MoonShot-20231016 and filing time (备案时间) 2023/11/3.",
+      "time": {
+        "kind": "snapshot",
+        "date": "2024-04",
+        "note": "Month of the listing as its title gives it. The row's filing-time column (备案时间) gives 2023/11/3 (3 November 2023); the date in the filing number is part of the number, not the filing time. The filing time was read from the PDF's table layout (pdftotext -table), as the cross-family check read it."
+      },
+      "derivation": "explicit",
+      "resolution": "supported",
+      "qualification": "Mapped to moonshot-ai by exact alias and by the filing number, which Moonshot's own filing disclosure prints for its model Moonshot (Kimi大模型). Left out of the third collection because no source then tied the name to the dataset record. A filing listed by the CAC records that a service completed the procedure; it is not an approval or assessment of the model.",
+      "evidence": [
+        {
+          "id": "c4-ev-legal-cac-genai-2024-04-entry-moonshot",
+          "sourceId": "c4-src-cac-genai-list-2024-04",
+          "sourceRole": "primary",
+          "support": "supports",
+          "locator": "Table row 16",
+          "passageType": "quote",
+          "passage": "16 北京市 Moonshot 北京月之暗面科技有限 公司 Beijing-MoonShot-20231016",
+          "translation": {
+            "text": "Row 16: Beijing; Moonshot; 北京月之暗面科技有限公司; Beijing-MoonShot-20231016",
+            "method": "machine",
+            "humanVerified": false,
+            "by": "Selekoa"
+          }
+        },
+        {
+          "id": "c4-ev-legal-cac-genai-2024-04-entry-moonshot-own",
+          "sourceId": "c4-src-kimi-filing-disclosure-2026",
+          "sourceRole": "primary",
+          "support": "context",
+          "locator": "二、备案信息 (Filing information), (一) 模型备案",
+          "passageType": "quote",
+          "passage": "模型名称： Moonshot（Kimi大模型） 备案编号： Beijing-MoonShot-20231016",
+          "translation": {
+            "text": "Model name: Moonshot (Kimi large model). Filing number: Beijing-MoonShot-20231016",
+            "method": "machine",
+            "humanVerified": false,
+            "by": "Selekoa"
+          }
+        },
+        {
+          "id": "c4-ev-legal-cac-genai-2024-04-entry-moonshot-algo",
+          "sourceId": "c4-src-kimi-filing-disclosure-2026",
+          "sourceRole": "primary",
+          "support": "context",
+          "locator": "二、备案信息, (二) 算法备案, item 1",
+          "passageType": "quote",
+          "passage": "算法名称：月之暗面Moonshot语言模型算法-1",
+          "translation": {
+            "text": "Algorithm name: Moonshot language model algorithm 1",
+            "method": "machine",
+            "humanVerified": false,
+            "by": "Selekoa"
+          },
+          "note": "The same disclosure gives this algorithm the filing number 网信算备110108896786101240015号, the number in the deep-synthesis batch 5 row recorded in this pack."
+        }
+      ],
+      "attributes": {
+        "listedEntity": "moonshot-ai",
+        "legalEntityName": "北京月之暗面科技有限公司",
+        "modelName": "Moonshot",
+        "filingNumber": "Beijing-MoonShot-20231016"
+      }
+    },
+    {
+      "id": "c4-legal-cac-genai-2024-04-entry-douyin",
+      "subject": "cn-cac-genai-service-list-2024-04",
+      "predicate": "lists_participants",
+      "object": {
+        "kind": "literal",
+        "value": "云雀大模型 — 北京抖音信息服务有限公司 — Beijing-YunQue-20230821"
+      },
+      "topic": "governance",
+      "statement": "The April 2024 CAC list of filed generative AI services includes, as row 3, the model 云雀大模型 (Skylark), with 北京抖音信息服务有限公司 as filing entity and filing number Beijing-YunQue-20230821 and filing time (备案时间) 2023/8/31.",
+      "time": {
+        "kind": "snapshot",
+        "date": "2024-04",
+        "note": "Month of the listing as its title gives it. The row's filing-time column (备案时间) gives 2023/8/31 (31 August 2023); the date in the filing number is part of the number, not the filing time. The filing time was read from the PDF's table layout (pdftotext -table), as the cross-family check read it."
+      },
+      "derivation": "explicit",
+      "resolution": "supported",
+      "qualification": "Recorded under the company the list names. No ByteDance document read names this company, so it is not mapped to bytedance or bytedance-seed, and no ownership is recorded. The filing number sits in a separate column of the PDF's text layer; the quotation joins the row's cells and the number with an ellipsis. A filing is not an approval or assessment.",
+      "evidence": [
+        {
+          "id": "c4-ev-legal-cac-genai-2024-04-entry-douyin",
+          "sourceId": "c4-src-cac-genai-list-2024-04",
+          "sourceRole": "primary",
+          "support": "supports",
+          "locator": "Table row 3",
+          "passageType": "quote",
+          "passage": "3 北京市 云雀大模型 北京抖音信息服务有限 公司 … Beijing-YunQue-20230821",
+          "translation": {
+            "text": "Row 3: Beijing; Skylark large model; 北京抖音信息服务有限公司; … Beijing-YunQue-20230821",
+            "method": "machine",
+            "humanVerified": false,
+            "by": "Selekoa"
+          }
+        }
+      ],
+      "attributes": {
+        "listedEntity": "beijing-douyin-information-service",
+        "legalEntityName": "北京抖音信息服务有限公司",
+        "modelName": "云雀大模型",
+        "filingNumber": "Beijing-YunQue-20230821"
+      }
+    },
+    {
+      "id": "c4-legal-ds-batch02-entry-douyin",
+      "subject": "cn-cac-deep-synthesis-list-2023-08",
+      "predicate": "lists_participants",
+      "object": {
+        "kind": "literal",
+        "value": "豆包大模型算法 — service provider — 北京抖音信息服务有限公司 — 网信算备110108823483901230031号"
+      },
+      "topic": "governance",
+      "statement": "The CAC's list of filed deep-synthesis service algorithms of batch 2 (August 2023) includes, as service provider (row 31), the algorithm 豆包大模型算法 (Doubao large-model algorithm) of 北京抖音信息服务有限公司, filing number 网信算备110108823483901230031号, for products including 豆包 (website). The list is read as served on 18 November 2026; the row's remarks record that in August 2024 the algorithm's name was changed from 云雀大模型算法 (Skylark large-model algorithm) to 豆包大模型算法 and products including 豆包 (website) were added, so the name and the 豆包 product are the amended row, not the row as published in August 2023.",
+      "time": {
+        "kind": "snapshot",
+        "date": "2023-08",
+        "note": "Month of the list as its title gives it; the announcement page is dated 2023-09-01. The month dates the batch, not the amended wording: the row's remarks date the renaming to 豆包大模型算法 and the added products to August 2024."
+      },
+      "derivation": "explicit",
+      "resolution": "supported",
+      "qualification": "The earliest row naming 北京抖音信息服务有限公司 with a 豆包 algorithm in batches 1 to 18 as served in November 2026; the row was listed in August 2023 under the name 云雀大模型算法 and renamed in August 2024 (remarks, second evidence item), so it does not show a 豆包 name in 2023; the company appears in 25 rows of those batches, the others not recorded. Its earliest row of all is in batch 1 (剪映特效算法, an effects algorithm), not recorded. Not mapped to a ByteDance record (see the April 2024 entry). A filing is not an approval or assessment.",
+      "evidence": [
+        {
+          "id": "c4-ev-legal-ds-batch02-entry-douyin",
+          "sourceId": "c4-src-cac-ds-list02",
+          "sourceRole": "primary",
+          "support": "supports",
+          "locator": "Table row 31",
+          "passageType": "quote",
+          "passage": "31 豆包大模型算法 服务提供者 北京抖音信息服务有限公司 … 网信算备110108823483901230031号",
+          "translation": {
+            "text": "31 Doubao large-model algorithm — service provider — 北京抖音信息服务有限公司 … 网信算备110108823483901230031号",
+            "method": "machine",
+            "humanVerified": false,
+            "by": "Selekoa"
+          }
+        },
+        {
+          "id": "c4-ev-legal-ds-batch02-entry-douyin-remark",
+          "sourceId": "c4-src-cac-ds-list02",
+          "sourceRole": "primary",
+          "support": "context",
+          "locator": "Table row 31, remarks column (备注)",
+          "passageType": "quote",
+          "passage": "2024年8月，变更内容：算法名称由云雀大模型算法变更为豆包大模型算法，新增关联产品 … 豆包(网站)",
+          "translation": {
+            "text": "August 2024, change: the algorithm name was changed from 云雀大模型算法 (Skylark large-model algorithm) to 豆包大模型算法 (Doubao large-model algorithm); associated products added … 豆包 (website)",
+            "method": "machine",
+            "humanVerified": false,
+            "by": "Selekoa"
+          }
+        }
+      ],
+      "attributes": {
+        "listedEntity": "beijing-douyin-information-service",
+        "legalEntityName": "北京抖音信息服务有限公司",
+        "algorithmName": "豆包大模型算法",
+        "role": "service provider",
+        "filingNumber": "网信算备110108823483901230031号"
+      }
+    },
+    {
+      "id": "c4-legal-chuntian-doubao-terms",
+      "subject": "beijing-chuntian-zhiyun",
+      "predicate": "has_legal_form",
+      "object": {
+        "kind": "literal",
+        "value": "北京春田知韵科技有限公司, a limited liability company, named with its affiliates as providing the Doubao software and services"
+      },
+      "topic": "institutions",
+      "statement": "Doubao's user agreement, updated 10 September 2026, states that the Doubao software and related services are provided by 北京春田知韵科技有限公司, a limited liability company, and/or its affiliates.",
+      "time": {
+        "kind": "snapshot",
+        "date": "2026-09-10",
+        "note": "Update date printed on the agreement (effective 17 September 2026); read as served on 2026-11-18."
+      },
+      "derivation": "explicit",
+      "resolution": "supported",
+      "qualification": "The service's own legal page, not a registry extract. The agreement does not name ByteDance; no relation to the dataset's ByteDance records is recorded. 及/或关联方 is rendered 'and/or affiliates'.",
+      "evidence": [
+        {
+          "id": "c4-ev-legal-chuntian-doubao-terms",
+          "sourceId": "c4-src-doubao-terms-2026",
+          "sourceRole": "primary",
+          "support": "supports",
+          "locator": "1、导言 (Introduction)",
+          "passageType": "quote",
+          "passage": "“豆包”软件及相关服务，系指北京春田知韵科技有限公司及/或关联方（以下简称“公司”或“我们”）以网页、应用程序",
+          "translation": {
+            "text": "'Doubao' software and related services means those that 北京春田知韵科技有限公司 and/or its affiliates (hereinafter 'the company' or 'we') provide through web pages, applications …",
+            "method": "machine",
+            "humanVerified": false,
+            "by": "Selekoa"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c4-legal-chuntian-seed-privacy",
+      "subject": "beijing-chuntian-zhiyun",
+      "predicate": "has_legal_form",
+      "object": {
+        "kind": "literal",
+        "value": "北京春田知韵科技有限公司, a limited liability company, which with its subsidiaries and affiliates the Seed website's privacy policy calls the 'Doubao large-model team'"
+      },
+      "topic": "institutions",
+      "statement": "The privacy policy on ByteDance Seed's website, effective 20 May 2024, is that of 北京春田知韵科技有限公司 and its subsidiaries and affiliates, which it calls collectively the 'Doubao large-model team' (豆包大模型团队), for the website team.doubao.com and related services.",
+      "time": {
+        "kind": "snapshot",
+        "date": "2024-05-20",
+        "note": "Effective date printed on the policy; read as served on 2026-11-18. Whether the text changed after 2024 is not established."
+      },
+      "derivation": "explicit",
+      "resolution": "supported",
+      "qualification": "The policy is served on seed.bytedance.com, the website of the dataset's ByteDance Seed record, and speaks for team.doubao.com. It names the company as the party to the policy; it does not state that the company employs the team, owns the site or belongs to ByteDance, and no such relation is recorded. Whether the company's name should be an alias of bytedance-seed is a maintainer decision; the pack recommends not.",
+      "evidence": [
+        {
+          "id": "c4-ev-legal-chuntian-seed-privacy",
+          "sourceId": "c4-src-seed-privacy-2024",
+          "sourceRole": "primary",
+          "support": "supports",
+          "locator": "Opening paragraph",
+          "passageType": "quote",
+          "passage": "本“隐私政策”阐述了北京春田知韵科技有限公司和我们的子公司、关联方（统称为“豆包大模型团队”、“我们”或“我们的”）",
+          "translation": {
+            "text": "This 'privacy policy' sets out [the practices of] 北京春田知韵科技有限公司 and our subsidiaries and affiliates (together the 'Doubao large-model team', 'we' or 'our')",
+            "method": "machine",
+            "humanVerified": false,
+            "by": "Selekoa"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c4-legal-cac-genai-2026-08-entry-chuntian",
+      "subject": "cn-cac-genai-service-list-2026-08",
+      "predicate": "lists_participants",
+      "object": {
+        "kind": "literal",
+        "value": "豆包手机助手 — 北京春田知韵科技有限公司"
+      },
+      "topic": "governance",
+      "statement": "The August 2026 CAC list of filed and registered generative AI services includes, as row 1003, 豆包手机助手 (Doubao phone assistant) with 北京春田知韵科技有限公司 as filing entity, filing number Beijing-DouBaoShouJiZhuShou-202603120194 and filing time (备案时间) 2026/7/15.",
+      "time": {
+        "kind": "snapshot",
+        "date": "2026-08",
+        "note": "Month of the listing as its title gives it. The row's filing-time column (备案时间) gives 2026/7/15 (15 July 2026)."
+      },
+      "derivation": "explicit",
+      "resolution": "supported",
+      "qualification": "The PDF's plain text layer separates the filing-number column from the row; the number (wrapped over two lines in its cell) and the filing time were aligned from the table layout (pdftotext -table), between rows 1002 and 1004, as the cross-family check aligned them independently. The quotation does not include them. Only this row is recorded for the company; the list was not searched for its other rows. A filing is not an approval or assessment.",
+      "evidence": [
+        {
+          "id": "c4-ev-legal-cac-genai-2026-08-entry-chuntian",
+          "sourceId": "c4-src-cac-genai-list-2026-08",
+          "sourceRole": "primary",
+          "support": "supports",
+          "locator": "Table row 1003",
+          "passageType": "quote",
+          "passage": "1003 北京市 豆包手机助手 北京春田知韵科技有限公司",
+          "translation": {
+            "text": "Row 1003: Beijing; Doubao phone assistant; 北京春田知韵科技有限公司",
+            "method": "machine",
+            "humanVerified": false,
+            "by": "Selekoa"
+          }
+        }
+      ],
+      "attributes": {
+        "listedEntity": "beijing-chuntian-zhiyun",
+        "legalEntityName": "北京春田知韵科技有限公司",
+        "modelName": "豆包手机助手",
+        "filingNumber": "Beijing-DouBaoShouJiZhuShou-202603120194"
+      }
+    },
+    {
+      "id": "c4-legal-cac-genai-2024-04-entry-damo",
+      "subject": "cn-cac-genai-service-list-2024-04",
+      "predicate": "lists_participants",
+      "object": {
+        "kind": "literal",
+        "value": "通义千问大模型 — 阿里巴巴达摩院（杭州）科技有限公司 — ZheJiang-TongYiQianWen-20230901"
+      },
+      "topic": "governance",
+      "statement": "The April 2024 CAC list of filed generative AI services includes, as row 11, the model 通义千问大模型 (Tongyi Qianwen), with 阿里巴巴达摩院（杭州）科技有限公司 as filing entity and filing number ZheJiang-TongYiQianWen-20230901 and filing time (备案时间) 2023/9/12.",
+      "time": {
+        "kind": "snapshot",
+        "date": "2024-04",
+        "note": "Month of the listing as its title gives it. The row's filing-time column (备案时间) gives 2023/9/12 (12 September 2023); the date in the filing number is part of the number, not the filing time. The filing time was read from the PDF's table layout (pdftotext -table), as the cross-family check read it."
+      },
+      "derivation": "explicit",
+      "resolution": "supported",
+      "qualification": "Recorded under the company the list names (a new record). The Qwen app's filing statement gives the same model, company and number (recorded separately). Not mapped to alibaba-group or qwen-team: no ownership is recorded. A filing is not an approval or assessment.",
+      "evidence": [
+        {
+          "id": "c4-ev-legal-cac-genai-2024-04-entry-damo",
+          "sourceId": "c4-src-cac-genai-list-2024-04",
+          "sourceRole": "primary",
+          "support": "supports",
+          "locator": "Table row 11",
+          "passageType": "quote",
+          "passage": "11 浙江省 通义千问大模型 阿里巴巴达摩院（杭 州）科技有限公司 ZheJiang-TongYiQianWen-20230901",
+          "translation": {
+            "text": "Row 11: Zhejiang; Tongyi Qianwen large model; 阿里巴巴达摩院（杭州）科技有限公司; ZheJiang-TongYiQianWen-20230901",
+            "method": "machine",
+            "humanVerified": false,
+            "by": "Selekoa"
+          }
+        }
+      ],
+      "attributes": {
+        "listedEntity": "damo-academy-hangzhou",
+        "legalEntityName": "阿里巴巴达摩院（杭州）科技有限公司",
+        "modelName": "通义千问大模型",
+        "filingNumber": "ZheJiang-TongYiQianWen-20230901"
+      }
+    },
+    {
+      "id": "c4-legal-damo-qwen-statement",
+      "subject": "damo-academy-hangzhou",
+      "predicate": "has_legal_form",
+      "object": {
+        "kind": "literal",
+        "value": "阿里巴巴达摩院（杭州）科技有限公司, a limited liability company, named as filing entity of 通义千问大模型 in the Qwen app's filing statement"
+      },
+      "topic": "institutions",
+      "statement": "The Qwen app's algorithm and model filing statement, on Alibaba's legal-terms host, names 阿里巴巴达摩院（杭州）科技有限公司 as the filing entity (备案单位) of the model 通义千问大模型, filing number ZheJiang-TongYiQianWen-20230901; the same line is in its earliest archive capture, of 19 July 2025.",
+      "time": {
+        "kind": "snapshot",
+        "date": "2025-07-19",
+        "note": "Date of the earliest capture showing the line (the statement itself is undated); also read live on 2026-11-18."
+      },
+      "derivation": "explicit",
+      "resolution": "supported",
+      "qualification": "The statement names no publisher; its attribution to Alibaba rests on its host (terms.alicdn.com) and on the app it describes. It names the company as filing entity of the model, not as Qwen's developer or the app's operator; the app's registration is held by another company (上海智信普惠科技有限公司), not recorded. The same statement gives the algorithm 达摩院交互式多能型合成算法 the filing number of DAMO's deep-synthesis row in batch 1 (recorded). 有限公司 is rendered 'limited liability company'.",
+      "evidence": [
+        {
+          "id": "c4-ev-legal-damo-qwen-statement",
+          "sourceId": "c4-src-qwen-filing-statement",
+          "sourceRole": "primary",
+          "support": "supports",
+          "locator": "二、模型 (Models), (一)",
+          "passageType": "quote",
+          "passage": "模型名称：通义千问大模型 备案单位：阿里巴巴达摩院（杭州）科技有限公司 模型备案编号：ZheJiang-TongYiQianWen-20230901",
+          "translation": {
+            "text": "Model name: Tongyi Qianwen large model. Filing entity: 阿里巴巴达摩院（杭州）科技有限公司. Model filing number: ZheJiang-TongYiQianWen-20230901",
+            "method": "machine",
+            "humanVerified": false,
+            "by": "Selekoa"
+          }
+        },
+        {
+          "id": "c4-ev-legal-damo-qwen-statement-2025",
+          "sourceId": "c4-src-qwen-filing-statement-2025",
+          "sourceRole": "primary",
+          "support": "supports",
+          "locator": "二、模型 (Models), (一)",
+          "passageType": "quote",
+          "passage": "模型名称：通义千问大模型 备案单位：阿里巴巴达摩院（杭州）科技有限公司 模型备案编号：ZheJiang-TongYiQianWen-20230901",
+          "translation": {
+            "text": "Model name: Tongyi Qianwen large model. Filing entity: 阿里巴巴达摩院（杭州）科技有限公司. Model filing number: ZheJiang-TongYiQianWen-20230901",
+            "method": "machine",
+            "humanVerified": false,
+            "by": "Selekoa"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c4-legal-ds-batch01-entry-damo",
+      "subject": "cn-cac-deep-synthesis-list-2023-06",
+      "predicate": "lists_participants",
+      "object": {
+        "kind": "literal",
+        "value": "达摩院交互式多能型合成算法 — technical supporter — 阿里巴巴达摩院（杭州）科技有限公司 — 网信算备330110507206401230035号"
+      },
+      "topic": "governance",
+      "statement": "The CAC's list of filed deep-synthesis service algorithms of batch 1 (June 2023) includes, as technical supporter (row 21), the algorithm 达摩院交互式多能型合成算法 of 阿里巴巴达摩院（杭州）科技有限公司, filing number 网信算备330110507206401230035号.",
+      "time": {
+        "kind": "snapshot",
+        "date": "2023-06",
+        "note": "Month of the list as its title gives it; the announcement page is dated 2023-06-20."
+      },
+      "derivation": "explicit",
+      "resolution": "supported",
+      "qualification": "Chosen over the company's two earlier rows in the same batch (rows 19 and 20) because the Qwen app's filing statement names this algorithm and number; the company appears in 6 rows of batches 1 to 18. 服务技术支持者 is rendered 'technical supporter'. A filing is not an approval or assessment.",
+      "evidence": [
+        {
+          "id": "c4-ev-legal-ds-batch01-entry-damo",
+          "sourceId": "c4-src-cac-ds-list01",
+          "sourceRole": "primary",
+          "support": "supports",
+          "locator": "Table row 21",
+          "passageType": "quote",
+          "passage": "21 达摩院交互式多能型合成算法 服务技术支持者 阿里巴巴达摩院（杭州）科技有限公司 … 网信算备330110507206401230035号",
+          "translation": {
+            "text": "21 DAMO Academy interactive multi-capability synthesis algorithm — technical supporter — 阿里巴巴达摩院（杭州）科技有限公司 … 网信算备330110507206401230035号",
+            "method": "machine",
+            "humanVerified": false,
+            "by": "Selekoa"
+          }
+        }
+      ],
+      "attributes": {
+        "listedEntity": "damo-academy-hangzhou",
+        "legalEntityName": "阿里巴巴达摩院（杭州）科技有限公司",
+        "algorithmName": "达摩院交互式多能型合成算法",
+        "role": "technical supporter",
+        "filingNumber": "网信算备330110507206401230035号"
+      }
+    }
+  ]
+}

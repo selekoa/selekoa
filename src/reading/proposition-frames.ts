@@ -178,7 +178,7 @@ export const yudkowskyArgumentsFrame = {
 /** The frame of `machineSuccession` (src/reading/machine-succession.ts). */
 export const machineSuccessionFrame = {
   id: 'machine-succession',
-  version: 9,
+  version: 11,
   title:
     'Machine succession, scale and acceleration: propositions in located texts, 1863–2026',
   question:
@@ -222,6 +222,68 @@ export const machineSuccessionFrame = {
   landing:
     '{propositions} propositions about machine succession, scale and acceleration, and {records} records from {texts} texts that state, contest or bear on them. Each proposition names its earliest located text where one is settled. The page can be downloaded as a research starter, with the original sources first.',
   landingAction: 'Read the texts on machine succession →',
+  mostDevelopedEmpty: null,
+  earliestEmpty: 'No located text meets the criterion.',
+} satisfies PropositionsFrame;
+
+/** The frame of `philosophyOfAi` (src/reading/philosophy-of-ai.ts). */
+export const philosophyOfAiFrame = {
+  id: 'philosophy-of-ai',
+  version: 2,
+  title: 'Philosophy and AI: propositions in located texts, 1950–2026',
+  question:
+    'Which located texts, from 1950 to 2026, state, contest or bear on fifteen propositions where philosophy and machine intelligence meet: on understanding, Gödel’s theorems, embodiment, consciousness, moral status and moral agency, on what powerful machine intelligence means for humanity and for philosophy, and on knowledge, democracy and meaning? For each proposition, which text is the earliest located?',
+  editorialStatus: 'machine-proposed',
+  groups: [
+    {
+      id: 'QA',
+      label: 'Thinking, understanding and meaning in machines',
+      propositionIds: [
+        'program-not-sufficient-for-understanding',
+        'goedel-sets-minds-apart',
+        'thought-needs-body-and-world',
+      ],
+    },
+    {
+      id: 'QB',
+      label: 'Consciousness, moral status and moral agency of machines',
+      propositionIds: [
+        'consciousness-from-organisation',
+        'present-ai-conscious',
+        'ai-moral-status',
+        'do-not-create-possible-sufferers',
+        'machine-moral-agency',
+      ],
+    },
+    {
+      id: 'QC',
+      label:
+        'What powerful machine intelligence means for humanity and for philosophy',
+      propositionIds: [
+        'humanity-brings-forth-machine-intelligence',
+        'machines-displace-human-distinctiveness',
+        'ai-changes-philosophy',
+        'ai-should-remain-a-tool',
+      ],
+    },
+    {
+      id: 'QD',
+      label: 'Knowledge, democracy and meaning under machine intelligence',
+      propositionIds: [
+        'ai-reliance-diminishes-epistemic-agency',
+        'ai-threatens-democratic-self-government',
+        'machine-superiority-threatens-meaning',
+      ],
+    },
+  ],
+  axis: {
+    from: 1945,
+    to: 2027,
+    ticks: ['1950', '1965', '1980', '2000', '2026'],
+  },
+  landing:
+    '{propositions} propositions where philosophy and machine intelligence meet, and {records} records from {texts} texts that state, contest or bear on them. Each proposition names its earliest located text. The page can be downloaded as a research starter, with the original sources first.',
+  landingAction: 'Read the texts on philosophy and AI →',
   mostDevelopedEmpty: null,
   earliestEmpty: 'No located text meets the criterion.',
 } satisfies PropositionsFrame;
@@ -334,7 +396,7 @@ export const economicsFrame = {
 /** The frame of `orbitalCompute` (src/reading/orbital-compute.ts). */
 export const orbitalComputeFrame = {
   id: 'orbital-compute-arguments',
-  version: 4,
+  version: 5,
   title: 'Arguments about compute in orbit',
   question:
     'Which located texts, from 1989 to 2026, state, contest or bear on the reasons given for placing computing in orbit and on the limits and objections raised against it? For each proposition, which text is the earliest located?',
@@ -453,7 +515,7 @@ export const aiInScienceFrame = {
 /** The frame of `aiAndMoney` (src/reading/ai-and-money.ts). */
 export const aiAndMoneyFrame = {
   id: 'ai-and-money',
-  version: 3,
+  version: 4,
   title:
     'AI and money: what central banks and financial authorities have said, 1997–2026',
   question:
@@ -515,6 +577,7 @@ export const propositionFrames: readonly PropositionsFrame[] = [
   riskDebateFrame,
   yudkowskyArgumentsFrame,
   machineSuccessionFrame,
+  philosophyOfAiFrame,
   economicsFrame,
   orbitalComputeFrame,
   aiBioArgumentsFrame,

@@ -30,7 +30,22 @@ import modelCards3 from '../../review/model-cards-admission-3-before-2026-11-05.
 import modelCards4 from '../../review/model-cards-admission-4-before-2026-11-05.json';
 import lawsCompared1 from '../../review/laws-compared-admission-1-before-2026-11-04.json';
 import lawsCompared2 from '../../review/laws-compared-admission-2-before-2026-11-05.json';
+import lawsCompared3 from '../../review/laws-compared-admission-3-before-2026-11-20.json';
+import releaseTerms1 from '../../review/model-release-terms-1-before-2026-11-24.json';
+import releaseTerms1Part2 from '../../review/model-release-terms-1-part-2-before-2026-11-24.json';
+import heldPersons1 from '../../review/held-persons-admission-1-before-2026-11-27.json';
+import heldPersons2 from '../../review/held-persons-admission-2-before-2026-11-27.json';
+import heldPersons3 from '../../review/held-persons-admission-3-before-2026-11-27.json';
+import corrections1128 from '../../review/corrections-2026-11-28-before-2026-11-28.json';
+import releaseTermsSupplement from '../../review/model-release-terms-supplement-before-2026-11-25.json';
+import releaseTerms2 from '../../review/model-release-terms-2-before-2026-11-27.json';
 import modelCards5 from '../../review/model-cards-admission-5-before-2026-11-10.json';
+import chinaLabs4 from '../../review/china-labs-4-admission-before-2026-11-19.json';
+import philosophyOfAiExtension from '../../review/philosophy-of-ai-extension-admission-before-2026-11-18.json';
+import philosophyOfAi from '../../review/philosophy-of-ai-admission-before-2026-11-17.json';
+import modelCards6 from '../../review/model-cards-admission-6-before-2026-11-16.json';
+import recheckDecisions1116 from '../../review/recheck-decisions-2026-11-16-before-2026-11-16.json';
+import auditV0330Fixes from '../../review/audit-v0.33.0-fixes-before-2026-11-14.json';
 import auditCorrections from '../../review/audit-corrections-2026-11-10-before-2026-11-10.json';
 import recheckReads from '../../review/recheck-and-reads-2026-11-07-before-2026-11-07.json';
 import aiMoney from '../../review/ai-money-admission-before-2026-11-06.json';
@@ -296,11 +311,14 @@ describe('governance version history', () => {
       // The 2026-11-03 model cards' citations of RSP editions, and the
       // 2026-11-05 citations by the Claude 3 and Claude 3.7 Sonnet cards (RSP v1.0)
       // and the Claude 4 card (RSP v2.2), and the 2026-11-10 citations by the
-      // Claude Sonnet 4.5, Haiku 4.5 and Opus 4.6 cards (RSP v2.2).
+      // Claude Sonnet 4.5, Haiku 4.5 and Opus 4.6 cards (RSP v2.2), and the
+      // 2026-11-16 citations by the sixth pack's cards (RSP v3.1 and v3.3, FSF
+      // v3.0 and v3.1, Preparedness Framework v2).
       ...modelCards1.added.claims,
       ...modelCards3.added.claims,
       ...modelCards4.added.claims,
       ...modelCards5.added.claims,
+      ...modelCards6.added.claims,
     ]);
     const prior = (claims: typeof data.claims) =>
       claims.filter((c) => !added.has(c.id));
@@ -373,10 +391,25 @@ describe('governance version history', () => {
         ...modelCards4.added.claims,
         ...lawsCompared1.added.claims,
         ...lawsCompared2.added.claims,
+        ...lawsCompared3.added.claims,
+        ...releaseTerms1.added.claims,
+        ...releaseTerms1Part2.added.claims,
+        ...releaseTermsSupplement.added.claims,
+        ...heldPersons1.added.claims,
+        ...heldPersons2.added.claims,
+        ...heldPersons3.added.claims,
+        ...corrections1128.added.claims,
+        ...releaseTerms2.added.claims,
         ...predictions.added.claims,
         ...recheckReads.added.claims,
+        ...auditV0330Fixes.added.claims,
         ...auditCorrections.added.claims,
         ...modelCards5.added.claims,
+        ...modelCards6.added.claims,
+        ...recheckDecisions1116.added.claims,
+        ...chinaLabs4.added.claims,
+        ...philosophyOfAiExtension.added.claims,
+        ...philosophyOfAi.added.claims,
         ...aiMoney.added.claims,
         ...corrections.added.claims,
         ...prehistory.added.claims,

@@ -14,6 +14,7 @@ import { controlTimelinesCsvPath } from '../reading/control-timelines-page';
 import { controlTimelines as definition } from '../reading/control-timelines';
 import { ClaimLink, NavLink } from './NavLink';
 import { CopyLink } from './ReferenceActions';
+import { MethodDrawer, MethodDrawers } from './PageMethod';
 import './reading-first.css';
 import './control-commitments.css';
 import './control-timelines.css';
@@ -61,42 +62,46 @@ function Legend() {
     ],
   ];
   return (
-    <section className="tl-legend" aria-labelledby="tl-legend-title">
-      <h2 id="tl-legend-title">How to read the marks</h2>
-      <dl className="tl-legend-list">
-        {statuses.map(([status, text]) => (
-          <div key={status}>
+    <MethodDrawers>
+      <MethodDrawer title="How to read the marks" className="tl-legend">
+        <dl className="tl-legend-list">
+          {statuses.map(([status, text]) => (
+            <div key={status}>
+              <dt>
+                <span
+                  className={`tl-swatch tl-${status} tl-day`}
+                  aria-hidden="true"
+                />
+                {timelineStatusLabels[status]}
+              </dt>
+              <dd>{text}</dd>
+            </div>
+          ))}
+          <div>
             <dt>
+              <span className="tl-swatch tl-dated tl-day" aria-hidden="true" />
               <span
-                className={`tl-swatch tl-${status} tl-day`}
+                className="tl-swatch tl-dated tl-month"
                 aria-hidden="true"
               />
-              {timelineStatusLabels[status]}
+              <span className="tl-swatch tl-dated tl-year" aria-hidden="true" />
+              Day, month, year
             </dt>
-            <dd>{text}</dd>
+            <dd>
+              A dot is a date to the day. A narrow bar covers the month of a
+              date stored to the month, and a wide band the year of a date
+              stored to the year. Neither is placed on a day.
+            </dd>
           </div>
-        ))}
-        <div>
-          <dt>
-            <span className="tl-swatch tl-dated tl-day" aria-hidden="true" />
-            <span className="tl-swatch tl-dated tl-month" aria-hidden="true" />
-            <span className="tl-swatch tl-dated tl-year" aria-hidden="true" />
-            Day, month, year
-          </dt>
-          <dd>
-            A dot is a date to the day. A narrow bar covers the month of a date
-            stored to the month, and a wide band the year of a date stored to
-            the year. Neither is placed on a day.
-          </dd>
-        </div>
-      </dl>
-      <p className="small-note">
-        Select a mark to open its record: the statement, the evidence passage
-        and the source. Marks that sit close together are not connected by that
-        alone. No line is drawn between organisations, because no record here
-        states a relation between them.
-      </p>
-    </section>
+        </dl>
+        <p className="small-note">
+          Select a mark to open its record: the statement, the evidence passage
+          and the source. Marks that sit close together are not connected by
+          that alone. No line is drawn between organisations, because no record
+          here states a relation between them.
+        </p>
+      </MethodDrawer>
+    </MethodDrawers>
   );
 }
 

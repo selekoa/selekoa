@@ -4,6 +4,7 @@ import corrections from '../../review/corrections-2026-11-06-before-2026-11-06.j
 import map from '../../review/china-labs-3-admission-map-2026-10-31.json';
 import part1 from '../../review/china-labs-3-admission-1-before-2026-10-31.json';
 import part2 from '../../review/china-labs-3-admission-2-before-2026-10-31.json';
+import chinaLabs4 from '../../review/china-labs-4-admission-before-2026-11-19.json';
 import { repository } from './repository';
 
 const data = repository.data;
@@ -38,7 +39,11 @@ describe('the third Chinese institutions collection (admitted 2026-10-31)', () =
   });
 
   it('names one listed entity only in part 2, on a list counted as one entry (decision 2)', () => {
-    const listed = data.claims.filter((c) => c.attributes?.listedEntity);
+    // The fourth collection (2026-11-19) adds listed entities of its own.
+    const fourth = new Set(chinaLabs4.added.claims);
+    const listed = data.claims.filter(
+      (c) => c.attributes?.listedEntity && !fourth.has(c.id),
+    );
     expect(listed.map((c) => c.id).sort()).toEqual(
       [...part2.added.claims].sort(),
     );
@@ -73,10 +78,11 @@ describe('the third Chinese institutions collection (admitted 2026-10-31)', () =
     expect(planning.find((e) => e.passageType === 'quote')!.passage).toContain(
       'potential risks',
     );
-    expect(
-      planning.find((e) => e.sourceId === 'c3-src-bjp-baai-zh-archive')!
-        .support,
-    ).toBe('context');
+    // Since the fourth collection (2026-11-19) the Chinese wording is quoted
+    // from BAAI's blog capture of 2019, still as context.
+    expect(planning.find((e) => e.passage.includes('潜在影响'))!.support).toBe(
+      'context',
+    );
   });
 
   it('dates Tencent’s annual reports by signature, not by filing (K097–K100)', () => {

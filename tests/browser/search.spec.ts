@@ -1,4 +1,4 @@
-import { test, expect, type Page } from './fixtures';
+import { test, expect, allHits, type Page } from './fixtures';
 import AxeBuilder from '@axe-core/playwright';
 
 function collectErrors(page: Page) {
@@ -71,8 +71,13 @@ test('search finds claims and passages, groups them and opens the evidence', asy
   await expect(page).toHaveURL(/\/search#q=whistleblower$/);
   const claims = page.getByRole('region', { name: /^Claims/ });
   const passages = page.getByRole('region', { name: /^Evidence passages/ });
+  // Since the second laws-compared round (2026-11-20), the law cells on
+  // Q09 fill the first page of claims, so the provision is in the full list.
+  // Its rank is incidental; that search finds it is the rule.
   await expect(
-    claims.locator('[data-claim-id="sb-whistleblower-anti-retaliation"]'),
+    (await allHits(claims)).locator(
+      '[data-claim-id="sb-whistleblower-anti-retaliation"]',
+    ),
   ).toBeVisible();
   await expect(
     passages.locator('[data-claim-id="sb-whistleblower-anti-retaliation"]'),
@@ -104,6 +109,8 @@ test('search covers an ASL term and a decision-maker, with filters and a names m
   await page.goto('/search#q=ASL-3');
   const status = page.locator('#search-status');
   await expect(status).toContainText(/claims? and \d+ evidence passages?/);
+  // Filters start folded (maintainer decision 6 of 2026-11-15).
+  await page.locator('.search-filter-panel summary').click();
   await page
     .getByLabel('Organisation', { exact: true })
     .selectOption({ label: 'OpenAI' });
@@ -125,10 +132,13 @@ test('search covers an ASL term and a decision-maker, with filters and a names m
     .getByRole('main')
     .getByRole('searchbox', { name: 'Search terms' });
   await field.fill('Responsible Scaling Officer');
+  await expect(status).toContainText(
+    /match(es)? “Responsible Scaling Officer”/,
+  );
   await expect(
-    page
-      .getByRole('region', { name: /^Claims/ })
-      .locator('[data-claim-id="kaplan-anthropic-rso-2024"]'),
+    (await allHits(page.getByRole('region', { name: /^Claims/ }))).locator(
+      '[data-claim-id="kaplan-anthropic-rso-2024"]',
+    ),
   ).toBeVisible();
   await expect(
     page.locator('mark', { hasText: 'Responsible Scaling Officer' }),
@@ -146,9 +156,17 @@ test('search covers an ASL term and a decision-maker, with filters and a names m
     'altman-2025-three-observations',
     'altman-2025-gentle-singularity',
   ];
+  // Later admissions may add more; the status must count what is listed.
   await expect(status).toHaveText(
-    `${1 + admitted.length} records match “Altman” by name or alias.`,
+    /^\d+ records match “Altman” by name or alias\.$/,
   );
+  const listed = Number((await status.textContent())!.match(/\d+/)![0]);
+  expect(listed).toBeGreaterThanOrEqual(1 + admitted.length);
+  // Each group lists all its hits once expanded, and the groups add up to
+  // the status.
+  const groups = page.getByRole('main').locator('section.search-group');
+  for (const group of await groups.all()) await allHits(group);
+  await expect(groups.locator(':scope > ol > li')).toHaveCount(listed);
   for (const id of admitted)
     await expect(
       page.getByRole('main').locator(`a[href="/document/${id}"]`),

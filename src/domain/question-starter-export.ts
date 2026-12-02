@@ -15,7 +15,9 @@ import { stopCategoryLabels } from './control-structures';
 import {
   chronologyKindLabels,
   questionStarterView,
+  starterQuestions,
   type QuestionStarterDefinition,
+  type StarterSources,
 } from './question-starter';
 
 const supportOrder = { supports: 0, contradicts: 1, context: 2 } as const;
@@ -24,8 +26,11 @@ const supportOrder = { supports: 0, contradicts: 1, context: 2 } as const;
 export async function questionStarter(
   data: Dataset,
   definition: QuestionStarterDefinition,
+  /** The collections whose open questions the page reuses, whole. */
+  reused: StarterSources,
 ) {
-  const view = questionStarterView(data, definition);
+  const base = questionStarterView(data, definition);
+  const view = { ...base, ...starterQuestions(base, reused) };
   const records = starterRecords(data, view.claimIds, view.documentIds, []);
   const sources = new Map(records.sources.map((s) => [s.id, s]));
   // One citation per claim. Each original source comes first, with the

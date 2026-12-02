@@ -223,6 +223,18 @@ h2,
   margin-top: 29px;
   margin-bottom: 10px;
 }
+/* The explorer's box finds names; full-text search is one link away. */
+.sidebar .search-full-text {
+  display: block;
+  margin-top: 10px;
+  white-space: normal;
+  text-align: left;
+  font-size: var(--text-sm);
+  color: var(--color-accent);
+}
+.sidebar .rail-note {
+  margin: 6px 0 0;
+}
 .view-nav,
 .anchor-nav {
   display: flex;
@@ -880,6 +892,25 @@ h2,
   color: var(--color-quote-text);
   font-size: var(--text-sm);
 }
+/*
+ * Selekoa's translation of a quotation in another language, after the
+ * quotation (src/ui/Translation.tsx): in the evidence panel a labelled
+ * paragraph, in a record row a line of its own.
+ */
+.translation {
+  display: block;
+  margin: 4px 0 var(--space-1);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+.translation-label {
+  font-weight: 600;
+}
+.provision-claim .translation {
+  padding-left: 12px;
+}
 .evidence-card .locator {
   font-size: var(--text-2xs);
   line-height: 1.7;
@@ -1168,7 +1199,8 @@ h2,
     padding: 8px 10px;
     gap: 8px;
   }
-  .view-nav .nav-count {
+  .view-nav .nav-count,
+  .sidebar .topic-count-note {
     display: none;
   }
   .anchor-nav {
@@ -1356,6 +1388,10 @@ h2,
   font-size: var(--text-2xs);
   color: var(--color-text-muted);
   margin-right: 3px;
+}
+.dossier-navigation button > .dossier-count {
+  font-size: inherit;
+  margin: 0;
 }
 .dossier-navigation button[aria-pressed='true'] {
   border-color: var(--color-accent);

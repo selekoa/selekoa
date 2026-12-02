@@ -71,6 +71,10 @@ export const subtypeLists: Partial<Record<Entity['type'], readonly string[]>> =
       'Press release',
       'Model card',
       'Licence',
+      // 2026-11-24 (model release terms, Pack 1; scoping decision 8 of
+      // 2026-11-24): a developer's usage, acceptable-use or prohibited-use
+      // policy for its models, which grants no rights in weights.
+      'Usage policy',
       'Framework edition',
       'Certificate of incorporation',
       'Voluntary commitments',

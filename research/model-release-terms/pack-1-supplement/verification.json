@@ -1,0 +1,899 @@
+{
+  "checked": "2026-11-25",
+  "method": "build.mjs check: every quotation matched against the cached text of its source between the source's slice markers after normalisation (Unicode compatibility forms, quotes, dashes, markdown emphasis, whitespace, case); at most 50 words per quote; per-edition budgets under the editorial policy (copies of one edition share its budget; a quote contained in another quote of the same edition counts once); structure (one cell per text and applicable question, passages on stated and partly cells, a search on not-found cells, passages only from the text's own expressions, loaded words); and, for each not-found cell, the matches of the standard search terms (terms.mjs) in the primary source with the number of passages set aside.",
+  "problems": [],
+  "counts": {
+    "texts": 5,
+    "policyTexts": 3,
+    "statementTexts": 2,
+    "cells": 51,
+    "statuses": {
+      "stated": 8,
+      "not-found": 41,
+      "partly": 2
+    },
+    "sources": 33,
+    "published": 5,
+    "supersedes": 2,
+    "changes": 4,
+    "quotes": 26
+  },
+  "budgets": {
+    "openai-genai-mil-2026-02": {
+      "documentWords": 409,
+      "limit": 40,
+      "used": 23,
+      "planned": null
+    },
+    "anthropic-supported-regions-2023-05": {
+      "documentWords": 390,
+      "limit": 39,
+      "used": 20,
+      "planned": null
+    },
+    "anthropic-supported-regions-2025-09": {
+      "documentWords": 880,
+      "limit": 88,
+      "used": 58,
+      "planned": null
+    },
+    "anthropic-supported-regions-2026-11": {
+      "documentWords": 621,
+      "limit": 62,
+      "used": 50,
+      "planned": null
+    },
+    "xai-government-announcement-2025-07": {
+      "documentWords": 531,
+      "limit": 53,
+      "used": 25,
+      "planned": null
+    }
+  },
+  "quotes": [
+    {
+      "record": "openai-genai-mil-2026-02:Q01",
+      "passage": 1,
+      "source": "cap-s-oai-20260209230022",
+      "words": 3,
+      "found": true
+    },
+    {
+      "record": "openai-genai-mil-2026-02:Q12",
+      "passage": 1,
+      "source": "cap-s-oai-20260209230022",
+      "words": 16,
+      "found": true
+    },
+    {
+      "record": "openai-genai-mil-2026-02:Q14",
+      "passage": 1,
+      "source": "cap-s-oai-20260209230022",
+      "words": 4,
+      "found": true
+    },
+    {
+      "record": "published:openai-genai-mil-2026-02",
+      "passage": 1,
+      "source": "cap-s-oai-20260209230022",
+      "words": 3,
+      "found": true
+    },
+    {
+      "record": "anthropic-supported-regions-2023-05:Q15",
+      "passage": 1,
+      "source": "cap-s-ant-sc-20230512025920",
+      "words": 13,
+      "found": true
+    },
+    {
+      "record": "anthropic-supported-regions-2023-05:Q15",
+      "passage": 2,
+      "source": "cap-s-ant-sc-20230512025920",
+      "words": 7,
+      "found": true
+    },
+    {
+      "record": "anthropic-supported-regions-2025-09:Q15",
+      "passage": 1,
+      "source": "cap-s-ant-sc-20250905013855",
+      "words": 38,
+      "found": true
+    },
+    {
+      "record": "anthropic-supported-regions-2025-09:Q15",
+      "passage": 2,
+      "source": "cap-s-ant-sc-20250905013855",
+      "words": 11,
+      "found": true
+    },
+    {
+      "record": "anthropic-supported-regions-2025-09:Q15",
+      "passage": 3,
+      "source": "cap-s-ant-sc-20250905013855",
+      "words": 9,
+      "found": true
+    },
+    {
+      "record": "anthropic-supported-regions-2026-11:Q01",
+      "passage": 1,
+      "source": "s-ant-regions-live",
+      "words": 3,
+      "found": true
+    },
+    {
+      "record": "anthropic-supported-regions-2026-11:Q15",
+      "passage": 1,
+      "source": "s-ant-regions-live",
+      "words": 10,
+      "found": true
+    },
+    {
+      "record": "anthropic-supported-regions-2026-11:Q15",
+      "passage": 3,
+      "source": "s-ant-regions-live",
+      "words": 10,
+      "found": true
+    },
+    {
+      "record": "anthropic-supported-regions-2026-11:Q15",
+      "passage": 4,
+      "source": "s-ant-regions-live",
+      "words": 18,
+      "found": true
+    },
+    {
+      "record": "anthropic-supported-regions-2026-11:Q15",
+      "passage": 5,
+      "source": "s-ant-regions-live",
+      "words": 9,
+      "found": true
+    },
+    {
+      "record": "published:anthropic-supported-regions-2025-09",
+      "passage": 2,
+      "source": "s-ant-post-regions-2025-09",
+      "words": 3,
+      "found": true
+    },
+    {
+      "record": "published:anthropic-supported-regions-2026-11",
+      "passage": 1,
+      "source": "s-ant-post-usage-2026-10",
+      "words": 13,
+      "found": true
+    },
+    {
+      "record": "change:anthropic-supported-regions-2025-09-changes-ownership-statement",
+      "passage": 1,
+      "source": "s-ant-post-regions-2025-09",
+      "words": 18,
+      "found": true
+    },
+    {
+      "record": "change:anthropic-supported-regions-2025-09-changes-ownership-text",
+      "passage": 1,
+      "source": "cap-s-ant-sc-20250902022623",
+      "words": 7,
+      "found": true
+    },
+    {
+      "record": "change:anthropic-supported-regions-2025-09-changes-ownership-text",
+      "passage": 2,
+      "source": "cap-s-ant-sc-20250905013855",
+      "words": 38,
+      "found": true
+    },
+    {
+      "record": "change:anthropic-supported-regions-2026-11-changes-statement",
+      "passage": 1,
+      "source": "s-ant-post-usage-2026-10",
+      "words": 13,
+      "found": true
+    },
+    {
+      "record": "change:anthropic-supported-regions-2026-11-changes-text",
+      "passage": 2,
+      "source": "s-ant-regions-live",
+      "words": 10,
+      "found": true
+    },
+    {
+      "record": "xai-government-announcement-2025-07:Q01",
+      "passage": 1,
+      "source": "cap-s-xai-news-20250714182325",
+      "words": 3,
+      "found": true
+    },
+    {
+      "record": "xai-government-announcement-2025-07:Q12",
+      "passage": 1,
+      "source": "cap-s-xai-news-20250714182325",
+      "words": 13,
+      "found": true
+    },
+    {
+      "record": "xai-government-announcement-2025-07:Q14",
+      "passage": 1,
+      "source": "cap-s-xai-news-20250714182325",
+      "words": 13,
+      "found": true
+    },
+    {
+      "record": "xai-government-announcement-2025-07:Q14",
+      "passage": 2,
+      "source": "cap-s-xai-news-20250714182325",
+      "words": 9,
+      "found": true
+    },
+    {
+      "record": "published:xai-government-announcement-2025-07",
+      "passage": 1,
+      "source": "cap-s-xai-news-20250714182325",
+      "words": 3,
+      "found": true
+    }
+  ],
+  "absences": [
+    {
+      "cell": "openai-genai-mil-2026-02:Q11",
+      "source": "cap-s-oai-20260209230022",
+      "terms": [
+        "weapon",
+        "explosive",
+        "chemical",
+        "biolog",
+        "nuclear",
+        "radiolog",
+        "firearm",
+        "\\bguns?\\b",
+        "munition",
+        "CBRN"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "openai-genai-mil-2026-02:Q13",
+      "source": "cap-s-oai-20260209230022",
+      "terms": [
+        "surveil",
+        "\\btrack",
+        "monitor",
+        "facial",
+        "biometric",
+        "identif",
+        "polic(?:e|ing)",
+        "law enforcement",
+        "criminal justice",
+        "recidiv"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "openai-genai-mil-2026-02:Q17",
+      "source": "cap-s-oai-20260209230022",
+      "terms": [
+        "update",
+        "\\bchange",
+        "modify",
+        "amend",
+        "revise",
+        "from time to time",
+        "most recent"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-supported-regions-2023-05:Q01",
+      "source": "cap-s-ant-sc-20230512025920",
+      "terms": [
+        "effective",
+        "updated",
+        "modified",
+        "version",
+        "revis",
+        "\\b20[12]\\d\\b"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-supported-regions-2023-05:Q03",
+      "source": "cap-s-ant-sc-20230512025920",
+      "terms": [
+        "commercial",
+        "business",
+        "revenue",
+        "research purposes",
+        "production"
+      ],
+      "matches": 0,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-supported-regions-2023-05:Q08",
+      "source": "cap-s-ant-sc-20230512025920",
+      "terms": [
+        "\\btrain",
+        "distill",
+        "compet",
+        "improve (?:a|an|other|another)",
+        "develop (?:a|an|other|another|any) (?:ai|model|machine)"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-supported-regions-2023-05:Q09",
+      "source": "cap-s-ant-sc-20230512025920",
+      "terms": [
+        "\\boutputs?\\b",
+        "ownership",
+        "intellectual property",
+        "\\bown\\b"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-supported-regions-2023-05:Q11",
+      "source": "cap-s-ant-sc-20230512025920",
+      "terms": [
+        "weapon",
+        "explosive",
+        "chemical",
+        "biolog",
+        "nuclear",
+        "radiolog",
+        "firearm",
+        "\\bguns?\\b",
+        "munition",
+        "CBRN"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-supported-regions-2023-05:Q12",
+      "source": "cap-s-ant-sc-20230512025920",
+      "terms": [
+        "military",
+        "warfare",
+        "\\bwar\\b",
+        "armed",
+        "defen[cs]e",
+        "national security",
+        "intelligence",
+        "combat",
+        "espionage"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-supported-regions-2023-05:Q13",
+      "source": "cap-s-ant-sc-20230512025920",
+      "terms": [
+        "surveil",
+        "\\btrack",
+        "monitor",
+        "facial",
+        "biometric",
+        "identif",
+        "polic(?:e|ing)",
+        "law enforcement",
+        "criminal justice",
+        "recidiv"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-supported-regions-2023-05:Q14",
+      "source": "cap-s-ant-sc-20230512025920",
+      "terms": [
+        "government",
+        "public sector",
+        "agenc(?:y|ies)",
+        "national security",
+        "defen[cs]e",
+        "exception",
+        "contract",
+        "military"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-supported-regions-2023-05:Q16",
+      "source": "cap-s-ant-sc-20230512025920",
+      "terms": [
+        "terminat",
+        "suspend",
+        "revoke",
+        "\\bban\\b",
+        "disable",
+        "end your",
+        "access to"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-supported-regions-2023-05:Q17",
+      "source": "cap-s-ant-sc-20230512025920",
+      "terms": [
+        "update",
+        "\\bchange",
+        "modify",
+        "amend",
+        "revise",
+        "from time to time",
+        "most recent"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-supported-regions-2023-05:Q18",
+      "source": "cap-s-ant-sc-20230512025920",
+      "terms": [
+        "governing law",
+        "governed by",
+        "courts?\\b",
+        "jurisdiction",
+        "laws of"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-supported-regions-2023-05:Q19",
+      "source": "cap-s-ant-sc-20230512025920",
+      "terms": [
+        "training data",
+        "trained on",
+        "dataset",
+        "data used",
+        "pre-?train"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-supported-regions-2025-09:Q01",
+      "source": "cap-s-ant-sc-20250905013855",
+      "terms": [
+        "effective",
+        "updated",
+        "modified",
+        "version",
+        "revis",
+        "\\b20[12]\\d\\b"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-supported-regions-2025-09:Q03",
+      "source": "cap-s-ant-sc-20250905013855",
+      "terms": [
+        "commercial",
+        "business",
+        "revenue",
+        "research purposes",
+        "production"
+      ],
+      "matches": 2,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-supported-regions-2025-09:Q08",
+      "source": "cap-s-ant-sc-20250905013855",
+      "terms": [
+        "\\btrain",
+        "distill",
+        "compet",
+        "improve (?:a|an|other|another)",
+        "develop (?:a|an|other|another|any) (?:ai|model|machine)"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-supported-regions-2025-09:Q09",
+      "source": "cap-s-ant-sc-20250905013855",
+      "terms": [
+        "\\boutputs?\\b",
+        "ownership",
+        "intellectual property",
+        "\\bown\\b"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-supported-regions-2025-09:Q11",
+      "source": "cap-s-ant-sc-20250905013855",
+      "terms": [
+        "weapon",
+        "explosive",
+        "chemical",
+        "biolog",
+        "nuclear",
+        "radiolog",
+        "firearm",
+        "\\bguns?\\b",
+        "munition",
+        "CBRN"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-supported-regions-2025-09:Q12",
+      "source": "cap-s-ant-sc-20250905013855",
+      "terms": [
+        "military",
+        "warfare",
+        "\\bwar\\b",
+        "armed",
+        "defen[cs]e",
+        "national security",
+        "intelligence",
+        "combat",
+        "espionage"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-supported-regions-2025-09:Q13",
+      "source": "cap-s-ant-sc-20250905013855",
+      "terms": [
+        "surveil",
+        "\\btrack",
+        "monitor",
+        "facial",
+        "biometric",
+        "identif",
+        "polic(?:e|ing)",
+        "law enforcement",
+        "criminal justice",
+        "recidiv"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-supported-regions-2025-09:Q14",
+      "source": "cap-s-ant-sc-20250905013855",
+      "terms": [
+        "government",
+        "public sector",
+        "agenc(?:y|ies)",
+        "national security",
+        "defen[cs]e",
+        "exception",
+        "contract",
+        "military"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-supported-regions-2025-09:Q16",
+      "source": "cap-s-ant-sc-20250905013855",
+      "terms": [
+        "terminat",
+        "suspend",
+        "revoke",
+        "\\bban\\b",
+        "disable",
+        "end your",
+        "access to"
+      ],
+      "matches": 0,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-supported-regions-2025-09:Q17",
+      "source": "cap-s-ant-sc-20250905013855",
+      "terms": [
+        "update",
+        "\\bchange",
+        "modify",
+        "amend",
+        "revise",
+        "from time to time",
+        "most recent"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-supported-regions-2025-09:Q18",
+      "source": "cap-s-ant-sc-20250905013855",
+      "terms": [
+        "governing law",
+        "governed by",
+        "courts?\\b",
+        "jurisdiction",
+        "laws of"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-supported-regions-2025-09:Q19",
+      "source": "cap-s-ant-sc-20250905013855",
+      "terms": [
+        "training data",
+        "trained on",
+        "dataset",
+        "data used",
+        "pre-?train"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-supported-regions-2026-11:Q03",
+      "source": "s-ant-regions-live",
+      "terms": [
+        "commercial",
+        "business",
+        "revenue",
+        "research purposes",
+        "production"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-supported-regions-2026-11:Q08",
+      "source": "s-ant-regions-live",
+      "terms": [
+        "\\btrain",
+        "distill",
+        "compet",
+        "improve (?:a|an|other|another)",
+        "develop (?:a|an|other|another|any) (?:ai|model|machine)"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-supported-regions-2026-11:Q09",
+      "source": "s-ant-regions-live",
+      "terms": [
+        "\\boutputs?\\b",
+        "ownership",
+        "intellectual property",
+        "\\bown\\b"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-supported-regions-2026-11:Q11",
+      "source": "s-ant-regions-live",
+      "terms": [
+        "weapon",
+        "explosive",
+        "chemical",
+        "biolog",
+        "nuclear",
+        "radiolog",
+        "firearm",
+        "\\bguns?\\b",
+        "munition",
+        "CBRN"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-supported-regions-2026-11:Q12",
+      "source": "s-ant-regions-live",
+      "terms": [
+        "military",
+        "warfare",
+        "\\bwar\\b",
+        "armed",
+        "defen[cs]e",
+        "national security",
+        "intelligence",
+        "combat",
+        "espionage"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-supported-regions-2026-11:Q13",
+      "source": "s-ant-regions-live",
+      "terms": [
+        "surveil",
+        "\\btrack",
+        "monitor",
+        "facial",
+        "biometric",
+        "identif",
+        "polic(?:e|ing)",
+        "law enforcement",
+        "criminal justice",
+        "recidiv"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-supported-regions-2026-11:Q14",
+      "source": "s-ant-regions-live",
+      "terms": [
+        "government",
+        "public sector",
+        "agenc(?:y|ies)",
+        "national security",
+        "defen[cs]e",
+        "exception",
+        "contract",
+        "military"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-supported-regions-2026-11:Q16",
+      "source": "s-ant-regions-live",
+      "terms": [
+        "terminat",
+        "suspend",
+        "revoke",
+        "\\bban\\b",
+        "disable",
+        "end your",
+        "access to"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-supported-regions-2026-11:Q17",
+      "source": "s-ant-regions-live",
+      "terms": [
+        "update",
+        "\\bchange",
+        "modify",
+        "amend",
+        "revise",
+        "from time to time",
+        "most recent"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-supported-regions-2026-11:Q18",
+      "source": "s-ant-regions-live",
+      "terms": [
+        "governing law",
+        "governed by",
+        "courts?\\b",
+        "jurisdiction",
+        "laws of"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-supported-regions-2026-11:Q19",
+      "source": "s-ant-regions-live",
+      "terms": [
+        "training data",
+        "trained on",
+        "dataset",
+        "data used",
+        "pre-?train"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "xai-government-announcement-2025-07:Q11",
+      "source": "cap-s-xai-news-20250714182325",
+      "terms": [
+        "weapon",
+        "explosive",
+        "chemical",
+        "biolog",
+        "nuclear",
+        "radiolog",
+        "firearm",
+        "\\bguns?\\b",
+        "munition",
+        "CBRN"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "xai-government-announcement-2025-07:Q13",
+      "source": "cap-s-xai-news-20250714182325",
+      "terms": [
+        "surveil",
+        "\\btrack",
+        "monitor",
+        "facial",
+        "biometric",
+        "identif",
+        "polic(?:e|ing)",
+        "law enforcement",
+        "criminal justice",
+        "recidiv"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "xai-government-announcement-2025-07:Q17",
+      "source": "cap-s-xai-news-20250714182325",
+      "terms": [
+        "update",
+        "\\bchange",
+        "modify",
+        "amend",
+        "revise",
+        "from time to time",
+        "most recent"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    }
+  ]
+}

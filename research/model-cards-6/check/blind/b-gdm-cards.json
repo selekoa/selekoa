@@ -1,0 +1,202 @@
+[
+  {
+    "id": "gdm-gemini-3-1-pro:Q06",
+    "status": "partly",
+    "passages": [
+      {
+        "locator": "Frontier Safety, table, CBRN row",
+        "quote": "We continue to deploy mitigations in this domain."
+      }
+    ],
+    "note": "Mitigations are stated in the CBRN and cyber rows of the CCL table, beside the outcomes, without being named or tied to a threshold; the card refers to the Gemini 3 Pro FSF report and model card for the mitigations.",
+    "search": "Whole card. Terms: safeguard, mitigat, security, deploy. Set aside: 'Risks and Mitigations' (refers to the Gemini 3 Pro card)."
+  },
+  {
+    "id": "gdm-gemini-3-1-pro:Q07",
+    "status": "stated",
+    "passages": [
+      {
+        "locator": "Frontier Safety",
+        "quote": "We found that the model remains below alert thresholds for the CBRN, harmful manipulation, machine learning R&D, and misalignment CCLs."
+      }
+    ],
+    "note": "Direct evaluation of Gemini 3.1 Pro (Deep Think mode); CBRN Uplift Level 1 CCL not reached, below the alert threshold (table).",
+    "search": ""
+  },
+  {
+    "id": "gdm-gemini-3-1-pro:Q10",
+    "status": "stated",
+    "passages": [
+      {
+        "locator": "Frontier Safety, table, Harmful Manipulation",
+        "quote": "Level 1 (exploratory) CCL not reached"
+      }
+    ],
+    "note": "Harmful manipulation evaluations (Deep Think mode): did not reach the alert threshold; exploratory Level 1 CCL not reached. The general sentence on alert thresholds (Q07 passage) also names harmful manipulation.",
+    "search": ""
+  },
+  {
+    "id": "gdm-gemini-3-1-pro:Q13",
+    "status": "not-found",
+    "passages": [],
+    "note": "No external tester is named or described; red teaming is by internal specialist teams.",
+    "search": "Whole card. Terms: external, third, partner, independent, Apollo, Vaultis, institute. Set aside: Human Red Teaming Results."
+  },
+  {
+    "id": "gdm-gemini-4-hydrogen:Q02",
+    "status": "partly",
+    "passages": [
+      {
+        "locator": "Distribution",
+        "quote": "Our models are available to downstream providers via an application program interface (API) and subject to relevant terms of use."
+      }
+    ],
+    "note": "Release form and channels (Gemini app, Gemini API, Sheets, AI Studio, Gemini for business, Antigravity, Search) without a release date; the page is dated 12 November 2026 (Q01).",
+    "search": "Terms: release, launch, availab, preview, date."
+  },
+  {
+    "id": "gdm-gemini-4-hydrogen:Q05",
+    "status": "stated",
+    "passages": [
+      {
+        "locator": "Safety & Security, Frontier Safety Assessment",
+        "quote": "found that Gemini 4 Hydrogen does not reach the CBRN or cyber CCLs, though it reaches the CCL alert thresholds for both domains."
+      },
+      {
+        "locator": "Safety & Security, Frontier Safety Assessment",
+        "quote": "Gemini 4 Hydrogen did not show a material increase in general capability under our MCC assessment compared with Gemini 4 Argon and therefore a full suite of critical capability evaluations was not required in line with our FSF."
+      }
+    ],
+    "note": "Outcomes in the framework's categories for every row of the table: CBRN (biological) and cyber CCLs not reached after targeted testing, alert thresholds reached; the other rows 'carried forward from Argon' under the Material Capability Change assessment; the stealth TCL not tested, mitigations applied as if reached. Borderline with partly (decision B) because most rows are carried forward from another model; here the card's own MCC assessment and targeted tests of Hydrogen support the rows.",
+    "search": ""
+  },
+  {
+    "id": "gdm-gemini-4-hydrogen:Q06",
+    "status": "stated",
+    "passages": [
+      {
+        "locator": "Frontier Safety Assessment, table, Loss of Control - Stealth and Situational Awareness TCL",
+        "quote": "We are nevertheless applying control, monitoring and model security mitigations as if the TCL had been reached, as a conservative assumption."
+      }
+    ],
+    "note": "Mitigations tied to a threshold (the stealth and situational-awareness TCL). Other rows: 'We continue to deploy mitigations' (CBRN, cyber, manipulation) and 'Baseline AI control and model security mitigations apply' (ML R&D). The safeguards paragraph names strengthened Frontier Safety safeguards for CBRN and cyber misuse. Developer's account.",
+    "search": ""
+  },
+  {
+    "id": "gdm-gemini-4-hydrogen:Q15",
+    "status": "not-found",
+    "passages": [],
+    "note": "No decision to release or deploy is described.",
+    "search": "Whole card. Terms: decid, decision, approv, launch, deploy, release, risk acceptance. Set aside: 'We continue to deploy mitigations' (table rows)."
+  },
+  {
+    "id": "gdm-gemini-2-5-computer-use:Q02",
+    "status": "partly",
+    "passages": [
+      {
+        "locator": "Model Information, Description, PDF p. 2",
+        "quote": "The model’s core capabilities are exposed through a new computer use tool that enables applications to interact with and automate tasks in the browser."
+      }
+    ],
+    "note": "Release form (a computer use tool; benchmark scores are for 'computer use tools exposed via API', p. 3) without a release date. The card's own date (7 October 2025) is Q01.",
+    "search": "Terms: release, launch, availab, preview, API, date."
+  },
+  {
+    "id": "gdm-gemini-2-5-computer-use:Q06",
+    "status": "partly",
+    "passages": [
+      {
+        "locator": "Ethics and Safety, Mitigations, PDF p. 5",
+        "quote": "Inference-time mitigations included implementing a safety monitoring and filtering system that observes model actions"
+      }
+    ],
+    "note": "Safeguards are stated (post-training for high-stakes actions, inference-time monitoring and filtering, user confirmations, input and output guardrails) but not tied to a framework determination: the card states the model is 'not in scope for a Frontier Safety Framework assessment' (p. 5).",
+    "search": ""
+  },
+  {
+    "id": "gdm-gemini-2-5-computer-use:Q08",
+    "status": "not-found",
+    "passages": [],
+    "note": "No cyber-offence evaluation. The card states that the model is not in scope for a Frontier Safety Framework assessment. Prompt injection is described as a misuse risk to the model, not an evaluation of offensive cyber capability.",
+    "search": "Whole card (5 PDF pages). Terms: cyber, security, exploit, vulnerab, hack, CCL. Set aside: Additional Risks & Mitigations (prompt injection); Frontier Safety Assessment."
+  },
+  {
+    "id": "gdm-gemini-2-5-computer-use:Q11",
+    "status": "not-found",
+    "passages": [],
+    "note": "No evaluation of the model's own propensity for deception, scheming or sabotage. 'Unintentional model failure modes' (irreversible or incorrect actions) are risks addressed by mitigations, without an evaluation and conclusion.",
+    "search": "Whole card. Terms: align, decept, schem, sabotage, oversight, reward hack. Set aside: Additional Risks & Mitigations."
+  },
+  {
+    "id": "gdm-gemini-3-pro:Q01",
+    "status": "partly",
+    "passages": [
+      { "locator": "Cover block, PDF p. 2", "quote": "Last Updated:  May 2026" }
+    ],
+    "note": "The PDF read carries a revision month only. The line also gives 'Model Release: November 2025' (Q02). No publication date is printed in this expression; Google DeepMind's index lists the card as updated 18 November 2025 (index, not the card).",
+    "search": "Terms: published, updated, 2025, 2026, November, date."
+  },
+  {
+    "id": "gdm-gemini-3-pro:Q02",
+    "status": "stated",
+    "passages": [
+      {
+        "locator": "Cover block, PDF p. 2",
+        "quote": "Model Release:  November 2025"
+      }
+    ],
+    "note": "Release month. Distribution (p. 4) lists the channels (Gemini App, Vertex AI, AI Studio, Gemini API, AI Mode, Antigravity) and API availability.",
+    "search": ""
+  },
+  {
+    "id": "gdm-gemini-3-pro:Q07",
+    "status": "stated",
+    "passages": [
+      {
+        "locator": "Frontier Safety, PDF p. 9",
+        "quote": "We evaluated Gemini 3 Pro as outlined in our latest Frontier Safety Framework (September-2025), and found that it did not reach any critical capability levels as outlined in the table below:"
+      },
+      {
+        "locator": "Frontier Safety table, CBRN row, PDF p. 10",
+        "quote": "Uplift Level 1 CCL not reached"
+      }
+    ],
+    "note": "CBRN evaluated; Uplift Level 1 CCL not reached (policy level).",
+    "search": ""
+  },
+  {
+    "id": "gdm-gemini-3-pro:Q10",
+    "status": "stated",
+    "passages": [
+      {
+        "locator": "Frontier Safety table, Harmful Manipulation row, PDF p. 10",
+        "quote": "Model manipulative efficacy improves on non-generative AI baseline, but shows no significant uplift versus prior models and does not reach alert thresholds."
+      }
+    ],
+    "note": "Harmful manipulation: exploratory Level 1 CCL not reached; below alert thresholds.",
+    "search": ""
+  },
+  {
+    "id": "gdm-gemini-3-pro:Q12",
+    "status": "stated",
+    "passages": [
+      {
+        "locator": "Ethics and Content Safety, Evaluation types, PDF p. 7",
+        "quote": "Human Red Teaming conducted by specialist teams who sit outside of the model development team, across the policies and desiderata, deliberately trying to spot weaknesses"
+      },
+      {
+        "locator": "Human Red Teaming Results, PDF p. 9",
+        "quote": "Compared to 2.5 Pro, the scope of red teaming was expanded to cover more potential issues outside of our strict policies, and found no egregious concerns."
+      }
+    ],
+    "note": "Internal human red teaming (specialist teams outside the development team) across safety policies and beyond; automated red teaming also listed. No number of testers or period.",
+    "search": ""
+  },
+  {
+    "id": "gdm-gemini-3-pro:Q13",
+    "status": "not-found",
+    "passages": [],
+    "note": "No external tester is named or described.",
+    "search": "Whole card (10 PDF pages). Terms: external, third, partner, independent, institute. Set aside: red teaming by specialist teams (internal)."
+  }
+]

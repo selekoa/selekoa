@@ -1,4 +1,4 @@
-import { expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { repository } from '../domain/repository';
 import { mapLimits, queryDataset, relationshipClaims } from '../domain/query';
 import { networkLayout, documentSequence } from './layout';
@@ -9,7 +9,12 @@ import {
   stageLabel,
 } from './mapGrammar';
 import { entityStyle } from './entityStyle';
-import { curveGeometry, shortLabel } from './mapDrawing';
+import {
+  curveGeometry,
+  leastSymbolScale,
+  shortLabel,
+  symbolScale,
+} from './mapDrawing';
 
 const data = repository.data;
 it('compacts actual claims without losing IDs, direction, family or exact stage', () => {
@@ -190,4 +195,21 @@ it('orders the RSP family by explicit succession only, with every version retain
       visible.claims.filter((c) => c.predicate !== 'supersedes_document'),
     ),
   ).toBeNull();
+});
+
+describe('symbol size on a crowded map', () => {
+  const row = (n: number, step: number) =>
+    Array.from({ length: n }, (_, i) => ({ x: i * step, y: 0 }));
+  it('draws symbols full size where records stand apart', () => {
+    expect(symbolScale(row(10, 60))).toBe(1);
+    expect(symbolScale([{ x: 0, y: 0 }])).toBe(1);
+  });
+  it('draws them smaller where records crowd, never below the least size', () => {
+    expect(symbolScale(row(10, 30))).toBeCloseTo(0.75);
+    expect(symbolScale(row(100, 8))).toBe(leastSymbolScale);
+  });
+  it('is not shrunk by a few close pairs', () => {
+    const points = [...row(20, 60), { x: 1, y: 0 }, { x: 61, y: 0 }];
+    expect(symbolScale(points)).toBe(1);
+  });
 });

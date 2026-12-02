@@ -15,6 +15,7 @@ import {
 import { ReviewMarkers } from './ReviewMarkers';
 import { RecordMarks, StatedReason } from './RecordMarks';
 import { quoted } from './quote';
+import { quotationLang, Translation } from './Translation';
 
 export const changeBasis = {
   publisher_statement: 'Publisher statement',
@@ -258,7 +259,18 @@ export function ProvisionRow({
           </span>
         )}
         {!absent && evidence?.passageType === 'quote' && (
-          <span className="provision-quote">{quoted(evidence.passage)}</span>
+          <>
+            <span
+              className="provision-quote"
+              lang={quotationLang(
+                evidence,
+                repository.sources.get(evidence.sourceId),
+              )}
+            >
+              {quoted(evidence.passage)}
+            </span>
+            <Translation evidence={evidence} inline />
+          </>
         )}
         {provision.parties && (
           <span className="provision-parties">

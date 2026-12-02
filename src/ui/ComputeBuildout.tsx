@@ -1,14 +1,16 @@
-import { Fragment } from 'react';
+import { Fragment, useMemo } from 'react';
 import type { Repository } from '../domain/repository';
 import { referencePath } from '../domain/addresses';
 import {
   computeNotCoveredLabels,
+  computeBuildoutView,
   entityLabel,
   type ComputeBuildoutView,
   type ComputeFigure,
   type ComputeRecord,
   type ComputeStatedDate,
 } from '../domain/compute-buildout';
+import { computeBuildout } from '../reading/compute-buildout';
 import { ClaimLink, NavLink, SectionLink } from './NavLink';
 import { CopyLink, StarterDownload } from './ReferenceActions';
 import {
@@ -17,6 +19,7 @@ import {
 } from '../domain/compute-buildout-starter';
 import { starterJson } from '../domain/starter';
 import { ClaimRow, InspectLink, type ClaimProps } from './ReadingRows';
+import { MethodDrawer, MethodDrawers, PageLimit } from './PageMethod';
 import './reading-first.css';
 import './frameworks-law.css';
 import './compute-buildout.css';
@@ -89,85 +92,97 @@ function Orientation({
 }) {
   const { collection, records, figures, stated } = view;
   return (
-    <section
-      className="fl-orientation"
-      id="cb-orientation"
-      aria-labelledby="cb-orientation-title"
-    >
-      <h2 id="cb-orientation-title" tabIndex={-1}>
-        What the page covers
-      </h2>
-      <p>
-        {records.length} records in {collection.sections.length} sections, dated{' '}
-        {collection.period.from} to {collection.period.to}, with{' '}
-        {figures.length} figures and {stated.length} stated dates.{' '}
-        {collection.bounds} The selection is not comprehensive.
-      </p>
-      <ul className="fl-passages">
-        {collection.orientation.map((passage) => (
-          <li key={passage.id}>
-            <p>{passage.text}</p>
-            <p className="doc-question-records">
-              Records:{' '}
-              {passage.claimIds.map((id, i) => {
-                const claim = props.repository.claims.get(id)!;
-                return (
-                  <Fragment key={id}>
-                    {i > 0 && ' · '}
-                    <InspectLink
-                      claim={claim}
-                      label={`Inspect: ${claim.statement}`}
-                      selectedClaimId={props.selectedClaimId}
-                      onClaim={props.onClaim}
-                    >
-                      {entityLabel(
-                        props.repository.entities.get(claim.subject)!,
-                      )}
-                    </InspectLink>
-                  </Fragment>
-                );
-              })}
-            </p>
-          </li>
-        ))}
-      </ul>
-      <h3>How to read a record</h3>
-      <dl className="fl-legend cb-legend">
-        <div>
-          <dt>Date</dt>
-          <dd>
-            The record’s own date, as stored, to the day, month or year the
-            source gives, with its basis: an announcement, a publication, a
-            signature or the date a text takes effect. A snapshot is one dated
-            report of a state.
-          </dd>
-        </div>
-        <div>
-          <dt>Stage</dt>
-          <dd>
-            What the parties state: a plan, an announcement, a letter of intent,
-            a term sheet, a commitment, a contract or a closing. A stage is
-            never read as the next one.
-          </dd>
-        </div>
-        <div>
-          <dt>Figure</dt>
-          <dd>
-            The number and unit as the source words them, with its bound (up to,
-            at least, about, more than) and what it measures. “Not stated” means
-            the source does not say. Amounts show their scope: one transaction,
-            one project or a programme.
-          </dd>
-        </div>
-        <div>
-          <dt>Stated dates</dt>
-          <dd>
-            Targets, deadlines and terms a party gave, with who gave them. They
-            are listed apart from the timeline and never date a record.
-          </dd>
-        </div>
-      </dl>
-    </section>
+    <>
+      <section
+        className="fl-orientation"
+        id="cb-orientation"
+        aria-labelledby="cb-orientation-title"
+      >
+        <h2 id="cb-orientation-title" tabIndex={-1}>
+          What the page covers
+        </h2>
+        <p>
+          {records.length} records in {collection.sections.length} sections,
+          dated {collection.period.from} to {collection.period.to}, with{' '}
+          {figures.length} figures and {stated.length} stated dates.{' '}
+          {collection.bounds} The selection is not comprehensive.
+        </p>
+        <ul className="fl-passages">
+          {collection.orientation.map((passage) => (
+            <li key={passage.id}>
+              <p>{passage.text}</p>
+              <p className="doc-question-records">
+                Records:{' '}
+                {passage.claimIds.map((id, i) => {
+                  const claim = props.repository.claims.get(id)!;
+                  return (
+                    <Fragment key={id}>
+                      {i > 0 && ' · '}
+                      <InspectLink
+                        claim={claim}
+                        label={`Inspect: ${claim.statement}`}
+                        selectedClaimId={props.selectedClaimId}
+                        onClaim={props.onClaim}
+                      >
+                        {entityLabel(
+                          props.repository.entities.get(claim.subject)!,
+                        )}
+                      </InspectLink>
+                    </Fragment>
+                  );
+                })}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <MethodDrawers>
+        <MethodDrawer title="How to read a record">
+          <dl className="fl-legend cb-legend">
+            <div>
+              <dt>Date</dt>
+              <dd>
+                The record’s own date, as stored, to the day, month or year the
+                source gives, with its basis: an announcement, a publication, a
+                signature or the date a text takes effect. A snapshot is one
+                dated report of a state.
+              </dd>
+            </div>
+            <div>
+              <dt>Stage</dt>
+              <dd>
+                What the parties state: a plan, an announcement, a letter of
+                intent, a term sheet, a commitment, a contract or a closing. A
+                stage is never read as the next one.
+              </dd>
+            </div>
+            <div>
+              <dt>Figure</dt>
+              <dd>
+                The number and unit as the source words them, with its bound (up
+                to, at least, about, more than) and what it measures. “Not
+                stated” means the source does not say. Amounts show their scope:
+                one transaction, one project or a programme.
+              </dd>
+            </div>
+            <div>
+              <dt>Stated dates</dt>
+              <dd>
+                Targets, deadlines and terms a party gave, with who gave them.
+                They are listed apart from the timeline and never date a record.
+              </dd>
+            </div>
+          </dl>
+        </MethodDrawer>
+        <MethodDrawer title="Limits of this page" className="doc-limits-box">
+          <ul className="doc-limits">
+            {collection.limits.map((limit) => (
+              <li key={limit}>{limit}</li>
+            ))}
+          </ul>
+        </MethodDrawer>
+      </MethodDrawers>
+    </>
   );
 }
 
@@ -386,18 +401,23 @@ function NotCovered({
 }
 
 export function ComputeBuildout({
-  view,
+  id,
   repository,
   selectedClaimId,
   onClaim,
   onPropositions,
 }: {
-  view: ComputeBuildoutView;
+  /** The guide's ID: the page reads it whole, with its reader text. */
+  id: string;
   repository: Repository;
   selectedClaimId: string | null;
   onClaim: (id: string) => void;
   onPropositions: (id: string) => void;
 }) {
+  const view = useMemo(() => {
+    if (id !== computeBuildout.id) throw new Error('No guide ' + id);
+    return computeBuildoutView(repository.data, computeBuildout);
+  }, [repository.data, id]);
   const { collection, sections, records, stated } = view;
   const props = { repository, selectedClaimId, onClaim };
   const toc = [
@@ -423,6 +443,7 @@ export function ComputeBuildout({
         </span>
         <h1>{collection.title}</h1>
         <p className="landing-deck">{collection.question}</p>
+        <PageLimit>{collection.limits[2]}</PageLimit>
         <div className="doc-actions">
           <StarterDownload
             data={repository.data}
@@ -458,14 +479,6 @@ export function ComputeBuildout({
         </ol>
       </nav>
       <Orientation view={view} {...props} />
-      <details className="doc-limits-box">
-        <summary>Limits of this page</summary>
-        <ul className="doc-limits">
-          {collection.limits.map((limit) => (
-            <li key={limit}>{limit}</li>
-          ))}
-        </ul>
-      </details>
       <Timeline view={view} {...props} />
       <Stated view={view} onClaim={onClaim} />
       {sections.map((section) => (

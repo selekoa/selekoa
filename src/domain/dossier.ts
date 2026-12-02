@@ -51,13 +51,20 @@ export function institutionalDossier(data: Dataset, institutionId: string) {
   if (!institution || institution.type !== 'organisation') return null;
   const direct = data.claims.filter((c) => relatedTo(c, institutionId));
   // Navigation follows explicit institutional edges, never shared people or
-  // chronology. Neighbour records remain in their own dossiers.
+  // chronology. Neighbour records remain in their own dossiers. Control,
+  // formation and conversion records link the legal entities of one
+  // organisation (OpenAI, Inc., OpenAI LP, OpenAI OpCo, LLC, …) only where a
+  // record states the relation between the two; no chain is followed.
   const institutionalRelations = new Set([
     'combined_into',
     'acquired',
     'unit_of',
+    'unit_disbanded',
     'separation_announced',
     'name_transition_announced',
+    'formed_entity',
+    'converted_into',
+    'holds_control_right',
   ]);
   const institutionLinks = sorted(direct).flatMap((claim) => {
     if (

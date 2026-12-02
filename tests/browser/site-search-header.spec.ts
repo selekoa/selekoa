@@ -188,7 +188,12 @@ test('a search that matches pages and records lists both, pages first', async ({
   await page.goto('/search#q=OpenAI');
   const headings = page.locator('.search-group h2');
   await expect(headings.first()).toContainText('Pages');
-  await expect(headings.nth(1)).toContainText('Claims');
+  // People, organisations and documents come before claims (decision 6 of
+  // 2026-11-15).
+  await expect(headings.nth(1)).toContainText(
+    'People, organisations and other records',
+  );
+  await expect(headings.nth(2)).toContainText('Claims');
   await expect(page.locator('#search-status')).toContainText(
     /^\d+ pages? and \d+ records match “OpenAI”/,
   );

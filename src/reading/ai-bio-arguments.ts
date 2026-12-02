@@ -194,7 +194,6 @@ export const aiBioArguments: PropositionsCollection = {
     'A record documents what a text says. It is not evidence that the proposition is true, that any system can do what a text says, or that any measure works.',
     'A proposition is phrased generically and attributed to no one. Texts grouped under one proposition disagree with each other about much else.',
     'Every record stays at the policy and evaluation level. No record carries a method, a protocol, an agent or a screening criterion, and where a source holds such content the record cites only its policy-level passages.',
-    'The codes D1 to D7 correspond to B1 to B7 in the research pack the records come from, which clashed with the dataset’s own B codes.',
     'A machine selected and classified these records, and machine checks from two model families re-examined them.',
   ],
   axis: frame.axis,

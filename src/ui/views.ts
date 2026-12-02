@@ -16,6 +16,10 @@ export type View =
   | 'guide'
   | 'propositions'
   | 'predictions'
+  | 'labs'
+  | 'kinds'
+  | 'papers'
+  | 'people'
   | 'year'
   | 'person'
   | 'document'
@@ -38,6 +42,10 @@ export function entityView(view: View, isInstitution: boolean): View {
     case 'guide':
     case 'propositions':
     case 'predictions':
+    case 'labs':
+    case 'kinds':
+    case 'papers':
+    case 'people':
     case 'year':
     case 'person':
     case 'document':

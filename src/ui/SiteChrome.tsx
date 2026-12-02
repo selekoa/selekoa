@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
+import { kindAnchor } from '../reading/kinds-of-ai-page';
 import { contact, releaseVersion } from 'virtual:site';
-import { referencePath } from '../domain/addresses';
+import { referencePath, type RecordIndexId } from '../domain/addresses';
 import { NavLink } from './NavLink';
 
 /** Pages the primary navigation opens. The wordmark opens the start page. */
@@ -26,6 +27,12 @@ export type StartAction =
   | { kind: 'guide'; id: string }
   | { kind: 'propositions'; id: string }
   | { kind: 'predictions'; id: string }
+  | { kind: 'labs'; id: string }
+  /** Kinds of AI, at a family's or name's section if given. */
+  | { kind: 'kinds'; id: string; concept?: string }
+  | { kind: 'papers'; id: string }
+  | { kind: 'people' }
+  | { kind: 'index'; id: RecordIndexId }
   /** Propositions by author, at the first author with one of these keys. */
   | { kind: 'stances'; id?: string; authors?: string[] }
   | { kind: 'years' }
@@ -80,6 +87,11 @@ export function startHref(action: StartAction, ids: StartIds): string {
     case 'about':
     case 'not-covered':
       return referencePath({ kind: 'about' });
+    case 'kinds':
+      return (
+        referencePath({ kind: 'kinds', id: action.id }) +
+        (action.concept ? '#' + kindAnchor(action.concept) : '')
+      );
     default:
       return referencePath(action);
   }

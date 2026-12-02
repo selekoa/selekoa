@@ -1,5 +1,6 @@
 import { isComparisonCell } from './framework-comparison';
 import { isLawCell } from './law-questions';
+import { isReleaseTermsCell } from './release-terms-questions';
 import type { Claim, Dataset, Entity } from './schema';
 import { frameworkLabels, frameworkVersions } from './versions';
 
@@ -26,6 +27,19 @@ export type DocumentHistoryCollection = {
    * with the history.
    */
   rowNotes?: RowNote[];
+};
+
+/**
+ * What shared code reads of a collection: its identity, families and the
+ * records it selects, without its reader text
+ * (src/reading/frontier-safety-frameworks-frame.ts).
+ */
+export type DocumentHistoryFrame = Omit<
+  DocumentHistoryCollection,
+  'introduction' | 'limits' | 'openQuestions' | 'rowNotes'
+> & {
+  openQuestions: { id: string; family: string; claimIds: string[] }[];
+  rowNotes?: Omit<RowNote, 'text'>[];
 };
 
 export type RowNote = {
@@ -103,11 +117,15 @@ const targets = (c: Claim, id: string) =>
  * that describe each edition. Replacement exists only where a
  * supersedes_document claim records it; date order never implies it.
  */
-export function familyHistory(
+export function familyHistory<
+  Q extends DocumentHistoryFrame['openQuestions'][number] =
+    DocumentHistoryCollection['openQuestions'][number],
+  N extends Omit<RowNote, 'text'> = RowNote,
+>(
   data: Dataset,
   family: string,
-  openQuestions: DocumentHistoryCollection['openQuestions'] = [],
-  rowNotes: RowNote[] = [],
+  openQuestions: readonly Q[] = [],
+  rowNotes: readonly N[] = [],
 ) {
   const entities = new Map(data.entities.map((e) => [e.id, e]));
   const versions = frameworkVersions(data, family);
@@ -124,13 +142,17 @@ export function familyHistory(
       .sort(relationOrder);
     const replaces = about('supersedes_document');
     const changes = about('changes_from');
-    // Comparison and law cells appear on their comparison pages, not in
+    // Comparison, law and release-terms cells appear on their own pages, not in
     // these lists.
     const provisions = about('states_provision')
-      .filter((c) => !isComparisonCell(c) && !isLawCell(c))
+      .filter(
+        (c) => !isComparisonCell(c) && !isLawCell(c) && !isReleaseTermsCell(c),
+      )
       .sort(provisionOrder);
     const absences = about('provision_not_found')
-      .filter((c) => !isComparisonCell(c) && !isLawCell(c))
+      .filter(
+        (c) => !isComparisonCell(c) && !isLawCell(c) && !isReleaseTermsCell(c),
+      )
       .sort(provisionOrder);
     // Disputed assessments of a stated provision, kept apart from its text.
     const assessments = about('provision_assessed').sort(provisionOrder);
@@ -241,12 +263,15 @@ export function familyHistory(
  * Pure projection of exact framework editions and the stored claims that
  * describe them. It returns original Claim objects and adds no assertion.
  */
-export function documentHistory(
+export function documentHistory<C extends DocumentHistoryFrame>(
   data: Dataset,
-  collection: DocumentHistoryCollection,
+  collection: C,
 ) {
   const families = collection.families.map((family) =>
-    familyHistory(data, family, collection.openQuestions, collection.rowNotes),
+    familyHistory<
+      C['openQuestions'][number],
+      NonNullable<C['rowNotes']>[number]
+    >(data, family, collection.openQuestions, collection.rowNotes),
   );
   const claimIds = [
     ...new Set(
@@ -275,8 +300,15 @@ export function documentHistory(
   return { collection, families, claimIds };
 }
 
-export type DocumentHistory = ReturnType<typeof documentHistory>;
-export type FamilyHistory = ReturnType<typeof familyHistory>;
+export type DocumentHistory = ReturnType<
+  typeof documentHistory<DocumentHistoryCollection>
+>;
+export type FamilyHistory = ReturnType<
+  typeof familyHistory<
+    DocumentHistoryCollection['openQuestions'][number],
+    RowNote
+  >
+>;
 export type EditionHistory = FamilyHistory['editions'][number];
 
 /** The date an edition is identified by, with its kind; never inferred. */

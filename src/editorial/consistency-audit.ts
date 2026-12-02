@@ -1494,7 +1494,8 @@ export function auditDataset(
       const quotes = (evidenceBySource.get(s.id) ?? []).filter(
         (v) => v.passageType === 'quote',
       );
-      if (!quotes.length || !s.documentWords) continue;
+      // A source with a reuse basis (schema 2.37) has no quotation limit.
+      if (!quotes.length || !s.documentWords || s.reuse.basis) continue;
       const unique = [...new Set(quotes.map((v) => squash(v.passage)))];
       const used = unique.reduce((n, p) => n + words(p), 0);
       const limit = maxQuotedWords(s.documentWords.count);

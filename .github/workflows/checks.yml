@@ -1,0 +1,76 @@
+# Checks a pull request to main on GitHub's machines: what
+# `pnpm check:changed --no-browser` runs for the paths the pull request
+# changes (docs/development.md, Checks by tier). The browser suite stays
+# local: it uses an installed Edge. Record: review/github-actions-2026-11-27.md.
+name: Checks
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+# A newer push to the same pull request cancels the run it replaces.
+concurrency:
+  group: checks-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: check:changed (no browser)
+    # A draft pull request is not checked until it is marked ready for review
+    # (a full-tier run is about 40 of the month's 2,000 free minutes).
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      # The pull request's merge commit and its parents: HEAD^1 is main, so
+      # `git diff HEAD^1` is exactly what the pull request changes.
+      - name: Check out the merge commit
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Set up pnpm (version from package.json)
+        uses: pnpm/action-setup@v6
+
+      - name: Set up Node 24.19.0 with the pnpm store cache
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24.19.0
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # scripts/release-zip.ts keeps each dataset ZIP under a name that hashes
+      # its code, entries and date, so a stale entry is never reused. The key
+      # follows the release manifests (each lists its files' checksums).
+      - name: Restore the dataset ZIP cache
+        uses: actions/cache@v6
+        with:
+          path: node_modules/.cache/selekoa-release-zips
+          key: release-zips-${{ hashFiles('scripts/release-zip.ts', 'release/*/manifest.json') }}
+          restore-keys: release-zips-
+
+      # `shell: bash` runs with pipefail, so a failure is not lost in `tee`.
+      - name: Run pnpm check:changed --no-browser
+        shell: bash
+        run: pnpm check:changed --no-browser --base HEAD^1 2>&1 | tee "$RUNNER_TEMP/check-changed.log"
+
+      - name: Summarise the tier and step times
+        if: always()
+        run: |
+          if [ ! -f "$RUNNER_TEMP/check-changed.log" ]; then exit 0; fi
+          {
+            echo '### check:changed'
+            echo '```'
+            sed -n '/^check:changed against/,/steps:$/p' "$RUNNER_TEMP/check-changed.log"
+            sed -n '/^check:changed, .* tier:$/,$p' "$RUNNER_TEMP/check-changed.log"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          failed=$(sed -n 's/^ *[0-9]* s  \(.*\): FAILED$/\1/p' "$RUNNER_TEMP/check-changed.log")
+          if [ -n "$failed" ]; then echo "::error title=check:changed::Failed step: $failed"; fi

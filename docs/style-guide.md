@@ -113,6 +113,11 @@ exceptions in the self-check report for the change.
   qualification.
 - Status badges use the reader terms below, and every badge is explained on
   the About & method page.
+- A quotation in another language comes first, as the source words it, and
+  is marked with its language (`lang`). Selekoa's working English
+  translation follows it, labelled "Selekoa’s translation, not checked by a
+  person" and without quotation marks, since it is not the source's wording
+  (`src/ui/Translation.tsx`).
 
 ## Internal terms and reader terms
 

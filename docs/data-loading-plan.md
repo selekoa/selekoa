@@ -186,7 +186,8 @@ profile would take about 15 s to become interactive and search about 20 s.
 The records chunk would stay under Cloudflare Pages' 25 MiB file limit, but a
 further doubling would not. Built pages would grow by about 2,611 claim pages
 and a few hundred person, document and dossier pages, to about 7,300 files in
-`dist/` (budget 15,000 in `scripts/prerender.ts`, limit 20,000). The page
+`dist/` (budget then 15,000 in `scripts/prerender.ts`, 18,000 since
+2026-11-18; limit 20,000). The page
 renderer (`dist-ssr/render.js`, 12.7 MB today) would reach about 20 MB, which
 matters for a Worker in phase 3, not for the static build.
 
@@ -212,8 +213,9 @@ matters for a Worker in phase 3, not for the static build.
    records are all present; a split must say what a later page does offline.
 6. **Hosting.** Hashed files under `/assets/` already have
    `Cache-Control: public, max-age=31536000, immutable`; `public/_headers` has
-   45 rules (limit 100). Cloudflare Pages allows 20,000 files per deployment
-   and 25 MiB per file.
+   45 rules (limit 100). Cloudflare Pages allows 20,000 files per site on
+   the free plan (100,000 on paid plans) and 25 MiB per file (checked
+   2026-11-18); the build's budget of 18,000 leaves a margin of 2,000.
 
 ## Designs
 
@@ -346,7 +348,7 @@ navigation. Search uses a static index; the Worker stays deferred.
 - **Exports**: fetch the selection's slices, as (a).
 - **Offline**: only visited pages work; navigation offline fails.
 - **Caching and limits.** One JSON file per page doubles the files: about
-  8,000 today, 14,600 after the packs, at the 15,000 budget. Embedding the
+  8,000 today, 14,600 after the packs, at the 15,000 budget of the time (18,000 since 2026-11-18). Embedding the
   slice in the HTML avoids new files but grows the deploy and every page's
   transfer. Index shards add about 930 files. Slices must be content-hashed or
   served `no-cache` with new `_headers` rules.
@@ -442,7 +444,8 @@ stage.
 5. **Load measurement** (`scripts/measure-load.ts`, outside `pnpm check`
    because timings vary): the phone-profile run used here, recorded at each
    dataset release next to the phase-3 trigger check.
-6. Existing: `scripts/prerender.ts` file budget (15,000), the `_headers`
+6. Existing: `scripts/prerender.ts` file budget (18,000 since 2026-11-18;
+   15,000 before), the `_headers`
    coverage test, the unit and browser suites.
 
 ## Decisions for the maintainer

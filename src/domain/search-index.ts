@@ -226,6 +226,8 @@ export function buildIndexFiles(
     locator: e.locator,
     support: e.support,
     ...(e.contextOnly ? { contextOnly: e.contextOnly } : {}),
+    // Shown after a quotation in another language (src/ui/Translation.tsx).
+    ...(e.translation ? { translation: e.translation } : {}),
   });
   const shownSource = (s: Source): Partial<Source> => ({
     id: s.id,

@@ -23,7 +23,7 @@ export const predictionForms = [
 ] as const;
 export type PredictionForm = (typeof predictionForms)[number];
 
-/** Who predicts. A survey's figure belongs to the survey; an unnamed predictor has a reporter. */
+/** Who predicts. A survey's figure belongs to the survey; a reported statement, whose predictor is unnamed or (schema 2.35) a quoted person, has a reporter. */
 export const predictorKinds = [
   'person',
   'persons',

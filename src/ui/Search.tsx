@@ -7,7 +7,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { useInBrowser, useMediaQuery } from './client';
+import { useInBrowser } from './client';
 import {
   createPageIndex,
   searchPages,
@@ -31,6 +31,7 @@ import { recordPath } from './record-path';
 import { ArchiveLink } from './SourceArchive';
 import './search.css';
 import { quoted } from './quote';
+import { Translation } from './Translation';
 
 const groupLabels: Record<SearchRecordType, string> = {
   claim: 'Claims',
@@ -133,13 +134,12 @@ export function Search({
   const [expanded, setExpanded] = useState<SearchRecordType[]>([]);
   const [wholeWords, setWholeWords] = useState(false);
   const [order, setOrder] = useState<'match' | 'date'>('match');
-  // Filters start open on wide screens and folded on phones, until the
-  // reader opens or folds them. The built page shows them open.
-  const wide = useMediaQuery('(min-width: 721px)', true);
+  // Filters start folded, so that results come first, until the reader
+  // opens them (maintainer decision 6 of 2026-11-15).
   // Controls in a built page answer once the page runs in the browser.
   const live = useInBrowser();
   const [filtersToggled, setFiltersToggled] = useState<boolean | null>(null);
-  const filtersOpen = filtersToggled ?? wide;
+  const filtersOpen = filtersToggled ?? false;
   const filtered =
     mode === 'all' &&
     !!(type || collectionId || organisationId || fromYear || untilYear);
@@ -301,6 +301,7 @@ export function Search({
                   : evidence.passage,
               )
             : context(hit, ['statement'], claim.statement)}
+          {evidence && <Translation evidence={evidence} inline />}
           {evidence?.contextOnly && (
             <span className="search-hit-claim">
               Shown only with its context: {evidence.contextOnly.requires}

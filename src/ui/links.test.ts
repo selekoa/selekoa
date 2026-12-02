@@ -2,7 +2,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { repository } from '../domain/repository';
-import { landingSummary } from '../domain/landing';
+import { hubSummary, landingSummary } from '../domain/landing';
 import { listedPerson } from '../domain/people-index';
 import { resolveReference } from '../domain/deep-links';
 import { appearances } from '../domain/appearances';
@@ -38,7 +38,7 @@ describe('real links: every navigation address resolves', () => {
       })),
       ...summary.dossiers.map((d) => ({ kind: 'dossier' as const, id: d.id })),
       { kind: 'dossier', id: 'openai', view: 'map' },
-      ...summary.people.flatMap((g) =>
+      ...hubSummary(data).people.flatMap((g) =>
         g.people.map((p) => ({
           kind: 'person' as const,
           id: listedPerson(p).id,

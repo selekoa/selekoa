@@ -264,6 +264,8 @@ test('document page separates citation, credit and reported method use', async (
 test('every person and document entity has a page that lists all its claims', async ({
   page,
 }) => {
+  // Every person and document page in turn: its time grows with the data.
+  test.setTimeout(900_000);
   const errors = collectErrors(page);
   await page.goto('/');
   for (const entity of data.entities.filter(
@@ -428,4 +430,46 @@ test('person page sources keep the original address and add the archived copy', 
       }),
     ).toHaveAttribute('href', s.archivedUrl!);
   }
+});
+
+test('a person page lists the texts the record holds, collapsing a long list', async ({
+  page,
+}) => {
+  const errors = collectErrors(page);
+  // Nick Land: "Meltdown" appears although the description does not name it,
+  // and the "Old Nick" text stays under the name it carries (backlog I20).
+  await page.goto('/person/nick-land');
+  const land = page.locator('.person-texts');
+  await expect(land.getByRole('heading', { level: 2 })).toContainText(
+    'Texts in the record',
+  );
+  const meltdown = land.locator('li[data-text-id="land-meltdown"]');
+  await expect(meltdown).toContainText('1997');
+  await expect(meltdown).toContainText(
+    'Machine succession, scale and acceleration',
+  );
+  await expect(land).not.toContainText('Transcendental Miserablism');
+  await expect(land.getByRole('button')).toHaveCount(0);
+  await noViolations(page);
+  await meltdown.getByRole('link', { name: 'Meltdown' }).click();
+  await expect(page).toHaveURL(/\/document\/land-meltdown$/);
+
+  // Eliezer Yudkowsky: the first ten, then every text by keyboard.
+  await page.goto('/person/eliezer-yudkowsky');
+  const list = page.locator('#person-texts-list > li');
+  await expect(list).toHaveCount(10);
+  const more = page.locator('.person-texts > button');
+  await expect(more).toHaveText(/^Show all \d+ texts$/);
+  const total = Number((await more.innerText()).match(/\d+/)![0]);
+  expect(total).toBeGreaterThan(100);
+  await expect(more).toHaveAttribute('aria-expanded', 'false');
+  await more.focus();
+  await page.keyboard.press('Enter');
+  await expect(list).toHaveCount(total);
+  await expect(more).toHaveAttribute('aria-expanded', 'true');
+  await expect(more).toHaveText('Show the first 10 only');
+  await noViolations(page);
+  await page.setViewportSize({ width: 375, height: 812 });
+  expect(await fitsViewport(page)).toBe(true);
+  expect(errors).toEqual([]);
 });

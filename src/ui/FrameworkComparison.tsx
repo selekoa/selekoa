@@ -20,6 +20,7 @@ import {
   lawsComparedTitle,
 } from '../reading/laws-compared-page';
 import { quoted } from './quote';
+import { PageLimit } from './PageMethod';
 import './reading-first.css';
 import './framework-comparison.css';
 
@@ -467,11 +468,11 @@ export function FrameworkComparison(props: Props) {
           frameworks
         </span>
         <h1>{collection.title}</h1>
-        <p className="cmp-scope">
+        <PageLimit className="cmp-scope">
           A status records what an edition states. It does not show
           implementation, compliance or effectiveness, and a shared row does not
           make two provisions equivalent.
-        </p>
+        </PageLimit>
         <p className="doc-intro">
           {collection.question} {collection.introduction}
         </p>

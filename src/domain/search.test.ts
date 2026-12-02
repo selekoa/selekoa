@@ -136,7 +136,7 @@ describe('full-text search over the records', () => {
       for (const hit of group.hits)
         expect(hit.matchedFields.length).toBeGreaterThan(0);
     expect(results.groups.map((g) => g.type)).toEqual(
-      ['claim', 'passage', 'source', 'entity'].filter((t) =>
+      ['entity', 'claim', 'passage', 'source'].filter((t) =>
         results.groups.some((g) => g.type === t),
       ),
     );
@@ -308,12 +308,19 @@ describe('searchClaims: what a search timeline and map show', () => {
     // texts. The 2026-10-31 key papers records about his paper (`kp-`:
     // citations of it and what it says it contributes) and the 2026-11-01
     // machine succession admission's namings of texts (`ht-link-`: Bostrom's
-    // paper of 2004 cites Hanson's of 1994) are left aside.
+    // paper of 2004 cites Hanson's of 1994) are left aside, and so is the
+    // 2026-11-27 held persons admission's role record from MIRI's 2015 list of
+    // general advisors (`hp-`).
     const hanson = searchClaims(index, 'Hanson').listed;
     expect(hanson.size).toBeGreaterThan(0);
     expect(
       [...hanson]
-        .filter((id) => !id.startsWith('kp-') && !id.startsWith('ht-link-'))
+        .filter(
+          (id) =>
+            !id.startsWith('kp-') &&
+            !id.startsWith('ht-link-') &&
+            !id.startsWith('hp-'),
+        )
         .every(
           (id) =>
             isPropositionRecord(repository.claims.get(id)!) ||

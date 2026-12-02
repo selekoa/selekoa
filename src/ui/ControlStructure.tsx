@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import type { Repository } from '../domain/repository';
 import { ClaimLink, NavLink, RecordLink } from './NavLink';
 import { referencePath } from '../domain/addresses';
@@ -7,9 +8,11 @@ import {
   controlEntryLabels,
   controlRightLabels,
   stopCategoryLabels,
+  controlStructure,
   type ControlEntry,
   type ControlStructure as Structure,
 } from '../domain/control-structures';
+import { controlStructures } from '../reading/control-structures';
 import { relationLabel } from '../domain/predicates';
 import { timeLabel } from '../domain/query';
 import { CopyLink, ExportControlStarter } from './ReferenceActions';
@@ -19,6 +22,7 @@ import {
   claimRoute,
   type ClaimProps,
 } from './ReadingRows';
+import { MethodDrawer, MethodDrawers, PageLimit } from './PageMethod';
 import './reading-first.css';
 import './control-commitments.css';
 
@@ -129,7 +133,7 @@ function ControlSummary({
 }
 
 export function ControlStructure({
-  structure,
+  id,
   repository,
   selectedClaimId,
   onClaim,
@@ -138,7 +142,8 @@ export function ControlStructure({
   onOther,
   onCommitments,
 }: {
-  structure: Structure;
+  /** The collection's ID: the page reads it whole, with its reader text. */
+  id: string;
   repository: Repository;
   selectedClaimId: string | null;
   onClaim: (id: string) => void;
@@ -147,6 +152,11 @@ export function ControlStructure({
   onOther: (id: string) => void;
   onCommitments: () => void;
 }) {
+  const structure = useMemo(() => {
+    const whole = controlStructures.find((c) => c.id === id);
+    if (!whole) throw new Error('No control structure ' + id);
+    return controlStructure(repository.data, whole);
+  }, [repository.data, id]);
   const { collection, years, parties } = structure;
   const props = { repository, selectedClaimId, onClaim };
   const dated = structure.entries.filter((e) => e.date).length;
@@ -160,6 +170,7 @@ export function ControlStructure({
         <h1>{collection.title}</h1>
         <p className="landing-deck">{collection.question}</p>
         <p className="doc-intro">{collection.introduction}</p>
+        <PageLimit>{collection.limits[0]}</PageLimit>
         <div className="doc-actions">
           <ExportControlStarter
             data={repository.data}
@@ -193,15 +204,16 @@ export function ControlStructure({
           </NavLink>
         </p>
       </header>
+      <MethodDrawers>
+        <MethodDrawer title="Limits of this page" className="doc-limits-box">
+          <ul className="doc-limits">
+            {collection.limits.map((limit) => (
+              <li key={limit}>{limit}</li>
+            ))}
+          </ul>
+        </MethodDrawer>
+      </MethodDrawers>
       <ControlSummary structure={structure} {...props} />
-      <details className="doc-limits-box">
-        <summary>Limits of this page</summary>
-        <ul className="doc-limits">
-          {collection.limits.map((limit) => (
-            <li key={limit}>{limit}</li>
-          ))}
-        </ul>
-      </details>
       <section
         className="control-timeline"
         aria-labelledby="control-timeline-title"

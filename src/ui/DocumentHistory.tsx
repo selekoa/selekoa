@@ -1,12 +1,14 @@
 import {
   Fragment,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type CSSProperties,
 } from 'react';
 import type { Repository } from '../domain/repository';
 import {
+  documentHistory,
   editionAnchorDate,
   editionGapText,
   editionTimeline,
@@ -30,6 +32,8 @@ import { nonEnglishLanguage } from '../domain/source-archive';
 import { NavLink, ClaimLink, RecordLink } from './NavLink';
 import { referencePath } from '../domain/addresses';
 import { frameworkComparison } from '../reading/framework-comparison';
+import { frontierSafetyFrameworks } from '../reading/frontier-safety-frameworks';
+import { MethodDrawer, MethodDrawers, PageLimit } from './PageMethod';
 import './reading-first.css';
 
 const timelineYears = [2023, 2024, 2025, 2026];
@@ -476,14 +480,12 @@ function ProvisionAlignment({
 }
 
 export function DocumentHistory({
-  history,
   repository,
   selectedClaimId,
   onClaim,
   onEntity,
   onCompare,
 }: {
-  history: History;
   repository: Repository;
   selectedClaimId: string | null;
   onClaim: (id: string) => void;
@@ -492,6 +494,11 @@ export function DocumentHistory({
   /** Opens the comparison of the same frameworks across developers. */
   onCompare?: () => void;
 }) {
+  // The collection whole, with its reader text, which loads with this page.
+  const history: History = useMemo(
+    () => documentHistory(repository.data, frontierSafetyFrameworks),
+    [repository.data],
+  );
   const { collection, families } = history;
   const editions = families.reduce((n, f) => n + f.editions.length, 0);
   const publishers = [...new Set(families.map((f) => f.publisher.name))];
@@ -505,7 +512,10 @@ export function DocumentHistory({
         </span>
         <h1>{collection.title}</h1>
         <p className="landing-deck">{collection.question}</p>
-        <p className="doc-intro">{collection.introduction}</p>
+        <PageLimit>
+          A published framework shows what its publisher stated. It does not
+          show implementation, compliance, effectiveness or relative safety.
+        </PageLimit>
         <div className="doc-actions">
           <ExportStarter data={repository.data} collection={collection} />
           <CopyLink
@@ -528,15 +538,19 @@ export function DocumentHistory({
           </p>
         )}
       </header>
+      <MethodDrawers>
+        <MethodDrawer title="How to read an edition">
+          <p className="doc-intro">{collection.introduction}</p>
+        </MethodDrawer>
+        <MethodDrawer title="Limits of this history" className="doc-limits-box">
+          <ul className="doc-limits">
+            {collection.limits.map((limit) => (
+              <li key={limit}>{limit}</li>
+            ))}
+          </ul>
+        </MethodDrawer>
+      </MethodDrawers>
       <Timeline history={history} />
-      <details className="doc-limits-box">
-        <summary>Limits of this history</summary>
-        <ul className="doc-limits">
-          {collection.limits.map((limit) => (
-            <li key={limit}>{limit}</li>
-          ))}
-        </ul>
-      </details>
       {families.map((f) => (
         <section
           key={f.family}

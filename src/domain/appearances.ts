@@ -7,12 +7,18 @@ import { commitmentsView } from './commitments';
 import { questionStarterView } from './question-starter';
 import { researchPaths, resolveQuestion } from './research-path';
 import { propositionFrames } from '../reading/proposition-frames';
-import { documentHistories } from '../reading/frontier-safety-frameworks';
-import { controlStructures } from '../reading/control-structures';
-import { commitmentCollections } from '../reading/commitments';
-import { questionStarters } from '../reading/self-governance';
+import { documentHistoryFrames } from '../reading/frontier-safety-frameworks-frame';
+import { controlStructureFrames } from '../reading/control-structures-frame';
+import { commitmentFrames } from '../reading/commitments-frame';
+import { questionStarterFrames } from '../reading/self-governance-frame';
 import { frameworkComparison } from '../reading/framework-comparison';
 import { comparisonView } from './framework-comparison';
+import { peopleAndLabsClaimIds } from './people-and-labs-ids';
+import { peopleAndLabsFrame } from '../reading/people-and-labs-frame';
+import { kindsClaimIds } from './kinds-of-ai-ids';
+import { technicalHistoryFrame } from '../reading/technical-history-frame';
+import { keyPapersClaimIds } from './key-papers-ids';
+import { keyPapersFrame } from '../reading/key-papers-frame';
 
 /** Where a collection page opens, in the start page's terms. */
 export type CollectionTarget =
@@ -23,6 +29,10 @@ export type CollectionTarget =
   | { kind: 'control'; id: string }
   | { kind: 'commitments' }
   | { kind: 'question'; id: string }
+  | { kind: 'labs'; id: string }
+  | { kind: 'kinds'; id: string }
+  | { kind: 'papers'; id: string }
+  | { kind: 'dossier'; id: string }
   | { kind: 'reading' };
 
 export type Appearance = {
@@ -150,7 +160,7 @@ export function collections(data: Dataset): CollectionRecords[] {
         ),
       };
     }),
-    ...documentHistories.map((definition) => ({
+    ...documentHistoryFrames.map((definition) => ({
       target: { kind: 'documents' as const },
       title: definition.title,
       claimIds: documentHistory(data, definition).claimIds,
@@ -160,17 +170,17 @@ export function collections(data: Dataset): CollectionRecords[] {
       title: frameworkComparison.title,
       claimIds: comparisonView(data, frameworkComparison).claimIds,
     },
-    ...controlStructures.map((definition) => ({
+    ...controlStructureFrames.map((definition) => ({
       target: { kind: 'control' as const, id: definition.id },
       title: definition.title,
       claimIds: controlStructure(data, definition).claimIds,
     })),
-    ...commitmentCollections.map((definition) => ({
+    ...commitmentFrames.map((definition) => ({
       target: { kind: 'commitments' as const },
       title: definition.title,
       claimIds: commitmentsView(data, definition).claimIds,
     })),
-    ...questionStarters.map((definition) => ({
+    ...questionStarterFrames.map((definition) => ({
       target: { kind: 'question' as const, id: definition.id },
       title: definition.title,
       claimIds: questionStarterView(data, definition).claimIds,
@@ -180,7 +190,65 @@ export function collections(data: Dataset): CollectionRecords[] {
       title: definition.title,
       claimIds: resolveQuestion(data, definition).items.map((i) => i.claimId),
     })),
+    {
+      target: { kind: 'labs', id: peopleAndLabsFrame.id },
+      title: peopleAndLabsFrame.title,
+      claimIds: peopleAndLabsClaimIds(data, peopleAndLabsFrame),
+    },
+    {
+      target: { kind: 'kinds', id: technicalHistoryFrame.id },
+      title: technicalHistoryFrame.title,
+      claimIds: kindsClaimIds(data, technicalHistoryFrame),
+    },
+    {
+      target: { kind: 'papers', id: keyPapersFrame.id },
+      title: keyPapersFrame.title,
+      claimIds: keyPapersClaimIds(data, keyPapersFrame),
+    },
   ];
   cache.set(data, list);
   return list;
+}
+
+export type DossierAppearance = {
+  id: string;
+  name: string;
+  /** Records naming both the organisation and the person or document. */
+  records: number;
+};
+
+/**
+ * The institutional dossiers that hold records about a person or document:
+ * those of the organisations its records name directly, each with the
+ * number of such records. A dossier holds every record that names its
+ * organisation (src/domain/dossier.ts). Ordered by name.
+ */
+export function dossierAppearances(
+  data: Dataset,
+  entityId: string,
+): DossierAppearance[] {
+  const organisations = new Map(
+    data.entities
+      .filter((e) => e.type === 'organisation')
+      .map((e) => [e.id, e]),
+  );
+  const counts = new Map<string, number>();
+  for (const c of data.claims) {
+    if (!relatedTo(c, entityId)) continue;
+    const other =
+      c.subject === entityId
+        ? c.object.kind === 'entity'
+          ? c.object.entityId
+          : null
+        : c.subject;
+    if (other && other !== entityId && organisations.has(other))
+      counts.set(other, (counts.get(other) ?? 0) + 1);
+  }
+  return [...counts.entries()]
+    .map(([id, records]) => ({
+      id,
+      name: organisations.get(id)!.name,
+      records,
+    }))
+    .sort((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
 }

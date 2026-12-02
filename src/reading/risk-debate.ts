@@ -796,7 +796,7 @@ export const riskDebate: PropositionsCollection = {
     'No author is placed on a side. A proposition is phrased generically and attributed to no one, and texts grouped under one proposition disagree about much else.',
     'A signed statement is recorded as a text; no record attributes a stance to its signatories.',
     'An answer from one text to another is recorded as a citation. It is not agreement.',
-    'B1 and A4 are shared with the superintelligence collection, and the texts recorded there from 1863 appear here too. The codes R04 and R05 of the research pack correspond to B1 and A4.',
+    'B1 and A4 are shared with the superintelligence collection, and the texts recorded there from 1863 appear here too.',
     'A machine selected and classified these records, and machine checks from two model families re-examined them.',
   ],
   axis: frame.axis,
@@ -855,6 +855,11 @@ export const riskDebate: PropositionsCollection = {
     ],
     'llms-lack-agency': [
       {
+        propositionId: 'program-not-sufficient-for-understanding',
+        relation:
+          'A wider claim in the collection on philosophy and AI: that running any program is not by itself enough for understanding.',
+      },
+      {
         propositionId: 'next-word-prediction-is-shallow',
         relation: 'Recorded in Eliezer Yudkowsky’s texts only.',
       },
@@ -867,6 +872,25 @@ export const riskDebate: PropositionsCollection = {
       {
         propositionId: 'slow-takeoff-time-to-adjust',
         relation: 'Recorded in Eliezer Yudkowsky’s texts only.',
+      },
+    ],
+    'misuse-route': [
+      {
+        propositionId: 'ai-threatens-democratic-self-government',
+        relation:
+          'A different claim in the collection on philosophy and AI: that machine intelligence threatens democratic self-government or the legitimacy of public decisions.',
+      },
+    ],
+    'present-harms-priority': [
+      {
+        propositionId: 'ai-reliance-diminishes-epistemic-agency',
+        relation:
+          'A different claim in the collection on philosophy and AI: that relying on AI diminishes people’s own epistemic agency.',
+      },
+      {
+        propositionId: 'ai-threatens-democratic-self-government',
+        relation:
+          'A different claim in the collection on philosophy and AI: that machine intelligence threatens democratic self-government.',
       },
     ],
     'incentives-produce-safety': [

@@ -161,19 +161,21 @@ it needs a schema change (minor).
 - **D11. AI-bio: 18 paraphrase-only provisions** (S · decision). "Left out
   for now". Revisit only if quotation room or the provision rule changes.
   Source: `review/ai-bio-admission-1-2026-10-30.md` § Held; decision 1.
-- **D12. Key papers: held persons** (L · Claude + Codex). 99 two-paper
-  persons and Jian Sun (201 credits) stay printed names by decision; also
-  Tom B Brown, Sheer El-Showk, Karen/Karén Simonyan; 12 admitted persons the
-  check marked identity-unresolved. Recommend: only with an identifying
-  source per person, in a bounded pack of the most cited. Source:
-  `review/key-papers-admission-2026-10-31.md` § Held; Maintainer decision on
-  persons.
-- **D13. People: deferred passes** (L · Claude + Codex). 164 printed names;
-  heads of Chinese developers from filings; Writer roles from institutional
-  pages; pen names and list senders (decision first). Also: split the FSF
-  2024 announcement post and admit Allan Dafoe (S). Source:
-  `review/people-pack-2026-10-29.md` § Open questions 7, 9–11;
-  `review/people-admission-2026-10-31.md` § Held.
+- **D12. Key papers: held persons** (L · Claude + Codex). Done in
+  v0.43.2–v0.43.4 (held persons admission, 2026-11-27): persons with an
+  identifying source per person, the twelve admitted persons' credits tied
+  or qualified. Still open: the 15 two-paper persons below the citation
+  cut-off, the 45 held groups (64 credits) in
+  `research/held-persons/pack.json` (`held`), and four decisions in
+  `review/held-persons-admission-2026-11-27.md` § Held and open (Dehao
+  Chen's LaMDA credit, Kadavath's MATH credit, two homepages found at
+  admission, the Tom B. Brown and Simon A. A. Kohl joins).
+- **D13. People: deferred passes** (L · Claude + Codex). Printed names,
+  Chinese heads from filings, Writer roles from MIRI and Stanford pages and
+  the FSF 2024 post split done in the same admission. Still open: pen names
+  and list senders (a small pass under the rule of adjudication decision
+  10); Huawei, Megvii and Ant Group heads from the documents the check
+  located (decision 8). Source: `review/held-persons-adjudication-2026-11-27.md`.
 - **D14. Archive verification: results still to apply** (S · Codex +
   archive). The 11 re-checks and 21 held rows were re-read by Codex on
   2026-11-04 and applied in the corrections of 2026-11-06. Still open:
@@ -199,22 +201,22 @@ it needs a schema change (minor).
     founding or registration text).
     `review/china-labs-3-admission-2026-10-31.md` § Held;
     `review/corrections-2026-11-06.md` § Held.
-  - NVIDIA H20 statements (no BIS letter or rule found by the Codex reads
-    of 2026-11-07); ADA Space Three-Body
+  - NVIDIA H20 statements: still no BIS letter or rule (Codex, 2026-11-16),
+    but BIS's FY 2025 annual report says it restricted the H20; whether to
+    admit one record on it is decision 3 of
+    `review/recheck-apply-2026-11-16.md`; ADA Space Three-Body
     launch; Starcloud-1 "Gemini" or "Gemma".
     `review/cpo-admission-2-2026-10-30.md` § Held; Corrections.
-  - O10: no located text states which workloads ground links limit; the
-    next orbital-compute pass searches for one (decision 14a of 2026-11-07).
-    `review/recheck-and-reads-2026-11-07.md` § Left open.
+  - O10: a text stating the workload limit was found (Sun and others, May
+    2026), but Turyshev (April 2026), already recorded as stating, is
+    earlier; where the headline goes is decision 2 of
+    `review/recheck-apply-2026-11-16.md`.
   - Michigan HB 4668 after 2026-03-28 (the latest capture read).
     `review/frameworks-to-law-admission-2-2026-10-28.md` § Open 3.
   - Hanson 1994 base records dated by a heading (1994-03-08; the printed
     issue is the third quarter of 1994).
     `review/heterodox-admission-2026-11-01.md` § Open 4;
     `review/corrections-2026-11-06.md` § Held.
-  - NRC Amendment No. 307 text (still 403 on 2026-11-07; the Federal
-    Register notice confirms its date and scope). `review/crane-nrc-fix-2026-11-01.md`;
-    `review/recheck-and-reads-2026-11-07.md` § Left open.
   - Audit holds: `cncert` typing, working-paper/journal pairs, the UK AI
     Security Institute launch claim (all now read; decisions).
     `review/audit-fixes-2026-10-29.md` § Held, and why;
@@ -278,10 +280,10 @@ it needs a schema change (minor).
     admitted on 2026-11-02 from Codex's archive retrieval
     (`review/archive-fetch-apply-2026-11-02.md`); machine succession now runs
     from 1863. The remaining 19 headlines were settled on 2026-11-07
-    (`review/recheck-and-reads-2026-11-07.md`) except two: W10 (the February
-    1979 _Analog_ print read only in a copy Selekoa does not cite) and O10
-    (no text states a workload limit). The gwern.net capture comparisons
-    (Good, Michie, Vinge) are still blocked.
+    (`review/recheck-and-reads-2026-11-07.md`) except two, now decisions 1
+    (W10) and 2 (O10) of `review/recheck-apply-2026-11-16.md`. The
+    gwern.net capture comparisons are closed: the captures are excluded from
+    the Wayback Machine.
   - Leads outside the dataset from the re-check (add no records until an
     admission): Schaff and others (September 1997), which uses “virtual cell”
     for a cell-model framework (role 8; P2's term headline); Chollet's dated
@@ -365,24 +367,63 @@ it needs a schema change (minor).
   ([record](../review/audit-corrections-and-model-cards-5-2026-11-10.md)).
   Still open: the eight cannot-check items (California SB 53 Q01, Q06, Q10,
   Q12; Illinois Q10; the two OpenAI prediction captures; the 2015 One Bank
-  Research Agenda capture) and the Michie, Vinge and Analog (W10) reads, for
-  the next Codex brief with library access. Source:
+  Research Agenda capture). The Michie, Vinge and _Analog_ reads are in D31. Source:
   `review/audit-2026-11-09-adjudication.md` § Cannot check, § Next step.
+
+- **D30. Re-check retrieval of 2026-11-16: decisions 1–4.** Settled: answered
+  "all as recommended" on 2026-11-16 and applied in v0.36.0 on branch
+  `claude/model-cards-6-admission-8fb32f` (W10 de Garis restored, O10 to
+  Turyshev with Sun added, the H20 regulator decision, the _Life_ 1970 report;
+  schema 2.35). Source: `review/recheck-decisions-2026-11-16.md`.
+- **D31. Library reads** (M · a session with library or licensed access; no
+  scan with unverified rights). _Analog_, February 1979, pp. 77–78 and 82
+  (Iowa copy; W10, W02); Bostrom, _Superintelligence_, first impression,
+  pp. 116–119 (B1); Addison-Wesley _Artificial Life_, p. 167 and imprint
+  (W02); _Theoria to Theory_ 2 (1968), pp. 242–249 (Michie); _Omni_, January
+  1983, masthead and p. 10 (Vinge); Simon 1965, p. 96; Minsky 1967, opening;
+  Michie, _Nature_ 1973, pp. 511–512 and Fig. 4; Kurzweil 1999 and 2005.
+  Source: `review/recheck-apply-2026-11-16.md` § Library reads that remain.
+- **D32. Six bylines stored as a description.** Done in v0.39.0
+  (2026-11-18): the six `authors` arrays hold the names the PDFs print,
+  `review/philosophy-of-ai-extension-admission-2026-11-18.md` § D32.
+- **D33. China III list rows: the remark check** (S · Claude; maintainer
+  answer 14 of 2026-11-19, "when next touched"). The CAC lists are served
+  with later amendments in a remarks column (备注). China IV quotes each
+  recorded row's remark as context and lets the batch month date only the
+  batch; apply the same check to China III's records of the deep-synthesis
+  lists of batches 1 and 18 (and to its generative AI list entries if they
+  are touched). Source: `review/china-labs-4-adjudication-2026-11-19.md`
+  § Decisions for the maintainer, 14;
+  `review/china-labs-4-admission-2026-11-19.md` § Follow-ups.
+- **D34. Translations kept in evidence notes** (S, then M · Claude, in a
+  later admission). The claim panel and record pages show an evidence
+  record's `translation` since 2026-11-19 (PR 194 decision 3). (a) Six notes
+  repeat the translation word for word ("Selekoa’s translation: “…”"):
+  `evidence-pa-q13-weizenbaum-1972-alptraum-computer-1` and `-2`,
+  `evidence-pa-q13-ethikrat-2023-mensch-und-maschine-1` and `-2`,
+  `evidence-pa-q14-weizenbaum-1972-alptraum-computer-1`,
+  `evidence-pa-q14-ethikrat-2023-mensch-und-maschine-1`. Recommend: delete
+  that sentence. (b) 28 notes only say the translation is Selekoa’s and not
+  verified by a person (26 `lc-ev-cn-*`, `evidence-fl-cn-gb45438-scope-1`
+  and `-2`). Recommend: keep; the exports carry the note, not the panel's
+  label. (c) 251 records written before schema 2.31 hold their translation
+  in the note only, so the new display does not show it (221 quotations, 30
+  paraphrases; `c3-ev-*` 141, `c2-ev-*` 56, `fl-cn-*` 24, `cpo-*` 26,
+  `aib-*` 4). Recommend: move each quotation's translation to `translation`
+  with a check that it renders that quotation, and leave the paraphrases'
+  English as it is. Source:
+  `review/interface-startpage-translations-2026-11-19.md` § Notes that
+  repeat a translation.
 
 ## 3. Interface follow-ups
 
 - **I1. Propositions by thinker** (M · Claude). In flight on branch
   `propositions-by-thinker`; review and merge it before starting other
   interface work. Source: `docs/roadmap.md` § Interface work 5.
-- **I2. Kinds of AI page** (M · Claude). The technical-history collection
-  (admitted 2026-10-31) has no page, route or hub entry. Planned: a page in
-  the institutional hub with a timeline view, terms linked from the thought
-  hub, within the collection-page budget. Source:
-  `review/technical-history-admission-2026-10-31.md` § Collection.
-- **I3. Key papers hub section** (M · Claude + decision).
-  `src/domain/key-papers.ts` exists but no page uses it. The start page is
-  near its 115 KB budget, so measure before placing it there. Source:
-  `review/key-papers-admission-2026-10-31.md` § Schema; Open.
+- **I2. Kinds of AI page.** Done: merged in #183 (2026-11-16),
+  `review/kinds-of-ai-2026-11-16.md`.
+- **I3. Key papers page.** Done: merged in #185 (2026-11-17), hub link
+  only, `review/key-papers-page-2026-11-16.md`.
 - **I4. Map: slice for `/dossier/<id>?view=map`** (M · Claude). The dossier
   map still loads the whole records (about 11 s to interactive on a phone).
   Source: `review/map-prebuilt-layouts-2026-10-31.md` § Open 2.
@@ -397,12 +438,17 @@ it needs a schema change (minor).
   tabs, selects, exports, starters, `/` and query addresses load about
   1.1 MB. Do only when a page needs it; each fix should free budget. Source:
   `review/data-loading-c5-2026-10-31.md` § Where the whole records still load.
-- **I8. Budget: other collection kinds ship whole text in shared code** (M ·
-  Claude). The split applied to propositions was not applied to starters,
-  guides, control structures, commitments, histories and the comparison;
+- **I8. Budget: what still ships whole text in shared code** (S ·
+  Claude). The question starter, the three guides, control structures,
+  commitments and the frontier frameworks history were split on 2026-11-26
+  (frames in `src/reading/*-frame.ts`, kept equal to the whole collections
+  by `src/reading/frames.test.ts`; `review/budget-room-2026-11-26.md`). Still
+  whole in shared code: the framework comparison (legend, limits, reading,
+  about 1 KB) and the research path on Anthropic's formation (about 2 KB);
   search facets list every collection's claims. This is where room for the
   Search page will come from. Source:
-  `review/risk-debate-admission-2026-10-31.md` § Budgets ("Not done").
+  `review/risk-debate-admission-2026-10-31.md` § Budgets ("Not done");
+  `review/budget-room-2026-11-26.md` § Open decisions.
 - **I9. Compare frameworks: keyboard access to the status explanation** (S ·
   decision). It is a `title` attribute; a focusable tooltip adds 126 tab
   stops. Also: keep the page question at body size? Source:
@@ -414,8 +460,7 @@ it needs a schema change (minor).
   `review/guide-compute-followups-2026-10-31.md` § Decisions 5.
 - **I11. Reader-test findings still open** (M · Claude). A document's author
   name opens the authorship claim, not the person page; "texts by other
-  writers that bear on this"; internal codes and process wording in claim
-  text; search polish (spelling variants, doubled quote marks); search
+  writers that bear on this"; search polish (spelling variants, doubled quote marks); search
   filters not carried to Timeline or Map; the claim panel's "primary · 1
   source" wording. Source: `review/reader-fixes-2026-10-26.md` § Reader-test
   findings still open; `review/reader-tasks-2026-10-29.md` § Blind reader.
@@ -453,6 +498,82 @@ it needs a schema change (minor).
 - **I17. Control timelines: thin rows** (M · Claude, research). Google
   DeepMind and xAI have 3 and 4 records, none on board or control. Source:
   `review/control-timelines-2026-11-01.md` § Coverage.
+- **I18. Kinds of AI guide: link to the papers page** (S · Claude; next
+  interface branch). Step 6 reaches the cited papers only through the
+  document page of "Attention Is All You Need"; link it to
+  `/papers/key-papers` instead. Source: maintainer note, 2026-11-17;
+  `review/key-papers-page-2026-11-16.md` § Follow-ups.
+- **I19. Dated targets** (M · research, then Claude). Parked 2026-11-17
+  (decision 6 of `review/interface-i18-i20-i19-2026-11-17.md`): no page
+  until a research pack records, per target, the closest later source on
+  what happened. A
+  view of stated targets with their deadlines (for example a lab's stated
+  date for an automated researcher) and what the record shows by the check
+  date, built on existing predictions and commitments records. No countdowns
+  or other live counters; a deadline passing is never read as a failure
+  unless a source says so. Source: maintainer note, 2026-11-17 (idea from an
+  outside ledger of recursive self-improvement claims, not evidence).
+- **I20. Person pages: list the person's texts** (M · Claude; next interface
+  branch). A person page names texts only through its description, whose
+  sources are the description's evidence, not a bibliography. Nick Land's
+  page names "Machinic Desire" and "Circuitries" and lists seven sources,
+  but not "Meltdown", although 4 of the 13 records it counts are on
+  "Meltdown"; a reader searching for Land cannot see that Selekoa holds it.
+  Across the dataset, 552 of 843 sources whose author is a recorded person
+  are not in that person's source list. Add a computed "Texts in the record"
+  list (title, date, collections) from source authorship, and leave the
+  description's sources as they are. Pseudonymous texts (Land's "Old Nick")
+  need a decision. Source: maintainer note, 2026-11-17.
+
+- **I21. Fewer files per record** (M · Claude). Every new document, person
+  and year adds a page and a slice file; claim slices already share 128
+  bucket files by a hash of the claim ID (`claimBuckets` in
+  `src/domain/slices.ts`). Pack document slices into fixed buckets the same
+  way so the file count stops growing with each new document. Measured on
+  the build of 2026-11-18 (14,940 files): 1,397 document slices (24.7 MB,
+  about 17 KB each) in 128 buckets save 1,269 files, at the cost of a
+  document page fetching a bucket of about 190 KB raw instead of its own
+  17 KB. The 516 person map files (`slices/map/person/`, 97 KB in all) fit
+  in one file and save 515; person slices (516) and year slices (187) in
+  64 buckets each save about 575 more. Per-claim pages (8,120 of the
+  10,585 pages) are the main growth and the larger question: bucketing
+  slices does not touch them, and only fewer built claim pages
+  (`docs/roadmap.md` § Findability phase 3) does. Paying for a plan is the
+  maintainer's decision, and only if the site outgrows 20,000 files after
+  this. Source: `review/interface-file-budget-2026-11-18.md`.
+
+- **I22. Pack codes in data fields.** Done in v0.43.0 (2026-11-26):
+  research-pack passage codes removed from 618 evidence notes (Yudkowsky
+  216, economics 398, orbital compute 4) and from four claims (the statements
+  of `yk-y02-staring-into-the-singularity-b`,
+  `yk-y13-sl4-2000-11-18-yudkowsky-0011-0240-b` and
+  `ec-g09-hanson-2000-long-term-growth-exponential-modes-a`, the
+  qualification of `cpo-orb-oc9-spacex-2026`). Cell references and
+  cross-family check item numbers in other notes are left; see
+  `review/quotation-basis-and-i22-2026-11-26.md` § Open decisions.
+- **I25. Release terms: the table when licences land** (S · Claude; with
+  R17b). Since 2026-11-26 a column is a family showing its latest text, with
+  earlier editions behind "Choose editions" (`?edition=`); a question's page
+  and the CSV file give every text (`review/budget-room-2026-11-26.md`).
+  The `readWith` policy of a licence cell is shown since Pack 2 (2026-11-27:
+  "with policy" under the cell's status, and a "Read with" line linking the
+  policy edition wherever the cell is drawn). Left: the wider layout of a
+  43-column table (an interface session). Source:
+  `review/release-terms-table-2026-11-25.md` § Open decisions;
+  `review/model-release-terms-pack-2-admission-2026-11-27.md`.
+- **I26. Question-set pages: one Markdown starter and one more set** (S ·
+  Claude). Laws compared and Model release terms compared share
+  `src/ui/QuestionComparison.tsx` and `src/domain/question-comparison*.ts`;
+  Model cards compared (`src/ui/ModelCards.tsx`) is a third copy of the same
+  table and could move onto it. The comparison Markdown starter (I13) would
+  then be one export for all three. Source:
+  `review/release-terms-table-2026-11-25.md` § Follow-ups.
+- **I23. Content-first decisions left open** (S · decision). Guide
+  orientation passages before the timeline (about 600 words on Frontier AI
+  frameworks and law), the address `/documents-index`, the process wording
+  in correction lines ("headlined … by the research pack of …"), and the
+  compare pages' scope-before-question order. Source:
+  `review/reading-first-2026-11-23.md` § Open decisions.
 
 ## 4. Research packs
 
@@ -460,9 +581,31 @@ Each is pack → Codex check → adjudication → admission
 ([operating guide](operating-guide.md)).
 
 - **R1. Laws compared** (L · Claude + Codex). Done at release 0.30.0
-  (`review/laws-compared-admission-2-2026-11-05.md`). Next: a small pack for
-  the jurisdictions not yet read, starting with Korea's AI Basic Act
-  (decision 10a).
+  (`review/laws-compared-admission-2-2026-11-05.md`); the second round
+  (Korea, Japan, China's deep-synthesis and algorithmic-recommendation
+  provisions, Colorado) at release 0.41.0
+  (`review/laws-compared-admission-3-2026-11-20.md`). Follow-ups:
+  - **R1a. Viet Nam** (M · Claude + Codex; maintainer answer 10 of
+    2026-11-20). Read the Law on Artificial Intelligence (No. 134/2025/QH15)
+    from the official Vietnamese text in the next round; add a row only if
+    it places duties on developers or providers of general-purpose models.
+    The other enacted laws named but not searched (Italy, Kazakhstan, Texas
+    HB 149, Utah SB 149, California AB 2013 and SB 942) are candidates for
+    the same round. Source: `review/laws-compared-2-adjudication-2026-11-20.md`
+    § Decisions, 10; `research/laws-compared/round-2/drafts/integrator.json`.
+  - **R1b. Colorado between 14 May 2026 and 1 January 2027** (S · Claude;
+    maintainer answer 13 of 2026-11-20). SB 26-189 brings three re-enacted
+    subsections into force on passage, among them 6-1-1706 (6), a joinder
+    rule, while SB 24-205's 6-1-1706 (6) bars a private right of action; the
+    acts do not say how they sit together. Open lead: search Colorado
+    Attorney General rules (6-1-1704 (4), 6-1-1705 (3)) and court records;
+    record a statement of which text applied only if one of them says so.
+    Source: `review/laws-compared-2-adjudication-2026-11-20.md` § Decisions, 13.
+  - **R1c. Korea Q08** (S · Claude; maintainer answer 4 of 2026-11-20).
+    Revisit the cell (partly) if the Minister's notice under Article 32(3)
+    of the AI Basic Act is made final. A draft, 인공지능 안전성 확보 의무
+    이행방법에 관한 고시(안), is known only from a consultation comment of
+    24 August 2026 (a lead, not evidence).
 - **R2. Guide: the risk debate** (M · Claude). A reader's guide over the
   risk-debate collection, like the edition and compute guides. Design work
   on existing records. Source: handover brief of 2026-11-01; template
@@ -486,13 +629,14 @@ Each is pack → Codex check → adjudication → admission
 - **R9. AI-bio arguments** (M · Claude). D2 has no articulating text and D5
   no contesting text; the 2022 dual-use drug-discovery commentary is not
   recorded. Source: `review/ai-bio-admission-2-2026-10-30.md` § Still open.
-- **R10. China follow-ups** (L · Claude + Codex). CAC deep-synthesis batches
-  2–17 and provincial lists; legal names of Moonshot, ByteDance and Alibaba;
-  earlier StepFun and 01.AI rounds; quote the Chinese Beijing AI Principles,
-  the Yi agreement and SenseNova 5.0 from captures; the July 2025 Chinese
-  safety commitment framework and later AIIA signatories. Source:
-  `review/china-labs-3-admission-2026-10-31.md` § Open leads;
-  `review/china-labs-2-admission-2026-10-27.md` § Open leads.
+- **R10. China follow-ups.** Admitted as the fourth collection in v0.40.0
+  (2026-11-19): deep-synthesis batches 2–17 and 19, Beijing's registrations,
+  legal names for Kimi, Doubao and Qwen, earlier StepFun and 01.AI funding,
+  Chinese quotations from captures, the July 2025 framework and the AIIA
+  count. Still open: the later AIIA signatories' names, CAICT's own framework
+  post, Beijing's October 2026 count (held), Shanghai's and other provinces'
+  lists, registry extracts. Source:
+  `review/china-labs-4-admission-2026-11-19.md` § Open decisions and leads.
 - **R11. Risk debate balance** (M · Claude). LessWrong posts (Pope, Belrose,
   Barnett, Wentworth, Kokotajlo 2020, Hanson on AlphaGo Zero); a search for
   R17 liability texts; the held Stochastic Parrots, LeCun and Chollet
@@ -520,6 +664,23 @@ Each is pack → Codex check → adjudication → admission
   Parked work; `review/thought-spine-leads.md`;
   `review/heterodox-thought-pack-2026-10-31.md` § Maintainer decisions on
   the check 3–5, 10.
+- **R17. Model release terms** (L · Claude + Codex). Pack 1 (usage
+  policies and statements on government users of seven developers) done at
+  release 0.42.0 (`review/model-release-terms-1-admission-2026-11-24.md`).
+  Scope and decisions: `review/model-release-terms-scope-2026-11-23.md`.
+  Order (maintainer, 2026-11-25): the comparison table (done,
+  `review/release-terms-table-2026-11-25.md`) and R17a (done), then R17b,
+  then R17c.
+  - **R17a. Pack 1 supplement** (done at release 0.42.1,
+    `review/model-release-terms-supplement-admission-2026-11-25.md`).
+    OpenAI's post on bringing ChatGPT to GenAI.mil, Anthropic's Supported
+    Regions Policy in three editions, xAI's government announcement of
+    2025-07-14; the four partly Anthropic Q15 cells name the regions edition.
+  - **R17b and R17c. Pack 2: licences** (done at release 0.43.1, one
+    combined pack, `review/model-release-terms-pack-2-admission-2026-11-27.md`).
+    44 licence texts in 26 families, the Chinese licences already in the
+    dataset among them (their existing provisions cited, not recorded
+    twice), with `readWith` to the Pack 1 policy editions.
 - **R16. Later strands** (L · Claude + Codex). AI in mathematics and science
   beyond biology; ASI in fiction (low priority). Source: `docs/roadmap.md` §
   Backlog.
@@ -544,11 +705,16 @@ Each is pack → Codex check → adjudication → admission
   find in one patch. Source: `docs/roadmap.md` § Next steps.
 - **H4. Public source sync** (S · Claude, on authorisation). See P3; repeat
   at each release.
-- **H5. Host limits** (S · Claude + maintainer). 7,902 pages and 2,241
-  slices; the last `dist/` file count recorded was 6,549 against a budget of
-  15,000 (host limit 20,000). Record the Cloudflare build time from the
-  deploy log at each release; phase 3 triggers at about 10,000 pages.
-  Source: `review/data-loading-c4-2026-10-31.md`; `docs/roadmap.md` §
+- **H5. Host limits** (S · Claude + maintainer). After #192, `dist/` holds
+  14,940 files, of which about 10,585 are pages and 2,856 slice files. The
+  budget in `scripts/prerender.ts` is 18,000 since 2026-11-18 (decision 20
+  of 2026-11-18), a margin of 2,000 under Cloudflare Pages' free-plan limit
+  of 20,000 files per site (100,000 on paid plans, 25 MiB per file; checked
+  2026-11-18). See I21 for slowing the growth. Record the Cloudflare build
+  time from the deploy log at each release; phase 3 triggers at about
+  10,000 pages, a count the build has now passed. Source:
+  `review/data-loading-c4-2026-10-31.md`;
+  `review/interface-file-budget-2026-11-18.md`; `docs/roadmap.md` §
   Findability phase 3.
 - **H6. Test hygiene** (S · Claude). `MAP_FIRST_DRAW_TIMEOUT` (60 s) in
   `tests/browser/fixtures.ts` may now be tightened; re-measure dossier maps
@@ -566,7 +732,10 @@ Each is pack → Codex check → adjudication → admission
   `review/ai-in-biology-pack-2026-10-30.md` § Q3.
 - **H9. Codex as preparing family** (S · decision). Whether Codex prepares
   packs from November and Claude checks. The policy already allows either
-  family. Source: `docs/operating-guide.md` § Roles.
+  family. Answered yes for the model-cards megapack only (2026-11-16); that
+  pack is admitted as model cards part 6 (v0.36.0, 100 rows, the population
+  complete). Open for other projects. Source: `docs/operating-guide.md` §
+  Roles; `review/model-cards-admission-6-2026-11-16.md`.
 - **H10. Re-check in 2027** (S · Claude). Whether New York chapter 96 took
   effect on 2027-01-01 (`ny-ch96-effective-date`). Source:
   `review/chronicle-by-year-2026-10-31.md` § What a year page shows.
@@ -585,7 +754,7 @@ Each is pack → Codex check → adjudication → admission
    applying them.
 4. D4, D5, D6, D7, D8 decisions; one patch per collection.
 5. One Codex retrieval for what D14 and D17 still need (blocked hosts).
-6. Interface: I2 with R3, then I3, I4, I5.
+6. Interface: I4, I5, I21. (I2, I3, I18 and I20 are done; I19 is parked.)
 7. R1 when its pack and check are ready.
 
 Ready-to-paste briefs for the first tasks are in [`briefs/`](briefs/).

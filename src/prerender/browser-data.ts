@@ -2,7 +2,7 @@
  * What the browser holds when it takes over a built page. The renderer
  * always has the whole dataset; a page is taken over without being drawn
  * afresh only if rendering it with what the browser holds gives the same HTML
- * (src/prerender/hydration.test.ts). See docs/data-loading-design-c.md
+ * (src/prerender/hydration-suite.ts). See docs/data-loading-design-c.md
  * ("Hydration").
  */
 import { normalisePath, startPath } from '../domain/addresses';

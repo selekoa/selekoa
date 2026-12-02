@@ -1,4 +1,5 @@
 import type { Claim, Dataset, Entity } from './schema';
+import type { WithView } from './frames';
 
 /**
  * A guided reading of the compute, power and chip records: a timeline built
@@ -39,6 +40,23 @@ export type ComputeBuildoutCollection = {
     claimIds: string[];
   }[];
   limits: string[];
+};
+
+/**
+ * What shared code reads of the guide: its identity and the records it
+ * selects, without its reader text (src/reading/compute-buildout-frame.ts).
+ */
+export type ComputeBuildoutFrame = Omit<
+  ComputeBuildoutCollection,
+  'bounds' | 'orientation' | 'sections' | 'orbit' | 'notCovered' | 'limits'
+> & {
+  orientation: Omit<ComputeBuildoutCollection['orientation'][number], 'text'>[];
+  sections: (Omit<
+    ComputeBuildoutCollection['sections'][number],
+    'title' | 'note' | 'groups'
+  > & { groups: { id: string; claimIds: string[] }[] })[];
+  orbit: Omit<ComputeBuildoutCollection['orbit'], 'text'>;
+  notCovered: Omit<ComputeBuildoutCollection['notCovered'][number], 'text'>[];
 };
 
 export const computeNotCoveredLabels = {
@@ -253,9 +271,9 @@ const precisionOf = (date: string) =>
 
 export const entityLabel = (e: Entity) => e.shortName ?? e.name;
 
-export function computeBuildoutView(
+export function computeBuildoutView<C extends ComputeBuildoutFrame>(
   data: Dataset,
-  collection: ComputeBuildoutCollection,
+  collection: C,
 ) {
   const claims = new Map(data.claims.map((c) => [c.id, c]));
   const entities = new Map(data.entities.map((e) => [e.id, e]));
@@ -309,7 +327,7 @@ export function computeBuildoutView(
   const byDate = (a: ComputeRecord, b: ComputeRecord) =>
     (a.date ?? '9999').localeCompare(b.date ?? '9999') ||
     a.claim.id.localeCompare(b.claim.id);
-  const sections = collection.sections.map((s) => ({
+  const built = collection.sections.map((s) => ({
     ...s,
     groups: s.groups.map((g) => ({
       ...g,
@@ -322,6 +340,18 @@ export function computeBuildoutView(
         .sort(byDate),
     })),
   }));
+  type Built = (typeof built)[number];
+  // With the whole guide, each section keeps its title and note, and each
+  // group its heading.
+  const sections = built as WithView<
+    C['sections'][number],
+    Omit<Built, 'groups'> & {
+      groups: WithView<
+        C['sections'][number]['groups'][number],
+        Built['groups'][number]
+      >[];
+    }
+  >[];
   const records = sections.flatMap((s) => s.groups.flatMap((g) => g.records));
   const timeline = [...records].sort(byDate);
   const stated = records
@@ -348,5 +378,7 @@ export function computeBuildoutView(
   };
 }
 
-export type ComputeBuildoutView = ReturnType<typeof computeBuildoutView>;
+export type ComputeBuildoutView = ReturnType<
+  typeof computeBuildoutView<ComputeBuildoutCollection>
+>;
 export type ComputeSection = ComputeBuildoutView['sections'][number];

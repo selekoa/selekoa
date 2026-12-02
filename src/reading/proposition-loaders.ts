@@ -18,6 +18,8 @@ export const propositionLoaders: Record<
     import('./yudkowsky-arguments').then((m) => m.yudkowskyArguments),
   'machine-succession': () =>
     import('./machine-succession').then((m) => m.machineSuccession),
+  'philosophy-of-ai': () =>
+    import('./philosophy-of-ai').then((m) => m.philosophyOfAi),
   'economics-of-machine-intelligence': () =>
     import('./economics').then((m) => m.economicsOfMachineIntelligence),
   'orbital-compute-arguments': () =>

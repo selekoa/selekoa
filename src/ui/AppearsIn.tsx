@@ -1,6 +1,10 @@
 import { useMemo } from 'react';
 import type { Dataset } from '../domain/schema';
-import { appearances, type CollectionTarget } from '../domain/appearances';
+import {
+  appearances,
+  dossierAppearances,
+  type CollectionTarget,
+} from '../domain/appearances';
 import { authorKey } from '../domain/propositions';
 import { NavLink } from './NavLink';
 import { startHref } from './SiteChrome';
@@ -25,6 +29,10 @@ export function AppearsIn({
   onCollection: (target: CollectionTarget) => void;
 }) {
   const found = useMemo(() => appearances(data, entityId), [data, entityId]);
+  const dossiers = useMemo(
+    () => dossierAppearances(data, entityId),
+    [data, entityId],
+  );
   // A person's name and aliases as byline keys: propositions by author opens
   // at the first that a byline of the collection prints.
   const authors = useMemo(() => {
@@ -37,7 +45,7 @@ export function AppearsIn({
   return (
     <section className="record-appears" aria-labelledby={headingId}>
       <h2 id={headingId}>Appears in</h2>
-      {found.length ? (
+      {found.length > 0 && (
         <ul>
           {found.map((a) => (
             <li key={a.target.kind + ('id' in a.target ? a.target.id : '')}>
@@ -73,9 +81,30 @@ export function AppearsIn({
             </li>
           ))}
         </ul>
-      ) : (
+      )}
+      {dossiers.length > 0 && (
+        <p className="record-appears-dossiers">
+          <span className="record-appears-label">Institutional dossiers:</span>{' '}
+          {dossiers.map((d, i) => (
+            <span key={d.id}>
+              {i > 0 && ' · '}
+              <NavLink
+                className="text-button"
+                href={startHref({ kind: 'dossier', id: d.id }, startIds)}
+                onOpen={() => onCollection({ kind: 'dossier', id: d.id })}
+              >
+                {d.name}
+              </NavLink>{' '}
+              <span className="record-appears-count">
+                ({d.records} {d.records === 1 ? 'record' : 'records'})
+              </span>
+            </span>
+          ))}
+        </p>
+      )}
+      {!found.length && !dossiers.length && (
         <p className="record-appears-count">
-          No collection holds a record about this {kind} yet.
+          No collection or dossier holds a record about this {kind} yet.
         </p>
       )}
     </section>

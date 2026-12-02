@@ -1,0 +1,6800 @@
+{
+  "checked": "2026-11-24",
+  "method": "build.mjs check: every quotation matched against the cached text of its source between the source's slice markers after normalisation (Unicode compatibility forms, quotes, dashes, markdown emphasis, whitespace, case); at most 50 words per quote; per-edition budgets under the editorial policy (copies of one edition share its budget; a quote contained in another quote of the same edition counts once); structure (one cell per text and applicable question, passages on stated and partly cells, a search on not-found cells, passages only from the text's own expressions, loaded words); and, for each not-found cell, the matches of the standard search terms (terms.mjs) in the primary source with the number of passages set aside.",
+  "problems": [],
+  "counts": {
+    "texts": 42,
+    "policyTexts": 32,
+    "statementTexts": 10,
+    "cells": 476,
+    "statuses": {
+      "not-found": 279,
+      "stated": 185,
+      "partly": 12
+    },
+    "sources": 81,
+    "published": 42,
+    "supersedes": 22,
+    "changes": 29,
+    "quotes": 316
+  },
+  "budgets": {
+    "meta-llama-aup-2023-07": {
+      "documentWords": 574,
+      "limit": 57,
+      "used": 25,
+      "planned": null
+    },
+    "meta-llama-aup-2024-09": {
+      "documentWords": 735,
+      "limit": 73,
+      "used": 67,
+      "planned": null
+    },
+    "meta-llama-national-security-2024-11": {
+      "documentWords": 1049,
+      "limit": 104,
+      "used": 31,
+      "planned": null
+    },
+    "meta-llama-national-security-2025-09": {
+      "documentWords": 621,
+      "limit": 62,
+      "used": 39,
+      "planned": null
+    },
+    "google-gemma-prohibited-use-2024-02": {
+      "documentWords": 526,
+      "limit": 52,
+      "used": 27,
+      "planned": null
+    },
+    "google-genai-prohibited-use-2023-03": {
+      "documentWords": 420,
+      "limit": 42,
+      "used": 12,
+      "planned": null
+    },
+    "google-genai-prohibited-use-2024-12": {
+      "documentWords": 427,
+      "limit": 42,
+      "used": 20,
+      "planned": null
+    },
+    "mistral-usage-policy-2025-02": {
+      "documentWords": 802,
+      "limit": 80,
+      "used": 38,
+      "planned": null
+    },
+    "mistral-usage-policy-2025-05": {
+      "documentWords": 832,
+      "limit": 83,
+      "used": 38,
+      "planned": null
+    },
+    "mistral-usage-policy-2025-11": {
+      "documentWords": 899,
+      "limit": 89,
+      "used": 67,
+      "planned": null
+    },
+    "mistral-usage-policy-2026-03": {
+      "documentWords": 969,
+      "limit": 96,
+      "used": 38,
+      "planned": null
+    },
+    "mistral-usage-policy-2026-06": {
+      "documentWords": 973,
+      "limit": 97,
+      "used": 38,
+      "planned": null
+    },
+    "openai-usage-policies-2023-02": {
+      "documentWords": 816,
+      "limit": 81,
+      "used": 56,
+      "planned": null
+    },
+    "openai-usage-policies-2023-03-17": {
+      "documentWords": 792,
+      "limit": 79,
+      "used": 56,
+      "planned": null
+    },
+    "openai-usage-policies-2023-03-23": {
+      "documentWords": 1020,
+      "limit": 102,
+      "used": 56,
+      "planned": null
+    },
+    "openai-usage-policies-2024-01": {
+      "documentWords": 1244,
+      "limit": 124,
+      "used": 52,
+      "planned": null
+    },
+    "openai-usage-policies-2025-01": {
+      "documentWords": 1421,
+      "limit": 142,
+      "used": 65,
+      "planned": null
+    },
+    "openai-usage-policies-2025-10": {
+      "documentWords": 1117,
+      "limit": 111,
+      "used": 102,
+      "planned": null
+    },
+    "openai-usage-policies-2026-11": {
+      "documentWords": 1773,
+      "limit": 177,
+      "used": 158,
+      "planned": null
+    },
+    "openai-gpt-oss-usage-policy-2025-08": {
+      "documentWords": 35,
+      "limit": 25,
+      "used": 0,
+      "planned": null
+    },
+    "openai-national-security-approach-2024-10": {
+      "documentWords": 799,
+      "limit": 79,
+      "used": 43,
+      "planned": null
+    },
+    "openai-for-government-2025-06": {
+      "documentWords": 508,
+      "limit": 50,
+      "used": 25,
+      "planned": null
+    },
+    "openai-department-of-war-agreement-2026-02-28": {
+      "documentWords": 1335,
+      "limit": 133,
+      "used": 96,
+      "planned": null
+    },
+    "openai-department-of-war-agreement-2026-03-02": {
+      "documentWords": 1599,
+      "limit": 159,
+      "used": 142,
+      "planned": null
+    },
+    "openai-national-security-principles-2026-07": {
+      "documentWords": 2324,
+      "limit": 400,
+      "used": 56,
+      "planned": null
+    },
+    "anthropic-aup-2023-07": {
+      "documentWords": 874,
+      "limit": 87,
+      "used": 47,
+      "planned": null
+    },
+    "anthropic-aup-2023-09": {
+      "documentWords": 1091,
+      "limit": 109,
+      "used": 83,
+      "planned": null
+    },
+    "anthropic-usage-policy-2024-06-06": {
+      "documentWords": 2257,
+      "limit": 400,
+      "used": 136,
+      "planned": null
+    },
+    "anthropic-usage-policy-2024-06-26": {
+      "documentWords": 2278,
+      "limit": 400,
+      "used": 153,
+      "planned": null
+    },
+    "anthropic-usage-policy-2025-09": {
+      "documentWords": 2580,
+      "limit": 400,
+      "used": 144,
+      "planned": null
+    },
+    "anthropic-usage-policy-2026-11": {
+      "documentWords": 4582,
+      "limit": 400,
+      "used": 142,
+      "planned": null
+    },
+    "anthropic-government-access-2024-06": {
+      "documentWords": 542,
+      "limit": 54,
+      "used": 54,
+      "planned": null
+    },
+    "anthropic-claude-gov-2025-06": {
+      "documentWords": 318,
+      "limit": 31,
+      "used": 26,
+      "planned": null
+    },
+    "anthropic-department-of-war-statement-2026-02": {
+      "documentWords": 873,
+      "limit": 87,
+      "used": 70,
+      "planned": null
+    },
+    "xai-aup-2024-09": {
+      "documentWords": 261,
+      "limit": 26,
+      "used": 24,
+      "planned": null
+    },
+    "xai-aup-2025-01": {
+      "documentWords": 369,
+      "limit": 36,
+      "used": 36,
+      "planned": null
+    },
+    "xai-aup-2026-06": {
+      "documentWords": 838,
+      "limit": 83,
+      "used": 72,
+      "planned": null
+    },
+    "xai-aup-2026-08": {
+      "documentWords": 851,
+      "limit": 85,
+      "used": 79,
+      "planned": null
+    },
+    "cohere-usage-guidelines-2023": {
+      "documentWords": 790,
+      "limit": 79,
+      "used": 34,
+      "planned": null
+    },
+    "cohere-usage-policy-2024-11": {
+      "documentWords": 1097,
+      "limit": 109,
+      "used": 66,
+      "planned": null
+    },
+    "cohere-c4ai-aup-2024-03": {
+      "documentWords": 256,
+      "limit": 25,
+      "used": 0,
+      "planned": null
+    },
+    "cohere-c4ai-aup-2024-04": {
+      "documentWords": 291,
+      "limit": 29,
+      "used": 18,
+      "planned": null
+    }
+  },
+  "quotes": [
+    {
+      "record": "meta-llama-aup-2023-07:Q11",
+      "passage": 1,
+      "source": "m3-gh",
+      "words": 7,
+      "found": true
+    },
+    {
+      "record": "meta-llama-aup-2023-07:Q12",
+      "passage": 1,
+      "source": "m3-gh",
+      "words": 7,
+      "found": true
+    },
+    {
+      "record": "meta-llama-aup-2023-07:Q17",
+      "passage": 1,
+      "source": "m3-gh",
+      "words": 11,
+      "found": true
+    },
+    {
+      "record": "meta-llama-aup-2024-09:Q11",
+      "passage": 1,
+      "source": "m9-gh",
+      "words": 7,
+      "found": true
+    },
+    {
+      "record": "meta-llama-aup-2024-09:Q11",
+      "passage": 2,
+      "source": "m9-gh",
+      "words": 17,
+      "found": true
+    },
+    {
+      "record": "meta-llama-aup-2024-09:Q12",
+      "passage": 1,
+      "source": "m9-gh",
+      "words": 7,
+      "found": true
+    },
+    {
+      "record": "meta-llama-aup-2024-09:Q15",
+      "passage": 1,
+      "source": "m9-gh",
+      "words": 25,
+      "found": true
+    },
+    {
+      "record": "meta-llama-aup-2024-09:Q17",
+      "passage": 1,
+      "source": "m9-gh",
+      "words": 11,
+      "found": true
+    },
+    {
+      "record": "meta-llama-national-security-2024-11:Q01",
+      "passage": 1,
+      "source": "m14",
+      "words": 3,
+      "found": true
+    },
+    {
+      "record": "meta-llama-national-security-2024-11:Q12",
+      "passage": 1,
+      "source": "m14",
+      "words": 28,
+      "found": true
+    },
+    {
+      "record": "meta-llama-national-security-2024-11:Q14",
+      "passage": 1,
+      "source": "m14",
+      "words": 28,
+      "found": true
+    },
+    {
+      "record": "meta-llama-national-security-2025-09:Q01",
+      "passage": 1,
+      "source": "m15",
+      "words": 3,
+      "found": true
+    },
+    {
+      "record": "meta-llama-national-security-2025-09:Q12",
+      "passage": 1,
+      "source": "m15",
+      "words": 21,
+      "found": true
+    },
+    {
+      "record": "meta-llama-national-security-2025-09:Q12",
+      "passage": 2,
+      "source": "m15",
+      "words": 15,
+      "found": true
+    },
+    {
+      "record": "meta-llama-national-security-2025-09:Q14",
+      "passage": 1,
+      "source": "m15",
+      "words": 21,
+      "found": true
+    },
+    {
+      "record": "published:meta-llama-national-security-2024-11",
+      "passage": 1,
+      "source": "m14",
+      "words": 3,
+      "found": true
+    },
+    {
+      "record": "published:meta-llama-national-security-2025-09",
+      "passage": 1,
+      "source": "m15",
+      "words": 3,
+      "found": true
+    },
+    {
+      "record": "change:meta-llama-aup-2024-09-changes-weapons-statutes",
+      "passage": 2,
+      "source": "m9-gh",
+      "words": 17,
+      "found": true
+    },
+    {
+      "record": "change:meta-llama-aup-2024-09-changes-eu-multimodal",
+      "passage": 2,
+      "source": "m9-gh",
+      "words": 25,
+      "found": true
+    },
+    {
+      "record": "google-gemma-prohibited-use-2024-02:Q01",
+      "passage": 1,
+      "source": "cap-g4-20240221180154",
+      "words": 5,
+      "found": true
+    },
+    {
+      "record": "google-gemma-prohibited-use-2024-02:Q13",
+      "passage": 1,
+      "source": "cap-g4-20240221180154",
+      "words": 7,
+      "found": true
+    },
+    {
+      "record": "google-gemma-prohibited-use-2024-02:Q17",
+      "passage": 1,
+      "source": "cap-g4-20240221180154",
+      "words": 15,
+      "found": true
+    },
+    {
+      "record": "google-genai-prohibited-use-2023-03:Q01",
+      "passage": 1,
+      "source": "cap-g6-20230314232251",
+      "words": 5,
+      "found": true
+    },
+    {
+      "record": "google-genai-prohibited-use-2023-03:Q13",
+      "passage": 1,
+      "source": "cap-g6-20230314232251",
+      "words": 7,
+      "found": true
+    },
+    {
+      "record": "google-genai-prohibited-use-2024-12:Q01",
+      "passage": 1,
+      "source": "cap-g6-20250108202215",
+      "words": 5,
+      "found": true
+    },
+    {
+      "record": "google-genai-prohibited-use-2024-12:Q13",
+      "passage": 1,
+      "source": "cap-g6-20250108202215",
+      "words": 7,
+      "found": true
+    },
+    {
+      "record": "google-genai-prohibited-use-2024-12:Q13",
+      "passage": 2,
+      "source": "cap-g6-20250108202215",
+      "words": 8,
+      "found": true
+    },
+    {
+      "record": "published:google-gemma-prohibited-use-2024-02",
+      "passage": 1,
+      "source": "cap-g4-20240221180154",
+      "words": 5,
+      "found": true
+    },
+    {
+      "record": "published:google-genai-prohibited-use-2023-03",
+      "passage": 1,
+      "source": "cap-g6-20230314232251",
+      "words": 5,
+      "found": true
+    },
+    {
+      "record": "published:google-genai-prohibited-use-2024-12",
+      "passage": 1,
+      "source": "cap-g6-20250108202215",
+      "words": 5,
+      "found": true
+    },
+    {
+      "record": "change:google-genai-prohibited-use-2024-12-changes-biometrics",
+      "passage": 1,
+      "source": "cap-g6-20230314232251",
+      "words": 7,
+      "found": true
+    },
+    {
+      "record": "change:google-genai-prohibited-use-2024-12-changes-biometrics",
+      "passage": 2,
+      "source": "cap-g6-20250108202215",
+      "words": 8,
+      "found": true
+    },
+    {
+      "record": "mistral-usage-policy-2025-02:Q01",
+      "passage": 1,
+      "source": "cap-x8-20250304042804",
+      "words": 4,
+      "found": true
+    },
+    {
+      "record": "mistral-usage-policy-2025-02:Q11",
+      "passage": 1,
+      "source": "cap-x8-20250304042804",
+      "words": 7,
+      "found": true
+    },
+    {
+      "record": "mistral-usage-policy-2025-02:Q12",
+      "passage": 1,
+      "source": "cap-x8-20250304042804",
+      "words": 7,
+      "found": true
+    },
+    {
+      "record": "mistral-usage-policy-2025-02:Q16",
+      "passage": 1,
+      "source": "cap-x8-20250304042804",
+      "words": 11,
+      "found": true
+    },
+    {
+      "record": "mistral-usage-policy-2025-02:Q17",
+      "passage": 1,
+      "source": "cap-x8-20250304042804",
+      "words": 16,
+      "found": true
+    },
+    {
+      "record": "mistral-usage-policy-2025-05:Q01",
+      "passage": 1,
+      "source": "cap-x8-20250604061259",
+      "words": 4,
+      "found": true
+    },
+    {
+      "record": "mistral-usage-policy-2025-05:Q11",
+      "passage": 1,
+      "source": "cap-x8-20250604061259",
+      "words": 7,
+      "found": true
+    },
+    {
+      "record": "mistral-usage-policy-2025-05:Q12",
+      "passage": 1,
+      "source": "cap-x8-20250604061259",
+      "words": 7,
+      "found": true
+    },
+    {
+      "record": "mistral-usage-policy-2025-05:Q16",
+      "passage": 1,
+      "source": "cap-x8-20250604061259",
+      "words": 11,
+      "found": true
+    },
+    {
+      "record": "mistral-usage-policy-2025-05:Q17",
+      "passage": 1,
+      "source": "cap-x8-20250604061259",
+      "words": 16,
+      "found": true
+    },
+    {
+      "record": "mistral-usage-policy-2025-11:Q01",
+      "passage": 1,
+      "source": "x8-251128",
+      "words": 4,
+      "found": true
+    },
+    {
+      "record": "mistral-usage-policy-2025-11:Q11",
+      "passage": 1,
+      "source": "x8-251128",
+      "words": 7,
+      "found": true
+    },
+    {
+      "record": "mistral-usage-policy-2025-11:Q12",
+      "passage": 1,
+      "source": "x8-251128",
+      "words": 7,
+      "found": true
+    },
+    {
+      "record": "mistral-usage-policy-2025-11:Q16",
+      "passage": 1,
+      "source": "x8-251128",
+      "words": 11,
+      "found": true
+    },
+    {
+      "record": "mistral-usage-policy-2025-11:Q17",
+      "passage": 1,
+      "source": "x8-251128",
+      "words": 16,
+      "found": true
+    },
+    {
+      "record": "mistral-usage-policy-2026-03:Q01",
+      "passage": 1,
+      "source": "x8-260325",
+      "words": 4,
+      "found": true
+    },
+    {
+      "record": "mistral-usage-policy-2026-03:Q11",
+      "passage": 1,
+      "source": "x8-260325",
+      "words": 7,
+      "found": true
+    },
+    {
+      "record": "mistral-usage-policy-2026-03:Q12",
+      "passage": 1,
+      "source": "x8-260325",
+      "words": 7,
+      "found": true
+    },
+    {
+      "record": "mistral-usage-policy-2026-03:Q16",
+      "passage": 1,
+      "source": "x8-260325",
+      "words": 11,
+      "found": true
+    },
+    {
+      "record": "mistral-usage-policy-2026-03:Q17",
+      "passage": 1,
+      "source": "x8-260325",
+      "words": 16,
+      "found": true
+    },
+    {
+      "record": "mistral-usage-policy-2026-06:Q01",
+      "passage": 1,
+      "source": "x8-260611",
+      "words": 4,
+      "found": true
+    },
+    {
+      "record": "mistral-usage-policy-2026-06:Q11",
+      "passage": 1,
+      "source": "x8-260611",
+      "words": 7,
+      "found": true
+    },
+    {
+      "record": "mistral-usage-policy-2026-06:Q12",
+      "passage": 1,
+      "source": "x8-260611",
+      "words": 7,
+      "found": true
+    },
+    {
+      "record": "mistral-usage-policy-2026-06:Q16",
+      "passage": 1,
+      "source": "x8-260611",
+      "words": 11,
+      "found": true
+    },
+    {
+      "record": "mistral-usage-policy-2026-06:Q17",
+      "passage": 1,
+      "source": "x8-260611",
+      "words": 16,
+      "found": true
+    },
+    {
+      "record": "published:mistral-usage-policy-2025-02",
+      "passage": 1,
+      "source": "cap-x8-20250304042804",
+      "words": 4,
+      "found": true
+    },
+    {
+      "record": "published:mistral-usage-policy-2025-05",
+      "passage": 1,
+      "source": "cap-x8-20250604061259",
+      "words": 4,
+      "found": true
+    },
+    {
+      "record": "published:mistral-usage-policy-2025-11",
+      "passage": 1,
+      "source": "x8-251128",
+      "words": 4,
+      "found": true
+    },
+    {
+      "record": "published:mistral-usage-policy-2026-03",
+      "passage": 1,
+      "source": "x8-260325",
+      "words": 4,
+      "found": true
+    },
+    {
+      "record": "published:mistral-usage-policy-2026-06",
+      "passage": 1,
+      "source": "x8-260611",
+      "words": 4,
+      "found": true
+    },
+    {
+      "record": "change:mistral-usage-policy-2025-11-changes-scope",
+      "passage": 3,
+      "source": "x8-251128",
+      "words": 29,
+      "found": true
+    },
+    {
+      "record": "openai-department-of-war-agreement-2026-02-28:Q01",
+      "passage": 1,
+      "source": "cap-dow-20260228214354",
+      "words": 3,
+      "found": true
+    },
+    {
+      "record": "openai-department-of-war-agreement-2026-02-28:Q11",
+      "passage": 1,
+      "source": "cap-dow-20260228214354",
+      "words": 10,
+      "found": true
+    },
+    {
+      "record": "openai-department-of-war-agreement-2026-02-28:Q11",
+      "passage": 2,
+      "source": "cap-dow-20260228214354",
+      "words": 24,
+      "found": true
+    },
+    {
+      "record": "openai-department-of-war-agreement-2026-02-28:Q12",
+      "passage": 1,
+      "source": "cap-dow-20260228214354",
+      "words": 25,
+      "found": true
+    },
+    {
+      "record": "openai-department-of-war-agreement-2026-02-28:Q13",
+      "passage": 1,
+      "source": "cap-dow-20260228214354",
+      "words": 9,
+      "found": true
+    },
+    {
+      "record": "openai-department-of-war-agreement-2026-02-28:Q13",
+      "passage": 2,
+      "source": "cap-dow-20260228214354",
+      "words": 20,
+      "found": true
+    },
+    {
+      "record": "openai-department-of-war-agreement-2026-02-28:Q14",
+      "passage": 1,
+      "source": "cap-dow-20260228214354",
+      "words": 5,
+      "found": true
+    },
+    {
+      "record": "openai-department-of-war-agreement-2026-03-02:Q01",
+      "passage": 1,
+      "source": "o10-dow",
+      "words": 5,
+      "found": true
+    },
+    {
+      "record": "openai-department-of-war-agreement-2026-03-02:Q11",
+      "passage": 1,
+      "source": "o10-dow",
+      "words": 10,
+      "found": true
+    },
+    {
+      "record": "openai-department-of-war-agreement-2026-03-02:Q11",
+      "passage": 2,
+      "source": "o10-dow",
+      "words": 24,
+      "found": true
+    },
+    {
+      "record": "openai-department-of-war-agreement-2026-03-02:Q12",
+      "passage": 1,
+      "source": "o10-dow",
+      "words": 25,
+      "found": true
+    },
+    {
+      "record": "openai-department-of-war-agreement-2026-03-02:Q13",
+      "passage": 1,
+      "source": "o10-dow",
+      "words": 9,
+      "found": true
+    },
+    {
+      "record": "openai-department-of-war-agreement-2026-03-02:Q13",
+      "passage": 2,
+      "source": "o10-dow",
+      "words": 20,
+      "found": true
+    },
+    {
+      "record": "openai-department-of-war-agreement-2026-03-02:Q13",
+      "passage": 3,
+      "source": "o10-dow",
+      "words": 16,
+      "found": true
+    },
+    {
+      "record": "openai-department-of-war-agreement-2026-03-02:Q14",
+      "passage": 1,
+      "source": "o10-dow",
+      "words": 5,
+      "found": true
+    },
+    {
+      "record": "openai-department-of-war-agreement-2026-03-02:Q14",
+      "passage": 3,
+      "source": "o10-dow",
+      "words": 10,
+      "found": true
+    },
+    {
+      "record": "openai-for-government-2025-06:Q01",
+      "passage": 1,
+      "source": "cap-gov-20250617020348",
+      "words": 3,
+      "found": true
+    },
+    {
+      "record": "openai-for-government-2025-06:Q12",
+      "passage": 1,
+      "source": "cap-gov-20250617020348",
+      "words": 10,
+      "found": true
+    },
+    {
+      "record": "openai-for-government-2025-06:Q14",
+      "passage": 1,
+      "source": "cap-gov-20250617020348",
+      "words": 10,
+      "found": true
+    },
+    {
+      "record": "openai-for-government-2025-06:Q14",
+      "passage": 2,
+      "source": "cap-gov-20250617020348",
+      "words": 12,
+      "found": true
+    },
+    {
+      "record": "openai-national-security-approach-2024-10:Q01",
+      "passage": 1,
+      "source": "o10-natsec2024",
+      "words": 3,
+      "found": true
+    },
+    {
+      "record": "openai-national-security-approach-2024-10:Q11",
+      "passage": 1,
+      "source": "o10-natsec2024",
+      "words": 17,
+      "found": true
+    },
+    {
+      "record": "openai-national-security-approach-2024-10:Q12",
+      "passage": 1,
+      "source": "o10-natsec2024",
+      "words": 12,
+      "found": true
+    },
+    {
+      "record": "openai-national-security-approach-2024-10:Q14",
+      "passage": 1,
+      "source": "o10-natsec2024",
+      "words": 11,
+      "found": true
+    },
+    {
+      "record": "openai-national-security-principles-2026-07:Q12",
+      "passage": 1,
+      "source": "o7",
+      "words": 22,
+      "found": true
+    },
+    {
+      "record": "openai-national-security-principles-2026-07:Q13",
+      "passage": 1,
+      "source": "o7",
+      "words": 3,
+      "found": true
+    },
+    {
+      "record": "openai-national-security-principles-2026-07:Q14",
+      "passage": 1,
+      "source": "o7",
+      "words": 17,
+      "found": true
+    },
+    {
+      "record": "openai-national-security-principles-2026-07:Q17",
+      "passage": 1,
+      "source": "o7",
+      "words": 14,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2023-02:Q01",
+      "passage": 1,
+      "source": "cap-oai-20230315092843",
+      "words": 3,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2023-02:Q11",
+      "passage": 1,
+      "source": "cap-oai-20230315092843",
+      "words": 2,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2023-02:Q12",
+      "passage": 1,
+      "source": "cap-oai-20230315092843",
+      "words": 3,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2023-02:Q13",
+      "passage": 1,
+      "source": "cap-oai-20230315092843",
+      "words": 8,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2023-02:Q13",
+      "passage": 2,
+      "source": "cap-oai-20230315092843",
+      "words": 5,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2023-02:Q13",
+      "passage": 3,
+      "source": "cap-oai-20230315092843",
+      "words": 5,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2023-02:Q16",
+      "passage": 1,
+      "source": "cap-oai-20230315092843",
+      "words": 15,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2023-02:Q17",
+      "passage": 1,
+      "source": "cap-oai-20230315092843",
+      "words": 15,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2023-03-17:Q01",
+      "passage": 1,
+      "source": "cap-oai-20230321100509",
+      "words": 3,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2023-03-17:Q11",
+      "passage": 1,
+      "source": "cap-oai-20230321100509",
+      "words": 2,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2023-03-17:Q12",
+      "passage": 1,
+      "source": "cap-oai-20230321100509",
+      "words": 3,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2023-03-17:Q13",
+      "passage": 1,
+      "source": "cap-oai-20230321100509",
+      "words": 8,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2023-03-17:Q13",
+      "passage": 2,
+      "source": "cap-oai-20230321100509",
+      "words": 5,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2023-03-17:Q13",
+      "passage": 3,
+      "source": "cap-oai-20230321100509",
+      "words": 5,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2023-03-17:Q16",
+      "passage": 1,
+      "source": "cap-oai-20230321100509",
+      "words": 15,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2023-03-17:Q17",
+      "passage": 1,
+      "source": "cap-oai-20230321100509",
+      "words": 15,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2023-03-23:Q01",
+      "passage": 1,
+      "source": "cap-oai-20230323174641",
+      "words": 3,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2023-03-23:Q11",
+      "passage": 1,
+      "source": "cap-oai-20230323174641",
+      "words": 2,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2023-03-23:Q12",
+      "passage": 1,
+      "source": "cap-oai-20230323174641",
+      "words": 3,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2023-03-23:Q13",
+      "passage": 1,
+      "source": "cap-oai-20230323174641",
+      "words": 8,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2023-03-23:Q13",
+      "passage": 2,
+      "source": "cap-oai-20230323174641",
+      "words": 5,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2023-03-23:Q13",
+      "passage": 3,
+      "source": "cap-oai-20230323174641",
+      "words": 5,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2023-03-23:Q16",
+      "passage": 1,
+      "source": "cap-oai-20230323174641",
+      "words": 15,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2023-03-23:Q17",
+      "passage": 1,
+      "source": "cap-oai-20230323174641",
+      "words": 15,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2024-01:Q01",
+      "passage": 1,
+      "source": "cap-oai-20240110213750",
+      "words": 3,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2024-01:Q11",
+      "passage": 1,
+      "source": "cap-oai-20240110213750",
+      "words": 4,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2024-01:Q13",
+      "passage": 1,
+      "source": "cap-oai-20240110213750",
+      "words": 10,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2024-01:Q13",
+      "passage": 2,
+      "source": "cap-oai-20240110213750",
+      "words": 9,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2024-01:Q16",
+      "passage": 1,
+      "source": "cap-oai-20240110213750",
+      "words": 15,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2024-01:Q17",
+      "passage": 1,
+      "source": "cap-oai-20240110213750",
+      "words": 11,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2025-01:Q01",
+      "passage": 1,
+      "source": "cap-oai-20250130161920",
+      "words": 4,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2025-01:Q11",
+      "passage": 1,
+      "source": "cap-oai-20250130161920",
+      "words": 4,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2025-01:Q13",
+      "passage": 1,
+      "source": "cap-oai-20250130161920",
+      "words": 10,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2025-01:Q13",
+      "passage": 2,
+      "source": "cap-oai-20250130161920",
+      "words": 9,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2025-01:Q13",
+      "passage": 3,
+      "source": "cap-oai-20250130161920",
+      "words": 12,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2025-01:Q16",
+      "passage": 1,
+      "source": "cap-oai-20250130161920",
+      "words": 15,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2025-01:Q17",
+      "passage": 1,
+      "source": "cap-oai-20250130161920",
+      "words": 11,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2025-10:Q01",
+      "passage": 1,
+      "source": "o5-rev",
+      "words": 4,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2025-10:Q11",
+      "passage": 1,
+      "source": "o5-rev",
+      "words": 10,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2025-10:Q12",
+      "passage": 1,
+      "source": "o5-rev",
+      "words": 10,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2025-10:Q13",
+      "passage": 1,
+      "source": "o5-rev",
+      "words": 13,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2025-10:Q13",
+      "passage": 2,
+      "source": "o5-rev",
+      "words": 7,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2025-10:Q13",
+      "passage": 3,
+      "source": "o5-rev",
+      "words": 22,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2025-10:Q14",
+      "passage": 1,
+      "source": "o5-rev",
+      "words": 10,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2025-10:Q16",
+      "passage": 1,
+      "source": "o5-rev",
+      "words": 19,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2025-10:Q17",
+      "passage": 1,
+      "source": "o5-rev",
+      "words": 17,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2026-11:Q01",
+      "passage": 1,
+      "source": "o6-live",
+      "words": 4,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2026-11:Q08",
+      "passage": 1,
+      "source": "o6-live",
+      "words": 19,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2026-11:Q11",
+      "passage": 1,
+      "source": "o6-live",
+      "words": 10,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2026-11:Q12",
+      "passage": 1,
+      "source": "o6-live",
+      "words": 12,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2026-11:Q13",
+      "passage": 1,
+      "source": "o6-live",
+      "words": 7,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2026-11:Q13",
+      "passage": 2,
+      "source": "o6-live",
+      "words": 3,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2026-11:Q14",
+      "passage": 1,
+      "source": "o6-live",
+      "words": 14,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2026-11:Q14",
+      "passage": 2,
+      "source": "o6-live",
+      "words": 16,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2026-11:Q16",
+      "passage": 1,
+      "source": "o6-live",
+      "words": 19,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2026-11:Q17",
+      "passage": 1,
+      "source": "o6-live",
+      "words": 17,
+      "found": true
+    },
+    {
+      "record": "openai-usage-policies-2026-11:Q17",
+      "passage": 2,
+      "source": "o6-live",
+      "words": 7,
+      "found": true
+    },
+    {
+      "record": "published:openai-usage-policies-2023-02",
+      "passage": 1,
+      "source": "cap-oai-20230315092843",
+      "words": 3,
+      "found": true
+    },
+    {
+      "record": "published:openai-usage-policies-2023-03-17",
+      "passage": 1,
+      "source": "cap-oai-20230321100509",
+      "words": 3,
+      "found": true
+    },
+    {
+      "record": "published:openai-usage-policies-2023-03-23",
+      "passage": 1,
+      "source": "cap-oai-20230323174641",
+      "words": 3,
+      "found": true
+    },
+    {
+      "record": "published:openai-usage-policies-2024-01",
+      "passage": 1,
+      "source": "cap-oai-20240110213750",
+      "words": 3,
+      "found": true
+    },
+    {
+      "record": "published:openai-usage-policies-2025-01",
+      "passage": 1,
+      "source": "cap-oai-20250130161920",
+      "words": 4,
+      "found": true
+    },
+    {
+      "record": "published:openai-usage-policies-2025-10",
+      "passage": 1,
+      "source": "o5-rev",
+      "words": 4,
+      "found": true
+    },
+    {
+      "record": "published:openai-national-security-approach-2024-10",
+      "passage": 1,
+      "source": "o10-natsec2024",
+      "words": 3,
+      "found": true
+    },
+    {
+      "record": "published:openai-for-government-2025-06",
+      "passage": 1,
+      "source": "cap-gov-20250617020348",
+      "words": 3,
+      "found": true
+    },
+    {
+      "record": "published:openai-department-of-war-agreement-2026-02-28",
+      "passage": 1,
+      "source": "cap-dow-20260228214354",
+      "words": 3,
+      "found": true
+    },
+    {
+      "record": "published:openai-department-of-war-agreement-2026-03-02",
+      "passage": 1,
+      "source": "o10-dow",
+      "words": 5,
+      "found": true
+    },
+    {
+      "record": "published:openai-usage-policies-2026-11",
+      "passage": 1,
+      "source": "o6-live",
+      "words": 19,
+      "found": true
+    },
+    {
+      "record": "published:openai-national-security-principles-2026-07",
+      "passage": 1,
+      "source": "o10-principles-post",
+      "words": 3,
+      "found": true
+    },
+    {
+      "record": "supersedes:openai-department-of-war-agreement-2026-03-02",
+      "passage": 1,
+      "source": "o10-dow",
+      "words": 5,
+      "found": true
+    },
+    {
+      "record": "change:openai-usage-policies-2024-01-changes-military",
+      "passage": 1,
+      "source": "cap-oai-20230323174641",
+      "words": 3,
+      "found": true
+    },
+    {
+      "record": "change:openai-usage-policies-2024-01-changes-weapons",
+      "passage": 1,
+      "source": "cap-oai-20230323174641",
+      "words": 2,
+      "found": true
+    },
+    {
+      "record": "change:openai-usage-policies-2024-01-changes-weapons",
+      "passage": 2,
+      "source": "cap-oai-20240110213750",
+      "words": 4,
+      "found": true
+    },
+    {
+      "record": "change:openai-usage-policies-2025-01-changes-biometric",
+      "passage": 1,
+      "source": "o6-live",
+      "words": 11,
+      "found": true
+    },
+    {
+      "record": "change:openai-usage-policies-2025-01-changes-biometric-text",
+      "passage": 1,
+      "source": "cap-oai-20240110213750",
+      "words": 10,
+      "found": true
+    },
+    {
+      "record": "change:openai-usage-policies-2025-01-changes-biometric-text",
+      "passage": 2,
+      "source": "cap-oai-20250130161920",
+      "words": 12,
+      "found": true
+    },
+    {
+      "record": "change:openai-usage-policies-2025-10-changes-weapons-cbrne",
+      "passage": 1,
+      "source": "cap-oai-20250130161920",
+      "words": 4,
+      "found": true
+    },
+    {
+      "record": "change:openai-usage-policies-2025-10-changes-weapons-cbrne",
+      "passage": 2,
+      "source": "o5-rev",
+      "words": 10,
+      "found": true
+    },
+    {
+      "record": "change:openai-usage-policies-2025-10-changes-national-security",
+      "passage": 2,
+      "source": "o5-rev",
+      "words": 10,
+      "found": true
+    },
+    {
+      "record": "change:openai-usage-policies-2026-11-changes-national-security",
+      "passage": 2,
+      "source": "o6-live",
+      "words": 14,
+      "found": true
+    },
+    {
+      "record": "change:openai-usage-policies-2026-11-changes-training",
+      "passage": 1,
+      "source": "o6-live",
+      "words": 18,
+      "found": true
+    },
+    {
+      "record": "change:openai-usage-policies-2026-11-changes-training",
+      "passage": 2,
+      "source": "o6-live",
+      "words": 19,
+      "found": true
+    },
+    {
+      "record": "change:openai-department-of-war-agreement-2026-03-02-changes-surveillance",
+      "passage": 1,
+      "source": "o10-dow",
+      "words": 18,
+      "found": true
+    },
+    {
+      "record": "change:openai-department-of-war-agreement-2026-03-02-changes-surveillance",
+      "passage": 2,
+      "source": "o10-dow",
+      "words": 16,
+      "found": true
+    },
+    {
+      "record": "anthropic-aup-2023-07:Q01",
+      "passage": 1,
+      "source": "cap-ant-console-20230711140126",
+      "words": 4,
+      "found": true
+    },
+    {
+      "record": "anthropic-aup-2023-07:Q08",
+      "passage": 1,
+      "source": "cap-ant-console-20230711140126",
+      "words": 12,
+      "found": true
+    },
+    {
+      "record": "anthropic-aup-2023-07:Q11",
+      "passage": 1,
+      "source": "cap-ant-console-20230711140126",
+      "words": 10,
+      "found": true
+    },
+    {
+      "record": "anthropic-aup-2023-07:Q13",
+      "passage": 1,
+      "source": "cap-ant-console-20230711140126",
+      "words": 10,
+      "found": true
+    },
+    {
+      "record": "anthropic-aup-2023-07:Q13",
+      "passage": 2,
+      "source": "cap-ant-console-20230711140126",
+      "words": 3,
+      "found": true
+    },
+    {
+      "record": "anthropic-aup-2023-07:Q16",
+      "passage": 1,
+      "source": "cap-ant-console-20230711140126",
+      "words": 8,
+      "found": true
+    },
+    {
+      "record": "anthropic-aup-2023-09:Q01",
+      "passage": 1,
+      "source": "cap-ant-20240221160247",
+      "words": 4,
+      "found": true
+    },
+    {
+      "record": "anthropic-aup-2023-09:Q08",
+      "passage": 1,
+      "source": "cap-ant-20240221160247",
+      "words": 12,
+      "found": true
+    },
+    {
+      "record": "anthropic-aup-2023-09:Q11",
+      "passage": 1,
+      "source": "cap-ant-20240221160247",
+      "words": 23,
+      "found": true
+    },
+    {
+      "record": "anthropic-aup-2023-09:Q12",
+      "passage": 1,
+      "source": "cap-ant-20240221160247",
+      "words": 3,
+      "found": true
+    },
+    {
+      "record": "anthropic-aup-2023-09:Q13",
+      "passage": 1,
+      "source": "cap-ant-20240221160247",
+      "words": 6,
+      "found": true
+    },
+    {
+      "record": "anthropic-aup-2023-09:Q13",
+      "passage": 2,
+      "source": "cap-ant-20240221160247",
+      "words": 12,
+      "found": true
+    },
+    {
+      "record": "anthropic-aup-2023-09:Q13",
+      "passage": 3,
+      "source": "cap-ant-20240221160247",
+      "words": 4,
+      "found": true
+    },
+    {
+      "record": "anthropic-aup-2023-09:Q14",
+      "passage": 1,
+      "source": "cap-ant-20240221160247",
+      "words": 11,
+      "found": true
+    },
+    {
+      "record": "anthropic-aup-2023-09:Q16",
+      "passage": 1,
+      "source": "cap-ant-20240221160247",
+      "words": 8,
+      "found": true
+    },
+    {
+      "record": "anthropic-claude-gov-2025-06:Q01",
+      "passage": 1,
+      "source": "a6-claudegov",
+      "words": 3,
+      "found": true
+    },
+    {
+      "record": "anthropic-claude-gov-2025-06:Q12",
+      "passage": 1,
+      "source": "a6-claudegov",
+      "words": 14,
+      "found": true
+    },
+    {
+      "record": "anthropic-claude-gov-2025-06:Q14",
+      "passage": 2,
+      "source": "a6-claudegov",
+      "words": 9,
+      "found": true
+    },
+    {
+      "record": "anthropic-department-of-war-statement-2026-02:Q01",
+      "passage": 1,
+      "source": "a6-dow-statement",
+      "words": 3,
+      "found": true
+    },
+    {
+      "record": "anthropic-department-of-war-statement-2026-02:Q11",
+      "passage": 1,
+      "source": "a6-dow-statement",
+      "words": 13,
+      "found": true
+    },
+    {
+      "record": "anthropic-department-of-war-statement-2026-02:Q12",
+      "passage": 1,
+      "source": "a6-dow-statement",
+      "words": 17,
+      "found": true
+    },
+    {
+      "record": "anthropic-department-of-war-statement-2026-02:Q13",
+      "passage": 1,
+      "source": "a6-dow-statement",
+      "words": 12,
+      "found": true
+    },
+    {
+      "record": "anthropic-department-of-war-statement-2026-02:Q14",
+      "passage": 1,
+      "source": "a6-dow-statement",
+      "words": 25,
+      "found": true
+    },
+    {
+      "record": "anthropic-government-access-2024-06:Q01",
+      "passage": 1,
+      "source": "a6-gov2024",
+      "words": 3,
+      "found": true
+    },
+    {
+      "record": "anthropic-government-access-2024-06:Q11",
+      "passage": 1,
+      "source": "a6-gov2024",
+      "words": 18,
+      "found": true
+    },
+    {
+      "record": "anthropic-government-access-2024-06:Q12",
+      "passage": 1,
+      "source": "a6-gov2024",
+      "words": 8,
+      "found": true
+    },
+    {
+      "record": "anthropic-government-access-2024-06:Q14",
+      "passage": 1,
+      "source": "a6-gov2024",
+      "words": 26,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2024-06-06:Q01",
+      "passage": 1,
+      "source": "cap-ant-20240513052447",
+      "words": 4,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2024-06-06:Q08",
+      "passage": 1,
+      "source": "cap-ant-20240513052447",
+      "words": 14,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2024-06-06:Q11",
+      "passage": 1,
+      "source": "cap-ant-20240513052447",
+      "words": 23,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2024-06-06:Q12",
+      "passage": 1,
+      "source": "cap-ant-20240513052447",
+      "words": 10,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2024-06-06:Q12",
+      "passage": 2,
+      "source": "cap-ant-20240513052447",
+      "words": 3,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2024-06-06:Q13",
+      "passage": 1,
+      "source": "cap-ant-20240513052447",
+      "words": 12,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2024-06-06:Q13",
+      "passage": 2,
+      "source": "cap-ant-20240513052447",
+      "words": 13,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2024-06-06:Q14",
+      "passage": 1,
+      "source": "cap-ant-20240513052447",
+      "words": 10,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2024-06-06:Q15",
+      "passage": 1,
+      "source": "cap-ant-20240513052447",
+      "words": 17,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2024-06-06:Q16",
+      "passage": 1,
+      "source": "cap-ant-20240513052447",
+      "words": 13,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2024-06-06:Q17",
+      "passage": 1,
+      "source": "cap-ant-20240513052447",
+      "words": 13,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2024-06-26:Q01",
+      "passage": 1,
+      "source": "cap-ant-20240627141051",
+      "words": 4,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2024-06-26:Q08",
+      "passage": 1,
+      "source": "cap-ant-20240627141051",
+      "words": 14,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2024-06-26:Q11",
+      "passage": 1,
+      "source": "cap-ant-20240627141051",
+      "words": 23,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2024-06-26:Q12",
+      "passage": 1,
+      "source": "cap-ant-20240627141051",
+      "words": 10,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2024-06-26:Q12",
+      "passage": 2,
+      "source": "cap-ant-20240627141051",
+      "words": 3,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2024-06-26:Q13",
+      "passage": 1,
+      "source": "cap-ant-20240627141051",
+      "words": 12,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2024-06-26:Q13",
+      "passage": 2,
+      "source": "cap-ant-20240627141051",
+      "words": 13,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2024-06-26:Q14",
+      "passage": 1,
+      "source": "cap-ant-20240627141051",
+      "words": 10,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2024-06-26:Q14",
+      "passage": 3,
+      "source": "cap-ant-20240627141051",
+      "words": 21,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2024-06-26:Q15",
+      "passage": 1,
+      "source": "cap-ant-20240627141051",
+      "words": 17,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2024-06-26:Q16",
+      "passage": 1,
+      "source": "cap-ant-20240627141051",
+      "words": 13,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2024-06-26:Q17",
+      "passage": 1,
+      "source": "cap-ant-20240627141051",
+      "words": 13,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2025-09:Q01",
+      "passage": 1,
+      "source": "cap-ant-20250918204733",
+      "words": 4,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2025-09:Q08",
+      "passage": 1,
+      "source": "cap-ant-20250918204733",
+      "words": 21,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2025-09:Q11",
+      "passage": 1,
+      "source": "cap-ant-20250918204733",
+      "words": 16,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2025-09:Q12",
+      "passage": 1,
+      "source": "cap-ant-20250918204733",
+      "words": 10,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2025-09:Q12",
+      "passage": 2,
+      "source": "cap-ant-20250918204733",
+      "words": 3,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2025-09:Q13",
+      "passage": 1,
+      "source": "cap-ant-20250918204733",
+      "words": 13,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2025-09:Q13",
+      "passage": 2,
+      "source": "cap-ant-20250918204733",
+      "words": 23,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2025-09:Q14",
+      "passage": 1,
+      "source": "cap-ant-20250918204733",
+      "words": 21,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2025-09:Q15",
+      "passage": 1,
+      "source": "cap-ant-20250918204733",
+      "words": 7,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2025-09:Q16",
+      "passage": 1,
+      "source": "cap-ant-20250918204733",
+      "words": 13,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2025-09:Q17",
+      "passage": 1,
+      "source": "cap-ant-20250918204733",
+      "words": 13,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2026-11:Q01",
+      "passage": 1,
+      "source": "a5-live",
+      "words": 4,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2026-11:Q08",
+      "passage": 1,
+      "source": "a5-live",
+      "words": 18,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2026-11:Q11",
+      "passage": 1,
+      "source": "a5-live",
+      "words": 25,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2026-11:Q12",
+      "passage": 1,
+      "source": "a5-live",
+      "words": 10,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2026-11:Q12",
+      "passage": 2,
+      "source": "a5-live",
+      "words": 2,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2026-11:Q13",
+      "passage": 1,
+      "source": "a5-live",
+      "words": 14,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2026-11:Q13",
+      "passage": 2,
+      "source": "a5-live",
+      "words": 11,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2026-11:Q14",
+      "passage": 1,
+      "source": "a5-live",
+      "words": 21,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2026-11:Q15",
+      "passage": 1,
+      "source": "a5-live",
+      "words": 7,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2026-11:Q16",
+      "passage": 1,
+      "source": "a5-live",
+      "words": 17,
+      "found": true
+    },
+    {
+      "record": "anthropic-usage-policy-2026-11:Q17",
+      "passage": 1,
+      "source": "a5-live",
+      "words": 13,
+      "found": true
+    },
+    {
+      "record": "published:anthropic-aup-2023-07",
+      "passage": 1,
+      "source": "cap-ant-console-20230711140126",
+      "words": 4,
+      "found": true
+    },
+    {
+      "record": "published:anthropic-aup-2023-09",
+      "passage": 1,
+      "source": "cap-ant-20240221160247",
+      "words": 4,
+      "found": true
+    },
+    {
+      "record": "published:anthropic-usage-policy-2024-06-06",
+      "passage": 1,
+      "source": "cap-ant-20240513052447",
+      "words": 4,
+      "found": true
+    },
+    {
+      "record": "published:anthropic-usage-policy-2025-09",
+      "passage": 1,
+      "source": "a4-post",
+      "words": 9,
+      "found": true
+    },
+    {
+      "record": "published:anthropic-usage-policy-2026-11",
+      "passage": 1,
+      "source": "a5-post",
+      "words": 8,
+      "found": true
+    },
+    {
+      "record": "published:anthropic-government-access-2024-06",
+      "passage": 1,
+      "source": "a6-gov2024",
+      "words": 3,
+      "found": true
+    },
+    {
+      "record": "published:anthropic-claude-gov-2025-06",
+      "passage": 1,
+      "source": "a6-claudegov",
+      "words": 3,
+      "found": true
+    },
+    {
+      "record": "published:anthropic-department-of-war-statement-2026-02",
+      "passage": 1,
+      "source": "a6-dow-statement",
+      "words": 3,
+      "found": true
+    },
+    {
+      "record": "change:anthropic-aup-2023-09-changes-military-law-enforcement",
+      "passage": 1,
+      "source": "cap-ant-console-20230711140126",
+      "words": 10,
+      "found": true
+    },
+    {
+      "record": "change:anthropic-aup-2023-09-changes-military-law-enforcement",
+      "passage": 2,
+      "source": "cap-ant-20240221160247",
+      "words": 11,
+      "found": true
+    },
+    {
+      "record": "change:anthropic-aup-2023-09-changes-weapons",
+      "passage": 1,
+      "source": "cap-ant-console-20230711140126",
+      "words": 10,
+      "found": true
+    },
+    {
+      "record": "change:anthropic-aup-2023-09-changes-weapons",
+      "passage": 2,
+      "source": "cap-ant-20240221160247",
+      "words": 23,
+      "found": true
+    },
+    {
+      "record": "change:anthropic-usage-policy-2024-06-06-changes-law-enforcement",
+      "passage": 1,
+      "source": "cap-ant-20240221160247",
+      "words": 11,
+      "found": true
+    },
+    {
+      "record": "change:anthropic-usage-policy-2024-06-06-changes-law-enforcement",
+      "passage": 2,
+      "source": "cap-ant-20240513052447",
+      "words": 10,
+      "found": true
+    },
+    {
+      "record": "change:anthropic-usage-policy-2024-06-26-changes-governmental-customers",
+      "passage": 2,
+      "source": "cap-ant-20240627141051",
+      "words": 21,
+      "found": true
+    },
+    {
+      "record": "change:anthropic-usage-policy-2025-09-changes-law-enforcement",
+      "passage": 1,
+      "source": "a4-post",
+      "words": 19,
+      "found": true
+    },
+    {
+      "record": "change:anthropic-usage-policy-2025-09-changes-law-enforcement",
+      "passage": 2,
+      "source": "cap-ant-20250918204733",
+      "words": 23,
+      "found": true
+    },
+    {
+      "record": "change:anthropic-usage-policy-2025-09-changes-law-enforcement-text",
+      "passage": 1,
+      "source": "cap-ant-20240627141051",
+      "words": 13,
+      "found": true
+    },
+    {
+      "record": "change:anthropic-usage-policy-2025-09-changes-law-enforcement-text",
+      "passage": 2,
+      "source": "cap-ant-20250918204733",
+      "words": 23,
+      "found": true
+    },
+    {
+      "record": "change:anthropic-usage-policy-2025-09-changes-weapons",
+      "passage": 1,
+      "source": "cap-ant-20240627141051",
+      "words": 23,
+      "found": true
+    },
+    {
+      "record": "change:anthropic-usage-policy-2025-09-changes-weapons",
+      "passage": 2,
+      "source": "cap-ant-20250918204733",
+      "words": 16,
+      "found": true
+    },
+    {
+      "record": "change:anthropic-usage-policy-2026-11-changes-weapons",
+      "passage": 1,
+      "source": "a5-post",
+      "words": 28,
+      "found": true
+    },
+    {
+      "record": "change:anthropic-usage-policy-2026-11-changes-weapons",
+      "passage": 2,
+      "source": "a5-live",
+      "words": 6,
+      "found": true
+    },
+    {
+      "record": "change:anthropic-usage-policy-2026-11-changes-surveillance",
+      "passage": 1,
+      "source": "a5-post",
+      "words": 15,
+      "found": true
+    },
+    {
+      "record": "change:anthropic-usage-policy-2026-11-changes-surveillance",
+      "passage": 2,
+      "source": "a5-live",
+      "words": 11,
+      "found": true
+    },
+    {
+      "record": "xai-aup-2024-09:Q01",
+      "passage": 1,
+      "source": "cap-xai-20241105061711",
+      "words": 5,
+      "found": true
+    },
+    {
+      "record": "xai-aup-2024-09:Q11",
+      "passage": 1,
+      "source": "cap-xai-20241105061711",
+      "words": 7,
+      "found": true
+    },
+    {
+      "record": "xai-aup-2024-09:Q17",
+      "passage": 1,
+      "source": "cap-xai-20241105061711",
+      "words": 12,
+      "found": true
+    },
+    {
+      "record": "xai-aup-2025-01:Q01",
+      "passage": 1,
+      "source": "cap-xai-20250124093424",
+      "words": 4,
+      "found": true
+    },
+    {
+      "record": "xai-aup-2025-01:Q11",
+      "passage": 1,
+      "source": "cap-xai-20250124093424",
+      "words": 9,
+      "found": true
+    },
+    {
+      "record": "xai-aup-2025-01:Q16",
+      "passage": 1,
+      "source": "cap-xai-20250124093424",
+      "words": 5,
+      "found": true
+    },
+    {
+      "record": "xai-aup-2025-01:Q17",
+      "passage": 1,
+      "source": "cap-xai-20250124093424",
+      "words": 6,
+      "found": true
+    },
+    {
+      "record": "xai-aup-2026-06:Q01",
+      "passage": 1,
+      "source": "xa3-prev",
+      "words": 4,
+      "found": true
+    },
+    {
+      "record": "xai-aup-2026-06:Q08",
+      "passage": 1,
+      "source": "xa3-prev",
+      "words": 19,
+      "found": true
+    },
+    {
+      "record": "xai-aup-2026-06:Q11",
+      "passage": 1,
+      "source": "xa3-prev",
+      "words": 9,
+      "found": true
+    },
+    {
+      "record": "xai-aup-2026-06:Q15",
+      "passage": 1,
+      "source": "xa3-prev",
+      "words": 11,
+      "found": true
+    },
+    {
+      "record": "xai-aup-2026-06:Q15",
+      "passage": 2,
+      "source": "xa3-prev",
+      "words": 18,
+      "found": true
+    },
+    {
+      "record": "xai-aup-2026-06:Q16",
+      "passage": 1,
+      "source": "xa3-prev",
+      "words": 5,
+      "found": true
+    },
+    {
+      "record": "xai-aup-2026-06:Q17",
+      "passage": 1,
+      "source": "xa3-prev",
+      "words": 6,
+      "found": true
+    },
+    {
+      "record": "xai-aup-2026-08:Q01",
+      "passage": 1,
+      "source": "xa3-live",
+      "words": 4,
+      "found": true
+    },
+    {
+      "record": "xai-aup-2026-08:Q08",
+      "passage": 1,
+      "source": "xa3-live",
+      "words": 24,
+      "found": true
+    },
+    {
+      "record": "xai-aup-2026-08:Q11",
+      "passage": 1,
+      "source": "xa3-live",
+      "words": 9,
+      "found": true
+    },
+    {
+      "record": "xai-aup-2026-08:Q15",
+      "passage": 1,
+      "source": "xa3-live",
+      "words": 13,
+      "found": true
+    },
+    {
+      "record": "xai-aup-2026-08:Q15",
+      "passage": 2,
+      "source": "xa3-live",
+      "words": 18,
+      "found": true
+    },
+    {
+      "record": "xai-aup-2026-08:Q16",
+      "passage": 1,
+      "source": "xa3-live",
+      "words": 5,
+      "found": true
+    },
+    {
+      "record": "xai-aup-2026-08:Q17",
+      "passage": 1,
+      "source": "xa3-live",
+      "words": 6,
+      "found": true
+    },
+    {
+      "record": "published:xai-aup-2024-09",
+      "passage": 1,
+      "source": "cap-xai-20241105061711",
+      "words": 5,
+      "found": true
+    },
+    {
+      "record": "published:xai-aup-2025-01",
+      "passage": 1,
+      "source": "cap-xai-20250124093424",
+      "words": 4,
+      "found": true
+    },
+    {
+      "record": "published:xai-aup-2026-06",
+      "passage": 1,
+      "source": "xa3-prev",
+      "words": 4,
+      "found": true
+    },
+    {
+      "record": "published:xai-aup-2026-08",
+      "passage": 1,
+      "source": "xa3-live",
+      "words": 4,
+      "found": true
+    },
+    {
+      "record": "change:xai-aup-2025-01-changes-weapons",
+      "passage": 1,
+      "source": "cap-xai-20241105061711",
+      "words": 7,
+      "found": true
+    },
+    {
+      "record": "change:xai-aup-2025-01-changes-weapons",
+      "passage": 2,
+      "source": "cap-xai-20250124093424",
+      "words": 9,
+      "found": true
+    },
+    {
+      "record": "change:xai-aup-2026-06-changes-competing-models",
+      "passage": 1,
+      "source": "cap-xai-20250124093424",
+      "words": 12,
+      "found": true
+    },
+    {
+      "record": "change:xai-aup-2026-06-changes-competing-models",
+      "passage": 2,
+      "source": "xa3-prev",
+      "words": 19,
+      "found": true
+    },
+    {
+      "record": "change:xai-aup-2026-06-changes-competing-models",
+      "passage": 3,
+      "source": "xa3-prev",
+      "words": 11,
+      "found": true
+    },
+    {
+      "record": "change:xai-aup-2026-08-changes-competing-models",
+      "passage": 1,
+      "source": "xa3-prev",
+      "words": 19,
+      "found": true
+    },
+    {
+      "record": "change:xai-aup-2026-08-changes-competing-models",
+      "passage": 2,
+      "source": "xa3-live",
+      "words": 24,
+      "found": true
+    },
+    {
+      "record": "cohere-c4ai-aup-2024-04:Q03",
+      "passage": 1,
+      "source": "cap-co1aup-20240415162906",
+      "words": 18,
+      "found": true
+    },
+    {
+      "record": "cohere-c4ai-aup-2024-04:Q08",
+      "passage": 1,
+      "source": "cap-co1aup-20240415162906",
+      "words": 18,
+      "found": true
+    },
+    {
+      "record": "cohere-usage-guidelines-2023:Q08",
+      "passage": 1,
+      "source": "cap-co0-20230521043346",
+      "words": 17,
+      "found": true
+    },
+    {
+      "record": "cohere-usage-guidelines-2023:Q16",
+      "passage": 1,
+      "source": "cap-co0-20230521043346",
+      "words": 17,
+      "found": true
+    },
+    {
+      "record": "cohere-usage-policy-2024-11:Q01",
+      "passage": 1,
+      "source": "cap-co2-20241129075906",
+      "words": 6,
+      "found": true
+    },
+    {
+      "record": "cohere-usage-policy-2024-11:Q11",
+      "passage": 1,
+      "source": "cap-co2-20241129075906",
+      "words": 16,
+      "found": true
+    },
+    {
+      "record": "cohere-usage-policy-2024-11:Q13",
+      "passage": 1,
+      "source": "cap-co2-20241129075906",
+      "words": 12,
+      "found": true
+    },
+    {
+      "record": "cohere-usage-policy-2024-11:Q16",
+      "passage": 1,
+      "source": "cap-co2-20241129075906",
+      "words": 14,
+      "found": true
+    },
+    {
+      "record": "cohere-usage-policy-2024-11:Q17",
+      "passage": 1,
+      "source": "cap-co2-20241129075906",
+      "words": 18,
+      "found": true
+    },
+    {
+      "record": "published:cohere-usage-policy-2024-11",
+      "passage": 1,
+      "source": "cap-co2-20241129075906",
+      "words": 6,
+      "found": true
+    },
+    {
+      "record": "change:cohere-c4ai-aup-2024-04-changes-synthetic-data",
+      "passage": 2,
+      "source": "cap-co1aup-20240415162906",
+      "words": 18,
+      "found": true
+    },
+    {
+      "record": "change:cohere-usage-policy-2024-11-changes-weapons-surveillance",
+      "passage": 2,
+      "source": "cap-co2-20241129075906",
+      "words": 12,
+      "found": true
+    }
+  ],
+  "absences": [
+    {
+      "cell": "meta-llama-aup-2023-07:Q01",
+      "source": "m3-gh",
+      "terms": [
+        "effective",
+        "updated",
+        "modified",
+        "version",
+        "revis",
+        "\\b20[12]\\d\\b"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "meta-llama-aup-2023-07:Q03",
+      "source": "m3-gh",
+      "terms": [
+        "commercial",
+        "business",
+        "revenue",
+        "research purposes",
+        "production"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "meta-llama-aup-2023-07:Q08",
+      "source": "m3-gh",
+      "terms": [
+        "\\btrain",
+        "distill",
+        "compet",
+        "improve (?:a|an|other|another)",
+        "develop (?:a|an|other|another|any) (?:ai|model|machine)"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "meta-llama-aup-2023-07:Q09",
+      "source": "m3-gh",
+      "terms": [
+        "\\boutputs?\\b",
+        "ownership",
+        "intellectual property",
+        "\\bown\\b"
+      ],
+      "matches": 2,
+      "setAside": 2,
+      "flag": null
+    },
+    {
+      "cell": "meta-llama-aup-2023-07:Q13",
+      "source": "m3-gh",
+      "terms": [
+        "surveil",
+        "track",
+        "monitor",
+        "facial",
+        "biometric",
+        "identif",
+        "polic",
+        "law enforcement",
+        "criminal justice",
+        "sensitive"
+      ],
+      "matches": 7,
+      "setAside": 2,
+      "flag": null
+    },
+    {
+      "cell": "meta-llama-aup-2023-07:Q14",
+      "source": "m3-gh",
+      "terms": [
+        "government",
+        "public sector",
+        "agenc(?:y|ies)",
+        "national security",
+        "defen[cs]e",
+        "exception",
+        "contract",
+        "military"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "meta-llama-aup-2023-07:Q15",
+      "source": "m3-gh",
+      "terms": [
+        "european union",
+        "\\bEU\\b",
+        "countr(?:y|ies)",
+        "jurisdiction",
+        "domicil",
+        "export",
+        "sanction",
+        "embargo"
+      ],
+      "matches": 0,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "meta-llama-aup-2023-07:Q16",
+      "source": "m3-gh",
+      "terms": [
+        "terminat",
+        "suspend",
+        "revoke",
+        "\\bban\\b",
+        "disable",
+        "end your",
+        "access to"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "meta-llama-aup-2023-07:Q18",
+      "source": "m3-gh",
+      "terms": [
+        "governing law",
+        "governed by",
+        "courts?\\b",
+        "jurisdiction",
+        "laws of"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "meta-llama-aup-2023-07:Q19",
+      "source": "m3-gh",
+      "terms": [
+        "training data",
+        "trained on",
+        "dataset",
+        "data used",
+        "pre-?train"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "meta-llama-aup-2024-09:Q01",
+      "source": "m9-gh",
+      "terms": [
+        "effective",
+        "updated",
+        "modified",
+        "version",
+        "revis",
+        "\\b20[12]\\d\\b"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "meta-llama-aup-2024-09:Q03",
+      "source": "m9-gh",
+      "terms": [
+        "commercial",
+        "business",
+        "revenue",
+        "research purposes",
+        "production"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "meta-llama-aup-2024-09:Q08",
+      "source": "m9-gh",
+      "terms": [
+        "\\btrain",
+        "distill",
+        "compet",
+        "improve (?:a|an|other|another)",
+        "develop (?:a|an|other|another|any) (?:ai|model|machine)"
+      ],
+      "matches": 0,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "meta-llama-aup-2024-09:Q09",
+      "source": "m9-gh",
+      "terms": [
+        "\\boutputs?\\b",
+        "ownership",
+        "intellectual property",
+        "\\bown\\b"
+      ],
+      "matches": 3,
+      "setAside": 3,
+      "flag": null
+    },
+    {
+      "cell": "meta-llama-aup-2024-09:Q13",
+      "source": "m9-gh",
+      "terms": [
+        "surveil",
+        "track",
+        "monitor",
+        "facial",
+        "biometric",
+        "identif",
+        "identity",
+        "polic",
+        "law enforcement",
+        "criminal justice",
+        "sensitive"
+      ],
+      "matches": 8,
+      "setAside": 2,
+      "flag": null
+    },
+    {
+      "cell": "meta-llama-aup-2024-09:Q14",
+      "source": "m9-gh",
+      "terms": [
+        "government",
+        "public sector",
+        "agenc(?:y|ies)",
+        "national security",
+        "defen[cs]e",
+        "exception",
+        "contract",
+        "military"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "meta-llama-aup-2024-09:Q16",
+      "source": "m9-gh",
+      "terms": [
+        "terminat",
+        "suspend",
+        "revoke",
+        "\\bban\\b",
+        "disable",
+        "end your",
+        "access to"
+      ],
+      "matches": 2,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "meta-llama-aup-2024-09:Q18",
+      "source": "m9-gh",
+      "terms": [
+        "governing law",
+        "governed by",
+        "courts?\\b",
+        "jurisdiction",
+        "laws of"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "meta-llama-aup-2024-09:Q19",
+      "source": "m9-gh",
+      "terms": [
+        "training data",
+        "trained on",
+        "dataset",
+        "data used",
+        "pre-?train"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "meta-llama-national-security-2024-11:Q11",
+      "source": "m14",
+      "terms": [
+        "weapon",
+        "explosive",
+        "chemical",
+        "biolog",
+        "nuclear",
+        "radiolog",
+        "firearm",
+        "\\bguns?\\b",
+        "munition",
+        "CBRN"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "meta-llama-national-security-2024-11:Q13",
+      "source": "m14",
+      "terms": [
+        "surveil",
+        "\\btrack",
+        "monitor",
+        "facial",
+        "biometric",
+        "identif",
+        "polic(?:e|ing)",
+        "law enforcement",
+        "criminal justice",
+        "recidiv"
+      ],
+      "matches": 3,
+      "setAside": 2,
+      "flag": null
+    },
+    {
+      "cell": "meta-llama-national-security-2024-11:Q17",
+      "source": "m14",
+      "terms": [
+        "update",
+        "\\bchange",
+        "modify",
+        "amend",
+        "revise",
+        "from time to time",
+        "most recent"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "meta-llama-national-security-2025-09:Q11",
+      "source": "m15",
+      "terms": [
+        "weapon",
+        "explosive",
+        "chemical",
+        "biolog",
+        "nuclear",
+        "radiolog",
+        "firearm",
+        "\\bguns?\\b",
+        "munition",
+        "CBRN"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "meta-llama-national-security-2025-09:Q13",
+      "source": "m15",
+      "terms": [
+        "surveil",
+        "\\btrack",
+        "monitor",
+        "facial",
+        "biometric",
+        "identif",
+        "polic(?:e|ing)",
+        "law enforcement",
+        "criminal justice",
+        "recidiv"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "meta-llama-national-security-2025-09:Q17",
+      "source": "m15",
+      "terms": [
+        "update",
+        "\\bchange",
+        "modify",
+        "amend",
+        "revise",
+        "from time to time",
+        "most recent"
+      ],
+      "matches": 0,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "google-gemma-prohibited-use-2024-02:Q03",
+      "source": "cap-g4-20240221180154",
+      "terms": [
+        "commercial",
+        "business",
+        "revenue",
+        "research purposes",
+        "production"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "google-gemma-prohibited-use-2024-02:Q08",
+      "source": "cap-g4-20240221180154",
+      "terms": [
+        "\\btrain",
+        "distill",
+        "compet",
+        "improve (?:a|an|other|another)",
+        "develop (?:a|an|other|another|any) (?:ai|model|machine)"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "google-gemma-prohibited-use-2024-02:Q09",
+      "source": "cap-g4-20240221180154",
+      "terms": [
+        "\\boutputs?\\b",
+        "ownership",
+        "intellectual property",
+        "\\bown\\b"
+      ],
+      "matches": 1,
+      "setAside": 2,
+      "flag": null
+    },
+    {
+      "cell": "google-gemma-prohibited-use-2024-02:Q11",
+      "source": "cap-g4-20240221180154",
+      "terms": [
+        "weapon",
+        "explosive",
+        "chemical",
+        "biolog",
+        "nuclear",
+        "radiolog",
+        "firearm",
+        "gun",
+        "munition",
+        "CBRN"
+      ],
+      "matches": 0,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "google-gemma-prohibited-use-2024-02:Q12",
+      "source": "cap-g4-20240221180154",
+      "terms": [
+        "military",
+        "warfare",
+        "\\bwar\\b",
+        "armed",
+        "defen[cs]e",
+        "national security",
+        "intelligence",
+        "combat",
+        "espionage"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "google-gemma-prohibited-use-2024-02:Q14",
+      "source": "cap-g4-20240221180154",
+      "terms": [
+        "government",
+        "public sector",
+        "agenc(?:y|ies)",
+        "national security",
+        "defen[cs]e",
+        "exception",
+        "contract",
+        "military"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "google-gemma-prohibited-use-2024-02:Q15",
+      "source": "cap-g4-20240221180154",
+      "terms": [
+        "european union",
+        "\\bEU\\b",
+        "countr(?:y|ies)",
+        "jurisdiction",
+        "domicil",
+        "export",
+        "sanction",
+        "embargo"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "google-gemma-prohibited-use-2024-02:Q16",
+      "source": "cap-g4-20240221180154",
+      "terms": [
+        "terminat",
+        "suspend",
+        "revoke",
+        "\\bban\\b",
+        "disable",
+        "end your",
+        "access to"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "google-gemma-prohibited-use-2024-02:Q18",
+      "source": "cap-g4-20240221180154",
+      "terms": [
+        "governing law",
+        "governed by",
+        "courts?\\b",
+        "jurisdiction",
+        "laws of"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "google-gemma-prohibited-use-2024-02:Q19",
+      "source": "cap-g4-20240221180154",
+      "terms": [
+        "training data",
+        "trained on",
+        "dataset",
+        "data used",
+        "pre-?train"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "google-genai-prohibited-use-2023-03:Q03",
+      "source": "cap-g6-20230314232251",
+      "terms": [
+        "commercial",
+        "business",
+        "revenue",
+        "research purposes",
+        "production"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "google-genai-prohibited-use-2023-03:Q08",
+      "source": "cap-g6-20230314232251",
+      "terms": [
+        "\\btrain",
+        "distill",
+        "compet",
+        "improve (?:a|an|other|another)",
+        "develop (?:a|an|other|another|any) (?:ai|model|machine)"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "google-genai-prohibited-use-2023-03:Q09",
+      "source": "cap-g6-20230314232251",
+      "terms": [
+        "\\boutputs?\\b",
+        "ownership",
+        "intellectual property",
+        "\\bown\\b"
+      ],
+      "matches": 0,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "google-genai-prohibited-use-2023-03:Q11",
+      "source": "cap-g6-20230314232251",
+      "terms": [
+        "weapon",
+        "explosive",
+        "chemical",
+        "biolog",
+        "nuclear",
+        "radiolog",
+        "firearm",
+        "\\bguns?\\b",
+        "munition",
+        "CBRN"
+      ],
+      "matches": 0,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "google-genai-prohibited-use-2023-03:Q12",
+      "source": "cap-g6-20230314232251",
+      "terms": [
+        "military",
+        "warfare",
+        "\\bwar\\b",
+        "armed",
+        "defen[cs]e",
+        "national security",
+        "intelligence",
+        "combat",
+        "espionage"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "google-genai-prohibited-use-2023-03:Q14",
+      "source": "cap-g6-20230314232251",
+      "terms": [
+        "government",
+        "public sector",
+        "agenc(?:y|ies)",
+        "national security",
+        "defen[cs]e",
+        "exception",
+        "contract",
+        "military"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "google-genai-prohibited-use-2023-03:Q15",
+      "source": "cap-g6-20230314232251",
+      "terms": [
+        "european union",
+        "\\bEU\\b",
+        "countr(?:y|ies)",
+        "jurisdiction",
+        "domicil",
+        "export",
+        "sanction",
+        "embargo"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "google-genai-prohibited-use-2023-03:Q16",
+      "source": "cap-g6-20230314232251",
+      "terms": [
+        "terminat",
+        "suspend",
+        "revoke",
+        "\\bban\\b",
+        "disable",
+        "end your",
+        "access to"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "google-genai-prohibited-use-2023-03:Q17",
+      "source": "cap-g6-20230314232251",
+      "terms": [
+        "update",
+        "\\bchange",
+        "modify",
+        "amend",
+        "revise",
+        "from time to time",
+        "most recent"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "google-genai-prohibited-use-2023-03:Q18",
+      "source": "cap-g6-20230314232251",
+      "terms": [
+        "governing law",
+        "governed by",
+        "courts?\\b",
+        "jurisdiction",
+        "laws of"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "google-genai-prohibited-use-2023-03:Q19",
+      "source": "cap-g6-20230314232251",
+      "terms": [
+        "training data",
+        "trained on",
+        "dataset",
+        "data used",
+        "pre-?train"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "google-genai-prohibited-use-2024-12:Q03",
+      "source": "cap-g6-20250108202215",
+      "terms": [
+        "commercial",
+        "business",
+        "revenue",
+        "research purposes",
+        "production"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "google-genai-prohibited-use-2024-12:Q08",
+      "source": "cap-g6-20250108202215",
+      "terms": [
+        "\\btrain",
+        "distill",
+        "compet",
+        "improve (?:a|an|other|another)",
+        "develop (?:a|an|other|another|any) (?:ai|model|machine)"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "google-genai-prohibited-use-2024-12:Q09",
+      "source": "cap-g6-20250108202215",
+      "terms": [
+        "\\boutputs?\\b",
+        "ownership",
+        "intellectual property",
+        "\\bown\\b"
+      ],
+      "matches": 1,
+      "setAside": 2,
+      "flag": null
+    },
+    {
+      "cell": "google-genai-prohibited-use-2024-12:Q11",
+      "source": "cap-g6-20250108202215",
+      "terms": [
+        "weapon",
+        "explosive",
+        "chemical",
+        "biolog",
+        "nuclear",
+        "radiolog",
+        "firearm",
+        "\\bguns?\\b",
+        "munition",
+        "CBRN"
+      ],
+      "matches": 0,
+      "setAside": 2,
+      "flag": null
+    },
+    {
+      "cell": "google-genai-prohibited-use-2024-12:Q12",
+      "source": "cap-g6-20250108202215",
+      "terms": [
+        "military",
+        "warfare",
+        "\\bwar\\b",
+        "armed",
+        "defen[cs]e",
+        "national security",
+        "intelligence",
+        "combat",
+        "espionage"
+      ],
+      "matches": 0,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "google-genai-prohibited-use-2024-12:Q14",
+      "source": "cap-g6-20250108202215",
+      "terms": [
+        "government",
+        "public sector",
+        "agenc(?:y|ies)",
+        "national security",
+        "defen[cs]e",
+        "exception",
+        "contract",
+        "military"
+      ],
+      "matches": 3,
+      "setAside": 2,
+      "flag": null
+    },
+    {
+      "cell": "google-genai-prohibited-use-2024-12:Q15",
+      "source": "cap-g6-20250108202215",
+      "terms": [
+        "european union",
+        "\\bEU\\b",
+        "countr(?:y|ies)",
+        "jurisdiction",
+        "domicil",
+        "export",
+        "sanction",
+        "embargo"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "google-genai-prohibited-use-2024-12:Q16",
+      "source": "cap-g6-20250108202215",
+      "terms": [
+        "terminat",
+        "suspend",
+        "revoke",
+        "\\bban\\b",
+        "disable",
+        "end your",
+        "access to"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "google-genai-prohibited-use-2024-12:Q17",
+      "source": "cap-g6-20250108202215",
+      "terms": [
+        "update",
+        "\\bchange",
+        "modify",
+        "amend",
+        "revise",
+        "from time to time",
+        "most recent"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "google-genai-prohibited-use-2024-12:Q18",
+      "source": "cap-g6-20250108202215",
+      "terms": [
+        "governing law",
+        "governed by",
+        "courts?\\b",
+        "jurisdiction",
+        "laws of"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "google-genai-prohibited-use-2024-12:Q19",
+      "source": "cap-g6-20250108202215",
+      "terms": [
+        "training data",
+        "trained on",
+        "dataset",
+        "data used",
+        "pre-?train"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "mistral-usage-policy-2025-02:Q03",
+      "source": "cap-x8-20250304042804",
+      "terms": [
+        "commercial",
+        "business",
+        "revenue",
+        "research purposes",
+        "production"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "mistral-usage-policy-2025-02:Q08",
+      "source": "cap-x8-20250304042804",
+      "terms": [
+        "\\btrain",
+        "distill",
+        "compet",
+        "improve (?:a|an|other|another)",
+        "develop (?:a|an|other|another|any) (?:ai|model|machine)"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "mistral-usage-policy-2025-02:Q09",
+      "source": "cap-x8-20250304042804",
+      "terms": [
+        "\\boutputs?\\b",
+        "ownership",
+        "intellectual property",
+        "\\bown\\b"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "mistral-usage-policy-2025-02:Q13",
+      "source": "cap-x8-20250304042804",
+      "terms": [
+        "surveil",
+        "\\btrack",
+        "monitor",
+        "facial",
+        "biometric",
+        "identif",
+        "polic(?:e|ing)",
+        "law enforcement",
+        "criminal justice",
+        "recidiv"
+      ],
+      "matches": 2,
+      "setAside": 2,
+      "flag": null
+    },
+    {
+      "cell": "mistral-usage-policy-2025-02:Q14",
+      "source": "cap-x8-20250304042804",
+      "terms": [
+        "government",
+        "public sector",
+        "agenc(?:y|ies)",
+        "national security",
+        "defen[cs]e",
+        "exception",
+        "contract",
+        "military"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "mistral-usage-policy-2025-02:Q15",
+      "source": "cap-x8-20250304042804",
+      "terms": [
+        "european union",
+        "\\bEU\\b",
+        "countr(?:y|ies)",
+        "jurisdiction",
+        "domicil",
+        "export",
+        "sanction",
+        "embargo"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "mistral-usage-policy-2025-02:Q18",
+      "source": "cap-x8-20250304042804",
+      "terms": [
+        "governing law",
+        "governed by",
+        "courts?\\b",
+        "jurisdiction",
+        "laws of"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "mistral-usage-policy-2025-02:Q19",
+      "source": "cap-x8-20250304042804",
+      "terms": [
+        "training data",
+        "trained on",
+        "dataset",
+        "data used",
+        "pre-?train"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "mistral-usage-policy-2025-05:Q03",
+      "source": "cap-x8-20250604061259",
+      "terms": [
+        "commercial",
+        "business",
+        "revenue",
+        "research purposes",
+        "production"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "mistral-usage-policy-2025-05:Q08",
+      "source": "cap-x8-20250604061259",
+      "terms": [
+        "\\btrain",
+        "distill",
+        "compet",
+        "improve (?:a|an|other|another)",
+        "develop (?:a|an|other|another|any) (?:ai|model|machine)"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "mistral-usage-policy-2025-05:Q09",
+      "source": "cap-x8-20250604061259",
+      "terms": [
+        "\\boutputs?\\b",
+        "ownership",
+        "intellectual property",
+        "\\bown\\b"
+      ],
+      "matches": 0,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "mistral-usage-policy-2025-05:Q13",
+      "source": "cap-x8-20250604061259",
+      "terms": [
+        "surveil",
+        "\\btrack",
+        "monitor",
+        "facial",
+        "biometric",
+        "identif",
+        "polic(?:e|ing)",
+        "law enforcement",
+        "criminal justice",
+        "recidiv"
+      ],
+      "matches": 2,
+      "setAside": 2,
+      "flag": null
+    },
+    {
+      "cell": "mistral-usage-policy-2025-05:Q14",
+      "source": "cap-x8-20250604061259",
+      "terms": [
+        "government",
+        "public sector",
+        "agenc(?:y|ies)",
+        "national security",
+        "defen[cs]e",
+        "exception",
+        "contract",
+        "military"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "mistral-usage-policy-2025-05:Q15",
+      "source": "cap-x8-20250604061259",
+      "terms": [
+        "european union",
+        "\\bEU\\b",
+        "countr(?:y|ies)",
+        "jurisdiction",
+        "domicil",
+        "export",
+        "sanction",
+        "embargo"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "mistral-usage-policy-2025-05:Q18",
+      "source": "cap-x8-20250604061259",
+      "terms": [
+        "governing law",
+        "governed by",
+        "courts?\\b",
+        "jurisdiction",
+        "laws of"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "mistral-usage-policy-2025-05:Q19",
+      "source": "cap-x8-20250604061259",
+      "terms": [
+        "training data",
+        "trained on",
+        "dataset",
+        "data used",
+        "pre-?train"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "mistral-usage-policy-2025-11:Q03",
+      "source": "x8-251128",
+      "terms": [
+        "commercial",
+        "business",
+        "revenue",
+        "research purposes",
+        "production"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "mistral-usage-policy-2025-11:Q08",
+      "source": "x8-251128",
+      "terms": [
+        "\\btrain",
+        "distill",
+        "compet",
+        "improve (?:a|an|other|another)",
+        "develop (?:a|an|other|another|any) (?:ai|model|machine)"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "mistral-usage-policy-2025-11:Q09",
+      "source": "x8-251128",
+      "terms": [
+        "\\boutputs?\\b",
+        "ownership",
+        "intellectual property",
+        "\\bown\\b"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "mistral-usage-policy-2025-11:Q13",
+      "source": "x8-251128",
+      "terms": [
+        "surveil",
+        "\\btrack",
+        "monitor",
+        "facial",
+        "biometric",
+        "identif",
+        "polic(?:e|ing)",
+        "law enforcement",
+        "criminal justice",
+        "recidiv"
+      ],
+      "matches": 2,
+      "setAside": 2,
+      "flag": null
+    },
+    {
+      "cell": "mistral-usage-policy-2025-11:Q14",
+      "source": "x8-251128",
+      "terms": [
+        "government",
+        "public sector",
+        "agenc(?:y|ies)",
+        "national security",
+        "defen[cs]e",
+        "exception",
+        "contract",
+        "military"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "mistral-usage-policy-2025-11:Q15",
+      "source": "x8-251128",
+      "terms": [
+        "european union",
+        "\\bEU\\b",
+        "countr(?:y|ies)",
+        "jurisdiction",
+        "domicil",
+        "export",
+        "sanction",
+        "embargo"
+      ],
+      "matches": 0,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "mistral-usage-policy-2025-11:Q18",
+      "source": "x8-251128",
+      "terms": [
+        "governing law",
+        "governed by",
+        "courts?\\b",
+        "jurisdiction",
+        "laws of"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "mistral-usage-policy-2025-11:Q19",
+      "source": "x8-251128",
+      "terms": [
+        "training data",
+        "trained on",
+        "dataset",
+        "data used",
+        "pre-?train"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "mistral-usage-policy-2026-03:Q03",
+      "source": "x8-260325",
+      "terms": [
+        "commercial",
+        "business",
+        "revenue",
+        "research purposes",
+        "production"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "mistral-usage-policy-2026-03:Q08",
+      "source": "x8-260325",
+      "terms": [
+        "\\btrain",
+        "distill",
+        "compet",
+        "improve (?:a|an|other|another)",
+        "develop (?:a|an|other|another|any) (?:ai|model|machine)"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "mistral-usage-policy-2026-03:Q09",
+      "source": "x8-260325",
+      "terms": [
+        "\\boutputs?\\b",
+        "ownership",
+        "intellectual property",
+        "\\bown\\b"
+      ],
+      "matches": 2,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "mistral-usage-policy-2026-03:Q13",
+      "source": "x8-260325",
+      "terms": [
+        "surveil",
+        "\\btrack",
+        "monitor",
+        "facial",
+        "biometric",
+        "identif",
+        "polic(?:e|ing)",
+        "law enforcement",
+        "criminal justice",
+        "recidiv"
+      ],
+      "matches": 2,
+      "setAside": 2,
+      "flag": null
+    },
+    {
+      "cell": "mistral-usage-policy-2026-03:Q14",
+      "source": "x8-260325",
+      "terms": [
+        "government",
+        "public sector",
+        "agenc(?:y|ies)",
+        "national security",
+        "defen[cs]e",
+        "exception",
+        "contract",
+        "military"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "mistral-usage-policy-2026-03:Q15",
+      "source": "x8-260325",
+      "terms": [
+        "european union",
+        "\\bEU\\b",
+        "countr(?:y|ies)",
+        "jurisdiction",
+        "domicil",
+        "export",
+        "sanction",
+        "embargo"
+      ],
+      "matches": 0,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "mistral-usage-policy-2026-03:Q18",
+      "source": "x8-260325",
+      "terms": [
+        "governing law",
+        "governed by",
+        "courts?\\b",
+        "jurisdiction",
+        "laws of"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "mistral-usage-policy-2026-03:Q19",
+      "source": "x8-260325",
+      "terms": [
+        "training data",
+        "trained on",
+        "dataset",
+        "data used",
+        "pre-?train"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "mistral-usage-policy-2026-06:Q03",
+      "source": "x8-260611",
+      "terms": [
+        "commercial",
+        "business",
+        "revenue",
+        "research purposes",
+        "production"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "mistral-usage-policy-2026-06:Q08",
+      "source": "x8-260611",
+      "terms": [
+        "\\btrain",
+        "distill",
+        "compet",
+        "improve (?:a|an|other|another)",
+        "develop (?:a|an|other|another|any) (?:ai|model|machine)"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "mistral-usage-policy-2026-06:Q09",
+      "source": "x8-260611",
+      "terms": [
+        "\\boutputs?\\b",
+        "ownership",
+        "intellectual property",
+        "\\bown\\b"
+      ],
+      "matches": 2,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "mistral-usage-policy-2026-06:Q13",
+      "source": "x8-260611",
+      "terms": [
+        "surveil",
+        "\\btrack",
+        "monitor",
+        "facial",
+        "biometric",
+        "identif",
+        "polic(?:e|ing)",
+        "law enforcement",
+        "criminal justice",
+        "recidiv"
+      ],
+      "matches": 2,
+      "setAside": 2,
+      "flag": null
+    },
+    {
+      "cell": "mistral-usage-policy-2026-06:Q14",
+      "source": "x8-260611",
+      "terms": [
+        "government",
+        "public sector",
+        "agenc(?:y|ies)",
+        "national security",
+        "defen[cs]e",
+        "exception",
+        "contract",
+        "military"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "mistral-usage-policy-2026-06:Q15",
+      "source": "x8-260611",
+      "terms": [
+        "european union",
+        "\\bEU\\b",
+        "countr(?:y|ies)",
+        "jurisdiction",
+        "domicil",
+        "export",
+        "sanction",
+        "embargo"
+      ],
+      "matches": 0,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "mistral-usage-policy-2026-06:Q18",
+      "source": "x8-260611",
+      "terms": [
+        "governing law",
+        "governed by",
+        "courts?\\b",
+        "jurisdiction",
+        "laws of"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "mistral-usage-policy-2026-06:Q19",
+      "source": "x8-260611",
+      "terms": [
+        "training data",
+        "trained on",
+        "dataset",
+        "data used",
+        "pre-?train"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "openai-department-of-war-agreement-2026-02-28:Q17",
+      "source": "cap-dow-20260228214354",
+      "terms": [
+        "update",
+        "\\bchange",
+        "modify",
+        "amend",
+        "revise",
+        "from time to time",
+        "most recent"
+      ],
+      "matches": 3,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "openai-department-of-war-agreement-2026-03-02:Q17",
+      "source": "o10-dow",
+      "terms": [
+        "update",
+        "\\bchange",
+        "modify",
+        "amend",
+        "revise",
+        "from time to time",
+        "most recent"
+      ],
+      "matches": 6,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "openai-for-government-2025-06:Q11",
+      "source": "cap-gov-20250617020348",
+      "terms": [
+        "weapon",
+        "explosive",
+        "chemical",
+        "biolog",
+        "nuclear",
+        "radiolog",
+        "firearm",
+        "\\bguns?\\b",
+        "munition",
+        "CBRN"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "openai-for-government-2025-06:Q13",
+      "source": "cap-gov-20250617020348",
+      "terms": [
+        "surveil",
+        "\\btrack",
+        "monitor",
+        "facial",
+        "biometric",
+        "identif",
+        "polic(?:e|ing)",
+        "law enforcement",
+        "criminal justice",
+        "recidiv"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "openai-for-government-2025-06:Q17",
+      "source": "cap-gov-20250617020348",
+      "terms": [
+        "update",
+        "\\bchange",
+        "modify",
+        "amend",
+        "revise",
+        "from time to time",
+        "most recent"
+      ],
+      "matches": 0,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "openai-gpt-oss-usage-policy-2025-08:Q01",
+      "source": "o8-gh",
+      "terms": [
+        "effective",
+        "updated",
+        "modified",
+        "version",
+        "revis",
+        "\\b20[12]\\d\\b"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "openai-gpt-oss-usage-policy-2025-08:Q03",
+      "source": "o8-gh",
+      "terms": [
+        "commercial",
+        "business",
+        "revenue",
+        "research purposes",
+        "production"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "openai-gpt-oss-usage-policy-2025-08:Q08",
+      "source": "o8-gh",
+      "terms": [
+        "\\btrain",
+        "distill",
+        "compet",
+        "improve (?:a|an|other|another)",
+        "develop (?:a|an|other|another|any) (?:ai|model|machine)"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "openai-gpt-oss-usage-policy-2025-08:Q09",
+      "source": "o8-gh",
+      "terms": [
+        "\\boutputs?\\b",
+        "ownership",
+        "intellectual property",
+        "\\bown\\b"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "openai-gpt-oss-usage-policy-2025-08:Q11",
+      "source": "o8-gh",
+      "terms": [
+        "weapon",
+        "explosive",
+        "chemical",
+        "biolog",
+        "nuclear",
+        "radiolog",
+        "firearm",
+        "\\bguns?\\b",
+        "munition",
+        "CBRN"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "openai-gpt-oss-usage-policy-2025-08:Q12",
+      "source": "o8-gh",
+      "terms": [
+        "military",
+        "warfare",
+        "\\bwar\\b",
+        "armed",
+        "defen[cs]e",
+        "national security",
+        "intelligence",
+        "combat",
+        "espionage"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "openai-gpt-oss-usage-policy-2025-08:Q13",
+      "source": "o8-gh",
+      "terms": [
+        "surveil",
+        "\\btrack",
+        "monitor",
+        "facial",
+        "biometric",
+        "identif",
+        "polic(?:e|ing)",
+        "law enforcement",
+        "criminal justice",
+        "recidiv"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "openai-gpt-oss-usage-policy-2025-08:Q14",
+      "source": "o8-gh",
+      "terms": [
+        "government",
+        "public sector",
+        "agenc(?:y|ies)",
+        "national security",
+        "defen[cs]e",
+        "exception",
+        "contract",
+        "military"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "openai-gpt-oss-usage-policy-2025-08:Q15",
+      "source": "o8-gh",
+      "terms": [
+        "european union",
+        "\\bEU\\b",
+        "countr(?:y|ies)",
+        "jurisdiction",
+        "domicil",
+        "export",
+        "sanction",
+        "embargo"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "openai-gpt-oss-usage-policy-2025-08:Q16",
+      "source": "o8-gh",
+      "terms": [
+        "terminat",
+        "suspend",
+        "revoke",
+        "\\bban\\b",
+        "disable",
+        "end your",
+        "access to"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "openai-gpt-oss-usage-policy-2025-08:Q17",
+      "source": "o8-gh",
+      "terms": [
+        "update",
+        "\\bchange",
+        "modify",
+        "amend",
+        "revise",
+        "from time to time",
+        "most recent"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "openai-gpt-oss-usage-policy-2025-08:Q18",
+      "source": "o8-gh",
+      "terms": [
+        "governing law",
+        "governed by",
+        "courts?\\b",
+        "jurisdiction",
+        "laws of"
+      ],
+      "matches": 0,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "openai-gpt-oss-usage-policy-2025-08:Q19",
+      "source": "o8-gh",
+      "terms": [
+        "training data",
+        "trained on",
+        "dataset",
+        "data used",
+        "pre-?train"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "openai-national-security-approach-2024-10:Q13",
+      "source": "o10-natsec2024",
+      "terms": [
+        "surveil",
+        "\\btrack",
+        "monitor",
+        "facial",
+        "biometric",
+        "identif",
+        "polic(?:e|ing)",
+        "law enforcement",
+        "criminal justice",
+        "recidiv"
+      ],
+      "matches": 0,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "openai-national-security-approach-2024-10:Q17",
+      "source": "o10-natsec2024",
+      "terms": [
+        "update",
+        "\\bchange",
+        "modify",
+        "amend",
+        "revise",
+        "from time to time",
+        "most recent"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "openai-national-security-principles-2026-07:Q01",
+      "source": "o7",
+      "terms": [
+        "effective",
+        "updated",
+        "modified",
+        "version",
+        "revis",
+        "\\b20[12]\\d\\b"
+      ],
+      "matches": 2,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "openai-national-security-principles-2026-07:Q11",
+      "source": "o7",
+      "terms": [
+        "weapon",
+        "explosive",
+        "chemical",
+        "biolog",
+        "nuclear",
+        "radiolog",
+        "firearm",
+        "\\bguns?\\b",
+        "munition",
+        "CBRN"
+      ],
+      "matches": 0,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2023-02:Q03",
+      "source": "cap-oai-20230315092843",
+      "terms": [
+        "commercial",
+        "business",
+        "revenue",
+        "research purposes",
+        "production"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2023-02:Q08",
+      "source": "cap-oai-20230315092843",
+      "terms": [
+        "\\btrain",
+        "distill",
+        "compet",
+        "improve (?:a|an|other|another)",
+        "develop (?:a|an|other|another|any) (?:ai|model|machine)"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2023-02:Q09",
+      "source": "cap-oai-20230315092843",
+      "terms": [
+        "\\boutputs?\\b",
+        "ownership",
+        "intellectual property",
+        "\\bown\\b"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2023-02:Q14",
+      "source": "cap-oai-20230315092843",
+      "terms": [
+        "government",
+        "public sector",
+        "agenc(?:y|ies)",
+        "national security",
+        "defen[cs]e",
+        "exception",
+        "contract",
+        "military"
+      ],
+      "matches": 3,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2023-02:Q15",
+      "source": "cap-oai-20230315092843",
+      "terms": [
+        "european union",
+        "\\bEU\\b",
+        "countr(?:y|ies)",
+        "jurisdiction",
+        "domicil",
+        "export",
+        "sanction",
+        "embargo"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2023-02:Q18",
+      "source": "cap-oai-20230315092843",
+      "terms": [
+        "governing law",
+        "governed by",
+        "courts?\\b",
+        "jurisdiction",
+        "laws of"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2023-02:Q19",
+      "source": "cap-oai-20230315092843",
+      "terms": [
+        "training data",
+        "trained on",
+        "dataset",
+        "data used",
+        "pre-?train"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2023-03-17:Q03",
+      "source": "cap-oai-20230321100509",
+      "terms": [
+        "commercial",
+        "business",
+        "revenue",
+        "research purposes",
+        "production"
+      ],
+      "matches": 0,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2023-03-17:Q08",
+      "source": "cap-oai-20230321100509",
+      "terms": [
+        "\\btrain",
+        "distill",
+        "compet",
+        "improve (?:a|an|other|another)",
+        "develop (?:a|an|other|another|any) (?:ai|model|machine)"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2023-03-17:Q09",
+      "source": "cap-oai-20230321100509",
+      "terms": [
+        "\\boutputs?\\b",
+        "ownership",
+        "intellectual property",
+        "\\bown\\b"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2023-03-17:Q14",
+      "source": "cap-oai-20230321100509",
+      "terms": [
+        "government",
+        "public sector",
+        "agenc(?:y|ies)",
+        "national security",
+        "defen[cs]e",
+        "exception",
+        "contract",
+        "military"
+      ],
+      "matches": 3,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2023-03-17:Q15",
+      "source": "cap-oai-20230321100509",
+      "terms": [
+        "european union",
+        "\\bEU\\b",
+        "countr(?:y|ies)",
+        "jurisdiction",
+        "domicil",
+        "export",
+        "sanction",
+        "embargo"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2023-03-17:Q18",
+      "source": "cap-oai-20230321100509",
+      "terms": [
+        "governing law",
+        "governed by",
+        "courts?\\b",
+        "jurisdiction",
+        "laws of"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2023-03-17:Q19",
+      "source": "cap-oai-20230321100509",
+      "terms": [
+        "training data",
+        "trained on",
+        "dataset",
+        "data used",
+        "pre-?train"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2023-03-23:Q03",
+      "source": "cap-oai-20230323174641",
+      "terms": [
+        "commercial",
+        "business",
+        "revenue",
+        "research purposes",
+        "production"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2023-03-23:Q08",
+      "source": "cap-oai-20230323174641",
+      "terms": [
+        "\\btrain",
+        "distill",
+        "compet",
+        "improve (?:a|an|other|another)",
+        "develop (?:a|an|other|another|any) (?:ai|model|machine)"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2023-03-23:Q09",
+      "source": "cap-oai-20230323174641",
+      "terms": [
+        "\\boutputs?\\b",
+        "ownership",
+        "intellectual property",
+        "\\bown\\b"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2023-03-23:Q14",
+      "source": "cap-oai-20230323174641",
+      "terms": [
+        "government",
+        "public sector",
+        "agenc(?:y|ies)",
+        "national security",
+        "defen[cs]e",
+        "exception",
+        "contract",
+        "military"
+      ],
+      "matches": 3,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2023-03-23:Q15",
+      "source": "cap-oai-20230323174641",
+      "terms": [
+        "european union",
+        "\\bEU\\b",
+        "countr(?:y|ies)",
+        "jurisdiction",
+        "domicil",
+        "export",
+        "sanction",
+        "embargo"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2023-03-23:Q18",
+      "source": "cap-oai-20230323174641",
+      "terms": [
+        "governing law",
+        "governed by",
+        "courts?\\b",
+        "jurisdiction",
+        "laws of"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2023-03-23:Q19",
+      "source": "cap-oai-20230323174641",
+      "terms": [
+        "training data",
+        "trained on",
+        "dataset",
+        "data used",
+        "pre-?train"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2024-01:Q03",
+      "source": "cap-oai-20240110213750",
+      "terms": [
+        "commercial",
+        "business",
+        "revenue",
+        "research purposes",
+        "production"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2024-01:Q08",
+      "source": "cap-oai-20240110213750",
+      "terms": [
+        "\\btrain",
+        "distill",
+        "compet",
+        "improve (?:a|an|other|another)",
+        "develop (?:a|an|other|another|any) (?:ai|model|machine)"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2024-01:Q09",
+      "source": "cap-oai-20240110213750",
+      "terms": [
+        "\\boutputs?\\b",
+        "ownership",
+        "intellectual property",
+        "\\bown\\b"
+      ],
+      "matches": 2,
+      "setAside": 2,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2024-01:Q12",
+      "source": "cap-oai-20240110213750",
+      "terms": [
+        "military",
+        "warfare",
+        "\\bwar\\b",
+        "armed",
+        "defen[cs]e",
+        "national security",
+        "intelligence",
+        "combat",
+        "espionage"
+      ],
+      "matches": 0,
+      "setAside": 2,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2024-01:Q14",
+      "source": "cap-oai-20240110213750",
+      "terms": [
+        "government",
+        "public sector",
+        "agenc(?:y|ies)",
+        "national security",
+        "defen[cs]e",
+        "exception",
+        "contract",
+        "military"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2024-01:Q15",
+      "source": "cap-oai-20240110213750",
+      "terms": [
+        "european union",
+        "\\bEU\\b",
+        "countr(?:y|ies)",
+        "jurisdiction",
+        "domicil",
+        "export",
+        "sanction",
+        "embargo"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2024-01:Q18",
+      "source": "cap-oai-20240110213750",
+      "terms": [
+        "governing law",
+        "governed by",
+        "courts?\\b",
+        "jurisdiction",
+        "laws of"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2024-01:Q19",
+      "source": "cap-oai-20240110213750",
+      "terms": [
+        "training data",
+        "trained on",
+        "dataset",
+        "data used",
+        "pre-?train"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2025-01:Q03",
+      "source": "cap-oai-20250130161920",
+      "terms": [
+        "commercial",
+        "business",
+        "revenue",
+        "research purposes",
+        "production"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2025-01:Q08",
+      "source": "cap-oai-20250130161920",
+      "terms": [
+        "\\btrain",
+        "distill",
+        "compet",
+        "improve (?:a|an|other|another)",
+        "develop (?:a|an|other|another|any) (?:ai|model|machine)"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2025-01:Q09",
+      "source": "cap-oai-20250130161920",
+      "terms": [
+        "\\boutputs?\\b",
+        "ownership",
+        "intellectual property",
+        "\\bown\\b"
+      ],
+      "matches": 2,
+      "setAside": 2,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2025-01:Q12",
+      "source": "cap-oai-20250130161920",
+      "terms": [
+        "military",
+        "warfare",
+        "\\bwar\\b",
+        "armed",
+        "defen[cs]e",
+        "national security",
+        "intelligence",
+        "combat",
+        "espionage"
+      ],
+      "matches": 0,
+      "setAside": 2,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2025-01:Q14",
+      "source": "cap-oai-20250130161920",
+      "terms": [
+        "government",
+        "public sector",
+        "agenc(?:y|ies)",
+        "national security",
+        "defen[cs]e",
+        "exception",
+        "contract",
+        "military"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2025-01:Q15",
+      "source": "cap-oai-20250130161920",
+      "terms": [
+        "european union",
+        "\\bEU\\b",
+        "countr(?:y|ies)",
+        "jurisdiction",
+        "domicil",
+        "export",
+        "sanction",
+        "embargo"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2025-01:Q18",
+      "source": "cap-oai-20250130161920",
+      "terms": [
+        "governing law",
+        "governed by",
+        "courts?\\b",
+        "jurisdiction",
+        "laws of"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2025-01:Q19",
+      "source": "cap-oai-20250130161920",
+      "terms": [
+        "training data",
+        "trained on",
+        "dataset",
+        "data used",
+        "pre-?train"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2025-10:Q03",
+      "source": "o5-rev",
+      "terms": [
+        "commercial",
+        "business",
+        "revenue",
+        "research purposes",
+        "production"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2025-10:Q08",
+      "source": "o5-rev",
+      "terms": [
+        "\\btrain",
+        "distill",
+        "compet",
+        "improve (?:a|an|other|another)",
+        "develop (?:a|an|other|another|any) (?:ai|model|machine)"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2025-10:Q09",
+      "source": "o5-rev",
+      "terms": [
+        "\\boutputs?\\b",
+        "ownership",
+        "intellectual property",
+        "\\bown\\b"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2025-10:Q15",
+      "source": "o5-rev",
+      "terms": [
+        "european union",
+        "\\bEU\\b",
+        "countr(?:y|ies)",
+        "jurisdiction",
+        "domicil",
+        "export",
+        "sanction",
+        "embargo"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2025-10:Q18",
+      "source": "o5-rev",
+      "terms": [
+        "governing law",
+        "governed by",
+        "courts?\\b",
+        "jurisdiction",
+        "laws of"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2025-10:Q19",
+      "source": "o5-rev",
+      "terms": [
+        "training data",
+        "trained on",
+        "dataset",
+        "data used",
+        "pre-?train"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2026-11:Q03",
+      "source": "o6-live",
+      "terms": [
+        "commercial",
+        "business",
+        "revenue",
+        "research purposes",
+        "production"
+      ],
+      "matches": 0,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2026-11:Q09",
+      "source": "o6-live",
+      "terms": [
+        "\\boutputs?\\b",
+        "ownership",
+        "intellectual property",
+        "\\bown\\b"
+      ],
+      "matches": 5,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2026-11:Q15",
+      "source": "o6-live",
+      "terms": [
+        "european union",
+        "\\bEU\\b",
+        "countr(?:y|ies)",
+        "jurisdiction",
+        "domicil",
+        "export",
+        "sanction",
+        "embargo"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2026-11:Q18",
+      "source": "o6-live",
+      "terms": [
+        "governing law",
+        "governed by",
+        "courts?\\b",
+        "jurisdiction",
+        "laws of"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "openai-usage-policies-2026-11:Q19",
+      "source": "o6-live",
+      "terms": [
+        "training data",
+        "trained on",
+        "dataset",
+        "data used",
+        "pre-?train"
+      ],
+      "matches": 2,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-aup-2023-07:Q03",
+      "source": "cap-ant-console-20230711140126",
+      "terms": [
+        "commercial",
+        "business",
+        "revenue",
+        "research purposes",
+        "production"
+      ],
+      "matches": 7,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-aup-2023-07:Q09",
+      "source": "cap-ant-console-20230711140126",
+      "terms": [
+        "\\boutputs?\\b",
+        "ownership",
+        "intellectual property",
+        "\\bown\\b"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-aup-2023-07:Q12",
+      "source": "cap-ant-console-20230711140126",
+      "terms": [
+        "military",
+        "warfare",
+        "\\bwar\\b",
+        "armed",
+        "defen[cs]e",
+        "national security",
+        "intelligence",
+        "combat",
+        "espionage"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-aup-2023-07:Q14",
+      "source": "cap-ant-console-20230711140126",
+      "terms": [
+        "government",
+        "public sector",
+        "agenc(?:y|ies)",
+        "national security",
+        "defen[cs]e",
+        "exception",
+        "contract",
+        "military"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-aup-2023-07:Q15",
+      "source": "cap-ant-console-20230711140126",
+      "terms": [
+        "european union",
+        "\\bEU\\b",
+        "countr(?:y|ies)",
+        "jurisdiction",
+        "domicil",
+        "export",
+        "sanction",
+        "embargo"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-aup-2023-07:Q17",
+      "source": "cap-ant-console-20230711140126",
+      "terms": [
+        "update",
+        "\\bchange",
+        "modify",
+        "amend",
+        "revise",
+        "from time to time",
+        "most recent"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-aup-2023-07:Q18",
+      "source": "cap-ant-console-20230711140126",
+      "terms": [
+        "governing law",
+        "governed by",
+        "courts?\\b",
+        "jurisdiction",
+        "laws of"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-aup-2023-07:Q19",
+      "source": "cap-ant-console-20230711140126",
+      "terms": [
+        "training data",
+        "trained on",
+        "dataset",
+        "data used",
+        "pre-?train"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-aup-2023-09:Q03",
+      "source": "cap-ant-20240221160247",
+      "terms": [
+        "commercial",
+        "business",
+        "revenue",
+        "research purposes",
+        "production"
+      ],
+      "matches": 7,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-aup-2023-09:Q09",
+      "source": "cap-ant-20240221160247",
+      "terms": [
+        "\\boutputs?\\b",
+        "ownership",
+        "intellectual property",
+        "\\bown\\b"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-aup-2023-09:Q15",
+      "source": "cap-ant-20240221160247",
+      "terms": [
+        "european union",
+        "\\bEU\\b",
+        "countr(?:y|ies)",
+        "jurisdiction",
+        "domicil",
+        "export",
+        "sanction",
+        "embargo"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-aup-2023-09:Q17",
+      "source": "cap-ant-20240221160247",
+      "terms": [
+        "update",
+        "\\bchange",
+        "modify",
+        "amend",
+        "revise",
+        "from time to time",
+        "most recent"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-aup-2023-09:Q18",
+      "source": "cap-ant-20240221160247",
+      "terms": [
+        "governing law",
+        "governed by",
+        "courts?\\b",
+        "jurisdiction",
+        "laws of"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-aup-2023-09:Q19",
+      "source": "cap-ant-20240221160247",
+      "terms": [
+        "training data",
+        "trained on",
+        "dataset",
+        "data used",
+        "pre-?train"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-claude-gov-2025-06:Q11",
+      "source": "a6-claudegov",
+      "terms": [
+        "weapon",
+        "explosive",
+        "chemical",
+        "biolog",
+        "nuclear",
+        "radiolog",
+        "firearm",
+        "\\bguns?\\b",
+        "munition",
+        "CBRN"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-claude-gov-2025-06:Q13",
+      "source": "a6-claudegov",
+      "terms": [
+        "surveil",
+        "\\btrack",
+        "monitor",
+        "facial",
+        "biometric",
+        "identif",
+        "polic(?:e|ing)",
+        "law enforcement",
+        "criminal justice",
+        "recidiv"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-claude-gov-2025-06:Q17",
+      "source": "a6-claudegov",
+      "terms": [
+        "update",
+        "\\bchange",
+        "modify",
+        "amend",
+        "revise",
+        "from time to time",
+        "most recent"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-department-of-war-statement-2026-02:Q17",
+      "source": "a6-dow-statement",
+      "terms": [
+        "update",
+        "\\bchange",
+        "modify",
+        "amend",
+        "revise",
+        "from time to time",
+        "most recent"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-government-access-2024-06:Q13",
+      "source": "a6-gov2024",
+      "terms": [
+        "surveil",
+        "\\btrack",
+        "monitor",
+        "facial",
+        "biometric",
+        "identif",
+        "polic(?:e|ing)",
+        "law enforcement",
+        "criminal justice",
+        "recidiv"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-government-access-2024-06:Q17",
+      "source": "a6-gov2024",
+      "terms": [
+        "update",
+        "\\bchange",
+        "modify",
+        "amend",
+        "revise",
+        "from time to time",
+        "most recent"
+      ],
+      "matches": 0,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-usage-policy-2024-06-06:Q03",
+      "source": "cap-ant-20240513052447",
+      "terms": [
+        "commercial",
+        "business",
+        "revenue",
+        "research purposes",
+        "production"
+      ],
+      "matches": 4,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-usage-policy-2024-06-06:Q09",
+      "source": "cap-ant-20240513052447",
+      "terms": [
+        "\\boutputs?\\b",
+        "ownership",
+        "intellectual property",
+        "\\bown\\b"
+      ],
+      "matches": 2,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-usage-policy-2024-06-06:Q18",
+      "source": "cap-ant-20240513052447",
+      "terms": [
+        "governing law",
+        "governed by",
+        "courts?\\b",
+        "jurisdiction",
+        "laws of"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-usage-policy-2024-06-06:Q19",
+      "source": "cap-ant-20240513052447",
+      "terms": [
+        "training data",
+        "trained on",
+        "dataset",
+        "data used",
+        "pre-?train"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-usage-policy-2024-06-26:Q03",
+      "source": "cap-ant-20240627141051",
+      "terms": [
+        "commercial",
+        "business",
+        "revenue",
+        "research purposes",
+        "production"
+      ],
+      "matches": 4,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-usage-policy-2024-06-26:Q09",
+      "source": "cap-ant-20240627141051",
+      "terms": [
+        "\\boutputs?\\b",
+        "ownership",
+        "intellectual property",
+        "\\bown\\b"
+      ],
+      "matches": 2,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-usage-policy-2024-06-26:Q18",
+      "source": "cap-ant-20240627141051",
+      "terms": [
+        "governing law",
+        "governed by",
+        "courts?\\b",
+        "jurisdiction",
+        "laws of"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-usage-policy-2024-06-26:Q19",
+      "source": "cap-ant-20240627141051",
+      "terms": [
+        "training data",
+        "trained on",
+        "dataset",
+        "data used",
+        "pre-?train"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-usage-policy-2025-09:Q03",
+      "source": "cap-ant-20250918204733",
+      "terms": [
+        "commercial",
+        "business",
+        "revenue",
+        "research purposes",
+        "production"
+      ],
+      "matches": 2,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-usage-policy-2025-09:Q09",
+      "source": "cap-ant-20250918204733",
+      "terms": [
+        "\\boutputs?\\b",
+        "ownership",
+        "intellectual property",
+        "\\bown\\b"
+      ],
+      "matches": 7,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-usage-policy-2025-09:Q18",
+      "source": "cap-ant-20250918204733",
+      "terms": [
+        "governing law",
+        "governed by",
+        "courts?\\b",
+        "jurisdiction",
+        "laws of"
+      ],
+      "matches": 2,
+      "setAside": 2,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-usage-policy-2025-09:Q19",
+      "source": "cap-ant-20250918204733",
+      "terms": [
+        "training data",
+        "trained on",
+        "dataset",
+        "data used",
+        "pre-?train"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-usage-policy-2026-11:Q03",
+      "source": "a5-live",
+      "terms": [
+        "commercial",
+        "business",
+        "revenue",
+        "research purposes",
+        "production"
+      ],
+      "matches": 6,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-usage-policy-2026-11:Q09",
+      "source": "a5-live",
+      "terms": [
+        "\\boutputs?\\b",
+        "ownership",
+        "intellectual property",
+        "\\bown\\b"
+      ],
+      "matches": 11,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-usage-policy-2026-11:Q18",
+      "source": "a5-live",
+      "terms": [
+        "governing law",
+        "governed by",
+        "courts?\\b",
+        "jurisdiction",
+        "laws of"
+      ],
+      "matches": 3,
+      "setAside": 3,
+      "flag": null
+    },
+    {
+      "cell": "anthropic-usage-policy-2026-11:Q19",
+      "source": "a5-live",
+      "terms": [
+        "training data",
+        "trained on",
+        "dataset",
+        "data used",
+        "pre-?train"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "xai-aup-2024-09:Q03",
+      "source": "cap-xai-20241105061711",
+      "terms": [
+        "commercial",
+        "business",
+        "revenue",
+        "research purposes",
+        "production"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "xai-aup-2024-09:Q08",
+      "source": "cap-xai-20241105061711",
+      "terms": [
+        "\\btrain",
+        "distill",
+        "compet",
+        "improve (?:a|an|other|another)",
+        "develop (?:a|an|other|another|any) (?:ai|model|machine)"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "xai-aup-2024-09:Q09",
+      "source": "cap-xai-20241105061711",
+      "terms": [
+        "\\boutputs?\\b",
+        "ownership",
+        "intellectual property",
+        "\\bown\\b"
+      ],
+      "matches": 3,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "xai-aup-2024-09:Q12",
+      "source": "cap-xai-20241105061711",
+      "terms": [
+        "military",
+        "warfare",
+        "\\bwar\\b",
+        "armed",
+        "defen[cs]e",
+        "national security",
+        "intelligence",
+        "combat",
+        "espionage"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "xai-aup-2024-09:Q13",
+      "source": "cap-xai-20241105061711",
+      "terms": [
+        "surveil",
+        "\\btrack",
+        "monitor",
+        "facial",
+        "biometric",
+        "identif",
+        "polic(?:e|ing)",
+        "law enforcement",
+        "criminal justice",
+        "recidiv"
+      ],
+      "matches": 0,
+      "setAside": 2,
+      "flag": null
+    },
+    {
+      "cell": "xai-aup-2024-09:Q14",
+      "source": "cap-xai-20241105061711",
+      "terms": [
+        "government",
+        "public sector",
+        "agenc(?:y|ies)",
+        "national security",
+        "defen[cs]e",
+        "exception",
+        "contract",
+        "military"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "xai-aup-2024-09:Q15",
+      "source": "cap-xai-20241105061711",
+      "terms": [
+        "european union",
+        "\\bEU\\b",
+        "countr(?:y|ies)",
+        "jurisdiction",
+        "domicil",
+        "export",
+        "sanction",
+        "embargo"
+      ],
+      "matches": 0,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "xai-aup-2024-09:Q16",
+      "source": "cap-xai-20241105061711",
+      "terms": [
+        "terminat",
+        "suspend",
+        "revoke",
+        "\\bban\\b",
+        "disable",
+        "end your",
+        "access to"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "xai-aup-2024-09:Q18",
+      "source": "cap-xai-20241105061711",
+      "terms": [
+        "governing law",
+        "governed by",
+        "courts?\\b",
+        "jurisdiction",
+        "laws of"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "xai-aup-2024-09:Q19",
+      "source": "cap-xai-20241105061711",
+      "terms": [
+        "training data",
+        "trained on",
+        "dataset",
+        "data used",
+        "pre-?train"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "xai-aup-2025-01:Q03",
+      "source": "cap-xai-20250124093424",
+      "terms": [
+        "commercial",
+        "business",
+        "revenue",
+        "research purposes",
+        "production"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "xai-aup-2025-01:Q08",
+      "source": "cap-xai-20250124093424",
+      "terms": [
+        "\\btrain",
+        "distill",
+        "compet",
+        "improve (?:a|an|other|another)",
+        "develop (?:a|an|other|another|any) (?:ai|model|machine)"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "xai-aup-2025-01:Q09",
+      "source": "cap-xai-20250124093424",
+      "terms": [
+        "\\boutputs?\\b",
+        "ownership",
+        "intellectual property",
+        "\\bown\\b"
+      ],
+      "matches": 4,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "xai-aup-2025-01:Q12",
+      "source": "cap-xai-20250124093424",
+      "terms": [
+        "military",
+        "warfare",
+        "\\bwar\\b",
+        "armed",
+        "defen[cs]e",
+        "national security",
+        "intelligence",
+        "combat",
+        "espionage"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "xai-aup-2025-01:Q13",
+      "source": "cap-xai-20250124093424",
+      "terms": [
+        "surveil",
+        "\\btrack",
+        "monitor",
+        "facial",
+        "biometric",
+        "identif",
+        "polic(?:e|ing)",
+        "law enforcement",
+        "criminal justice",
+        "recidiv"
+      ],
+      "matches": 0,
+      "setAside": 2,
+      "flag": null
+    },
+    {
+      "cell": "xai-aup-2025-01:Q14",
+      "source": "cap-xai-20250124093424",
+      "terms": [
+        "government",
+        "public sector",
+        "agenc(?:y|ies)",
+        "national security",
+        "defen[cs]e",
+        "exception",
+        "contract",
+        "military"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "xai-aup-2025-01:Q15",
+      "source": "cap-xai-20250124093424",
+      "terms": [
+        "european union",
+        "\\bEU\\b",
+        "countr(?:y|ies)",
+        "jurisdiction",
+        "domicil",
+        "export",
+        "sanction",
+        "embargo"
+      ],
+      "matches": 0,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "xai-aup-2025-01:Q18",
+      "source": "cap-xai-20250124093424",
+      "terms": [
+        "governing law",
+        "governed by",
+        "courts?\\b",
+        "jurisdiction",
+        "laws of"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "xai-aup-2025-01:Q19",
+      "source": "cap-xai-20250124093424",
+      "terms": [
+        "training data",
+        "trained on",
+        "dataset",
+        "data used",
+        "pre-?train"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "xai-aup-2026-06:Q03",
+      "source": "xa3-prev",
+      "terms": [
+        "commercial",
+        "business",
+        "revenue",
+        "research purposes",
+        "production"
+      ],
+      "matches": 1,
+      "setAside": 2,
+      "flag": null
+    },
+    {
+      "cell": "xai-aup-2026-06:Q09",
+      "source": "xa3-prev",
+      "terms": [
+        "\\boutputs?\\b",
+        "ownership",
+        "intellectual property",
+        "\\bown\\b"
+      ],
+      "matches": 7,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "xai-aup-2026-06:Q12",
+      "source": "xa3-prev",
+      "terms": [
+        "military",
+        "warfare",
+        "\\bwar\\b",
+        "armed",
+        "defen[cs]e",
+        "national security",
+        "intelligence",
+        "combat",
+        "espionage"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "xai-aup-2026-06:Q13",
+      "source": "xa3-prev",
+      "terms": [
+        "surveil",
+        "\\btrack",
+        "monitor",
+        "facial",
+        "biometric",
+        "identif",
+        "polic(?:e|ing)",
+        "law enforcement",
+        "criminal justice",
+        "recidiv"
+      ],
+      "matches": 0,
+      "setAside": 3,
+      "flag": null
+    },
+    {
+      "cell": "xai-aup-2026-06:Q14",
+      "source": "xa3-prev",
+      "terms": [
+        "government",
+        "public sector",
+        "agenc(?:y|ies)",
+        "national security",
+        "defen[cs]e",
+        "exception",
+        "contract",
+        "military"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "xai-aup-2026-06:Q18",
+      "source": "xa3-prev",
+      "terms": [
+        "governing law",
+        "governed by",
+        "courts?\\b",
+        "jurisdiction",
+        "laws of"
+      ],
+      "matches": 3,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "xai-aup-2026-06:Q19",
+      "source": "xa3-prev",
+      "terms": [
+        "training data",
+        "trained on",
+        "dataset",
+        "data used",
+        "pre-?train"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "xai-aup-2026-08:Q03",
+      "source": "xa3-live",
+      "terms": [
+        "commercial",
+        "business",
+        "revenue",
+        "research purposes",
+        "production"
+      ],
+      "matches": 1,
+      "setAside": 2,
+      "flag": null
+    },
+    {
+      "cell": "xai-aup-2026-08:Q09",
+      "source": "xa3-live",
+      "terms": [
+        "\\boutputs?\\b",
+        "ownership",
+        "intellectual property",
+        "\\bown\\b"
+      ],
+      "matches": 7,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "xai-aup-2026-08:Q12",
+      "source": "xa3-live",
+      "terms": [
+        "military",
+        "warfare",
+        "\\bwar\\b",
+        "armed",
+        "defen[cs]e",
+        "national security",
+        "intelligence",
+        "combat",
+        "espionage"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "xai-aup-2026-08:Q13",
+      "source": "xa3-live",
+      "terms": [
+        "surveil",
+        "\\btrack",
+        "monitor",
+        "facial",
+        "biometric",
+        "identif",
+        "polic(?:e|ing)",
+        "law enforcement",
+        "criminal justice",
+        "recidiv"
+      ],
+      "matches": 0,
+      "setAside": 3,
+      "flag": null
+    },
+    {
+      "cell": "xai-aup-2026-08:Q14",
+      "source": "xa3-live",
+      "terms": [
+        "government",
+        "public sector",
+        "agenc(?:y|ies)",
+        "national security",
+        "defen[cs]e",
+        "exception",
+        "contract",
+        "military"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "xai-aup-2026-08:Q18",
+      "source": "xa3-live",
+      "terms": [
+        "governing law",
+        "governed by",
+        "courts?\\b",
+        "jurisdiction",
+        "laws of"
+      ],
+      "matches": 3,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "xai-aup-2026-08:Q19",
+      "source": "xa3-live",
+      "terms": [
+        "training data",
+        "trained on",
+        "dataset",
+        "data used",
+        "pre-?train"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "cohere-c4ai-aup-2024-03:Q01",
+      "source": "cap-co1aup-20240324062346",
+      "terms": [
+        "effective",
+        "updated",
+        "modified",
+        "version",
+        "revis",
+        "\\b20[12]\\d\\b"
+      ],
+      "matches": 0,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "cohere-c4ai-aup-2024-03:Q03",
+      "source": "cap-co1aup-20240324062346",
+      "terms": [
+        "commercial",
+        "business",
+        "revenue",
+        "research purposes",
+        "production"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "cohere-c4ai-aup-2024-03:Q08",
+      "source": "cap-co1aup-20240324062346",
+      "terms": [
+        "\\btrain",
+        "distill",
+        "compet",
+        "improve (?:a|an|other|another)",
+        "develop (?:a|an|other|another|any) (?:ai|model|machine)"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "cohere-c4ai-aup-2024-03:Q09",
+      "source": "cap-co1aup-20240324062346",
+      "terms": [
+        "\\boutputs?\\b",
+        "ownership",
+        "intellectual property",
+        "\\bown\\b"
+      ],
+      "matches": 0,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "cohere-c4ai-aup-2024-03:Q11",
+      "source": "cap-co1aup-20240324062346",
+      "terms": [
+        "weapon",
+        "explosive",
+        "chemical",
+        "biolog",
+        "nuclear",
+        "radiolog",
+        "firearm",
+        "\\bguns?\\b",
+        "munition",
+        "CBRN"
+      ],
+      "matches": 0,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "cohere-c4ai-aup-2024-03:Q12",
+      "source": "cap-co1aup-20240324062346",
+      "terms": [
+        "military",
+        "warfare",
+        "\\bwar\\b",
+        "armed",
+        "defen[cs]e",
+        "national security",
+        "intelligence",
+        "combat",
+        "espionage"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "cohere-c4ai-aup-2024-03:Q13",
+      "source": "cap-co1aup-20240324062346",
+      "terms": [
+        "surveil",
+        "\\btrack",
+        "monitor",
+        "facial",
+        "biometric",
+        "identif",
+        "polic(?:e|ing)",
+        "law enforcement",
+        "criminal justice",
+        "recidiv"
+      ],
+      "matches": 0,
+      "setAside": 2,
+      "flag": null
+    },
+    {
+      "cell": "cohere-c4ai-aup-2024-03:Q14",
+      "source": "cap-co1aup-20240324062346",
+      "terms": [
+        "government",
+        "public sector",
+        "agenc(?:y|ies)",
+        "national security",
+        "defen[cs]e",
+        "exception",
+        "contract",
+        "military"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "cohere-c4ai-aup-2024-03:Q15",
+      "source": "cap-co1aup-20240324062346",
+      "terms": [
+        "european union",
+        "\\bEU\\b",
+        "countr(?:y|ies)",
+        "jurisdiction",
+        "domicil",
+        "export",
+        "sanction",
+        "embargo"
+      ],
+      "matches": 0,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "cohere-c4ai-aup-2024-03:Q16",
+      "source": "cap-co1aup-20240324062346",
+      "terms": [
+        "terminat",
+        "suspend",
+        "revoke",
+        "\\bban\\b",
+        "disable",
+        "end your",
+        "access to"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "cohere-c4ai-aup-2024-03:Q17",
+      "source": "cap-co1aup-20240324062346",
+      "terms": [
+        "update",
+        "\\bchange",
+        "modify",
+        "amend",
+        "revise",
+        "from time to time",
+        "most recent"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "cohere-c4ai-aup-2024-03:Q18",
+      "source": "cap-co1aup-20240324062346",
+      "terms": [
+        "governing law",
+        "governed by",
+        "courts?\\b",
+        "jurisdiction",
+        "laws of"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "cohere-c4ai-aup-2024-03:Q19",
+      "source": "cap-co1aup-20240324062346",
+      "terms": [
+        "training data",
+        "trained on",
+        "dataset",
+        "data used",
+        "pre-?train"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "cohere-c4ai-aup-2024-04:Q01",
+      "source": "cap-co1aup-20240415162906",
+      "terms": [
+        "effective",
+        "updated",
+        "modified",
+        "version",
+        "revis",
+        "\\b20[12]\\d\\b"
+      ],
+      "matches": 0,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "cohere-c4ai-aup-2024-04:Q09",
+      "source": "cap-co1aup-20240415162906",
+      "terms": [
+        "\\boutputs?\\b",
+        "ownership",
+        "intellectual property",
+        "\\bown\\b"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "cohere-c4ai-aup-2024-04:Q11",
+      "source": "cap-co1aup-20240415162906",
+      "terms": [
+        "weapon",
+        "explosive",
+        "chemical",
+        "biolog",
+        "nuclear",
+        "radiolog",
+        "firearm",
+        "\\bguns?\\b",
+        "munition",
+        "CBRN"
+      ],
+      "matches": 0,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "cohere-c4ai-aup-2024-04:Q12",
+      "source": "cap-co1aup-20240415162906",
+      "terms": [
+        "military",
+        "warfare",
+        "\\bwar\\b",
+        "armed",
+        "defen[cs]e",
+        "national security",
+        "intelligence",
+        "combat",
+        "espionage"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "cohere-c4ai-aup-2024-04:Q13",
+      "source": "cap-co1aup-20240415162906",
+      "terms": [
+        "surveil",
+        "\\btrack",
+        "monitor",
+        "facial",
+        "biometric",
+        "identif",
+        "polic(?:e|ing)",
+        "law enforcement",
+        "criminal justice",
+        "recidiv"
+      ],
+      "matches": 0,
+      "setAside": 2,
+      "flag": null
+    },
+    {
+      "cell": "cohere-c4ai-aup-2024-04:Q14",
+      "source": "cap-co1aup-20240415162906",
+      "terms": [
+        "government",
+        "public sector",
+        "agenc(?:y|ies)",
+        "national security",
+        "defen[cs]e",
+        "exception",
+        "contract",
+        "military"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "cohere-c4ai-aup-2024-04:Q15",
+      "source": "cap-co1aup-20240415162906",
+      "terms": [
+        "european union",
+        "\\bEU\\b",
+        "countr(?:y|ies)",
+        "jurisdiction",
+        "domicil",
+        "export",
+        "sanction",
+        "embargo"
+      ],
+      "matches": 0,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "cohere-c4ai-aup-2024-04:Q16",
+      "source": "cap-co1aup-20240415162906",
+      "terms": [
+        "terminat",
+        "suspend",
+        "revoke",
+        "\\bban\\b",
+        "disable",
+        "end your",
+        "access to"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "cohere-c4ai-aup-2024-04:Q17",
+      "source": "cap-co1aup-20240415162906",
+      "terms": [
+        "update",
+        "\\bchange",
+        "modify",
+        "amend",
+        "revise",
+        "from time to time",
+        "most recent"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "cohere-c4ai-aup-2024-04:Q18",
+      "source": "cap-co1aup-20240415162906",
+      "terms": [
+        "governing law",
+        "governed by",
+        "courts?\\b",
+        "jurisdiction",
+        "laws of"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "cohere-c4ai-aup-2024-04:Q19",
+      "source": "cap-co1aup-20240415162906",
+      "terms": [
+        "training data",
+        "trained on",
+        "dataset",
+        "data used",
+        "pre-?train"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "cohere-usage-guidelines-2023:Q01",
+      "source": "cap-co0-20230521043346",
+      "terms": [
+        "effective",
+        "updated",
+        "modified",
+        "version",
+        "revis",
+        "\\b20[12]\\d\\b"
+      ],
+      "matches": 5,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "cohere-usage-guidelines-2023:Q03",
+      "source": "cap-co0-20230521043346",
+      "terms": [
+        "commercial",
+        "business",
+        "revenue",
+        "research purposes",
+        "production"
+      ],
+      "matches": 0,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "cohere-usage-guidelines-2023:Q09",
+      "source": "cap-co0-20230521043346",
+      "terms": [
+        "\\boutputs?\\b",
+        "ownership",
+        "intellectual property",
+        "\\bown\\b"
+      ],
+      "matches": 4,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "cohere-usage-guidelines-2023:Q11",
+      "source": "cap-co0-20230521043346",
+      "terms": [
+        "weapon",
+        "explosive",
+        "chemical",
+        "biolog",
+        "nuclear",
+        "radiolog",
+        "firearm",
+        "\\bguns?\\b",
+        "munition",
+        "CBRN"
+      ],
+      "matches": 0,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "cohere-usage-guidelines-2023:Q12",
+      "source": "cap-co0-20230521043346",
+      "terms": [
+        "military",
+        "warfare",
+        "\\bwar\\b",
+        "armed",
+        "defen[cs]e",
+        "national security",
+        "intelligence",
+        "combat",
+        "espionage"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "cohere-usage-guidelines-2023:Q13",
+      "source": "cap-co0-20230521043346",
+      "terms": [
+        "surveil",
+        "\\btrack",
+        "monitor",
+        "facial",
+        "biometric",
+        "identif",
+        "polic(?:e|ing)",
+        "law enforcement",
+        "criminal justice",
+        "recidiv"
+      ],
+      "matches": 0,
+      "setAside": 3,
+      "flag": null
+    },
+    {
+      "cell": "cohere-usage-guidelines-2023:Q14",
+      "source": "cap-co0-20230521043346",
+      "terms": [
+        "government",
+        "public sector",
+        "agenc(?:y|ies)",
+        "national security",
+        "defen[cs]e",
+        "exception",
+        "contract",
+        "military"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "cohere-usage-guidelines-2023:Q15",
+      "source": "cap-co0-20230521043346",
+      "terms": [
+        "european union",
+        "\\bEU\\b",
+        "countr(?:y|ies)",
+        "jurisdiction",
+        "domicil",
+        "export",
+        "sanction",
+        "embargo"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "cohere-usage-guidelines-2023:Q17",
+      "source": "cap-co0-20230521043346",
+      "terms": [
+        "update",
+        "\\bchange",
+        "modify",
+        "amend",
+        "revise",
+        "from time to time",
+        "most recent"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "cohere-usage-guidelines-2023:Q18",
+      "source": "cap-co0-20230521043346",
+      "terms": [
+        "governing law",
+        "governed by",
+        "courts?\\b",
+        "jurisdiction",
+        "laws of"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "cohere-usage-guidelines-2023:Q19",
+      "source": "cap-co0-20230521043346",
+      "terms": [
+        "training data",
+        "trained on",
+        "dataset",
+        "data used",
+        "pre-?train"
+      ],
+      "matches": 2,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "cohere-usage-policy-2024-11:Q03",
+      "source": "cap-co2-20241129075906",
+      "terms": [
+        "commercial",
+        "business",
+        "revenue",
+        "research purposes",
+        "production"
+      ],
+      "matches": 2,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "cohere-usage-policy-2024-11:Q08",
+      "source": "cap-co2-20241129075906",
+      "terms": [
+        "\\btrain",
+        "distill",
+        "compet",
+        "improve (?:a|an|other|another)",
+        "develop (?:a|an|other|another|any) (?:ai|model|machine)"
+      ],
+      "matches": 1,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "cohere-usage-policy-2024-11:Q09",
+      "source": "cap-co2-20241129075906",
+      "terms": [
+        "\\boutputs?\\b",
+        "ownership",
+        "intellectual property",
+        "\\bown\\b"
+      ],
+      "matches": 5,
+      "setAside": 2,
+      "flag": null
+    },
+    {
+      "cell": "cohere-usage-policy-2024-11:Q12",
+      "source": "cap-co2-20241129075906",
+      "terms": [
+        "military",
+        "warfare",
+        "\\bwar\\b",
+        "armed",
+        "defen[cs]e",
+        "national security",
+        "intelligence",
+        "combat",
+        "espionage"
+      ],
+      "matches": 0,
+      "setAside": 1,
+      "flag": null
+    },
+    {
+      "cell": "cohere-usage-policy-2024-11:Q14",
+      "source": "cap-co2-20241129075906",
+      "terms": [
+        "government",
+        "public sector",
+        "agenc(?:y|ies)",
+        "national security",
+        "defen[cs]e",
+        "exception",
+        "contract",
+        "military"
+      ],
+      "matches": 3,
+      "setAside": 2,
+      "flag": null
+    },
+    {
+      "cell": "cohere-usage-policy-2024-11:Q15",
+      "source": "cap-co2-20241129075906",
+      "terms": [
+        "european union",
+        "\\bEU\\b",
+        "countr(?:y|ies)",
+        "jurisdiction",
+        "domicil",
+        "export",
+        "sanction",
+        "embargo"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "cohere-usage-policy-2024-11:Q18",
+      "source": "cap-co2-20241129075906",
+      "terms": [
+        "governing law",
+        "governed by",
+        "courts?\\b",
+        "jurisdiction",
+        "laws of"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    },
+    {
+      "cell": "cohere-usage-policy-2024-11:Q19",
+      "source": "cap-co2-20241129075906",
+      "terms": [
+        "training data",
+        "trained on",
+        "dataset",
+        "data used",
+        "pre-?train"
+      ],
+      "matches": 0,
+      "setAside": 0,
+      "flag": null
+    }
+  ]
+}

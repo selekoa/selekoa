@@ -29,7 +29,7 @@ export const yudkowskyArguments: PropositionsCollection = {
   introduction:
     'Each claim is recorded as a proposition with one criterion. It is phrased generically and attributed to no one. A text of his that meets the criterion articulates the proposition. A text that disputes it, or a premise it depends on, contests it, and the record says whether the passage gives a reason against a premise or states the contrary only. A text that comes close bears on it, and its record names what is missing. Texts are listed in date order. The page records what he wrote and when. It does not assess whether he was right.',
   groups: describeGroups(frame.groups, {
-    Y: 'Claims often made about advanced AI, phrased generically for this collection. The codes follow the numbers of the research pack the records come from, which has no Y23.',
+    Y: 'Claims often made about advanced AI, phrased generically for this collection. The numbering skips Y23.',
   }),
   searchNote: {
     scope:
@@ -354,7 +354,6 @@ export const yudkowskyArguments: PropositionsCollection = {
     'The propositions were phrased for this collection and are attributed to no one. Changing their criteria or premises would change the records.',
     'An earlier text of his that states a proposition is shown with his later texts that contest it. The pairing is computed from the records. Some later texts do not refer back to the earlier one, and their qualifications say so.',
     'A passage that would mislead on its own is marked “shown only with its context” and is never shown without that context.',
-    'Codes such as T13-a in qualifications refer to the passages of the research pack the records come from; T01 corresponds to Y01.',
     'A machine selected and classified these records, and machine checks re-examined them.',
   ],
   axis: frame.axis,
@@ -364,6 +363,11 @@ export const yudkowskyArguments: PropositionsCollection = {
   earliestEmpty: frame.earliestEmpty,
   related: {
     'build-superintelligence-fast': [
+      {
+        propositionId: 'humanity-brings-forth-machine-intelligence',
+        relation:
+          'A different claim in the collection on philosophy and AI, recorded from texts by several authors: that humanity’s role is to bring machine intelligence into being.',
+      },
       {
         propositionId: 'succession-acceptable',
         relation:

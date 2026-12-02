@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Repository } from '../domain/repository';
-import type { LandingSummary } from '../domain/landing';
+import hubSummary from 'virtual:hub-summary';
 import { listedPerson } from '../domain/people-index';
 import {
   authorFor,
@@ -21,6 +21,7 @@ import { ClaimLink, NavLink, RecordLink, SectionLink } from './NavLink';
 import { startHref, type StartAction } from './SiteChrome';
 import { startIds } from './start-ids';
 import { CopyLink } from './ReferenceActions';
+import { MethodDrawer, MethodDrawers, PageLimit } from './PageMethod';
 import './reading-first.css';
 import './control-commitments.css';
 import './propositions.css';
@@ -29,8 +30,6 @@ import './stances.css';
 type Props = {
   /** The collection shown; null for the index of the collections. */
   collectionId: string | null;
-  /** The start page's summary: the collections and the people listed. */
-  summary: LandingSummary;
   repository: Repository;
   selectedClaimId: string | null;
   onClaim: (id: string) => void;
@@ -232,10 +231,8 @@ function ByAuthor({
 
 /** The index: one entry per propositions collection. */
 function StancesIndex({
-  summary,
   onAction,
 }: {
-  summary: LandingSummary;
   onAction: (action: StartAction) => void;
 }) {
   return (
@@ -252,7 +249,7 @@ function StancesIndex({
         </p>
       </header>
       <ul className="stances-index">
-        {summary.propositions.map((p) => (
+        {hubSummary.propositions.map((p) => (
           <li key={p.id}>
             <NavLink
               className="text-button"
@@ -274,7 +271,6 @@ function StancesIndex({
 
 export function PropositionStances({
   collectionId,
-  summary,
   repository,
   selectedClaimId,
   onClaim,
@@ -286,11 +282,10 @@ export function PropositionStances({
   const frame = collectionId
     ? (propositionFrames.find((c) => c.id === collectionId) ?? null)
     : null;
-  if (!frame) return <StancesIndex summary={summary} onAction={onAction} />;
+  if (!frame) return <StancesIndex onAction={onAction} />;
   return (
     <CollectionStances
       frame={frame}
-      summary={summary}
       repository={repository}
       selectedClaimId={selectedClaimId}
       onClaim={onClaim}
@@ -304,7 +299,6 @@ export function PropositionStances({
 
 function CollectionStances({
   frame,
-  summary,
   selectedClaimId,
   onClaim,
   onEntity,
@@ -320,10 +314,10 @@ function CollectionStances({
       propositionStances(
         records.data,
         frame,
-        // The people with person pages, as every page holds them.
-        summary.people.flatMap((g) => g.people.map(listedPerson)),
+        // The people with person pages (virtual:hub-summary).
+        hubSummary.people.flatMap((g) => g.people.map(listedPerson)),
       ),
-    [records, frame, summary],
+    [records, frame],
   );
   const [mode, setMode] = useState<Mode>('proposition');
   /** An author's section to move to once the author view has rendered. */
@@ -381,14 +375,7 @@ function CollectionStances({
         </span>
         <h1>{frame.title}</h1>
         <p className="landing-deck">{frame.question}</p>
-        <p className="doc-intro">
-          Each row is one text’s stance on one proposition, as a stored record
-          states it: articulates, contests or bears on. A stance belongs to the
-          text, not to its author. Rows are in date order, which records no
-          influence between texts. Authors appear as the texts’ own bylines
-          print them, pseudonyms included. “Earliest located” marks only a text
-          the collection’s records name as the earliest the searches found.
-        </p>
+        <PageLimit>A stance belongs to the text, not to its author.</PageLimit>
         <div className="doc-actions">
           <a className="text-button" href={stancesCsvPath(frame.id)} download>
             Download the stances shown (CSV)
@@ -408,6 +395,19 @@ function CollectionStances({
           </NavLink>
         </p>
       </header>
+      <MethodDrawers>
+        <MethodDrawer title="How to read a row">
+          <p className="doc-intro">
+            Each row is one text’s stance on one proposition, as a stored record
+            states it: articulates, contests or bears on. A stance belongs to
+            the text, not to its author. Rows are in date order, which records
+            no influence between texts. Authors appear as the texts’ own bylines
+            print them, pseudonyms included. “Earliest located” marks only a
+            text the collection’s records name as the earliest the searches
+            found.
+          </p>
+        </MethodDrawer>
+      </MethodDrawers>
       <div className="stances-modes" role="group" aria-label="Read by">
         <button
           type="button"

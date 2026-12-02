@@ -27,9 +27,26 @@ import {
   writableFormatVersions,
 } from './format';
 
-const slow = { timeout: 120_000 };
+// The whole-dataset project's budget (vite.config.ts); `pnpm check:changed`
+// raises it when it reruns a file that timed out under load.
+const slow = {
+  timeout: Number(process.env.SELEKOA_WHOLE_DATASET_TIMEOUT) || 120_000,
+};
 const versions = await releasedVersions();
 const latest = versions.at(-1)!;
+// A release is never overwritten, so an earlier release reproduces as it did
+// unless its files or the release code change. `pnpm check:changed` sets
+// SELEKOA_HISTORY=skip on a branch that changes neither, and names the
+// releases the branch adds; only those and the latest are then rebuilt and
+// compared with their predecessors. Every other run checks every release
+// (docs/development.md, Checks by tier).
+const added = new Set(
+  (process.env.SELEKOA_NEW_RELEASES ?? '').split(',').filter(Boolean),
+);
+const replayed =
+  process.env.SELEKOA_HISTORY === 'skip'
+    ? versions.filter((v) => v === latest || added.has(v))
+    : versions;
 // After later data edits, releases are checked from their own records instead.
 const dataUnchanged =
   (await readRelease(latest)).manifest.inputFingerprint ===
@@ -58,7 +75,7 @@ describe('dataset releases', () => {
     expect(versions[0]).toBe('0.1.0');
   });
 
-  it.each(versions)('v%s matches its manifest checksums', async (version) => {
+  it.each(replayed)('v%s matches its manifest checksums', async (version) => {
     const { manifest, files } = await readRelease(version);
     expect(manifest.version).toBe(version);
     const listed = manifest.files.map((f) => f.path);
@@ -74,7 +91,7 @@ describe('dataset releases', () => {
     }
   });
 
-  it.each(versions)(
+  it.each(replayed)(
     'v%s reproduces byte for byte from its own records',
     async (version) => {
       const released = await readRelease(version);
@@ -132,6 +149,7 @@ describe('dataset releases', () => {
 
   it('never drops a released ID without a listed removal', async () => {
     for (let i = 1; i < versions.length; i++) {
+      if (!replayed.includes(versions[i])) continue;
       const before = await readRelease(versions[i - 1]);
       const after = await readRelease(versions[i]);
       const changes = JSON.parse(after.files['changes.json']);

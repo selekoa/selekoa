@@ -20,7 +20,10 @@ import { indexSearchSource, type SearchSource } from './search-source';
  * default 60 s on four processors. The time limit is a test runner setting,
  * not a size budget.
  */
-const IDENTITY_TIMEOUT = 300_000;
+// The whole-dataset project's budget (vite.config.ts); `pnpm check:changed`
+// raises it when it reruns a file that timed out under load.
+const IDENTITY_TIMEOUT =
+  Number(process.env.SELEKOA_WHOLE_DATASET_TIMEOUT) || 300_000;
 
 /**
  * The search page draws the same results from the static index as from the

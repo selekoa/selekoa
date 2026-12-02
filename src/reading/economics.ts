@@ -397,7 +397,6 @@ export const economicsOfMachineIntelligence: PropositionsCollection = {
     'A model result holds only under its recorded conditions. An estimate is its author’s, under the author’s definition and horizon, and estimates from different texts are not comparable without them.',
     'Each record carries the date its work is dated by. Where the quoted wording is known only from a later copy or revision, the date from which it is attested is shown, and that date decides which text is earliest located.',
     'A passage that would mislead on its own is marked “shown only with its context” and is never shown without that context.',
-    'Codes such as M05-20 in qualifications refer to the passages of the research packs the records come from.',
     'A machine selected and classified these records, and machine checks from two model families re-examined them.',
   ],
   axis: frame.axis,

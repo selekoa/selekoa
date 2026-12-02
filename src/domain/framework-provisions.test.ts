@@ -19,6 +19,7 @@ import {
 import before from '../../review/week4a-before-2026-10-03.json';
 import decisions from '../../review/week4a-stop-case-decisions-2026-10-03.json';
 import { isLawCell } from './law-questions';
+import { isReleaseTermsCell } from './release-terms-questions';
 
 const data = repository.data;
 const words = (s: string) => s.trim().split(/\s+/).length;
@@ -41,8 +42,10 @@ describe('schema 2.8 framework provisions', () => {
     expect(sha(preProvisionsRaw.meta)).toBe(before.sha256.meta);
     expect(preProvisionsRaw.meta.schemaVersion).toBe('2.7');
     // The audit corrections of 2026-11-10 moved the current dataset to
-    // schema 2.34.
-    expect(data.meta.schemaVersion).toBe('2.34');
+    // schema 2.34, the re-check decisions of 2026-11-16 to 2.35, and the
+    // release-terms admission of 2026-11-24 to 2.36, and the reuse basis of
+    // 2026-11-26 to 2.37.
+    expect(data.meta.schemaVersion).toBe('2.37');
   });
 
   it('applies the three stop-case decisions and keeps their history', () => {
@@ -78,10 +81,12 @@ describe('schema 2.8 framework provisions', () => {
     expect(provisions.length).toBeGreaterThan(60);
     // Comparison questions given by paraphrase (schema 2.18) quote nothing,
     // and a statement (schema 2.20) may rest on a paraphrase. Law cells
-    // (schema 2.31) follow their own rules (src/domain/law-comparison.test.ts).
+    // (schema 2.31) and release-terms cells (schema 2.36) follow their own
+    // rules (src/domain/law-comparison.test.ts, release-terms.test.ts).
     for (const c of provisions.filter(
       (c) =>
         !isLawCell(c) &&
+        !isReleaseTermsCell(c) &&
         facetById(c.attributes?.provision?.facet?.id ?? '')?.dimension
           .passages !== 'paraphrase' &&
         c.attributes?.provision?.kind !== 'statement',
@@ -119,7 +124,9 @@ describe('schema 2.8 framework provisions', () => {
     const perSource = new Map<string, { quotes: number; words: number }>();
     const counted = new Set<string>();
     for (const e of data.evidence.filter((e) => e.passageType === 'quote')) {
-      expect(words(e.passage), e.id).toBeLessThanOrEqual(50);
+      // A source with a reuse basis (schema 2.37) has no 50-word cap.
+      if (!repository.sources.get(e.sourceId)!.reuse.basis)
+        expect(words(e.passage), e.id).toBeLessThanOrEqual(50);
       const passage = `${e.sourceId} ${e.passage.trim().replace(/\s+/g, ' ')}`;
       if (counted.has(passage)) continue;
       counted.add(passage);

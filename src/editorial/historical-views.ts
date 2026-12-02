@@ -11,6 +11,23 @@ import entities from '../../data/entities.json';
 import claims from '../../data/claims.json';
 import sources from '../../data/sources.json';
 import evidence from '../../data/evidence.json';
+import corrections1128 from '../../review/corrections-2026-11-28-before-2026-11-28.json';
+import heldPersons3 from '../../review/held-persons-admission-3-before-2026-11-27.json';
+import heldPersons2 from '../../review/held-persons-admission-2-before-2026-11-27.json';
+import heldPersons1 from '../../review/held-persons-admission-1-before-2026-11-27.json';
+import releaseTerms2 from '../../review/model-release-terms-2-before-2026-11-27.json';
+import quotationBasisAndI22 from '../../review/quotation-basis-and-i22-before-2026-11-26.json';
+import releaseTermsSupplement from '../../review/model-release-terms-supplement-before-2026-11-25.json';
+import releaseTerms1Part2 from '../../review/model-release-terms-1-part-2-before-2026-11-24.json';
+import releaseTerms1 from '../../review/model-release-terms-1-before-2026-11-24.json';
+import lawsCompared3 from '../../review/laws-compared-admission-3-before-2026-11-20.json';
+import chinaLabs4 from '../../review/china-labs-4-admission-before-2026-11-19.json';
+import philosophyOfAiExtension from '../../review/philosophy-of-ai-extension-admission-before-2026-11-18.json';
+import philosophyOfAi from '../../review/philosophy-of-ai-admission-before-2026-11-17.json';
+import modelCards6 from '../../review/model-cards-admission-6-before-2026-11-16.json';
+import recheckDecisions1116 from '../../review/recheck-decisions-2026-11-16-before-2026-11-16.json';
+import recheckApply1116 from '../../review/recheck-apply-2026-11-16-before-2026-11-16.json';
+import auditV0330Fixes from '../../review/audit-v0.33.0-fixes-before-2026-11-14.json';
 import modelCards5 from '../../review/model-cards-admission-5-before-2026-11-10.json';
 import auditCorrections from '../../review/audit-corrections-2026-11-10-before-2026-11-10.json';
 import recheckReads from '../../review/recheck-and-reads-2026-11-07-before-2026-11-07.json';
@@ -133,8 +150,69 @@ export function revert<R extends Raw>(raw: R, snapshot: Snapshot): R {
 
 const current = { meta, entities, claims, sources, evidence };
 
+/** Raw stored rows at schema 2.37 as released in v0.43.4, before the corrections of 2026-11-28 (the Tom B. Brown join, the New York Chapter 96 quotations re-quoted and pack cell and check-item codes removed from notes). */
+export const preCorrections1128Raw = revert(current, corrections1128);
+/** Raw stored rows at schema 2.37, after part 2 and before part 3 of the held persons admission of 2026-11-27 (the FSF post split and the twelve admitted persons). */
+export const preHeldPersons3Raw = revert(preCorrections1128Raw, heldPersons3);
+/** Raw stored rows at schema 2.37, after part 1 and before part 2 of the held persons admission of 2026-11-27 (roles and executives). */
+export const preHeldPersons2Raw = revert(preHeldPersons3Raw, heldPersons2);
+/** Raw stored rows at schema 2.37, before part 1 of the held persons admission of 2026-11-27 (persons and authorship). */
+export const preHeldPersons1Raw = revert(preHeldPersons2Raw, heldPersons1);
+/** Raw stored rows at schema 2.37 as released in v0.43.0, before the admission of Pack 2 (licences) of “Model release terms, edition by edition” of 2026-11-27. */
+export const preReleaseTerms2Raw = revert(preHeldPersons1Raw, releaseTerms2);
+/** Raw stored rows at schema 2.36 as released in v0.42.1, before the reuse basis on sources (schema 2.37), the re-quoted Laws compared cells and backlog I22 of 2026-11-26. */
+export const preQuotationBasisAndI22Raw = revert(
+  preReleaseTerms2Raw,
+  quotationBasisAndI22,
+);
+/** Raw stored rows at schema 2.36 as released in v0.42.0, before the admission of the Pack 1 supplement of “Model release terms, edition by edition” of 2026-11-25 (and its correction of four Anthropic cells). */
+export const preReleaseTermsSupplementRaw = revert(
+  preQuotationBasisAndI22Raw,
+  releaseTermsSupplement,
+);
+/** Raw stored rows at schema 2.35, after part 1 and before part 2 (schema 2.36) of the admission of Pack 1 of “Model release terms, edition by edition” of 2026-11-24 (both released together in v0.42.0). */
+export const preReleaseTerms1Part2Raw = revert(
+  preReleaseTermsSupplementRaw,
+  releaseTerms1Part2,
+);
+/** Raw stored rows at schema 2.35 as released in v0.41.0, before part 1 of the admission of Pack 1 of “Model release terms, edition by edition” of 2026-11-24. */
+export const preReleaseTerms1Raw = revert(
+  preReleaseTerms1Part2Raw,
+  releaseTerms1,
+);
+/** Raw stored rows at schema 2.35 as released in v0.40.0, before the admission of the second-round laws-compared pack of 2026-11-20. */
+export const preLawsCompared3Raw = revert(preReleaseTerms1Raw, lawsCompared3);
+/** Raw stored rows at schema 2.35 as released in v0.39.0, before the admission of the fourth Chinese frontier-AI institutions collection of 2026-11-19. */
+export const preChinaLabs4Raw = revert(preLawsCompared3Raw, chinaLabs4);
+/** Raw stored rows at schema 2.35 as released in v0.38.0, before the extension of “Philosophy and AI” and the byline fix D32 of 2026-11-18. */
+export const prePhilosophyOfAiExtensionRaw = revert(
+  preChinaLabs4Raw,
+  philosophyOfAiExtension,
+);
+/** Raw stored rows at schema 2.35 as released in v0.37.0, before the admission of “Philosophy and AI” of 2026-11-17. */
+export const prePhilosophyOfAiRaw = revert(
+  prePhilosophyOfAiExtensionRaw,
+  philosophyOfAi,
+);
+/** Raw stored rows at schema 2.35, after the re-check decisions of 2026-11-16 and before part 6 of the model-cards admission of the same day (both released together). */
+export const preModelCards6Raw = revert(prePhilosophyOfAiRaw, modelCards6);
+/** Raw stored rows at schema 2.34 as released in v0.34.1, before the re-check decisions of 2026-11-16 (schema 2.35). */
+export const preRecheckDecisions1116Raw = revert(
+  preModelCards6Raw,
+  recheckDecisions1116,
+);
+/** Raw stored rows before the re-check retrieval apply of 2026-11-16. */
+export const preRecheckApply1116Raw = revert(
+  preRecheckDecisions1116Raw,
+  recheckApply1116,
+);
+/** Raw stored rows at schema 2.34 as released in v0.33.0, before the corrections of the blind audit of v0.33.0, applied on 2026-11-14. */
+export const preAuditV0330FixesRaw = revert(
+  preRecheckApply1116Raw,
+  auditV0330Fixes,
+);
 /** Raw stored rows at schema 2.34, after the audit corrections of 2026-11-10 and before part 5 of the model-cards admission of the same day (both released together). */
-export const preModelCards5Raw = revert(current, modelCards5);
+export const preModelCards5Raw = revert(preAuditV0330FixesRaw, modelCards5);
 /** Raw stored rows at schema 2.33 as released in v0.32.1, before the corrections of the blind audit of 2026-11-09, applied on 2026-11-10 (schema 2.34). */
 export const preAuditCorrections1110Raw = revert(
   preModelCards5Raw,

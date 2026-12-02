@@ -2,7 +2,12 @@ import { test, expect, type Page } from './fixtures';
 import AxeBuilder from '@axe-core/playwright';
 import { readFileSync } from 'node:fs';
 import { datasetSchema } from '../../src/domain/schema';
-import { questionStarterView } from '../../src/domain/question-starter';
+import {
+  questionStarterView,
+  starterQuestions,
+} from '../../src/domain/question-starter';
+import { commitmentCollections } from '../../src/reading/commitments';
+import { documentHistories } from '../../src/reading/frontier-safety-frameworks';
 import {
   questionStarter,
   questionStarterMarkdown,
@@ -23,7 +28,12 @@ const data = datasetSchema.parse(
     ]),
   ),
 );
-const view = questionStarterView(data, definition);
+const sources = {
+  commitments: commitmentCollections,
+  histories: documentHistories,
+};
+const base = questionStarterView(data, definition);
+const view = { ...base, ...starterQuestions(base, sources) };
 const address = '/question/' + definition.id;
 
 function collectErrors(page: Page) {
@@ -69,7 +79,9 @@ test('question page lists records with qualifications, sources and gaps', async 
     view.claimIds.length,
   );
   const duty = article.locator('[data-question-claim="sb-framework-duty"]');
-  await expect(duty).toContainText('Qualification.');
+  await expect(duty.locator('.qs-qualification summary')).toHaveText(
+    'Qualification',
+  );
   await expect(duty.locator('.qs-sources a').first()).toHaveAttribute(
     'href',
     /^https:\/\//,
@@ -133,7 +145,7 @@ test('question page lists records with qualifications, sources and gaps', async 
 test('question starter downloads match the domain export', async ({ page }) => {
   await page.goto(address);
   await page.getByText('Download research starter', { exact: true }).click();
-  const starter = await questionStarter(data, definition);
+  const starter = await questionStarter(data, definition, sources);
   for (const [label, extension, expected] of [
     ['Download Markdown', 'md', questionStarterMarkdown(starter)],
     ['Download JSON', 'json', starterJson(starter)],

@@ -10,12 +10,15 @@ import {
 // ./laws-compared.ts.
 export const lawsComparedFrame: LawsComparedFrame = {
   id: lawsComparedId,
-  version: 2,
+  version: 4,
   title: lawsComparedTitle,
   question: lawsComparedQuestion,
   editorialStatus: 'machine-proposed',
   // By jurisdiction, then date; the revoked and rescission-announced texts
-  // last (maintainer decision 4a). Never by any count.
+  // after the laws in force (maintainer decision 4a), and Colorado's laws on
+  // AI in consequential decisions in a group of their own after them
+  // (decision 1 of 2026-11-20). Never by any count. The second reading's
+  // columns show their standing through their own Q10 and Q11 cells.
   columns: [
     {
       id: 'eu-ai-act',
@@ -59,6 +62,24 @@ export const lawsComparedFrame: LawsComparedFrame = {
       standingClaimIds: ['fl-us-il-ai-safety-measures-act-signed-stated'],
     },
     {
+      id: 'cn-algorithm-recommendation',
+      family: 'cn-algorithmic-recommendation-provisions',
+      texts: ['cn-algorithmic-recommendation-provisions-2021'],
+      standingClaimIds: [
+        'lc-cell-cn-algorithm-recommendation-q10',
+        'lc-cell-cn-algorithm-recommendation-q11',
+      ],
+    },
+    {
+      id: 'cn-deep-synthesis',
+      family: 'cn-deep-synthesis-provisions',
+      texts: ['cn-deep-synthesis-provisions-2022'],
+      standingClaimIds: [
+        'lc-cell-cn-deep-synthesis-q10',
+        'lc-cell-cn-deep-synthesis-q11',
+      ],
+    },
+    {
       id: 'cn-genai-measures',
       family: 'cn-generative-ai-interim-measures',
       texts: ['cn-generative-ai-interim-measures-2023'],
@@ -69,6 +90,24 @@ export const lawsComparedFrame: LawsComparedFrame = {
       family: 'cn-ai-content-labelling-measures',
       texts: ['cn-ai-content-labelling-measures-2025'],
       standingClaimIds: ['fl-cn-labelling-issued'],
+    },
+    {
+      id: 'kr-ai-basic-act',
+      family: 'kr-ai-basic-act',
+      texts: ['kr-ai-basic-act-2025'],
+      standingClaimIds: [
+        'lc-cell-kr-ai-basic-act-q10',
+        'lc-cell-kr-ai-basic-act-q11',
+      ],
+    },
+    {
+      id: 'jp-ai-promotion-act',
+      family: 'jp-ai-promotion-act',
+      texts: ['jp-ai-promotion-act-2025'],
+      standingClaimIds: [
+        'lc-cell-jp-ai-promotion-act-q10',
+        'lc-cell-jp-ai-promotion-act-q11',
+      ],
     },
     {
       id: 'us-eo14110',
@@ -83,6 +122,17 @@ export const lawsComparedFrame: LawsComparedFrame = {
       standingClaimIds: [
         'fl-us-bis-ai-diffusion-ifr-published',
         'fl-us-bis-ai-diffusion-rescission-announced',
+      ],
+    },
+    {
+      id: 'co-consequential-decisions',
+      family: 'colorado-ai-part-17',
+      texts: ['colorado-sb-24-205', 'colorado-sb-26-189'],
+      standingClaimIds: [
+        'lc-cell-co-sb24-205-q10',
+        'lc-cell-co-sb24-205-q11',
+        'lc-cell-co-sb26-189-q10',
+        'lc-cell-co-sb26-189-q11',
       ],
     },
   ],

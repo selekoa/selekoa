@@ -34,7 +34,14 @@ describe('Predictions on record (schema 2.32)', () => {
 
   it('holds every prediction record the admission added, and only those', () => {
     const ids = predictionsClaimIds(data, predictionsFrame);
-    expect(new Set(ids)).toEqual(new Set(before.added.claims));
+    // With the Life report of Minsky's forecast, added by the re-check
+    // decisions of 2026-11-16 (decision 4a).
+    expect(new Set(ids)).toEqual(
+      new Set([
+        ...before.added.claims,
+        'pr-a-minsky-1970-life-three-to-eight-years',
+      ]),
+    );
     expect(rows.map((r) => r.claimId).sort()).toEqual([...ids].sort());
     const collection = applicationCollections.find(
       (c) => c.kind === 'predictions',

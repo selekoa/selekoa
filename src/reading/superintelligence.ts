@@ -345,6 +345,11 @@ export const superintelligencePropositions: PropositionsCollection = {
     ],
     'behavioural-tests-as-evidence': [
       {
+        propositionId: 'program-not-sufficient-for-understanding',
+        relation:
+          'A different claim in the collection on philosophy and AI: that computation is not by itself enough for understanding, however the system behaves.',
+      },
+      {
         propositionId: 'machines-could-think',
         relation:
           'A wider claim in the collection of antecedent texts: that a machine could think. A text can contest it on the ground C1 states.',

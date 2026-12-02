@@ -6,7 +6,7 @@
  */
 
 export const releaseFormat = 'selekoa-dataset';
-export const releaseFormatVersion = '1.10';
+export const releaseFormatVersion = '1.11';
 /**
  * Formats the generator can still write, so a release made in an earlier
  * format reproduces byte for byte. Format 1.2 adds `sources.csl.json`;
@@ -18,7 +18,8 @@ export const releaseFormatVersion = '1.10';
  * fields `countryCode` and `datedNames` (dataset schema 2.19); format 1.8 adds
  * the entity fields `location` and `operator` (dataset schema 2.21); format
  * 1.9 adds the entity field `naming` (dataset schema 2.26); format 1.10 adds
- * the evidence field `translation` (dataset schema 2.31).
+ * the evidence field `translation` (dataset schema 2.31); format 1.11 adds the
+ * source CSV column `reuse_basis_json` (dataset schema 2.37).
  */
 export const writableFormatVersions = [
   '1.1',
@@ -31,6 +32,7 @@ export const writableFormatVersions = [
   '1.8',
   '1.9',
   '1.10',
+  '1.11',
 ] as const;
 export type WritableFormatVersion = (typeof writableFormatVersions)[number];
 
@@ -270,6 +272,7 @@ export const csvColumns: Record<RecordType, string[]> = {
     'reuse_note',
     'upstream_json',
     'author_names_json',
+    'reuse_basis_json',
   ],
   collections: [
     'id',
@@ -297,6 +300,7 @@ const csvColumnsSince: Record<string, WritableFormatVersion> = {
   operator_json: '1.8',
   naming_json: '1.9',
   translation: '1.10',
+  reuse_basis_json: '1.11',
 };
 
 const formatOrder = (v: WritableFormatVersion) =>

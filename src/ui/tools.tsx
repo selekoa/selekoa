@@ -10,6 +10,10 @@ import {
   lawsComparedId,
   lawsComparedTitle,
 } from '../reading/laws-compared-page';
+import {
+  releaseTermsId,
+  releaseTermsTitle,
+} from '../reading/release-terms-page';
 import { predictionsId, predictionsTitle } from '../reading/predictions-page';
 import './tools.css';
 
@@ -85,6 +89,14 @@ export const lawsComparedTool: ReaderTool = {
   action: { kind: 'compare', id: lawsComparedId },
 };
 
+/** Model release terms compared: listed on the governance hub, after Laws compared. */
+export const releaseTermsTool: ReaderTool = {
+  id: 'model-release-terms',
+  label: releaseTermsTitle,
+  does: 'the same questions put to every usage policy, edition by edition',
+  action: { kind: 'compare', id: releaseTermsId },
+};
+
 /** Predictions on record: listed on the ideas hub, beside the propositions. */
 export const predictionsTool: ReaderTool = {
   id: 'predictions',
@@ -94,9 +106,13 @@ export const predictionsTool: ReaderTool = {
 };
 
 export const toolById = (id: string) =>
-  [...readerTools, modelCardsTool, lawsComparedTool, predictionsTool].find(
-    (t) => t.id === id,
-  )!;
+  [
+    ...readerTools,
+    modelCardsTool,
+    lawsComparedTool,
+    releaseTermsTool,
+    predictionsTool,
+  ].find((t) => t.id === id)!;
 
 type Ids = Parameters<typeof startHref>[1];
 

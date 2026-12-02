@@ -1,8 +1,10 @@
 import type { Claim, Dataset, Entity } from './schema';
+import type { WithView } from './frames';
 import { dateOf } from './query';
 import { selected } from './memo';
 import { provisionKinds } from './document-history';
 import { isLawCell } from './law-questions';
+import { isReleaseTermsCell } from './release-terms-questions';
 import { frameworkVersions, frameworkLabels } from './versions';
 
 /**
@@ -104,6 +106,22 @@ export type FrameworksLawCollection = {
     claimIds: string[];
   }[];
   limits: string[];
+};
+
+/**
+ * What shared code reads of a guide: its identity and the records it
+ * selects, without its reader text (src/reading/frameworks-and-law-frame.ts).
+ */
+export type FrameworksLawFrame = Omit<
+  FrameworksLawCollection,
+  'coverage' | 'orientation' | 'sections' | 'notCovered' | 'limits'
+> & {
+  orientation: Omit<FrameworksLawCollection['orientation'][number], 'text'>[];
+  sections: Omit<
+    FrameworksLawCollection['sections'][number],
+    'title' | 'note' | 'relatedHeading'
+  >[];
+  notCovered: Omit<FrameworksLawCollection['notCovered'][number], 'text'>[];
 };
 
 export const notCoveredLabels = {
@@ -238,9 +256,9 @@ function datedDocument(claim: Claim): string {
  * the records. A pure projection of stored claims and document records: it
  * adds no assertion and joins no record to another by date.
  */
-export function frameworksLawView(
+export function frameworksLawView<C extends FrameworksLawFrame>(
   data: Dataset,
-  collection: FrameworksLawCollection,
+  collection: C,
   /**
    * The latest date any evidence was checked, over the whole dataset. A page
    * passes the build's site fact (`virtual:site-facts`), so that it is drawn
@@ -282,7 +300,7 @@ export function frameworksLawView(
     )
     .sort(byDate);
 
-  const sections = collection.sections.map((section) => ({
+  const built = collection.sections.map((section) => ({
     ...section,
     instruments: section.instruments.map((item) => {
       const entity = entities.get(item.documentId);
@@ -303,7 +321,8 @@ export function frameworksLawView(
             (c) =>
               c.predicate === predicate &&
               c.subject === entity.id &&
-              !isLawCell(c),
+              !isLawCell(c) &&
+              !isReleaseTermsCell(c),
           )
           .sort(byDate);
       const toward = (predicate: Claim['predicate']) =>
@@ -375,6 +394,11 @@ export function frameworksLawView(
     }),
     related: (section.relatedClaimIds ?? []).map(claim).sort(byDate),
   }));
+  // With a whole guide, each section keeps its title and note.
+  const sections = built as WithView<
+    C['sections'][number],
+    (typeof built)[number]
+  >[];
 
   // The timeline: one row per document, record kind and date.
   const rows = new Map<string, TimelineEntry>();
@@ -547,7 +571,9 @@ export function frameworksLawView(
   };
 }
 
-export type FrameworksLawView = ReturnType<typeof frameworksLawView>;
+export type FrameworksLawView = ReturnType<
+  typeof frameworksLawView<FrameworksLawCollection>
+>;
 export type FrameworksLawSection = FrameworksLawView['sections'][number];
 export type FrameworksLawItem = FrameworksLawSection['instruments'][number];
 

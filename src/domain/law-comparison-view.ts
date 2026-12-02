@@ -1,8 +1,9 @@
 /**
  * The page's reading of law cells (schema 2.31): the table as columns
  * (instruments) by rows (questions), status names, a recorded absence's
- * search and the shared sentences a page states once. Loaded with the page
- * and by the build's CSV file; shared code holds only ./law-comparison.ts.
+ * search and the shared sentences a page states once, on the question-set
+ * code of ./question-comparison.ts. Loaded with the page and by the build's
+ * CSV file; shared code holds only ./law-comparison.ts.
  */
 import type { Claim, Dataset } from './schema';
 import { isLawCell, lawFacets } from './law-questions';
@@ -12,13 +13,17 @@ import {
   type LawColumn,
   type LawsComparedCollection,
 } from './law-comparison';
+import {
+  cellResolver,
+  comparisonCellNote,
+  comparisonCells,
+  comparisonSearchRecord,
+  comparisonStatusLabels,
+  comparisonStatusShort,
+  type ComparisonCell,
+} from './question-comparison';
 
-export type LawCell = {
-  status: LawCellStatus;
-  claim: Claim | null;
-  /** Why the question does not arise, for a cell with no record. */
-  reason: string | null;
-};
+export type LawCell = ComparisonCell;
 
 /**
  * The comparison computed from stored claims. `editions` names texts to show
@@ -48,43 +53,30 @@ export function lawsComparedView(
   });
   // Cells are read only on claims about the texts compared, chosen by their
   // subject (src/prerender/trace.ts).
-  const shown = new Set(collection.columns.flatMap((c) => c.texts));
-  const cells = new Map<string, Claim>();
-  for (const c of data.claims)
-    if (shown.has(c.subject) && isLawCell(c))
-      cells.set(`${c.subject} ${c.attributes!.provision!.facet!.id}`, c);
+  const cells = comparisonCells(
+    data,
+    new Set(collection.columns.flatMap((c) => c.texts)),
+    isLawCell,
+  );
   const cited = new Map(
     collection.cited.map((c) => [`${c.textId} ${c.facetId}`, c]),
   );
-  const cell = (textId: string, facetId: string): LawCell => {
-    const claim = cells.get(`${textId} ${facetId}`);
-    if (claim)
-      return {
-        status:
-          claim.predicate === 'provision_not_found'
-            ? 'not-found'
-            : (claim.attributes!.provision!.facet!.status as
-                'stated' | 'partly'),
-        claim,
-        reason: null,
-      };
-    const citation = cited.get(`${textId} ${facetId}`);
-    if (citation) {
+  const cell: (textId: string, facetId: string) => LawCell = cellResolver({
+    cells,
+    cited: (textId, facetId) => {
+      const citation = cited.get(`${textId} ${facetId}`);
+      if (!citation) return undefined;
       const record = claims.get(citation.claimId);
       if (!record) throw new Error('No cited record: ' + citation.claimId);
-      return { status: citation.status, claim: record, reason: null };
-    }
-    const inapplicable = collection.notApplicable.find(
-      (n) => n.textId === textId && (n.facetIds as string[]).includes(facetId),
-    );
-    if (!inapplicable)
-      throw new Error(`No law record for ${textId} ${facetId}`);
-    return {
-      status: 'not-applicable',
-      claim: null,
-      reason: inapplicable.reason,
-    };
-  };
+      return { claim: record, status: citation.status };
+    },
+    notApplicable: (textId, facetId) =>
+      collection.notApplicable.find(
+        (n) =>
+          n.textId === textId && (n.facetIds as string[]).includes(facetId),
+      )?.reason,
+    missing: 'No law record for',
+  });
   const groups = collection.groups.map((g) => ({
     ...g,
     columns: g.columns.map((id) => {
@@ -144,41 +136,19 @@ export const lawStandingText = {
 };
 
 /** A law cell's own note: its qualification without the shared sentences. */
-export function lawCellNote(claim: Claim) {
-  let note = claim.qualification;
-  for (const text of Object.values(lawStandingText))
-    note = note.replace(text, '');
-  return note.replace(/\s{2,}/g, ' ').trim();
-}
+export const lawCellNote = (claim: Claim) =>
+  comparisonCellNote(claim, lawStandingText);
 
 /** The reader's name for each status, on the pages and in the CSV file. */
-export const lawStatusLabels: Record<LawCellStatus, string> = {
-  stated: 'Stated',
-  partly: 'Stated, partly',
-  'not-found': 'Not found in the recorded search',
-  'not-applicable': 'Does not apply',
-};
+export const lawStatusLabels: Record<LawCellStatus, string> =
+  comparisonStatusLabels;
 
 /** The same, short enough for a cell of the table. */
-export const lawStatusShort: Record<LawCellStatus, string> = {
-  stated: 'Stated',
-  partly: 'Partly',
-  'not-found': 'Not found',
-  'not-applicable': 'Does not apply',
-};
+export const lawStatusShort: Record<LawCellStatus, string> =
+  comparisonStatusShort;
 
-/**
- * A recorded absence's search, read from its stored reasoning: the scope
- * read, the terms searched and the passages read and set aside, each with
- * its reason. Null when the reasoning does not have that form.
- */
-export function lawSearchRecord(claim: Claim) {
-  const m =
-    /The inspected scope of .*? was: (.*?) Terms searched: (.*?)(?: Passages read and not counted: (.*))? The conclusion is bounded by that scope and method\.$/s.exec(
-      claim.inferenceRationale ?? '',
-    );
-  return m ? { scope: m[1], terms: m[2], setAside: m[3] ?? null } : null;
-}
+/** A recorded absence's search (`comparisonSearchRecord`). */
+export const lawSearchRecord = comparisonSearchRecord;
 
 /** A column's name with the text shown, for a cell's accessible label. */
 export const columnName = (col: { column: LawColumn; text: string }) =>

@@ -9,7 +9,12 @@ import {
   stanceCsvRows,
 } from './proposition-stances';
 import { parseTimelineCsv } from './control-timelines';
-import { authorKey, propositionsView } from './propositions';
+import {
+  authorKey,
+  bylineNames,
+  isCutShortMark,
+  propositionsView,
+} from './propositions';
 import { propositionStances as stancePredicates } from './predicates';
 import { propositionFrames } from '../reading/proposition-frames';
 import { pageMeta, pagePaths } from '../prerender/pages';
@@ -82,6 +87,18 @@ describe('propositions by author', () => {
             ).toBe(true);
       });
 
+      it('never lists the mark of a cut-short byline as an author', () => {
+        for (const a of view.authors) {
+          expect(isCutShortMark(a.name)).toBe(false);
+          expect(a.alsoPrinted.some(isCutShortMark)).toBe(false);
+        }
+        // The mark stays on the row's byline as printed, and a byline is
+        // never the mark alone (its row would be under no author).
+        for (const r of view.rows)
+          if (r.bylines.length)
+            expect(bylineNames(r.bylines).length).toBeGreaterThan(0);
+      });
+
       it('orders authors alphabetically, never by how many texts they have', () => {
         const names = view.authors.map((a) => a.name);
         const collator = new Intl.Collator('en', { sensitivity: 'base' });
@@ -103,6 +120,35 @@ describe('propositions by author', () => {
         ).toEqual(view.claimIds);
       });
     });
+
+  it('keeps the cut-short mark on the rows that print it (risk debate, philosophy and AI)', () => {
+    for (const id of ['risk-debate', 'philosophy-of-ai']) {
+      const view = propositionStances(
+        data,
+        propositionFrames.find((f) => f.id === id)!,
+      );
+      expect(view.rows.some((r) => r.bylines.some(isCutShortMark))).toBe(true);
+    }
+  });
+
+  it('recognises the cut-short mark and nothing else', () => {
+    for (const mark of [
+      'and others',
+      'And others',
+      ' and others (Google DeepMind)',
+    ])
+      expect(isCutShortMark(mark)).toBe(true);
+    for (const name of [
+      'Anders Sandberg',
+      'and others in the field',
+      'Others',
+      'Patrick Butlin',
+    ])
+      expect(isCutShortMark(name)).toBe(false);
+    expect(
+      bylineNames(['Patrick Butlin', 'Robert Long', 'and others']),
+    ).toEqual(['Patrick Butlin', 'Robert Long']);
+  });
 
   it('finds an author by any of a person’s byline keys', () => {
     const view = propositionStances(data, propositionFrames[0]);

@@ -1,4 +1,4 @@
-import { Fragment } from 'react';
+import { Fragment, useMemo } from 'react';
 import type { Repository } from '../domain/repository';
 import type { CellStatus } from '../domain/framework-comparison';
 import { referencePath } from '../domain/addresses';
@@ -9,7 +9,10 @@ import {
   type FrameworkChangesFamily,
   type FrameworkChangesQuestion,
   type FrameworkChangesView,
+  frameworkChangesView,
 } from '../domain/framework-changes';
+import { frameworkChanges } from '../reading/framework-changes';
+import { frameworkComparison } from '../reading/framework-comparison';
 import { ClaimLink, NavLink, RecordLink, SectionLink } from './NavLink';
 import { CopyLink, ExportFrameworkChangesStarter } from './ReferenceActions';
 import { ClaimRow, InspectLink, type ClaimProps } from './ReadingRows';
@@ -17,6 +20,7 @@ import { ArchiveLink } from './SourceArchive';
 import { quoted } from './quote';
 import { startHref } from './SiteChrome';
 import { startIds } from './start-ids';
+import { MethodDrawer, MethodDrawers, PageLimit } from './PageMethod';
 import './reading-first.css';
 import './control-commitments.css';
 import './framework-comparison.css';
@@ -705,7 +709,7 @@ function NotCovered({
 }
 
 export function FrameworkChanges({
-  view,
+  id,
   repository,
   selectedClaimId,
   onClaim,
@@ -714,7 +718,8 @@ export function FrameworkChanges({
   onDocuments,
   onGuide,
 }: {
-  view: FrameworkChangesView;
+  /** The guide's ID: the page reads it whole, with its reader text. */
+  id: string;
   repository: Repository;
   selectedClaimId: string | null;
   onClaim: (id: string) => void;
@@ -723,6 +728,14 @@ export function FrameworkChanges({
   onDocuments: () => void;
   onGuide: (id: string) => void;
 }) {
+  const view = useMemo(() => {
+    if (id !== frameworkChanges.id) throw new Error('No guide ' + id);
+    return frameworkChangesView(
+      repository.data,
+      frameworkChanges,
+      frameworkComparison,
+    );
+  }, [repository.data, id]);
   const { collection, comparison, families } = view;
   const props = { repository, selectedClaimId, onClaim, onEntity, onCompare };
   const shownStatuses = (
@@ -757,6 +770,11 @@ export function FrameworkChanges({
         </span>
         <h1>{collection.title}</h1>
         <p className="landing-deck">{collection.question}</p>
+        <PageLimit>
+          A step from “stated” to “not found” does not show that a provision was
+          deleted, and a step from “not found” to “stated” does not show that
+          one was added.
+        </PageLimit>
         <div className="doc-actions">
           <ExportFrameworkChangesStarter
             data={repository.data}
@@ -824,31 +842,35 @@ export function FrameworkChanges({
           question. Six questions quote the edition; the other twelve give
           Selekoa’s paraphrase with the page.
         </p>
-        {collection.reading.map((text) => (
-          <p key={text}>{text}</p>
-        ))}
-        <h3>How to read the statuses</h3>
-        <dl className="fl-legend">
-          {shownStatuses.map((s) => (
-            <div key={s}>
-              <dt>
-                <span className={'fc-status fc-status-' + s}>
-                  {statusLabels[s]}
-                </span>
-              </dt>
-              <dd>{comparison.legend[s]}</dd>
-            </div>
-          ))}
-        </dl>
       </section>
-      <details className="doc-limits-box">
-        <summary>Limits of this page</summary>
-        <ul className="doc-limits">
-          {collection.limits.map((limit) => (
-            <li key={limit}>{limit}</li>
+      <MethodDrawers>
+        <MethodDrawer title="How to read the differences">
+          {collection.reading.map((text) => (
+            <p key={text}>{text}</p>
           ))}
-        </ul>
-      </details>
+        </MethodDrawer>
+        <MethodDrawer title="How to read the statuses">
+          <dl className="fl-legend">
+            {shownStatuses.map((s) => (
+              <div key={s}>
+                <dt>
+                  <span className={'fc-status fc-status-' + s}>
+                    {statusLabels[s]}
+                  </span>
+                </dt>
+                <dd>{comparison.legend[s]}</dd>
+              </div>
+            ))}
+          </dl>
+        </MethodDrawer>
+        <MethodDrawer title="Limits of this page" className="doc-limits-box">
+          <ul className="doc-limits">
+            {collection.limits.map((limit) => (
+              <li key={limit}>{limit}</li>
+            ))}
+          </ul>
+        </MethodDrawer>
+      </MethodDrawers>
       {families.map((family) => (
         <Family key={family.family} family={family} view={view} {...props} />
       ))}

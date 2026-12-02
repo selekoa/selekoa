@@ -46,7 +46,7 @@ export const predictionsOnRecord: PredictionsCollection = {
       id: 'reported-statement',
       label: 'Reported statement',
       description:
-        'A text’s report of predictions by people it does not name. The record names the reporting text, not the people.',
+        'A text’s report of predictions by other people: people it does not name, or a person whose words it quotes. The record rests on the reporting text, not on anything the predictor wrote.',
     },
   ],
   marks: [
@@ -66,7 +66,7 @@ export const predictionsOnRecord: PredictionsCollection = {
       id: 'reported-statement',
       label: 'Reported statement',
       description:
-        'The predictors are not named; the record rests on the text that reports them.',
+        'Another text reports the prediction; the record rests on that report, not on the predictor’s own text.',
     },
     {
       id: 'attested',
@@ -84,13 +84,14 @@ export const predictionsOnRecord: PredictionsCollection = {
   ],
   searchNote: {
     scope:
-      'Predictions about machine intelligence that give a target date or a horizon, in texts dated from 1950 to 2026: forecasts in papers, essays, posts and announcements; published results of expert surveys; one public bet; one forecasting platform’s figure from a dated copy; and one report of unnamed correspondents’ predictions. A passage with no horizon was not recorded.',
+      'Predictions about machine intelligence that give a target date or a horizon, in texts dated from 1950 to 2026: forecasts in papers, essays, posts and announcements; published results of expert surveys; one public bet; one forecasting platform’s figure from a dated copy; one report of unnamed correspondents’ predictions; and one magazine’s report of a named researcher’s forecast. A passage with no horizon was not recorded.',
     methods: [
       'Texts the dataset already holds were read first; gaps were then filled with searches of authors’ sites, survey reports, the bet’s page, laboratory publications and Internet Archive copies. Searches ran from 2026-11-02 to 2026-11-05.',
       'Every quotation was matched mechanically against the retrieved text, or against the dataset’s own checked passage, or read on a page image where the copy has no text layer. A fresh retrieval at admission on 2026-11-05 matched again every quotation whose source could be retrieved.',
       'Copies the preparing assistant could not reach (Internet Archive copies, some publisher pages) were read by a model from a different family, OpenAI’s GPT; each record says whose reading it rests on.',
       'A fresh-context audit by a Claude model re-read the records. Two checks by an OpenAI model followed, each answering blind before it compared its answers with the records. The maintainer decided the open questions on 2026-11-04 and 2026-11-05.',
       'After admission, a blind audit by an OpenAI model of a sample of admitted records (2026-11-09) led to corrections applied on 2026-11-10: a distribution’s mean and mode are no longer shown as probabilities (Legg, 2009 to 2011), and Turing’s and de Garis’s locators and wording follow the printed copies cited.',
+      'Life’s report of Marvin Minsky’s forecast (20 November 1970) was added on 2026-11-16, once the page itself had been read in an image of the issue (by an OpenAI model and again by a Claude model), with Jonathan Grudin’s later account that Minsky said he was misquoted shown beside it.',
       'Where a source’s length is not known, or a quotation would pass the source’s quotation limit, the passage is a labelled paraphrase with the text’s own words in quotation marks.',
     ],
     gaps: [
@@ -104,11 +105,6 @@ export const predictionsOnRecord: PredictionsCollection = {
       {
         text: 'Simon (1965), Minsky (1967), Michie in Nature (1973), and Kurzweil’s books of 1999 and 2005',
         reason: 'Neither model family could read the texts. They remain leads.',
-      },
-      {
-        text: 'Life, 20 November 1970, reporting Minsky',
-        reason:
-          'Only a search-index excerpt could be read. The record waits until the page itself is read, with Grudin’s later report beside it that Minsky said he was misquoted.',
       },
       {
         text: 'Moravec, “The Age of Robots” (1993)',

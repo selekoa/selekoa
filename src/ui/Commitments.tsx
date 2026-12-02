@@ -1,13 +1,15 @@
-import { Fragment } from 'react';
+import { Fragment, useMemo } from 'react';
 import type { Repository } from '../domain/repository';
 import { referencePath } from '../domain/addresses';
 import { ClaimLink, NavLink, RecordLink, SectionLink } from './NavLink';
 import {
   commitmentLinkLabels,
   commitmentStageLabels,
+  commitmentsView,
   type CommitmentDocument,
   type CommitmentsView,
 } from '../domain/commitments';
+import { externalCommitments } from '../reading/commitments';
 import type { Claim } from '../domain/schema';
 import { dateOf, timeLabel } from '../domain/query';
 import { versionDescription } from '../domain/versions';
@@ -23,6 +25,7 @@ import {
 import { ArchiveLink, SourceLanguage } from './SourceArchive';
 import { nonEnglishLanguage } from '../domain/source-archive';
 import { StopList } from './ControlStructure';
+import { MethodDrawer, MethodDrawers, PageLimit } from './PageMethod';
 import './reading-first.css';
 import './control-commitments.css';
 
@@ -357,7 +360,6 @@ function CommitmentSection({
 }
 
 export function Commitments({
-  view,
   repository,
   selectedClaimId,
   onClaim,
@@ -365,7 +367,6 @@ export function Commitments({
   controls,
   onControl,
 }: {
-  view: CommitmentsView;
   repository: Repository;
   selectedClaimId: string | null;
   onClaim: (id: string) => void;
@@ -373,6 +374,11 @@ export function Commitments({
   controls: { id: string; title: string }[];
   onControl: (id: string) => void;
 }) {
+  // The collection whole, with its reader text, which loads with this page.
+  const view = useMemo(
+    () => commitmentsView(repository.data, externalCommitments),
+    [repository.data],
+  );
   const { collection, documents } = view;
   const props = { repository, selectedClaimId, onClaim };
   const signatoryRecords = documents.reduce(
@@ -393,6 +399,10 @@ export function Commitments({
         <h1>{collection.title}</h1>
         <p className="landing-deck">{collection.question}</p>
         <p className="doc-intro">{collection.introduction}</p>
+        <PageLimit>
+          A commitment, a signature or a legal duty is never evidence of
+          compliance, implementation or effectiveness.
+        </PageLimit>
         <div className="doc-actions">
           <ExportCommitmentsStarter
             data={repository.data}
@@ -421,6 +431,15 @@ export function Commitments({
           </p>
         )}
       </header>
+      <MethodDrawers>
+        <MethodDrawer title="Limits of this page" className="doc-limits-box">
+          <ul className="doc-limits">
+            {collection.limits.map((limit) => (
+              <li key={limit}>{limit}</li>
+            ))}
+          </ul>
+        </MethodDrawer>
+      </MethodDrawers>
       <nav className="commit-toc" aria-label="Commitment texts">
         <ol>
           {documents.map((d) => (
@@ -436,14 +455,6 @@ export function Commitments({
         </ol>
       </nav>
       <SignatoryMatrix view={view} {...props} />
-      <details className="doc-limits-box">
-        <summary>Limits of this page</summary>
-        <ul className="doc-limits">
-          {collection.limits.map((limit) => (
-            <li key={limit}>{limit}</li>
-          ))}
-        </ul>
-      </details>
       {documents.map((d) => (
         <CommitmentSection
           key={d.entity.id}

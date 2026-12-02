@@ -8,7 +8,7 @@ import type { ComputeBuildoutCollection } from '../domain/compute-buildout';
  */
 export const computeBuildout: ComputeBuildoutCollection = {
   id: 'ai-compute-2023-2026',
-  version: 3,
+  version: 4,
   title: 'AI compute: data centres, power, chips and rules, 2023–2026',
   question:
     'Which data-centre sites, power agreements, chip supply agreements, government measures, export-control rules and plans for computing in orbit do the records document from 2023 to 2026, with what figures, at what stage and dated by what?',
@@ -326,6 +326,7 @@ export const computeBuildout: ComputeBuildoutCollection = {
             'cpo-ch-bis-foundry-dd-2025-published',
             'cpo-ch-bis-foundry-dd-2025-transistor-attestation',
             'cpo-ch-bis-foundry-dd-2025-cites-diffusion',
+            'cpo-ch-bis-h20-licence-requirement',
             'cpo-ch-bis-gp10-guidance-issued',
             'cpo-ch-bis-gp10-guidance-ascend-list',
             'cpo-ch-bis-license-policy-2026-published',

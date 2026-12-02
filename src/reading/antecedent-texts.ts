@@ -101,6 +101,26 @@ export const antecedentTexts: PropositionsCollection = {
     ],
     'machines-could-think': [
       {
+        propositionId: 'program-not-sufficient-for-understanding',
+        relation:
+          'A narrower claim in the collection on philosophy and AI: that running a program is not by itself enough for understanding.',
+      },
+      {
+        propositionId: 'goedel-sets-minds-apart',
+        relation:
+          'A narrower claim in the collection on philosophy and AI: that Gödel’s theorems set minds apart from machines.',
+      },
+      {
+        propositionId: 'thought-needs-body-and-world',
+        relation:
+          'A narrower claim in the collection on philosophy and AI: that thought needs a body and a world that a rule-following machine lacks.',
+      },
+      {
+        propositionId: 'consciousness-from-organisation',
+        relation:
+          'A narrower claim in the collection on philosophy and AI: that consciousness depends on organisation, not on the material.',
+      },
+      {
         propositionId: 'behavioural-tests-as-evidence',
         relation:
           'A narrower claim in the superintelligence collection: that behaviour in a test is weak evidence of what a system is.',

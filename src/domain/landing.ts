@@ -1,4 +1,4 @@
-import { questionStarters } from '../reading/self-governance';
+import { questionStarterFrames } from '../reading/self-governance-frame';
 import { questionStarterView } from './question-starter';
 import type { Dataset } from './schema';
 import { dateOf } from './query';
@@ -9,16 +9,16 @@ import { commitmentsView } from './commitments';
 import { institutionalDossier } from './dossier';
 import { listPerson, peopleIndex } from './people-index';
 import { researchPaths } from './research-path';
-import { frontierSafetyFrameworks } from '../reading/frontier-safety-frameworks';
-import { controlStructures } from '../reading/control-structures';
-import { externalCommitments } from '../reading/commitments';
+import { frontierSafetyFrameworksFrame } from '../reading/frontier-safety-frameworks-frame';
+import { controlStructureFrames } from '../reading/control-structures-frame';
+import { externalCommitmentsFrame } from '../reading/commitments-frame';
 import { propositionFrames } from '../reading/proposition-frames';
 import { propositionsView } from './propositions';
 import { frameworksLawView } from './frameworks-law';
 import { computeGuides, editionGuides, guides } from '../reading/guides';
 import { frameworkComparison } from '../reading/framework-comparison';
 import { comparisonFacets } from './framework-comparison';
-import { frontierFrameworksAndLaw } from '../reading/frameworks-and-law';
+import { frontierFrameworksAndLawFrame } from '../reading/frameworks-and-law-frame';
 import { frameworkVersions } from './versions';
 
 /** Chinese institutional histories grouped for navigation only. */
@@ -58,7 +58,7 @@ export const chineseGovernanceFamilies = [
  * checked here, so the note fails the build rather than going stale.
  */
 export function chinaScope(data: Dataset) {
-  const guide = frontierFrameworksAndLaw;
+  const guide = frontierFrameworksAndLawFrame;
   const onGuide = new Set(
     guide.sections.flatMap((s) => s.instruments.map((i) => i.documentId)),
   );
@@ -123,8 +123,8 @@ export function landingDossiers(data: Dataset) {
 export function landingSummary(data: Dataset) {
   const status = reviewStatus(data);
   const statementOf = new Map(data.claims.map((c) => [c.id, c.statement]));
-  const history = documentHistory(data, frontierSafetyFrameworks);
-  const commitments = commitmentsView(data, externalCommitments);
+  const history = documentHistory(data, frontierSafetyFrameworksFrame);
+  const commitments = commitmentsView(data, externalCommitmentsFrame);
   const years = data.claims
     .map(dateOf)
     .filter((d): d is string => Boolean(d))
@@ -148,14 +148,14 @@ export function landingSummary(data: Dataset) {
       editions: history.families.reduce((n, f) => n + f.editions.length, 0),
       publishers: [...new Set(history.families.map((f) => f.publisher.name))],
     },
-    controls: controlStructures.map((c) => ({
+    controls: controlStructureFrames.map((c) => ({
       id: c.id,
       title: c.title,
       records: controlStructure(data, c).entries.length,
     })),
     commitments: {
-      id: externalCommitments.id,
-      title: externalCommitments.title,
+      id: externalCommitmentsFrame.id,
+      title: externalCommitmentsFrame.title,
       texts: commitments.documents.length,
       organisations: commitments.matrix.length,
     },
@@ -188,6 +188,48 @@ export function landingSummary(data: Dataset) {
         0,
       ),
     })),
+    // The collections' ids: the start page's hub cards and questions only
+    // ask which exist and how many. Their entries are in `hubSummary`.
+    propositions: propositionFrames.map((p) => ({ id: p.id })),
+    questions: questionStarterFrames.map((q) => ({
+      id: q.id,
+      title: q.title,
+      question: q.question,
+      records: questionStarterView(data, q).claimIds.length,
+    })),
+    reading: {
+      id: reading.id,
+      title: reading.title,
+      question: reading.question,
+    },
+    dossiers: landingDossiers(data),
+    china: chinaScope(data),
+    /** How many people the A–Z list in `hubSummary` holds. */
+    people: peopleIndex(data).reduce((n, g) => n + g.people.length, 0),
+    coverage: {
+      claims: data.claims.length,
+      entities: data.entities.length,
+      evidence: data.evidence.length,
+      sources: data.sources.length,
+      firstYear: years[0],
+      lastYear: years.at(-1)!,
+      firstCheck: checks[0],
+      lastCheck: checks.at(-1)!,
+    },
+  };
+}
+
+export type LandingSummary = ReturnType<typeof landingSummary>;
+
+/**
+ * What the hub pages and the propositions-by-author pages list, computed
+ * from the stored records: the entry of each propositions collection and
+ * the people A–Z. Both grow with the records, and the start page shows
+ * neither, so they load with the pages that show them
+ * (`virtual:hub-summary`), not with every page (2026-11-19, page budgets).
+ */
+export function hubSummary(data: Dataset) {
+  return {
     propositions: propositionFrames.map((p) => {
       const view = propositionsView(data, p);
       return {
@@ -203,38 +245,15 @@ export function landingSummary(data: Dataset) {
         action: p.landingAction ?? 'Read the propositions →',
       };
     }),
-    questions: questionStarters.map((q) => ({
-      id: q.id,
-      title: q.title,
-      question: q.question,
-      records: questionStarterView(data, q).claimIds.length,
-    })),
-    reading: {
-      id: reading.id,
-      title: reading.title,
-      question: reading.question,
-    },
-    dossiers: landingDossiers(data),
-    china: chinaScope(data),
-    // Every page holds this summary, so the people index carries only what
-    // the A–Z list shows: the name and its link. The family-name sort order
-    // is already in the grouping, and a person whose identifier is the
-    // name's slug is listed by name alone (2026-11-01, page budgets).
+    // The people index carries only what the A–Z list shows: the name and
+    // its link. The family-name sort order is already in the grouping, and
+    // a person whose identifier is the name's slug is listed by name alone
+    // (2026-11-01, page budgets).
     people: peopleIndex(data).map((group) => ({
       letter: group.letter,
       people: group.people.map(listPerson),
     })),
-    coverage: {
-      claims: data.claims.length,
-      entities: data.entities.length,
-      evidence: data.evidence.length,
-      sources: data.sources.length,
-      firstYear: years[0],
-      lastYear: years.at(-1)!,
-      firstCheck: checks[0],
-      lastCheck: checks.at(-1)!,
-    },
   };
 }
 
-export type LandingSummary = ReturnType<typeof landingSummary>;
+export type HubSummary = ReturnType<typeof hubSummary>;

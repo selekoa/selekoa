@@ -1,6 +1,5 @@
 import type Sigma from 'sigma';
 import type { Entity } from '../domain/schema';
-import { relationLabel } from '../domain/predicates';
 import { entityStyle } from './entityStyle';
 import { isProvisional, relationStyles, type ClaimBundle } from './mapGrammar';
 import { documentSequence, type Point } from './layout';
@@ -21,7 +20,40 @@ export function shortLabel(value: string, limit = 25) {
     ? value.slice(0, limit - 1).trimEnd() + '…'
     : value;
 }
-export function curveGeometry(source: Point, target: Point, lane: number) {
+/**
+ * The share of their full size (radius 14) at which the map's symbols are
+ * drawn: full where records stand apart, smaller where they crowd, as in a
+ * star of a hundred records on a phone, but never below `leastSymbolScale`,
+ * so that each symbol still shows its type. Zooming in spaces the records
+ * out and the symbols grow back. The spacing measured is the quarter-point
+ * of each record's distance to its nearest neighbour on the screen, so that
+ * a few close pairs do not shrink every symbol. Labels keep their size.
+ */
+export function symbolScale(points: readonly Point[]): number {
+  if (points.length < 2) return 1;
+  const nearest = points
+    .map((p, i) => {
+      let least = Infinity;
+      points.forEach((q, j) => {
+        if (j !== i) least = Math.min(least, Math.hypot(p.x - q.x, p.y - q.y));
+      });
+      return least;
+    })
+    .sort((a, b) => a - b);
+  const spacing = nearest[Math.floor(nearest.length / 4)];
+  return Math.max(leastSymbolScale, Math.min(1, spacing / fullSpacing));
+}
+export const leastSymbolScale = 0.6;
+/** The spacing at which symbols are drawn at full size: 28 px and a margin. */
+const fullSpacing = 40;
+
+export function curveGeometry(
+  source: Point,
+  target: Point,
+  lane: number,
+  /** How far a line stops short of each symbol's centre. */
+  gap = 15,
+) {
   const dx = target.x - source.x,
     dy = target.y - source.y,
     d = Math.hypot(dx, dy) || 1;
@@ -33,7 +65,7 @@ export function curveGeometry(source: Point, target: Point, lane: number) {
     const dx = control.x - p.x,
       dy = control.y - p.y,
       d = Math.hypot(dx, dy) || 1;
-    return { x: p.x + (dx / d) * 15, y: p.y + (dy / d) * 15 };
+    return { x: p.x + (dx / d) * gap, y: p.y + (dy / d) * gap };
   };
   const a = inset(source),
     b = inset(target);
@@ -62,6 +94,8 @@ export function drawMap(
   sigma: Sigma,
   entities: Entity[],
   bundles: ClaimBundle[],
+  /** A one-claim line's relation and statement, by bundle (Network.tsx). */
+  claimTexts: ReadonlyMap<string, string>,
   anchors: string[],
   focusId: string | null,
   selected: string | null,
@@ -80,6 +114,10 @@ export function drawMap(
     ]),
   );
   const names = new Map(entities.map((e) => [e.id, e.shortName ?? e.name]));
+  /** The symbols' size: smaller where records crowd (`symbolScale`). */
+  const scale = symbolScale([...points.values()]);
+  /** Half a symbol's width, and of its box for the badges and labels. */
+  const half = 13 * scale;
   const sequence =
     !focusId &&
     documentSequence(
@@ -95,10 +133,10 @@ export function drawMap(
   });
   const badges: { group: SVGGElement; box: Box }[] = [];
   const nodeBoxes = [...points.values()].map((p) => ({
-    x: p.x - 17,
-    y: p.y - 17,
-    w: 34,
-    h: 34,
+    x: p.x - 17 * scale,
+    y: p.y - 17 * scale,
+    w: 34 * scale,
+    h: 34 * scale,
   }));
   for (const b of bundles) {
     const source = points.get(b.source)!,
@@ -114,6 +152,7 @@ export function drawMap(
         ? (target.x >= source.x ? -1 : 1) *
             (65 + Math.abs(target.y - source.y) * 0.22)
         : lane * (b.source < b.target ? 1 : -1),
+      15 * scale,
     );
     const style = relationStyles[b.family];
     const active = b.claims.some((c) => c.id === selected);
@@ -179,7 +218,7 @@ export function drawMap(
     group.addEventListener('mouseenter', () =>
       onHover(
         b.claims.length === 1
-          ? `${title} · ${relationLabel(b.claims[0])} · ${b.claims[0].statement}`
+          ? `${title} · ${claimTexts.get(b.id)}`
           : `${title}. Select to choose an individual claim.`,
       ),
     );
@@ -259,10 +298,10 @@ export function drawMap(
   }
   badges.forEach((b) => fragment.append(b.group));
   const boxes: Box[] = [...points.values()].map((p) => ({
-    x: p.x - 13,
-    y: p.y - 13,
-    w: 26,
-    h: 26,
+    x: p.x - half,
+    y: p.y - half,
+    w: 2 * half,
+    h: 2 * half,
   }));
   const selectedEnds = new Set(
     bundles
@@ -273,7 +312,12 @@ export function drawMap(
   let placedLabels = 0;
   const landmarkBoxes = [...points.entries()]
     .filter(([id]) => anchors.includes(id) || id === focusId)
-    .map(([, p]) => ({ x: p.x - 13, y: p.y - 13, w: 26, h: 26 }));
+    .map(([, p]) => ({
+      x: p.x - half,
+      y: p.y - half,
+      w: 2 * half,
+      h: 2 * half,
+    }));
   const priority = (e: Entity) =>
     e.id === hovered
       ? 0
@@ -295,7 +339,8 @@ export function drawMap(
       'data-entity-id': e.id,
       transform: `translate(${p.x} ${p.y})`,
     });
-    group.append(
+    const symbol = el('g', scale < 1 ? { transform: `scale(${scale})` } : {});
+    symbol.append(
       el('circle', {
         r: 14,
         fill: 'var(--color-surface)',
@@ -303,7 +348,7 @@ export function drawMap(
         'stroke-width': 1,
       }),
     );
-    group.append(
+    symbol.append(
       el('path', {
         d: entityStyle[e.type].path,
         fill: 'var(--color-surface)',
@@ -312,8 +357,14 @@ export function drawMap(
         'stroke-linejoin': 'round',
       }),
     );
+    group.append(symbol);
+    // A target at least 24 px across, however small the symbol.
     group.append(
-      el('circle', { r: 16, fill: 'transparent', class: 'node-hit' }),
+      el('circle', {
+        r: Math.max(12, 16 * scale),
+        fill: 'transparent',
+        class: 'node-hit',
+      }),
     );
     group.append(el('title', {}, `${e.name} · ${entityStyle[e.type].label}`));
     group.addEventListener('click', () => onEntity(e.id));
@@ -327,19 +378,21 @@ export function drawMap(
       e.type === 'document' ? 27 : 24,
     );
     const w = text.length * 6.4 + 8;
+    /** How far a label stands from the symbol's centre. */
+    const off = 4 + 14 * scale;
     const candidates = [
-      { x: p.x + 18, y: p.y - 9, w, h: 19 },
-      { x: p.x - w - 18, y: p.y - 9, w, h: 19 },
-      { x: p.x - w / 2, y: p.y + 18, w, h: 19 },
-      { x: p.x - w / 2, y: p.y - 37, w, h: 19 },
+      { x: p.x + off, y: p.y - 9, w, h: 19 },
+      { x: p.x - w - off, y: p.y - 9, w, h: 19 },
+      { x: p.x - w / 2, y: p.y + off, w, h: 19 },
+      { x: p.x - w / 2, y: p.y - off - 19, w, h: 19 },
       // Dense neighbourhoods can block every cardinal slot. Keep landmark
       // labels visible by also testing adjacent diagonal slots, without overlap.
       ...(priority(e) < 3
         ? [
-            { x: p.x + 18, y: p.y - 37, w, h: 19 },
-            { x: p.x - w - 18, y: p.y - 37, w, h: 19 },
-            { x: p.x + 18, y: p.y + 18, w, h: 19 },
-            { x: p.x - w - 18, y: p.y + 18, w, h: 19 },
+            { x: p.x + off, y: p.y - off - 19, w, h: 19 },
+            { x: p.x - w - off, y: p.y - off - 19, w, h: 19 },
+            { x: p.x + off, y: p.y + off, w, h: 19 },
+            { x: p.x - w - off, y: p.y + off, w, h: 19 },
           ]
         : []),
     ];

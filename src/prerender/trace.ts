@@ -50,6 +50,26 @@ export function startTrace() {
   return (trace = newTrace());
 }
 
+/**
+ * Computes a value the build needs for itself, not for the page being
+ * drawn, with its reads noted in a trace of its own that is then dropped.
+ * The whole collection index is one: computed once per build worker, while
+ * the first page that worker draws is traced, its records chosen by relation
+ * (`selected`, 120 governance claims and 22 framework editions) otherwise
+ * went into that page's slice (review/interface-stances-slice-2026-11-18.md).
+ */
+export function untraced<T>(compute: () => T): T {
+  const outer = trace;
+  turn += 1;
+  trace = newTrace();
+  try {
+    return compute();
+  } finally {
+    turn += 1;
+    trace = outer;
+  }
+}
+
 /** Adds one trace's reads to another. */
 function merge(into: Trace, from: Trace) {
   for (const f of from.meta) into.meta.add(f);

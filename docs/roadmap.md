@@ -170,8 +170,8 @@ the start page: every page is a hash route rendered in the browser.
    on its first request from the release data and caches it at the edge; search moves
    to the server (a database with full-text search, or a chunked static index).
    **Triggers:** about 10,000 pre-rendered pages, builds slow enough to hinder
-   work, a deployment approaching the host's file limit (20,000 files per deployment
-   on the free Pages plan), or the browser data bundle (about 6 MB in October 2026)
+   work, a deployment approaching the host's file limit (20,000 files per site
+   on the free Pages plan; the build's budget is 18,000), or the browser data bundle (about 6 MB in October 2026)
    becoming too heavy for phones. Check these at each dataset release.
    Data loading plan (measured 2026-10-30), a staged split before the pending packs:
    [data-loading-plan.md](data-loading-plan.md).
@@ -368,7 +368,7 @@ Recorded after launch. Quality work comes first: apply the absence-claims sweep 
 **Most valuable**
 
 1. **Model cards compared** (the maintainer's first choice). For each frontier model release with a published system or model card, what the card discloses about dangerous-capability evaluations, external testing, framework threshold determinations and safeguards, on the same questions, in the format of Compare frameworks. Every cell quotes the card or records a stated search. Evaluations are recorded at policy level only.
-2. **Laws compared.** Admitted with its page at release 0.30.0 ([admission record](../review/laws-compared-admission-2-2026-11-05.md)); the jurisdictions not yet read (Korea first) are a later pack.
+2. **Laws compared.** Admitted with its page at release 0.30.0 ([admission record](../review/laws-compared-admission-2-2026-11-05.md)); the second round (Korea, Japan, China's deep-synthesis and algorithmic-recommendation provisions, and Colorado in a group of its own) at release 0.41.0 ([admission record](../review/laws-compared-admission-3-2026-11-20.md)). Follow-ups: Viet Nam's Law on AI in the next round, and the Colorado lead on which text applied between 14 May 2026 and 1 January 2027 (backlog R1a, R1b).
 3. Release DOIs (Zenodo), later, as a maintainer decision.
 
 **Most interesting**, in this order:
@@ -407,6 +407,23 @@ Recorded after launch. Quality work comes first: apply the absence-claims sweep 
   physics, chemistry, materials, climate and astronomy, and to AI in space
   exploration and Earth observation, as one "AI in science" strand: institutions,
   models and papers, people, and attributed claims with their earliest located texts.
+- **Philosophy of AI (maintainer note, 2026-11-17; scope not yet decided).**
+  The philosophical debate about machine intelligence as such: whether
+  machines can think or understand, mind and meaning, consciousness and moral
+  status, and recent essayistic work such as Ginevra Davis's "Silicon Man".
+  Nick Land's texts beyond "Meltdown" belong here or in machine succession.
+  Overlaps the machine succession collection (Land's "Meltdown" is already in
+  it, as are capital as machine intelligence and intelligence as its own
+  end) and the thought hub; keep one home per proposition and cross-link.
+  Beyond the classical questions, the maintainer wants the meaning of
+  powerful AI for humanity on a grand scale and for philosophy as a
+  discipline: texts such as Musk's "biological bootloader" remark, "Silicon
+  Man" and "Meltdown", and the opposing and other views. One example of a
+  contrast to test against the texts, not to assume: continental philosophy
+  deconstructing inherited concepts while the analytic milieu builds the
+  models, invests and plans for space. Record each stance as its texts state
+  it; never assign a school or ideology from proximity. Not started; the
+  maintainer will say when.
 - **ASI in fiction (maintainer note, 2026-10-28; low priority).** Depictions of
   superintelligent machines in fiction, recorded as documents and what they state,
   with links into the thought spine only where a dataset document cites a work.

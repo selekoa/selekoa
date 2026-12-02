@@ -1,0 +1,1248 @@
+{
+  "group": "shared",
+  "drafter": "Claude (Opus 5.5), pack session of 2026-11-26",
+  "texts": [
+    {
+      "id": "shared-apache-2-0",
+      "inventory": ["shared"],
+      "family": "apache-2-0",
+      "familyLabel": "Apache License 2.0",
+      "developer": "apache",
+      "kind": "licence",
+      "subtype": "Licence",
+      "label": "Apache License, Version 2.0 (January 2004)",
+      "dates": {
+        "printed": {
+          "date": "2004-01",
+          "label": "Version 2.0, January 2004",
+          "precision": "month"
+        },
+        "published": {
+          "date": "2004-01",
+          "precision": "month",
+          "basis": "printed version date (month)"
+        }
+      },
+      "expressions": ["apache-2-0", "cap-apache-20260101050120"],
+      "primary": "apache-2-0",
+      "readWith": [],
+      "status": "confirmed",
+      "notes": "One shared text, answered once (scope, \"Which texts\"); the terms and conditions end at \"END OF TERMS AND CONDITIONS\", and the appendix on how to apply the licence is not read. Copies in model repositories were compared with this text (release statements below)."
+    },
+    {
+      "id": "shared-mit",
+      "inventory": ["shared"],
+      "family": "mit-licence",
+      "familyLabel": "MIT License",
+      "developer": "osi",
+      "kind": "licence",
+      "subtype": "Licence",
+      "label": "MIT License (template text published by the Open Source Initiative)",
+      "dates": {
+        "printed": null,
+        "published": null
+      },
+      "expressions": ["mit-osi", "cap-mit-20260101044841"],
+      "primary": "mit-osi",
+      "readWith": [],
+      "status": "confirmed",
+      "notes": "One shared text with a copyright line to fill in (\"Copyright <YEAR> <COPYRIGHT HOLDER>\"); copies differ in that line only (convention C5). Undated: the template carries no date, and the pack records no edition date for it. Modified MIT licences (Mistral, Qwen Community, Kimi, MiniMax) are their own texts."
+    },
+    {
+      "id": "shared-cc-by-nc-4-0",
+      "inventory": ["shared"],
+      "family": "cc-by-nc-4-0",
+      "familyLabel": "Creative Commons Attribution-NonCommercial 4.0",
+      "developer": "creative-commons",
+      "kind": "licence",
+      "subtype": "Licence",
+      "label": "Creative Commons Attribution-NonCommercial 4.0 International Public License (legal code without addendum)",
+      "dates": {
+        "printed": null,
+        "published": null
+      },
+      "expressions": ["ccnc-txt", "cap-ccnc-20260526082452"],
+      "primary": "ccnc-txt",
+      "readWith": [],
+      "status": "confirmed",
+      "notes": "One shared text, answered once: the legal code as Creative Commons publishes it, from the title of the public licence to the end of Section 8; the preamble (\"Using Creative Commons Public Licenses\") and the closing notice are not part of the licence and are not read. Undated: the legal code prints no date, and the pack records no edition date for it (as for MIT). Cohere’s licence (`cohere-cc-by-nc-addendum-2024-03`) prints the same legal code with an Acceptable Use Addendum, which is why its Q10 and its policy-read cells differ. Added at the adjudication of 2026-11-27 (checker, Part D)."
+    }
+  ],
+  "sources": [
+    {
+      "key": "apache-2-0",
+      "text": "shared-apache-2-0",
+      "title": "Apache License, Version 2.0, apache.org text file as served on 2026-11-26",
+      "publisher": "The Apache Software Foundation",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+      "archive": null,
+      "language": "en",
+      "slice": ["Apache License", "END OF TERMS AND CONDITIONS"]
+    },
+    {
+      "key": "cap-apache-20260101050120",
+      "text": "shared-apache-2-0",
+      "title": "Apache License, Version 2.0, Internet Archive capture of 2026-01-01",
+      "publisher": "The Apache Software Foundation",
+      "url": "https://web.archive.org/web/20260101050120/https://www.apache.org/licenses/LICENSE-2.0.txt",
+      "officialUrl": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+      "archive": {
+        "capture": "https://web.archive.org/web/20260101050120/https://www.apache.org/licenses/LICENSE-2.0.txt",
+        "capturedAt": "2026-01-01",
+        "checked": true
+      },
+      "language": "en",
+      "slice": ["Apache License", "END OF TERMS AND CONDITIONS"]
+    },
+    {
+      "key": "mit-osi",
+      "text": "shared-mit",
+      "title": "The MIT License, opensource.org as served on 2026-11-26",
+      "publisher": "Open Source Initiative",
+      "url": "https://opensource.org/license/mit",
+      "archive": null,
+      "language": "en",
+      "slice": ["Copyright <YEAR>", "(?<=OTHER DEALINGS IN THE\\s+SOFTWARE\\.)"]
+    },
+    {
+      "key": "cap-mit-20260101044841",
+      "text": "shared-mit",
+      "title": "The MIT License, opensource.org, Internet Archive capture of 2026-01-01",
+      "publisher": "Open Source Initiative",
+      "url": "https://web.archive.org/web/20260101044841/https://opensource.org/license/mit",
+      "officialUrl": "https://opensource.org/license/mit",
+      "archive": {
+        "capture": "https://web.archive.org/web/20260101044841/https://opensource.org/license/mit",
+        "capturedAt": "2026-01-01",
+        "checked": true
+      },
+      "language": "en",
+      "slice": ["Copyright <YEAR>", "(?<=OTHER DEALINGS IN THE\\s+SOFTWARE\\.)"]
+    },
+    {
+      "key": "rel-gemma4-readme",
+      "text": null,
+      "title": "google/gemma-4-26B-A4B-it README (model card) at 4d7ae498",
+      "publisher": "Google",
+      "url": "https://huggingface.co/google/gemma-4-26B-A4B-it/raw/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/README.md",
+      "commit": {
+        "repo": "huggingface.co/google/gemma-4-26B-A4B-it",
+        "sha": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+        "path": "README.md",
+        "publisher": "Google"
+      },
+      "archive": null,
+      "language": "en"
+    },
+    {
+      "key": "g5-apache",
+      "text": null,
+      "title": "Gemma 4 license page (gemma.ai/resources/apache-2.md.txt) as served on 2026-11-26",
+      "publisher": "Google",
+      "url": "https://gemma.ai/resources/apache-2.md.txt",
+      "commit": {
+        "publisher": "Google"
+      },
+      "archive": null,
+      "language": "en"
+    },
+    {
+      "key": "rel-mistral7b-readme",
+      "text": null,
+      "title": "mistralai/Mistral-7B-v0.1 README at 27d67f1b",
+      "publisher": "Mistral AI",
+      "url": "https://huggingface.co/mistralai/Mistral-7B-v0.1/raw/27d67f1b5f57dc0953326b2601d68371d40ea8da/README.md",
+      "commit": {
+        "repo": "huggingface.co/mistralai/Mistral-7B-v0.1",
+        "sha": "27d67f1b5f57dc0953326b2601d68371d40ea8da",
+        "path": "README.md",
+        "publisher": "Mistral AI"
+      },
+      "archive": null,
+      "language": "en"
+    },
+    {
+      "key": "rel-mistralsmall3-readme",
+      "text": null,
+      "title": "mistralai/Mistral-Small-24B-Base-2501 README at b0a2e4ed",
+      "publisher": "Mistral AI",
+      "url": "https://huggingface.co/mistralai/Mistral-Small-24B-Base-2501/raw/b0a2e4ed093c26997495ae625528f81ea04b749f/README.md",
+      "commit": {
+        "repo": "huggingface.co/mistralai/Mistral-Small-24B-Base-2501",
+        "sha": "b0a2e4ed093c26997495ae625528f81ea04b749f",
+        "path": "README.md",
+        "publisher": "Mistral AI"
+      },
+      "archive": null,
+      "language": "en"
+    },
+    {
+      "key": "rel-qwen2-7b-lic",
+      "text": null,
+      "title": "Qwen/Qwen2-7B LICENSE at 453ed157",
+      "publisher": "Alibaba Cloud (Qwen)",
+      "url": "https://huggingface.co/Qwen/Qwen2-7B/raw/453ed1575b739b5b03ce3758b23befdb0967f40e/LICENSE",
+      "commit": {
+        "repo": "huggingface.co/Qwen/Qwen2-7B",
+        "sha": "453ed1575b739b5b03ce3758b23befdb0967f40e",
+        "path": "LICENSE",
+        "publisher": "Alibaba Cloud (Qwen)"
+      },
+      "archive": null,
+      "language": "en"
+    },
+    {
+      "key": "rel-qwen3-lic",
+      "text": null,
+      "title": "Qwen/Qwen3-235B-A22B LICENSE at 8efa6172 (the commit that added it, 2025-07-26)",
+      "publisher": "Alibaba Cloud (Qwen)",
+      "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B/raw/8efa61729e24bd65b1d152b5ab5409052aa80e65/LICENSE",
+      "commit": {
+        "repo": "huggingface.co/Qwen/Qwen3-235B-A22B",
+        "sha": "8efa61729e24bd65b1d152b5ab5409052aa80e65",
+        "path": "LICENSE",
+        "date": "2025-07-26",
+        "publisher": "Alibaba Cloud (Qwen)"
+      },
+      "archive": null,
+      "language": "en"
+    },
+    {
+      "key": "rel-r1-lic",
+      "text": null,
+      "title": "deepseek-ai/DeepSeek-R1 LICENSE at 56d4cbbb",
+      "publisher": "DeepSeek",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1/raw/56d4cbbb4d29f4355bab4b9a39ccb717a14ad5ad/LICENSE",
+      "commit": {
+        "repo": "huggingface.co/deepseek-ai/DeepSeek-R1",
+        "sha": "56d4cbbb4d29f4355bab4b9a39ccb717a14ad5ad",
+        "path": "LICENSE",
+        "publisher": "DeepSeek"
+      },
+      "archive": null,
+      "language": "en"
+    },
+    {
+      "key": "rel-v3-0324-lic",
+      "text": null,
+      "title": "deepseek-ai/DeepSeek-V3-0324 LICENSE at e9b33add",
+      "publisher": "DeepSeek",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3-0324/raw/e9b33add76883f293d6bf61f6bd89b497e80e335/LICENSE",
+      "commit": {
+        "repo": "huggingface.co/deepseek-ai/DeepSeek-V3-0324",
+        "sha": "e9b33add76883f293d6bf61f6bd89b497e80e335",
+        "path": "LICENSE",
+        "publisher": "DeepSeek"
+      },
+      "archive": null,
+      "language": "en"
+    },
+    {
+      "key": "rel-gptoss-lic",
+      "text": null,
+      "title": "openai/gpt-oss-120b LICENSE at b5c939de",
+      "publisher": "OpenAI",
+      "url": "https://huggingface.co/openai/gpt-oss-120b/raw/b5c939de8f754692c1647ca79fbf85e8c1e70f8a/LICENSE",
+      "commit": {
+        "repo": "huggingface.co/openai/gpt-oss-120b",
+        "sha": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+        "path": "LICENSE",
+        "publisher": "OpenAI"
+      },
+      "archive": null,
+      "language": "en"
+    },
+    {
+      "key": "rel-gptoss-readme",
+      "text": null,
+      "title": "openai/gpt-oss-120b README at b5c939de",
+      "publisher": "OpenAI",
+      "url": "https://huggingface.co/openai/gpt-oss-120b/raw/b5c939de8f754692c1647ca79fbf85e8c1e70f8a/README.md",
+      "commit": {
+        "repo": "huggingface.co/openai/gpt-oss-120b",
+        "sha": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+        "path": "README.md",
+        "publisher": "OpenAI"
+      },
+      "archive": null,
+      "language": "en"
+    },
+    {
+      "key": "rel-grok1-gh",
+      "text": null,
+      "title": "xai-org/grok-1 LICENSE.txt at be76c959 (GitHub)",
+      "publisher": "xAI",
+      "url": "https://raw.githubusercontent.com/xai-org/grok-1/be76c959faa3ee0a6b5fa6770b793ab6e7c9abab/LICENSE.txt",
+      "commit": {
+        "repo": "xai-org/grok-1",
+        "sha": "be76c959faa3ee0a6b5fa6770b793ab6e7c9abab",
+        "path": "LICENSE.txt",
+        "publisher": "xAI"
+      },
+      "archive": null,
+      "language": "en"
+    },
+    {
+      "key": "ms1b-hf",
+      "text": null,
+      "title": "microsoft/phi-2 LICENSE at 7e10f3ea (MIT, 2024-01-05)",
+      "publisher": "Microsoft",
+      "url": "https://huggingface.co/microsoft/phi-2/raw/7e10f3ea09c0ebd373aebc73bc6e6ca58204628d/LICENSE",
+      "commit": {
+        "repo": "huggingface.co/microsoft/phi-2",
+        "sha": "7e10f3ea09c0ebd373aebc73bc6e6ca58204628d",
+        "path": "LICENSE",
+        "date": "2024-01-05",
+        "publisher": "Microsoft"
+      },
+      "archive": null,
+      "language": "en"
+    },
+    {
+      "key": "rel-phi4-lic",
+      "text": null,
+      "title": "microsoft/phi-4 LICENSE at 2db69c1c",
+      "publisher": "Microsoft",
+      "url": "https://huggingface.co/microsoft/phi-4/raw/2db69c1c3e91a05d2c64a3185acfbaf36f744e25/LICENSE",
+      "commit": {
+        "repo": "huggingface.co/microsoft/phi-4",
+        "sha": "2db69c1c3e91a05d2c64a3185acfbaf36f744e25",
+        "path": "LICENSE",
+        "publisher": "Microsoft"
+      },
+      "archive": null,
+      "language": "en"
+    },
+    {
+      "key": "ccnc-txt",
+      "text": "shared-cc-by-nc-4-0",
+      "publisher": "Creative Commons",
+      "language": "en",
+      "slice": [
+        "Creative Commons Attribution-NonCommercial 4.0 International Public",
+        "(?<=legal processes of any jurisdiction or authority\\.)"
+      ],
+      "title": "Creative Commons Attribution-NonCommercial 4.0 International, legal code (plain text) as served on 2026-11-27",
+      "url": "https://creativecommons.org/licenses/by-nc/4.0/legalcode.txt",
+      "archive": null
+    },
+    {
+      "key": "cap-ccnc-20260526082452",
+      "text": "shared-cc-by-nc-4-0",
+      "publisher": "Creative Commons",
+      "language": "en",
+      "slice": [
+        "Creative Commons Attribution-NonCommercial 4.0 International Public",
+        "(?<=legal processes of any jurisdiction or authority\\.)"
+      ],
+      "title": "Creative Commons Attribution-NonCommercial 4.0 International, legal code (plain text), Internet Archive capture of 2026-05-26",
+      "url": "https://web.archive.org/web/20260526082452/https://creativecommons.org/licenses/by-nc/4.0/legalcode.txt",
+      "officialUrl": "https://creativecommons.org/licenses/by-nc/4.0/legalcode.txt",
+      "archive": {
+        "capture": "https://web.archive.org/web/20260526082452/https://creativecommons.org/licenses/by-nc/4.0/legalcode.txt",
+        "capturedAt": "2026-05-26",
+        "checked": true
+      }
+    },
+    {
+      "key": "rel-voxtral-tts-readme",
+      "text": null,
+      "title": "mistralai/Voxtral-4B-TTS-2603 model card (README.md) at b81be46c",
+      "publisher": "Mistral AI",
+      "url": "https://huggingface.co/mistralai/Voxtral-4B-TTS-2603/raw/b81be46c3777f88621676791b512bb01dc1cb970/README.md",
+      "commit": {
+        "repo": "huggingface.co/mistralai/Voxtral-4B-TTS-2603",
+        "sha": "b81be46c3777f88621676791b512bb01dc1cb970",
+        "path": "README.md"
+      },
+      "archive": null,
+      "language": "en"
+    }
+  ],
+  "cells": [
+    {
+      "text": "shared-apache-2-0",
+      "question": "Q01",
+      "status": "stated",
+      "passages": [
+        {
+          "source": "apache-2-0",
+          "locator": "Heading",
+          "quote": "Version 2.0, January 2004"
+        }
+      ],
+      "note": "A version with month and year."
+    },
+    {
+      "text": "shared-apache-2-0",
+      "question": "Q02",
+      "status": "stated",
+      "passages": [
+        {
+          "source": "apache-2-0",
+          "locator": "Section 2",
+          "quote": "perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license"
+        },
+        {
+          "source": "apache-2-0",
+          "locator": "Sections 2 and 3",
+          "paraphrase": "Each contributor licenses reproducing, preparing derivative works, publicly displaying and performing, sublicensing and distributing the Work, and grants a patent licence of the same qualities to make, use, sell, import and transfer it."
+        }
+      ]
+    },
+    {
+      "text": "shared-apache-2-0",
+      "question": "Q03",
+      "status": "stated",
+      "passages": [
+        {
+          "source": "apache-2-0",
+          "locator": "Sections 3 and 9",
+          "paraphrase": "The patent licence covers offering to sell and selling the Work, and a redistributor may charge a fee for support, warranty or indemnity."
+        }
+      ],
+      "note": "Permits commercial use; no condition on it."
+    },
+    {
+      "text": "shared-apache-2-0",
+      "question": "Q04",
+      "status": "not-found",
+      "search": {
+        "read": "Terms and conditions, Sections 1–9 (the appendix on applying the licence not read).",
+        "setAside": []
+      }
+    },
+    {
+      "text": "shared-apache-2-0",
+      "question": "Q05",
+      "status": "stated",
+      "passages": [
+        {
+          "source": "apache-2-0",
+          "locator": "Section 4.b–d",
+          "paraphrase": "Modified files must carry prominent notices of the change; copyright, patent, trademark and attribution notices must be kept in derivative works; and the attribution notices of any NOTICE file must be reproduced."
+        }
+      ],
+      "note": "Notices are kept; no fixed phrase or naming rule."
+    },
+    {
+      "text": "shared-apache-2-0",
+      "question": "Q06",
+      "status": "stated",
+      "passages": [
+        {
+          "source": "apache-2-0",
+          "locator": "Section 4.a",
+          "quote": "You must give any other recipients of the Work or Derivative Works a copy of this License"
+        }
+      ]
+    },
+    {
+      "text": "shared-apache-2-0",
+      "question": "Q07",
+      "status": "stated",
+      "passages": [
+        {
+          "source": "apache-2-0",
+          "locator": "Section 1, \"Derivative Works\"; Section 4",
+          "paraphrase": "Derivative works may be distributed in any medium, with or without modifications; the licensee may add its own copyright statement and different licence terms for its modifications, provided its use otherwise complies with the licence."
+        }
+      ]
+    },
+    {
+      "text": "shared-apache-2-0",
+      "question": "Q08",
+      "status": "not-found",
+      "search": {
+        "read": "Terms and conditions, Sections 1–9 (the appendix on applying the licence not read).",
+        "setAside": []
+      }
+    },
+    {
+      "text": "shared-apache-2-0",
+      "question": "Q09",
+      "status": "not-found",
+      "search": {
+        "read": "Terms and conditions, Sections 1–9 (the appendix on applying the licence not read).",
+        "setAside": [
+          {
+            "locator": "Section 1, \"Legal Entity\"; Sections 4 and 9",
+            "reason": "\"Ownership\" defines control of an entity and \"own\" qualifies the licensee’s notices and obligations; the licence covers the Work, not outputs of a model."
+          }
+        ]
+      }
+    },
+    {
+      "text": "shared-apache-2-0",
+      "question": "Q10",
+      "status": "not-found",
+      "search": {
+        "read": "Terms and conditions, Sections 1–9 (the appendix on applying the licence not read).",
+        "setAside": [
+          {
+            "locator": "Sections 1 and 3",
+            "reason": "\"Incorporated\" concerns contributions incorporated in the Work; no use policy is named."
+          }
+        ]
+      }
+    },
+    {
+      "text": "shared-apache-2-0",
+      "question": "Q11",
+      "status": "not-found",
+      "search": {
+        "read": "Terms and conditions, Sections 1–9 (the appendix on applying the licence not read).",
+        "setAside": []
+      }
+    },
+    {
+      "text": "shared-apache-2-0",
+      "question": "Q12",
+      "status": "not-found",
+      "search": {
+        "read": "Terms and conditions, Sections 1–9 (the appendix on applying the licence not read).",
+        "setAside": []
+      }
+    },
+    {
+      "text": "shared-apache-2-0",
+      "question": "Q13",
+      "status": "not-found",
+      "search": {
+        "read": "Terms and conditions, Sections 1–9 (the appendix on applying the licence not read).",
+        "setAside": [
+          {
+            "locator": "Section 1, \"Contribution\"",
+            "reason": "\"Issue tracking systems\" are a channel for contributions; not tracking of people."
+          }
+        ]
+      }
+    },
+    {
+      "text": "shared-apache-2-0",
+      "question": "Q14",
+      "status": "not-found",
+      "search": {
+        "read": "Terms and conditions, Sections 1–9 (the appendix on applying the licence not read).",
+        "setAside": [
+          {
+            "locator": "Section 8",
+            "reason": "\"Contract\" names a legal theory and \"agreed to in writing\" an exception for any licensee; not terms for government users."
+          }
+        ]
+      }
+    },
+    {
+      "text": "shared-apache-2-0",
+      "question": "Q15",
+      "status": "not-found",
+      "search": {
+        "read": "Terms and conditions, Sections 1–9 (the appendix on applying the licence not read).",
+        "setAside": []
+      }
+    },
+    {
+      "text": "shared-apache-2-0",
+      "question": "Q16",
+      "status": "stated",
+      "passages": [
+        {
+          "source": "apache-2-0",
+          "locator": "Section 3",
+          "paraphrase": "Patent licences for the Work end on the date the licensee files patent litigation alleging that the Work or a contribution infringes."
+        }
+      ],
+      "note": "Only the patent licence ends on a stated condition; the copyright licence is irrevocable."
+    },
+    {
+      "text": "shared-apache-2-0",
+      "question": "Q17",
+      "status": "not-found",
+      "search": {
+        "read": "Terms and conditions, Sections 1–9 (the appendix on applying the licence not read).",
+        "setAside": [
+          {
+            "locator": "Section 4.b",
+            "reason": "\"Changed the files\" concerns modified works; no right to change the licence."
+          }
+        ]
+      }
+    },
+    {
+      "text": "shared-apache-2-0",
+      "question": "Q18",
+      "status": "not-found",
+      "search": {
+        "read": "Terms and conditions, Sections 1–9 (the appendix on applying the licence not read).",
+        "setAside": []
+      }
+    },
+    {
+      "text": "shared-apache-2-0",
+      "question": "Q19",
+      "status": "not-found",
+      "search": {
+        "read": "Terms and conditions, Sections 1–9 (the appendix on applying the licence not read).",
+        "setAside": []
+      }
+    },
+    {
+      "text": "shared-mit",
+      "question": "Q01",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (copyright line, permission paragraph, condition, disclaimer).",
+        "setAside": [
+          {
+            "locator": "Copyright line",
+            "reason": "\"<YEAR>\" is a placeholder for the copyright holder’s year."
+          }
+        ]
+      }
+    },
+    {
+      "text": "shared-mit",
+      "question": "Q02",
+      "status": "stated",
+      "passages": [
+        {
+          "source": "mit-osi",
+          "locator": "Permission paragraph",
+          "quote": "the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software"
+        }
+      ],
+      "note": "Free of charge, subject to the notice condition."
+    },
+    {
+      "text": "shared-mit",
+      "question": "Q03",
+      "status": "stated",
+      "passages": [
+        {
+          "source": "mit-osi",
+          "locator": "Permission paragraph",
+          "paraphrase": "The rights include selling copies."
+        }
+      ],
+      "note": "Permits commercial use; no condition on it."
+    },
+    {
+      "text": "shared-mit",
+      "question": "Q04",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (copyright line, permission paragraph, condition, disclaimer).",
+        "setAside": []
+      }
+    },
+    {
+      "text": "shared-mit",
+      "question": "Q05",
+      "status": "stated",
+      "passages": [
+        {
+          "source": "mit-osi",
+          "locator": "Condition",
+          "paraphrase": "The copyright notice and the permission notice must be included in all copies or substantial portions of the Software."
+        }
+      ],
+      "note": "Keeps the notice; no display or naming rule."
+    },
+    {
+      "text": "shared-mit",
+      "question": "Q06",
+      "status": "stated",
+      "passages": [
+        {
+          "source": "mit-osi",
+          "locator": "Condition",
+          "paraphrase": "The permission notice must be included in all copies or substantial portions of the Software."
+        }
+      ]
+    },
+    {
+      "text": "shared-mit",
+      "question": "Q07",
+      "status": "stated",
+      "passages": [
+        {
+          "source": "mit-osi",
+          "locator": "Permission paragraph",
+          "paraphrase": "The rights include modifying and merging the Software, without other conditions on modified versions."
+        }
+      ]
+    },
+    {
+      "text": "shared-mit",
+      "question": "Q08",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (copyright line, permission paragraph, condition, disclaimer).",
+        "setAside": []
+      }
+    },
+    {
+      "text": "shared-mit",
+      "question": "Q09",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (copyright line, permission paragraph, condition, disclaimer).",
+        "setAside": []
+      }
+    },
+    {
+      "text": "shared-mit",
+      "question": "Q10",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (copyright line, permission paragraph, condition, disclaimer).",
+        "setAside": []
+      }
+    },
+    {
+      "text": "shared-mit",
+      "question": "Q11",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (copyright line, permission paragraph, condition, disclaimer).",
+        "setAside": []
+      }
+    },
+    {
+      "text": "shared-mit",
+      "question": "Q12",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (copyright line, permission paragraph, condition, disclaimer).",
+        "setAside": []
+      }
+    },
+    {
+      "text": "shared-mit",
+      "question": "Q13",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (copyright line, permission paragraph, condition, disclaimer).",
+        "setAside": []
+      }
+    },
+    {
+      "text": "shared-mit",
+      "question": "Q14",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (copyright line, permission paragraph, condition, disclaimer).",
+        "setAside": [
+          {
+            "locator": "Disclaimer",
+            "reason": "\"An action of contract\" names a legal theory; not terms for government users."
+          }
+        ]
+      }
+    },
+    {
+      "text": "shared-mit",
+      "question": "Q15",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (copyright line, permission paragraph, condition, disclaimer).",
+        "setAside": []
+      }
+    },
+    {
+      "text": "shared-mit",
+      "question": "Q16",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (copyright line, permission paragraph, condition, disclaimer).",
+        "setAside": []
+      }
+    },
+    {
+      "text": "shared-mit",
+      "question": "Q17",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (copyright line, permission paragraph, condition, disclaimer).",
+        "setAside": [
+          {
+            "locator": "Permission paragraph",
+            "reason": "\"Modify\" concerns the Software; no right to change the licence."
+          }
+        ]
+      }
+    },
+    {
+      "text": "shared-mit",
+      "question": "Q18",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (copyright line, permission paragraph, condition, disclaimer).",
+        "setAside": []
+      }
+    },
+    {
+      "text": "shared-mit",
+      "question": "Q19",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (copyright line, permission paragraph, condition, disclaimer).",
+        "setAside": []
+      }
+    },
+    {
+      "text": "shared-cc-by-nc-4-0",
+      "question": "Q01",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (Sections 1–8 of the legal code).",
+        "setAside": [
+          {
+            "locator": "Title; Section 1, \"Effective Technological Measures\"",
+            "reason": "\"4.0\" is the version of the Creative Commons licence and \"December 20, 1996\" the date of the WIPO Copyright Treaty; neither dates this text."
+          }
+        ]
+      }
+    },
+    {
+      "text": "shared-cc-by-nc-4-0",
+      "question": "Q02",
+      "status": "stated",
+      "passages": [
+        {
+          "source": "ccnc-txt",
+          "locator": "Section 2.a.1",
+          "quote": "worldwide, royalty-free, non-sublicensable, non-exclusive, irrevocable license to exercise the Licensed Rights in the Licensed Material"
+        },
+        {
+          "source": "ccnc-txt",
+          "locator": "Section 2.a.1",
+          "paraphrase": "The licence covers reproducing and sharing the Licensed Material and producing, reproducing and sharing Adapted Material, for NonCommercial purposes only."
+        }
+      ]
+    },
+    {
+      "text": "shared-cc-by-nc-4-0",
+      "question": "Q03",
+      "status": "stated",
+      "passages": [
+        {
+          "source": "ccnc-txt",
+          "locator": "Section 1, \"NonCommercial\"",
+          "quote": "not primarily intended for or directed towards commercial advantage or monetary compensation"
+        },
+        {
+          "source": "ccnc-txt",
+          "locator": "Section 2.a.1",
+          "paraphrase": "Every right is granted for NonCommercial purposes only."
+        }
+      ],
+      "note": "Forbids commercial use under this licence; the licence names no separate commercial route."
+    },
+    {
+      "text": "shared-cc-by-nc-4-0",
+      "question": "Q04",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (Sections 1–8 of the legal code).",
+        "setAside": [
+          {
+            "locator": "Section 1, \"NonCommercial\"",
+            "reason": "Commercial use is outside the grant; no threshold."
+          }
+        ]
+      }
+    },
+    {
+      "text": "shared-cc-by-nc-4-0",
+      "question": "Q05",
+      "status": "stated",
+      "passages": [
+        {
+          "source": "ccnc-txt",
+          "locator": "Section 3.a.1–2",
+          "paraphrase": "A licensee sharing the material, modified or not, must keep the creator identification, copyright notice, licence notice, disclaimer notice and link supplied with it, say whether it modified the material, and indicate the licence; it may do so in any reasonable manner."
+        }
+      ],
+      "note": "Attribution in a reasonable manner; no fixed phrase and no naming rule."
+    },
+    {
+      "text": "shared-cc-by-nc-4-0",
+      "question": "Q06",
+      "status": "stated",
+      "passages": [
+        {
+          "source": "ccnc-txt",
+          "locator": "Section 3.a.1(C); Section 2.a.5",
+          "paraphrase": "Shared material must include the text of, or a link to, the licence; every recipient automatically receives an offer from the licensor on the same terms, and no additional terms or technological measures may restrict a recipient’s exercise of the rights."
+        }
+      ],
+      "note": "Recipients take the licence from the licensor directly."
+    },
+    {
+      "text": "shared-cc-by-nc-4-0",
+      "question": "Q07",
+      "status": "stated",
+      "passages": [
+        {
+          "source": "ccnc-txt",
+          "locator": "Section 1, \"Adapted Material\"; Section 2.a.1(B); Section 3.a.4",
+          "paraphrase": "Adapted Material may be produced and shared for NonCommercial purposes; the licensee may apply its own Adapter’s License to its contributions, which must not prevent recipients from complying with this licence."
+        }
+      ]
+    },
+    {
+      "text": "shared-cc-by-nc-4-0",
+      "question": "Q08",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (Sections 1–8 of the legal code).",
+        "setAside": []
+      }
+    },
+    {
+      "text": "shared-cc-by-nc-4-0",
+      "question": "Q09",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (Sections 1–8 of the legal code).",
+        "setAside": [
+          {
+            "locator": "Section 2.b",
+            "reason": "Moral, patent and trademark rights are not licensed; nothing on outputs of the model."
+          }
+        ]
+      }
+    },
+    {
+      "text": "shared-cc-by-nc-4-0",
+      "question": "Q10",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (Sections 1–8 of the legal code).",
+        "setAside": []
+      }
+    },
+    {
+      "text": "shared-cc-by-nc-4-0",
+      "question": "Q11",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (Sections 1–8 of the legal code).",
+        "setAside": []
+      }
+    },
+    {
+      "text": "shared-cc-by-nc-4-0",
+      "question": "Q12",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (Sections 1–8 of the legal code).",
+        "setAside": []
+      }
+    },
+    {
+      "text": "shared-cc-by-nc-4-0",
+      "question": "Q13",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (Sections 1–8 of the legal code).",
+        "setAside": [
+          {
+            "locator": "Section 3.a.1",
+            "reason": "\"Identification of the creator(s)\" is an attribution duty; not identification of people as a use."
+          }
+        ]
+      }
+    },
+    {
+      "text": "shared-cc-by-nc-4-0",
+      "question": "Q14",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (Sections 1–8 of the legal code).",
+        "setAside": [
+          {
+            "locator": "Section 8.d",
+            "reason": "Nothing limits privileges and immunities of the Licensor or the licensee, \"including from the legal processes of any jurisdiction or authority\"; not terms for government users."
+          }
+        ]
+      }
+    },
+    {
+      "text": "shared-cc-by-nc-4-0",
+      "question": "Q15",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (Sections 1–8 of the legal code).",
+        "setAside": [
+          {
+            "locator": "Section 1, \"Sui Generis Database Rights\"",
+            "reason": "Names the EU database directive to define a kind of right; not an exclusion of a place."
+          }
+        ]
+      }
+    },
+    {
+      "text": "shared-cc-by-nc-4-0",
+      "question": "Q16",
+      "status": "stated",
+      "passages": [
+        {
+          "source": "ccnc-txt",
+          "locator": "Section 6.a–c",
+          "paraphrase": "The rights terminate automatically if the licensee fails to comply; they are reinstated if the failure is cured within 30 days of discovering it, or by the licensor’s express reinstatement. The licensor may also offer the material on other terms or stop distributing it."
+        }
+      ]
+    },
+    {
+      "text": "shared-cc-by-nc-4-0",
+      "question": "Q17",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (Sections 1–8 of the legal code).",
+        "setAside": [
+          {
+            "locator": "Section 7.a–b",
+            "reason": "The licensor is not bound by additional terms the licensee communicates; the licence states no right to change its own terms."
+          }
+        ]
+      }
+    },
+    {
+      "text": "shared-cc-by-nc-4-0",
+      "question": "Q18",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (Sections 1–8 of the legal code).",
+        "setAside": [
+          {
+            "locator": "Section 8.d",
+            "reason": "Privileges and immunities of any jurisdiction are preserved; no choice of law or forum."
+          }
+        ]
+      }
+    },
+    {
+      "text": "shared-cc-by-nc-4-0",
+      "question": "Q19",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (Sections 1–8 of the legal code).",
+        "setAside": [
+          {
+            "locator": "Section 1, \"Sui Generis Database Rights\"; Section 4",
+            "reason": "Database rights in the Licensed Material; nothing on the data the model was trained on."
+          }
+        ]
+      }
+    }
+  ],
+  "published": [],
+  "supersedes": [],
+  "changes": [],
+  "releases": [
+    {
+      "id": "rel-google-gemma-4",
+      "developer": "google",
+      "release": "Gemma 4 (2026), for example google/gemma-4-26B-A4B-it",
+      "licence": "shared-apache-2-0",
+      "statement": "Model-card metadata gives \"license: apache-2.0\" with a link to Google’s Gemma 4 licence page; that page prints the Apache License 2.0. The Gemma Terms of Use of April 2026 say Gemma 4 has its own licence.",
+      "evidence": [
+        {
+          "source": "rel-gemma4-readme",
+          "locator": "Model-card metadata",
+          "paraphrase": "The metadata names apache-2.0 and links ai.google.dev/gemma/docs/gemma_4_license."
+        },
+        {
+          "source": "g5-apache",
+          "locator": "Whole page",
+          "paraphrase": "Google’s Gemma 4 licence page prints the Apache License 2.0 (tools.mjs cmp with the apache.org text: wording identical apart from the page heading and the appendix)."
+        }
+      ],
+      "note": "Release date not established from the repository history (not read); the Gemma terms edition of April 2026 is the earliest Google text seen naming Gemma 4."
+    },
+    {
+      "id": "rel-mistral-7b",
+      "developer": "mistral",
+      "release": "Mistral 7B (mistralai/Mistral-7B-v0.1, first commit 2023-09-20)",
+      "licence": "shared-apache-2-0",
+      "statement": "Model-card metadata gives \"license: apache-2.0\".",
+      "evidence": [
+        {
+          "source": "rel-mistral7b-readme",
+          "locator": "Model-card metadata",
+          "paraphrase": "The metadata names apache-2.0."
+        }
+      ],
+      "note": "Read at the repository head; the metadata at the first commit was not compared. The repository holds no licence file."
+    },
+    {
+      "id": "rel-mistral-small-3",
+      "developer": "mistral",
+      "release": "Mistral Small 3 (mistralai/Mistral-Small-24B-Base-2501, first commit 2025-01-23)",
+      "licence": "shared-apache-2-0",
+      "statement": "Model-card metadata gives \"license: apache-2.0\".",
+      "evidence": [
+        {
+          "source": "rel-mistralsmall3-readme",
+          "locator": "Model-card metadata",
+          "paraphrase": "The metadata names apache-2.0."
+        }
+      ],
+      "note": "The inventory’s statement of 2025-01-30 moving general-purpose models to Apache 2.0 (X4) was not retrieved."
+    },
+    {
+      "id": "rel-qwen2-7b",
+      "developer": "alibaba",
+      "release": "Qwen2-7B (2024-06), one of the Qwen2 sizes outside the Tongyi Qianwen licence",
+      "licence": "shared-apache-2-0",
+      "statement": "LICENSE file and model-card metadata (apache-2.0).",
+      "evidence": [
+        {
+          "source": "rel-qwen2-7b-lic",
+          "locator": "Whole file",
+          "paraphrase": "The file is the Apache License 2.0 with the appendix’s copyright line filled in as \"Copyright 2024 Alibaba Cloud\" (tools.mjs cmp: one changed line)."
+        }
+      ]
+    },
+    {
+      "id": "rel-qwen3",
+      "developer": "alibaba",
+      "release": "Qwen3 (Qwen/Qwen3-235B-A22B, first commit 2025-04-27)",
+      "licence": "shared-apache-2-0",
+      "statement": "Model-card metadata (apache-2.0); a LICENSE file was added only on 2025-07-26.",
+      "evidence": [
+        {
+          "source": "rel-qwen3-lic",
+          "locator": "Whole file",
+          "paraphrase": "The file added on 2025-07-26 is the Apache License 2.0 with \"Copyright 2024 Alibaba Cloud\" (one changed line)."
+        }
+      ],
+      "note": "The dataset already holds Alibaba’s Chinese announcement placing eight Qwen3 models under Apache 2.0 (cn-qwen3-license); the file and the announcement are kept apart, as the scope requires."
+    },
+    {
+      "id": "rel-deepseek-r1",
+      "developer": "deepseek",
+      "release": "DeepSeek-R1 (2025-01-20)",
+      "licence": "shared-mit",
+      "statement": "LICENSE file (MIT, \"Copyright (c) 2023 DeepSeek\") and model-card metadata (mit).",
+      "evidence": [
+        {
+          "source": "rel-r1-lic",
+          "locator": "Whole file",
+          "paraphrase": "The MIT License with the copyright line \"Copyright (c) 2023 DeepSeek\"."
+        }
+      ],
+      "note": "The dataset already holds the pinned R1 README licence section (source-cn-r1-readme, claims deepseek-r1-policy and cn-deepseek-r1-license) with its qualification about upstream models; not recorded again."
+    },
+    {
+      "id": "rel-deepseek-v3-0324",
+      "developer": "deepseek",
+      "release": "DeepSeek-V3-0324 (2025-03-24)",
+      "licence": "shared-mit",
+      "statement": "LICENSE file (MIT) and model-card metadata (mit).",
+      "evidence": [
+        {
+          "source": "rel-v3-0324-lic",
+          "locator": "Whole file",
+          "paraphrase": "The same MIT file as DeepSeek-R1’s (0 changed lines)."
+        }
+      ],
+      "note": "The GitHub repository deepseek-ai/DeepSeek-V3 still holds the DeepSeek License Agreement as LICENSE-MODEL for the V3 release of December 2024."
+    },
+    {
+      "id": "rel-openai-gpt-oss",
+      "developer": "openai",
+      "release": "gpt-oss-120b and gpt-oss-20b (2025-08)",
+      "licence": "shared-apache-2-0",
+      "statement": "LICENSE file (the Apache License 2.0, identical to apache.org) and model-card metadata (apache-2.0); the repository also holds OpenAI’s gpt-oss usage policy.",
+      "evidence": [
+        {
+          "source": "rel-gptoss-lic",
+          "locator": "Whole file",
+          "paraphrase": "Identical to the apache.org text (0 changed lines)."
+        },
+        {
+          "source": "rel-gptoss-readme",
+          "locator": "Model-card metadata",
+          "paraphrase": "The metadata names apache-2.0."
+        }
+      ],
+      "note": "The usage policy is Pack 1’s `openai-gpt-oss-usage-policy-2025-08`. The Apache text does not incorporate it, so no licence cell is read with it (open question 4)."
+    },
+    {
+      "id": "rel-xai-grok-1",
+      "developer": "xai",
+      "release": "Grok-1 (2024-03-17)",
+      "licence": "shared-apache-2-0",
+      "statement": "LICENSE.txt in xai-org/grok-1 (GitHub), identical to apache.org; Hugging Face metadata apache-2.0.",
+      "evidence": [
+        {
+          "source": "rel-grok1-gh",
+          "locator": "Whole file",
+          "paraphrase": "Identical to the apache.org text (0 changed lines)."
+        }
+      ],
+      "note": "The dataset holds xm-open-weights on the Grok-1 release."
+    },
+    {
+      "id": "rel-microsoft-phi-2-mit",
+      "developer": "microsoft",
+      "release": "Phi-2, relicensed (commit 7e10f3ea, 2024-01-05)",
+      "licence": "shared-mit",
+      "statement": "The LICENSE file was replaced by the MIT License three weeks after release; the file begins \"phyagi.\" before the copyright line, which a commit of 2024-02-06 changes to \"Microsoft.\".",
+      "evidence": [
+        {
+          "source": "ms1b-hf",
+          "locator": "Whole file",
+          "paraphrase": "The MIT License with \"Copyright Microsoft Corporation.\" preceded by the word \"phyagi.\"."
+        }
+      ],
+      "note": "Replaces `microsoft-phi-2-research-licence-2023-12` for the Phi-2 weights in the repository from that date; whether copies obtained earlier stay under the research licence is not stated."
+    },
+    {
+      "id": "rel-microsoft-phi-4",
+      "developer": "microsoft",
+      "release": "Phi-4 (microsoft/phi-4, first commit 2024-12-11)",
+      "licence": "shared-mit",
+      "statement": "LICENSE file (MIT, \"Copyright (c) Microsoft Corporation.\") and model-card metadata (mit).",
+      "evidence": [
+        {
+          "source": "rel-phi4-lic",
+          "locator": "Whole file",
+          "paraphrase": "The MIT License with Microsoft’s copyright line."
+        }
+      ],
+      "note": "The dataset holds the Phi-4 model card."
+    },
+    {
+      "id": "rel-mistral-voxtral-tts",
+      "developer": "mistral",
+      "release": "Voxtral TTS (mistralai/Voxtral-4B-TTS-2603, 2026)",
+      "licence": "shared-cc-by-nc-4-0",
+      "statement": "Model-card metadata gives \"license: cc-by-nc-4.0\"; the card says the reference voices are licensed under CC BY-NC 4 and that the model inherits that licence.",
+      "evidence": [
+        {
+          "source": "rel-voxtral-tts-readme",
+          "locator": "Model-card metadata; \"License\" section",
+          "quote": "Thus, this model inherits the same license."
+        }
+      ],
+      "note": "The repository holds no LICENSE file at b81be46c (HTTP 404 for the checker); the card links the Creative Commons deed, not the legal code, and adds a sentence of its own forbidding use that violates third parties’ rights. Added at the adjudication of 2026-11-27 (checker, Part D)."
+    }
+  ],
+  "editions": [
+    {
+      "inventory": "Shared open licences",
+      "decision": "Apache 2.0, MIT and (from the adjudication of 2026-11-27) the plain CC BY-NC 4.0 answered once each; releases recorded as release statements",
+      "text": "shared-apache-2-0, shared-mit, shared-cc-by-nc-4-0",
+      "note": "The plan’s \"statements naming the licence of about 30 releases\" is cut to one or two representative releases per developer (open question 5)."
+    }
+  ],
+  "omissions": [
+    "Release statements are representative, not exhaustive: one or two releases per developer, read at the repository head unless a commit is named."
+  ],
+  "retrievalFailures": [],
+  "openQuestions": []
+}

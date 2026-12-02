@@ -1,3 +1,8 @@
+import {
+  recordIndexIds,
+  recordIndexQuestions,
+  recordIndexTitles,
+} from '../reading/record-index-page';
 /**
  * The pages Selekoa builds as HTML, and each page's title and description.
  * Pure: the same functions serve the build and, later, rendering on request.
@@ -8,7 +13,7 @@ import { referencePath, resolveReference } from '../domain/deep-links';
 import { hubIds, startPath, type ReferenceTarget } from '../domain/addresses';
 import { researchPaths } from '../domain/research-path';
 import { landingSummary } from '../domain/landing';
-import { documentHistories } from '../reading/frontier-safety-frameworks';
+import { documentHistoryFrames } from '../reading/frontier-safety-frameworks-frame';
 import { frameworkComparison } from '../reading/framework-comparison';
 import { facetById, comparisonFacets } from '../domain/framework-comparison';
 import {
@@ -22,22 +27,45 @@ import {
   modelCardsQuestion,
   modelCardsTitle,
 } from '../reading/model-cards-page';
-import {
-  lawFacetById,
-  lawFacetNumber,
-  lawFacets,
-} from '../domain/law-questions';
+import { lawFacetById, lawFacets } from '../domain/law-questions';
 import {
   lawsComparedId,
   lawsComparedQuestion,
   lawsComparedTitle,
 } from '../reading/laws-compared-page';
 import {
+  releaseTermsId,
+  releaseTermsQuestion,
+  releaseTermsTitle,
+} from '../reading/release-terms-page';
+import {
+  releaseTermsFacetById,
+  releaseTermsFacetsFor,
+  releaseTermsKindsCompared,
+} from '../domain/release-terms-questions';
+import {
   predictionsId,
   predictionsQuestion,
   predictionsTitle,
 } from '../reading/predictions-page';
-import { controlStructures } from '../reading/control-structures';
+import {
+  peopleAndLabsId,
+  peopleAndLabsQuestion,
+  peopleAndLabsTitle,
+  peopleIndexQuestion,
+  peopleIndexTitle,
+} from '../reading/people-and-labs-page';
+import {
+  kindsOfAiId,
+  kindsOfAiQuestion,
+  kindsOfAiTitle,
+} from '../reading/kinds-of-ai-page';
+import {
+  keyPapersId,
+  keyPapersQuestion,
+  keyPapersTitle,
+} from '../reading/key-papers-page';
+import { controlStructureFrames } from '../reading/control-structures-frame';
 // The page's address, title and question only: the browser reads this
 // module (the document title), and the definition stays with the page.
 import {
@@ -49,9 +77,9 @@ import {
   stancesQuestion,
   stancesTitle,
 } from '../reading/proposition-stances-page';
-import { commitmentCollections } from '../reading/commitments';
+import { commitmentFrames } from '../reading/commitments-frame';
 import { guideById, guideIds } from '../reading/guides';
-import { questionStarters } from '../reading/self-governance';
+import { questionStarterFrames } from '../reading/self-governance-frame';
 import { propositionFrames } from '../reading/proposition-frames';
 import { hubOutline, hubTitles } from '../ui/Hub';
 import {
@@ -81,7 +109,7 @@ export function pagePaths(data: Dataset): string[] {
     startPath,
     ...of(hubIds.map((id) => ({ kind: 'hub', id }))),
     ...of([{ kind: 'about' }, { kind: 'search' }, { kind: 'explore' }]),
-    ...of(documentHistories.map((c) => ({ kind: 'documents', id: c.id }))),
+    ...of(documentHistoryFrames.map((c) => ({ kind: 'documents', id: c.id }))),
     ...of([{ kind: 'compare', id: frameworkComparison.id }]),
     ...of(
       comparisonFacets.map((f) => ({
@@ -98,6 +126,14 @@ export function pagePaths(data: Dataset): string[] {
         facet: f.id,
       })),
     ),
+    ...of([{ kind: 'compare', id: releaseTermsId }]),
+    ...of(
+      releaseTermsFacetsFor(releaseTermsKindsCompared).map((f) => ({
+        kind: 'compare',
+        id: releaseTermsId,
+        facet: f.id,
+      })),
+    ),
     ...of([{ kind: 'compare', id: modelCardsId }]),
     ...of(
       cardFacets.map((f) => ({
@@ -106,11 +142,9 @@ export function pagePaths(data: Dataset): string[] {
         facet: f.id,
       })),
     ),
-    ...of(controlStructures.map((c) => ({ kind: 'control', id: c.id }))),
+    ...of(controlStructureFrames.map((c) => ({ kind: 'control', id: c.id }))),
     ...of([{ kind: 'control', id: controlTimelinesId }]),
-    ...of(
-      commitmentCollections.map((c) => ({ kind: 'commitments', id: c.id })),
-    ),
+    ...of(commitmentFrames.map((c) => ({ kind: 'commitments', id: c.id }))),
     ...of(guideIds.map((id) => ({ kind: 'guide', id }))),
     ...of(propositionFrames.map((c) => ({ kind: 'propositions', id: c.id }))),
     ...of([{ kind: 'predictions', id: predictionsId }]),
@@ -118,12 +152,21 @@ export function pagePaths(data: Dataset): string[] {
     ...of(propositionFrames.map((c) => ({ kind: 'stances', id: c.id }))),
     ...of([{ kind: 'years' }]),
     ...of(yearPageIds(data).map((id) => ({ kind: 'year', id }))),
+    // After the years, so that the pages before them keep their order in
+    // the build (a page's slice can depend on which pages a worker drew
+    // before it).
+    ...of([{ kind: 'labs', id: peopleAndLabsId }]),
+    ...of([{ kind: 'people' }]),
+    ...of([{ kind: 'kinds', id: kindsOfAiId }]),
+    ...of([{ kind: 'papers', id: keyPapersId }]),
     ...of(
-      [...questionStarters, ...researchPaths].map((c) => ({
+      [...questionStarterFrames, ...researchPaths].map((c) => ({
         kind: 'question',
         id: c.id,
       })),
     ),
+    // Last, so that the pages before them keep their order in the build.
+    ...of(recordIndexIds.map((id) => ({ kind: 'index', id }))),
     ...of(entities('organisation').map((id) => ({ kind: 'dossier', id }))),
     ...of(entities('person').map((id) => ({ kind: 'person', id }))),
     ...of(entities('document').map((id) => ({ kind: 'document', id }))),
@@ -199,18 +242,24 @@ export function pageMeta(data: Dataset, address: string): PageMeta | null {
         'Every claim in the dataset as a list, a timeline or a map, filtered by topic, year and type of record.',
       );
     case 'documents': {
-      const c = documentHistories.find((d) => d.id === target.id)!;
+      const c = documentHistoryFrames.find((d) => d.id === target.id)!;
       return page(c.title, c.question);
     }
     case 'compare': {
-      if (target.id === lawsComparedId) {
-        const law = target.facet ? lawFacetById(target.facet) : undefined;
+      if (target.id === lawsComparedId || target.id === releaseTermsId) {
+        const laws = target.id === lawsComparedId;
+        const law = target.facet
+          ? (laws ? lawFacetById : releaseTermsFacetById)(target.facet)
+          : undefined;
+        const [title, question] = laws
+          ? [lawsComparedTitle, lawsComparedQuestion]
+          : [releaseTermsTitle, releaseTermsQuestion];
         return law
           ? page(
-              `${lawsComparedTitle}: ${lawFacetNumber(law.id)} ${law.label.toLowerCase()}`,
-              `Every compared instrument’s answer to question ${lawFacetNumber(law.id)} (${law.label.toLowerCase()}), with its quotation, or the search that found no passage. ${lawsComparedQuestion}`,
+              `${title}: ${law.id.slice(-3)} ${law.label.toLowerCase()}`,
+              `Every compared ${laws ? 'instrument' : 'text'}’s answer to question ${law.id.slice(-3)} (${law.label.toLowerCase()}), with its quotation, or the search that found no passage. ${question}`,
             )
-          : page(lawsComparedTitle, lawsComparedQuestion);
+          : page(title, question);
       }
       if (target.id === modelCardsId) {
         const card = target.facet ? cardFacetById(target.facet) : undefined;
@@ -235,11 +284,11 @@ export function pageMeta(data: Dataset, address: string): PageMeta | null {
     case 'control': {
       if (target.id === controlTimelinesId)
         return page(controlTimelinesTitle, controlTimelinesQuestion);
-      const c = controlStructures.find((d) => d.id === target.id)!;
+      const c = controlStructureFrames.find((d) => d.id === target.id)!;
       return page(c.title, c.question);
     }
     case 'commitments': {
-      const c = commitmentCollections.find((d) => d.id === target.id)!;
+      const c = commitmentFrames.find((d) => d.id === target.id)!;
       return page(c.title, c.question);
     }
     case 'guide': {
@@ -252,6 +301,19 @@ export function pageMeta(data: Dataset, address: string): PageMeta | null {
     }
     case 'predictions':
       return page(predictionsTitle, predictionsQuestion);
+    case 'labs':
+      return page(peopleAndLabsTitle, peopleAndLabsQuestion);
+    case 'kinds':
+      return page(kindsOfAiTitle, kindsOfAiQuestion);
+    case 'papers':
+      return page(keyPapersTitle, keyPapersQuestion);
+    case 'people':
+      return page(peopleIndexTitle, peopleIndexQuestion);
+    case 'index':
+      return page(
+        recordIndexTitles[target.id],
+        recordIndexQuestions[target.id],
+      );
     case 'stances': {
       const c = propositionFrames.find((d) => d.id === target.id);
       return c
@@ -277,7 +339,7 @@ export function pageMeta(data: Dataset, address: string): PageMeta | null {
     case 'question':
     case 'reading': {
       const c =
-        questionStarters.find((d) => d.id === target.id) ??
+        questionStarterFrames.find((d) => d.id === target.id) ??
         researchPaths.find((d) => d.id === target.id)!;
       const institution =
         'institutionId' in c && c.institutionId

@@ -11,7 +11,11 @@ export const lawsComparedQuestion =
   'What does each binding government instrument that addresses developers of frontier or general-purpose AI models say on the same questions?';
 /**
  * The earlier texts a reader can switch a column to (`?edition=`), for the
- * address resolver: New York's RAISE Act as signed in 2025. Checked against
- * the frame in src/domain/law-comparison.test.ts.
+ * address resolver: New York's RAISE Act as signed in 2025, and Colorado
+ * SB 24-205 as amended. Checked against the frame in
+ * src/domain/law-comparison.test.ts.
  */
-export const lawsComparedEarlierTexts = ['ny-raise-act-chapter-699-2025'];
+export const lawsComparedEarlierTexts = [
+  'ny-raise-act-chapter-699-2025',
+  'colorado-sb-24-205',
+];

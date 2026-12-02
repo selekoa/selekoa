@@ -110,7 +110,8 @@ describe('the compute guide', () => {
     const placed = view.records.map((r) => r.claim.id);
     expect(new Set(placed).size).toBe(placed.length);
     expect([...placed].sort()).toEqual(pack);
-    expect(placed).toHaveLength(167);
+    // 167 from the pack, and the H20 decision of 2026-11-16 (re-check decision 3a).
+    expect(placed).toHaveLength(168);
     expect(placed.some((id) => argumentIds.has(id))).toBe(false);
     expect(
       collection.notCovered.some((n) => n.claimIds.includes(earlier)),
@@ -154,7 +155,7 @@ describe('the compute guide', () => {
     const decisions = view.records.filter(
       (r) => r.claim.predicate === 'regulator_decision',
     );
-    expect(decisions).toHaveLength(4);
+    expect(decisions).toHaveLength(5);
     for (const r of decisions) {
       expect(r.claim.time.kind).toBe('event');
       expect(r.date).toBe(
@@ -250,7 +251,7 @@ describe('the compute guide', () => {
       s.groups.flatMap((g) => g.records.flatMap((r) => r.figures)),
     );
     expect(figures).toHaveLength(view.figures.length);
-    expect(starter.computeBuildout.timeline).toHaveLength(167);
+    expect(starter.computeBuildout.timeline).toHaveLength(168);
     expect(starter.computeBuildout.statedDates).toHaveLength(
       view.stated.length,
     );

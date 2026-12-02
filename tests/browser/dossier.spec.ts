@@ -131,9 +131,7 @@ test('capital and governance preserve bounds and dates in both modes on mobile',
   ).toEqual([]);
   await panel.getByRole('button', { name: 'Close ×' }).click();
   await expect(claim).toBeFocused();
-  await dossier
-    .getByRole('button', { name: 'Governance', exact: true })
-    .click();
+  await dossier.getByRole('button', { name: /^Governance \(\d+\)$/ }).click();
   await dossier
     .locator('summary')
     .filter({ hasText: /^Anthropic Responsible Scaling Policy — v2.0/ })

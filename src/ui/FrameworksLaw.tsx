@@ -1,4 +1,5 @@
-import { Fragment, useState } from 'react';
+import { Fragment, useMemo, useState } from 'react';
+import facts from 'virtual:site-facts';
 import type { Repository } from '../domain/repository';
 import type { Claim } from '../domain/schema';
 import { referencePath } from '../domain/addresses';
@@ -15,11 +16,13 @@ import {
   shortName,
   standingLabels,
   standingNotes,
+  frameworksLawView,
   type FrameworksLawItem,
   type FrameworksLawView,
   type Standing,
   type TimelineEntry,
 } from '../domain/frameworks-law';
+import { frontierFrameworksAndLaw } from '../reading/frameworks-and-law';
 import { ClaimLink, NavLink, RecordLink, SectionLink } from './NavLink';
 import { CopyLink, ExportFrameworksLawStarter } from './ReferenceActions';
 import {
@@ -32,6 +35,7 @@ import { ArchiveLink, SourceLanguage } from './SourceArchive';
 import { nonEnglishLanguage } from '../domain/source-archive';
 import { startHref } from './SiteChrome';
 import { startIds } from './start-ids';
+import { MethodDrawer, MethodDrawers, PageLimit } from './PageMethod';
 import './reading-first.css';
 import './control-commitments.css';
 import './frameworks-law.css';
@@ -111,90 +115,106 @@ function Orientation({
   const { collection, sections, editions } = view;
   const instruments = sections.reduce((n, s) => n + s.instruments.length, 0);
   return (
-    <section
-      className="fl-orientation"
-      id="fl-orientation"
-      aria-labelledby="fl-orientation-title"
-    >
-      <h2 id="fl-orientation-title" tabIndex={-1}>
-        What the page covers
-      </h2>
-      <p>
-        {editions.length} editions of {collection.families.length} developers’
-        safety frameworks, and {instruments} laws and government texts that
-        address developers of frontier or general-purpose AI models, dated{' '}
-        {collection.period.from} to {collection.period.to}.{' '}
-        {collection.coverage} The selection is not comprehensive. What is left
-        out is listed under “Not covered”.
-      </p>
-      <ul className="fl-passages">
-        {collection.orientation.map((passage) => (
-          <li key={passage.id}>
-            <p>{passage.text}</p>
-            <p className="doc-question-records">
-              Records:{' '}
-              {passage.claimIds.map((id, i) => {
-                const claim = props.repository.claims.get(id)!;
-                return (
-                  <Fragment key={id}>
-                    {i > 0 && ' · '}
-                    <InspectLink
-                      claim={claim}
-                      label={`Inspect: ${claim.statement}`}
-                      selectedClaimId={props.selectedClaimId}
-                      onClaim={props.onClaim}
-                    >
-                      {recordName(
-                        claim.object.kind === 'entity' &&
-                          props.repository.entities.get(claim.object.entityId)
-                            ?.type === 'document'
-                          ? claim.object.entityId
-                          : claim.subject,
-                        props.repository,
-                      )}
-                      {claim.attributes?.provision &&
-                        `: ${provisionKindLabels[claim.attributes.provision.kind].toLowerCase()}`}
-                    </InspectLink>
-                  </Fragment>
-                );
-              })}
-            </p>
-          </li>
-        ))}
-      </ul>
-      <h3>How to read the standings</h3>
-      <p className="small-note">
-        Each text carries one standing, chosen from the records shown with it. A
-        standing describes the text’s form and recorded stage. It is not a
-        finding on its legal effect, and it never shows compliance.
-      </p>
-      <dl className="fl-legend">
-        {(Object.keys(standingLabels) as Standing[]).map((s) => (
-          <div key={s}>
-            <dt>
-              <StandingBadge standing={s} />
-            </dt>
-            <dd>{standingNotes[s]}</dd>
-          </div>
-        ))}
-        <div>
-          <dt>
-            <span className="fl-change">{changeLabels.revoked}</span>{' '}
-            <span className="fl-change">
-              {changeLabels['revocation-announced']}
-            </span>{' '}
-            <span className="fl-change">{changeLabels.vetoed}</span>{' '}
-            <span className="fl-change">{changeLabels['later-version']}</span>{' '}
-            <span className="fl-change">{changeLabels['second-round']}</span>
-          </dt>
-          <dd>
-            Added where a later record revokes, announces the revocation of,
-            vetoes or replaces the text with another version, or records the
-            same text signed by another group. Each opens its record.
-          </dd>
-        </div>
-      </dl>
-    </section>
+    <>
+      <section
+        className="fl-orientation"
+        id="fl-orientation"
+        aria-labelledby="fl-orientation-title"
+      >
+        <h2 id="fl-orientation-title" tabIndex={-1}>
+          What the page covers
+        </h2>
+        <p>
+          {editions.length} editions of {collection.families.length} developers’
+          safety frameworks, and {instruments} laws and government texts that
+          address developers of frontier or general-purpose AI models, dated{' '}
+          {collection.period.from} to {collection.period.to}.{' '}
+          {collection.coverage} The selection is not comprehensive. What is left
+          out is listed under “Not covered”.
+        </p>
+        <ul className="fl-passages">
+          {collection.orientation.map((passage) => (
+            <li key={passage.id}>
+              <p>{passage.text}</p>
+              <p className="doc-question-records">
+                Records:{' '}
+                {passage.claimIds.map((id, i) => {
+                  const claim = props.repository.claims.get(id)!;
+                  return (
+                    <Fragment key={id}>
+                      {i > 0 && ' · '}
+                      <InspectLink
+                        claim={claim}
+                        label={`Inspect: ${claim.statement}`}
+                        selectedClaimId={props.selectedClaimId}
+                        onClaim={props.onClaim}
+                      >
+                        {recordName(
+                          claim.object.kind === 'entity' &&
+                            props.repository.entities.get(claim.object.entityId)
+                              ?.type === 'document'
+                            ? claim.object.entityId
+                            : claim.subject,
+                          props.repository,
+                        )}
+                        {claim.attributes?.provision &&
+                          `: ${provisionKindLabels[claim.attributes.provision.kind].toLowerCase()}`}
+                      </InspectLink>
+                    </Fragment>
+                  );
+                })}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <MethodDrawers>
+        <MethodDrawer title="How to read the standings">
+          <p className="small-note">
+            Each text carries one standing, chosen from the records shown with
+            it. A standing describes the text’s form and recorded stage. It is
+            not a finding on its legal effect, and it never shows compliance.
+          </p>
+          <dl className="fl-legend">
+            {(Object.keys(standingLabels) as Standing[]).map((s) => (
+              <div key={s}>
+                <dt>
+                  <StandingBadge standing={s} />
+                </dt>
+                <dd>{standingNotes[s]}</dd>
+              </div>
+            ))}
+            <div>
+              <dt>
+                <span className="fl-change">{changeLabels.revoked}</span>{' '}
+                <span className="fl-change">
+                  {changeLabels['revocation-announced']}
+                </span>{' '}
+                <span className="fl-change">{changeLabels.vetoed}</span>{' '}
+                <span className="fl-change">
+                  {changeLabels['later-version']}
+                </span>{' '}
+                <span className="fl-change">
+                  {changeLabels['second-round']}
+                </span>
+              </dt>
+              <dd>
+                Added where a later record revokes, announces the revocation of,
+                vetoes or replaces the text with another version, or records the
+                same text signed by another group. Each opens its record.
+              </dd>
+            </div>
+          </dl>
+        </MethodDrawer>
+        <MethodDrawer title="Limits of this page" className="doc-limits-box">
+          <ul className="doc-limits">
+            {collection.limits.map((limit) => (
+              <li key={limit}>{limit}</li>
+            ))}
+          </ul>
+        </MethodDrawer>
+      </MethodDrawers>
+    </>
   );
 }
 
@@ -676,7 +696,7 @@ function NotCovered({
 
 /** Moves focus to a heading on this page; hash addresses belong to the router. */
 export function FrameworksLaw({
-  view,
+  id,
   repository,
   selectedClaimId,
   onClaim,
@@ -686,7 +706,8 @@ export function FrameworksLaw({
   onDocuments,
   onCommitments,
 }: {
-  view: FrameworksLawView;
+  /** The guide's ID: the page reads it whole, with its reader text. */
+  id: string;
   repository: Repository;
   selectedClaimId: string | null;
   onClaim: (id: string) => void;
@@ -697,6 +718,16 @@ export function FrameworksLaw({
   onDocuments: () => void;
   onCommitments: () => void;
 }) {
+  // The latest check comes from the build's site facts, so that the guide
+  // is drawn from its own records rather than from every passage.
+  const view = useMemo(() => {
+    if (id !== frontierFrameworksAndLaw.id) throw new Error('No guide ' + id);
+    return frameworksLawView(
+      repository.data,
+      frontierFrameworksAndLaw,
+      facts.latestCheck,
+    );
+  }, [repository.data, id]);
   const { collection, sections } = view;
   const props = { repository, selectedClaimId, onClaim, onEntity };
   const instruments = sections.reduce((n, s) => n + s.instruments.length, 0);
@@ -717,6 +748,10 @@ export function FrameworksLaw({
         </span>
         <h1>{collection.title}</h1>
         <p className="landing-deck">{collection.question}</p>
+        <PageLimit>
+          A framework, a commitment or a legal duty is never evidence of
+          compliance, implementation or effectiveness.
+        </PageLimit>
         <div className="doc-actions">
           <ExportFrameworksLawStarter
             data={repository.data}
@@ -777,14 +812,6 @@ export function FrameworksLaw({
         </ol>
       </nav>
       <Orientation view={view} {...props} />
-      <details className="doc-limits-box">
-        <summary>Limits of this page</summary>
-        <ul className="doc-limits">
-          {collection.limits.map((limit) => (
-            <li key={limit}>{limit}</li>
-          ))}
-        </ul>
-      </details>
       <Timeline view={view} {...props} />
       {sections.map((section) => (
         <section

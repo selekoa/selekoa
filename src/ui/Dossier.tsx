@@ -7,6 +7,7 @@ import {
   type DossierSection,
   type InstitutionalDossier,
 } from '../domain/dossier';
+import type { Claim, Entity } from '../domain/schema';
 import type { Repository } from '../domain/repository';
 import { relationLabel } from '../domain/predicates';
 import { timeLabel } from '../domain/query';
@@ -18,6 +19,9 @@ import { ReviewMarkers } from './ReviewMarkers';
 import { RecordMarks, StatedReason } from './RecordMarks';
 import { ArchiveLink } from './SourceArchive';
 import { derivationLabels, resolutionLabels } from '../domain/epistemics';
+import { familyIndex } from '../domain/people-and-labs-ids';
+import { labFamilies } from '../reading/lab-families';
+import { peopleAndLabsId } from '../reading/people-and-labs-page';
 
 const notes: Record<DossierSection, string> = {
   chronology:
@@ -74,6 +78,7 @@ export function Dossier({
   onRead,
   control,
   timelines,
+  onLabs,
 }: {
   dossier: InstitutionalDossier;
   repository: Repository;
@@ -88,8 +93,27 @@ export function Dossier({
   control?: { title: string; href: string; onOpen: () => void };
   /** The control timelines of several organisations, where this is one. */
   timelines?: { title: string; href: string; onOpen: () => void };
+  /** Opens People and labs at a lab family's section. */
+  onLabs?: (familyId: string) => void;
 }) {
   const [section, setSection] = useState<DossierSection>('chronology');
+  // The lab family of the institution, where People and labs has one.
+  const labFamily = familyIndex(labFamilies).get(dossier.institution.id);
+  // One entry per connected institution, with every record that links it.
+  const linked: { entity: Entity; claims: Claim[] }[] = [];
+  for (const { entity, claim } of dossier.institutionLinks) {
+    const entry = linked.find((l) => l.entity.id === entity.id);
+    if (entry) entry.claims.push(claim);
+    else linked.push({ entity, claims: [claim] });
+  }
+  // Records per section, so a long dossier whose first tab is short reads as
+  // what it is.
+  const counts = Object.fromEntries(
+    Object.entries(dossier.sections).map(([id, groups]) => [
+      id,
+      new Set(groups.flatMap((g) => g.claims.map((c) => c.id))).size,
+    ]),
+  ) as Record<DossierSection, number>;
   return (
     <article
       className="dossier"
@@ -127,6 +151,22 @@ export function Dossier({
             </NavLink>
           </p>
         )}
+        {labFamily && onLabs && (
+          <p className="dossier-control-link">
+            <NavLink
+              className="text-button record-explore"
+              href={
+                referencePath({ kind: 'labs', id: peopleAndLabsId }) +
+                '#lab-' +
+                labFamily
+              }
+              onOpen={() => onLabs(labFamily)}
+            >
+              People and founding: founders, roles, joinings and departures
+              across the lab family →
+            </NavLink>
+          </p>
+        )}
         {timelines && (
           <p className="dossier-control-link">
             <NavLink
@@ -155,6 +195,40 @@ export function Dossier({
           The counts describe this selection. They do not measure completeness
           or independent confirmation.
         </p>
+        {linked.length > 0 && (
+          <details className="dossier-institutions" open>
+            <summary>Connected institutional dossiers</summary>
+            <p className="small-note">
+              Institutions linked by a documented relationship. Each keeps its
+              own chronology and evidence. When units combine, their earlier
+              records stay separate.
+            </p>
+            <ul>
+              {linked.map(({ entity, claims }) => (
+                <li key={entity.id}>
+                  <RecordLink
+                    id={entity.id}
+                    onOpen={() => onInstitution(entity.id)}
+                  >
+                    Open {entity.name} dossier →
+                  </RecordLink>
+                  {claims.map((claim) => (
+                    <ClaimLink
+                      key={claim.id}
+                      secondary
+                      className="dossier-connection-evidence"
+                      claimId={claim.id}
+                      onOpen={() => onClaim(claim.id)}
+                      aria-label={`Inspect institutional connection: ${claim.statement}`}
+                    >
+                      {claim.statement} <span>Inspect evidence ↗</span>
+                    </ClaimLink>
+                  ))}
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
         <details className="dossier-method">
           <summary>Scope, evidence and limits</summary>
           <p>Description: {dossier.institution.description}</p>
@@ -194,37 +268,6 @@ export function Dossier({
             })}
           </ul>
         </details>
-        {dossier.institutionLinks.length > 0 && (
-          <details className="dossier-institutions" open>
-            <summary>Connected institutional dossiers</summary>
-            <p className="small-note">
-              Institutions linked by a documented relationship. Each keeps its
-              own chronology and evidence. When units combine, their earlier
-              records stay separate.
-            </p>
-            <ul>
-              {dossier.institutionLinks.map(({ entity, claim }) => (
-                <li key={claim.id}>
-                  <RecordLink
-                    id={entity.id}
-                    onOpen={() => onInstitution(entity.id)}
-                  >
-                    Open {entity.name} dossier →
-                  </RecordLink>
-                  <ClaimLink
-                    secondary
-                    className="dossier-connection-evidence"
-                    claimId={claim.id}
-                    onOpen={() => onClaim(claim.id)}
-                    aria-label={`Inspect institutional connection: ${claim.statement}`}
-                  >
-                    {claim.statement} <span>Inspect evidence ↗</span>
-                  </ClaimLink>
-                </li>
-              ))}
-            </ul>
-          </details>
-        )}
       </header>
       <div
         className="dossier-navigation"
@@ -237,7 +280,8 @@ export function Dossier({
             aria-pressed={section === id}
             onClick={() => setSection(id as DossierSection)}
           >
-            <span aria-hidden="true">0{index + 1}</span> {label}
+            <span aria-hidden="true">0{index + 1}</span> {label}{' '}
+            <span className="dossier-count">{`(${counts[id as DossierSection]})`}</span>
           </button>
         ))}
       </div>

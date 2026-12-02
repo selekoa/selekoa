@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { repository } from './repository';
-import { questionStarterView } from './question-starter';
+import { questionStarterView, starterQuestions } from './question-starter';
 import {
   questionGapsMarkdown,
   questionStarter,
@@ -10,11 +10,24 @@ import {
 import { resolveReference } from './deep-links';
 import { frameworkVersions } from './versions';
 import { selfGovernance } from '../reading/self-governance';
-import { externalCommitments } from '../reading/commitments';
-import { frontierSafetyFrameworks } from '../reading/frontier-safety-frameworks';
+import {
+  commitmentCollections,
+  externalCommitments,
+} from '../reading/commitments';
+import {
+  documentHistories,
+  frontierSafetyFrameworks,
+} from '../reading/frontier-safety-frameworks';
 
 const data = repository.data;
-const view = questionStarterView(data, selfGovernance);
+// The page's view: the starter, with the open questions and questions set
+// aside that it reuses from the whole collections.
+const sources = {
+  commitments: commitmentCollections,
+  histories: documentHistories,
+};
+const base = questionStarterView(data, selfGovernance);
+const view = { ...base, ...starterQuestions(base, sources) };
 const section = (id: string) => view.sections.find((s) => s.id === id)!;
 const idsIn = (id: string) =>
   section(id).groups.flatMap((g) => g.claims.map((c) => c.id));
@@ -152,7 +165,7 @@ describe('frameworks-to-obligations question', () => {
 });
 
 describe('frameworks-to-obligations starter export', async () => {
-  const starter = await questionStarter(data, selfGovernance);
+  const starter = await questionStarter(data, selfGovernance, sources);
   const markdown = questionStarterMarkdown(starter);
 
   it('cites the original source before Selekoa identifiers', () => {

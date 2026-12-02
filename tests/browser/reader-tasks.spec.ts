@@ -166,17 +166,22 @@ test('search can list results earliest first and says what that shows', async ({
   await expect(page.locator('#search-help')).toContainText('not a first use');
   const passages = page.getByRole('region', { name: /Evidence passages/ });
   // The technical history admission (2026-10-31) records Gubrud's November
-  // 1997 use of the term, which now comes first; before it, a passage of
-  // 2002-06-23 did.
-  await expect(passages.locator('.search-hit').first()).toContainText(
-    '1997-11',
-  );
-  const dates = await page
-    .getByRole('region', { name: /^Claims/ })
-    .locator('.search-hit-meta')
-    .evaluateAll((els) =>
-      els.map((el) => /\d{4}(-\d\d){0,2}/.exec(el.textContent ?? '')?.[0]),
-    );
-  const dated = dates.filter(Boolean) as string[];
-  expect(dated).toEqual([...dated].sort());
+  // 1997 use of the term; before it, a passage of 2002-06-23 came first. An
+  // earlier passage admitted later may take its place, so the test asks for
+  // no later first date, and for date order in both groups.
+  const firstDate = await passages
+    .locator('.search-hit')
+    .first()
+    .evaluate((el) => /\d{4}(-\d\d){0,2}/.exec(el.textContent ?? '')?.[0]);
+  expect(firstDate! <= '1997-11').toBe(true);
+  for (const name of [/^Claims/, /Evidence passages/]) {
+    const dates = await page
+      .getByRole('region', { name })
+      .locator('.search-hit-meta')
+      .evaluateAll((els) =>
+        els.map((el) => /\d{4}(-\d\d){0,2}/.exec(el.textContent ?? '')?.[0]),
+      );
+    const dated = dates.filter(Boolean) as string[];
+    expect(dated, String(name)).toEqual([...dated].sort());
+  }
 });

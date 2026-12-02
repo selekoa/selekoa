@@ -12,6 +12,7 @@ import {
   tierLabels,
   voiceLabels,
   eventStageLabels,
+  mainLimit,
   type PropositionEntry,
   type PropositionRecord,
   type PropositionsCollection,
@@ -27,6 +28,7 @@ import { startIds } from './start-ids';
 import { startHref, type StartAction } from './SiteChrome';
 import { stancesTitle } from '../reading/proposition-stances-page';
 import { propositionsCsvPath } from '../domain/propositions-csv';
+import { MethodDrawer, MethodDrawers, PageLimit } from './PageMethod';
 import './reading-first.css';
 import './control-commitments.css';
 import './propositions.css';
@@ -438,38 +440,40 @@ function PropositionSection({
 function SearchNote({ view }: { view: PropositionsView }) {
   const note = view.collection.searchNote;
   return (
-    <section className="prop-search" aria-labelledby="prop-search-title">
-      <h2 id="prop-search-title">How we searched</h2>
+    <MethodDrawer title="How we searched" className="prop-search">
       <p>{note.scope}</p>
-      <details>
-        <summary>Venues and years searched</summary>
-        {note.venues.map((v) => (
-          <div key={v.period}>
-            <h3>{v.period}</h3>
-            <ul>
-              {v.items.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
+      <h3>Venues and years searched</h3>
+      {note.venues.map((v) => (
+        <div key={v.period}>
+          <h4>{v.period}</h4>
+          <ul>
+            {v.items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <h3>Methods</h3>
+      <ul>
+        {note.methods.map((m) => (
+          <li key={m}>{m}</li>
         ))}
-      </details>
-      <details>
-        <summary>Methods</summary>
-        <ul>
-          {note.methods.map((m) => (
-            <li key={m}>{m}</li>
-          ))}
-        </ul>
-      </details>
-      <h3>Known gaps</h3>
+      </ul>
+    </MethodDrawer>
+  );
+}
+
+function KnownGaps({ view }: { view: PropositionsView }) {
+  const note = view.collection.searchNote;
+  return (
+    <MethodDrawer title="Known gaps" className="prop-known-gaps">
       <ul className="prop-gaps">
         {note.gaps.map((g) => (
           <li key={g}>{g}</li>
         ))}
       </ul>
       <p>{note.corrections}</p>
-    </section>
+    </MethodDrawer>
   );
 }
 
@@ -581,8 +585,11 @@ function ReadingKey({ view }: { view: PropositionsView }) {
   const scenario = records.some(isModelScenario);
   const voices = records.some((r) => r.voice);
   return (
-    <details className="doc-limits-box prop-key">
-      <summary>How to read a record</summary>
+    <MethodDrawer
+      title="How to read a record"
+      className="doc-limits-box prop-key"
+    >
+      <p className="doc-intro">{view.collection.introduction}</p>
       <dl>
         <dt>Articulates</dt>
         <dd>A passage meets the proposition’s criterion.</dd>
@@ -719,7 +726,7 @@ function ReadingKey({ view }: { view: PropositionsView }) {
           author’s view. Unlabelled records are nonfiction.
         </dd>
       </dl>
-    </details>
+    </MethodDrawer>
   );
 }
 
@@ -784,7 +791,7 @@ export function Propositions({
         </span>
         <h1>{collection.title}</h1>
         <p className="landing-deck">{collection.question}</p>
-        <p className="doc-intro">{collection.introduction}</p>
+        <PageLimit>{collection.limits[mainLimit]}</PageLimit>
         <div className="doc-actions">
           <ExportPropositionsStarter
             data={repository.data}
@@ -816,6 +823,18 @@ export function Propositions({
           </p>
         )}
       </header>
+      <MethodDrawers>
+        <SearchNote view={view} />
+        <KnownGaps view={view} />
+        <ReadingKey view={view} />
+        <MethodDrawer title="Limits of this page" className="doc-limits-box">
+          <ul className="doc-limits">
+            {collection.limits.map((limit) => (
+              <li key={limit}>{limit}</li>
+            ))}
+          </ul>
+        </MethodDrawer>
+      </MethodDrawers>
       <nav className="prop-toc" aria-label="Propositions">
         {groups.map((g) => (
           <div key={g.id}>
@@ -841,16 +860,6 @@ export function Propositions({
           </div>
         ))}
       </nav>
-      <SearchNote view={view} />
-      <ReadingKey view={view} />
-      <details className="doc-limits-box">
-        <summary>Limits of this page</summary>
-        <ul className="doc-limits">
-          {collection.limits.map((limit) => (
-            <li key={limit}>{limit}</li>
-          ))}
-        </ul>
-      </details>
       {groups.map((g) => (
         <section
           key={g.id}

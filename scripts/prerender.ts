@@ -28,10 +28,12 @@ import {
   cellTextPath,
   mergeSlices,
   packSlice,
+  sliceFileOf,
   slicePath,
   type PlacedSlice,
 } from '../src/domain/slices.ts';
 import { modelCardsId } from '../src/reading/model-cards-page.ts';
+import type { LayoutFile } from '../src/ui/layout.ts';
 import { machineReadableFiles, readSiteConfig } from './site-config.ts';
 
 type Renderer = typeof import('../src/prerender/render.tsx');
@@ -89,8 +91,11 @@ export function brokenLinks(
   return broken;
 }
 
-/** Cloudflare Pages' file limit per deployment, with a margin. */
-export const fileBudget = 15_000;
+/**
+ * Files allowed in dist/: Cloudflare Pages' free-plan limit of 20,000 files
+ * per site, less a margin of 2,000 (raised from 15,000 on 2026-11-18).
+ */
+export const fileBudget = 18_000;
 
 /** What a drawer needs besides the pages: where to write, and how. */
 type Setup = {
@@ -106,8 +111,25 @@ type Job = {
   /** Its opening scripts with the relation core, and without it. */
   modules: { core: string[]; slice: string[] };
 };
-/** A drawn page's slice, if it has one, and why the slice was refused. */
-type Drawn = { n: number; slice: PlacedSlice | null; problem: string | null };
+/**
+ * A drawn page's slice, if it has one, and why the slice was refused; and
+ * the slices of the addresses beside it that have one of their own (a
+ * dossier's map), by file.
+ */
+type Drawn = {
+  n: number;
+  slice: PlacedSlice | null;
+  problem: string | null;
+  /** The map's stored layouts, when the page's own slice shares their file (a person's map). */
+  layouts?: LayoutFile['layouts'];
+  beside: {
+    file: string;
+    slice: PlacedSlice;
+    problem: string | null;
+    /** The map's stored layouts, when the slice shares their file. */
+    layouts?: LayoutFile['layouts'];
+  }[];
+};
 
 const loadRenderer = async (renderer: string): Promise<Renderer> =>
   import(pathToFileURL(path.resolve(renderer)).href);
@@ -137,22 +159,54 @@ async function drawPage(
   mkdirSync(path.dirname(file), { recursive: true });
   writeFileSync(file, html);
   // The layout of the map centred on the page's record, beside the slices.
+  // A dossier's map slice shares the file, and so does a person page's own
+  // slice (below): neither adds a file to the deployment (2026-11-28, file
+  // budget).
   const map = render.mapLayouts(page);
-  if (map) {
+  const shared = (file: string | null) => !!file && map?.file === file;
+  const inOwnSlice = !!sliced && shared(slicePath(page));
+  if (
+    map &&
+    !inOwnSlice &&
+    !render.sliceAddresses(page).map(sliceFileOf).some(shared)
+  ) {
     const target = path.join(dist, map.file.slice(1));
     mkdirSync(path.dirname(target), { recursive: true });
     writeFileSync(target, JSON.stringify(map.layouts));
   }
-  if (!sliced) return { n, slice: null, problem: null };
-  // renderSlice has checked the slice alone; a slice that needs the core is
+  // renderSlice has checked a slice alone; a slice that needs the core is
   // checked with it.
-  const problem = !sliced.slice.core
-    ? null
-    : await render.checkSlice(page, sliced.slice, sliced.html).then(
-        (same) => (same ? null : 'drawn differently'),
-        (error: unknown) => String(error).split('\n')[0],
-      );
-  return { n, slice: sliced.slice, problem };
+  const check = (
+    address: string,
+    drawn: NonNullable<Awaited<ReturnType<Renderer['renderSlice']>>>,
+  ) =>
+    !drawn.slice.core
+      ? Promise.resolve(null)
+      : render.checkSlice(address, drawn.slice, drawn.html).then(
+          (same) => (same ? null : 'drawn differently'),
+          (error: unknown) => String(error).split('\n')[0],
+        );
+  // Addresses beside the page with slices of their own: a dossier's map.
+  const beside: Drawn['beside'] = [];
+  for (const address of render.sliceAddresses(page)) {
+    const drawn = await render.renderSlice(address);
+    if (!drawn) throw new Error(`No slice for ${address}`);
+    const file = sliceFileOf(address)!;
+    beside.push({
+      file,
+      slice: drawn.slice,
+      problem: await check(address, drawn),
+      ...(map && shared(file) ? { layouts: map.layouts.layouts } : {}),
+    });
+  }
+  if (!sliced) return { n, slice: null, problem: null, beside };
+  return {
+    n,
+    slice: sliced.slice,
+    problem: await check(page, sliced),
+    ...(map && inOwnSlice ? { layouts: map.layouts.layouts } : {}),
+    beside,
+  };
 }
 
 /** Memory a drawing thread takes, with a margin (about 0.2 GB measured). */
@@ -351,12 +405,21 @@ export async function prerender({
   const withCore: string[] = [];
   /** The pages each slice file serves (a claim bucket, the hubs). */
   const sharing = new Map<string, string[]>();
-  for (const { n, slice, problem } of drawn) {
+  /** Stored map layouts written in the file of a dossier's map slice or a person's page slice. */
+  const layoutsIn = new Map<string, LayoutFile['layouts']>();
+  for (const { n, slice, problem, beside, layouts } of drawn) {
     const page = paths[n];
     if (problem) refused.push(`${page}: ${problem}`);
+    for (const b of beside) {
+      if (b.problem) refused.push(`${b.file}: ${b.problem}`);
+      if (b.slice.core) withCore.push(b.file);
+      slices.set(b.file, [b.slice]);
+      if (b.layouts) layoutsIn.set(b.file, b.layouts);
+    }
     if (!slice) continue;
     if (slice.core) withCore.push(page);
     const target = slicePath(page)!;
+    if (layouts) layoutsIn.set(target, layouts);
     slices.set(target, [...(slices.get(target) ?? []), slice]);
     sharing.set(target, [...(sharing.get(target) ?? []), page]);
   }
@@ -404,13 +467,17 @@ export async function prerender({
   for (const [target, parts] of slices) {
     const file = path.join(dist, target.slice(1));
     mkdirSync(path.dirname(file), { recursive: true });
-    const json = JSON.stringify(
-      packSlice({
+    // A dossier's map slice and a person's page slice carry the map's stored
+    // layouts, read by src/ui/map-layout.ts, as the layout file they replace did.
+    const layouts = layoutsIn.get(target);
+    const json = JSON.stringify({
+      ...packSlice({
         ...(parts.length === 1 ? parts[0] : mergeSlices(parts)),
         version,
         build,
       }),
-    );
+      ...(layouts ? { layouts } : {}),
+    });
     sliceBytes += json.length;
     writeFileSync(file, json);
   }
@@ -466,7 +533,7 @@ else if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   );
   if (result.files > fileBudget) {
     console.error(
-      `dist/ has ${result.files} files, over the ${fileBudget}-file budget (host limit 20,000).`,
+      `dist/ has ${result.files} files, over the ${fileBudget}-file budget (free-plan host limit 20,000).`,
     );
     process.exit(1);
   }

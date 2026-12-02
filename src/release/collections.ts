@@ -3,9 +3,9 @@ import { researchPaths, resolveQuestion } from '../domain/research-path';
 import { documentHistory } from '../domain/document-history';
 import { commitmentsView } from '../domain/commitments';
 import { controlStructure } from '../domain/control-structures';
-import { documentHistories } from '../reading/frontier-safety-frameworks';
-import { commitmentCollections } from '../reading/commitments';
-import { controlStructures } from '../reading/control-structures';
+import { documentHistoryFrames } from '../reading/frontier-safety-frameworks-frame';
+import { commitmentFrames } from '../reading/commitments-frame';
+import { controlStructureFrames } from '../reading/control-structures-frame';
 import { propositionsView } from '../domain/propositions';
 import { propositionFrames } from '../reading/proposition-frames';
 import { frameworkComparison } from '../reading/framework-comparison';
@@ -14,8 +14,16 @@ import { modelCardsClaimIds } from '../domain/model-cards';
 import { modelCardsFrame } from '../reading/model-cards-frame';
 import { lawsComparedClaimIds } from '../domain/law-comparison';
 import { lawsComparedFrame } from '../reading/laws-compared-frame';
+import { releaseTermsClaimIds } from '../domain/release-terms';
+import { releaseTermsFrame } from '../reading/release-terms-frame';
 import { predictionsClaimIds } from '../domain/predictions';
 import { predictionsFrame } from '../reading/predictions-frame';
+import { peopleAndLabsClaimIds } from '../domain/people-and-labs-ids';
+import { peopleAndLabsFrame } from '../reading/people-and-labs-frame';
+import { kindsClaimIds } from '../domain/kinds-of-ai-ids';
+import { technicalHistoryFrame } from '../reading/technical-history-frame';
+import { keyPapersClaimIds } from '../domain/key-papers-ids';
+import { keyPapersFrame } from '../reading/key-papers-frame';
 import { frameworksLawView } from '../domain/frameworks-law';
 import { computeGuides, guides } from '../reading/guides';
 import { computeBuildoutView } from '../domain/compute-buildout';
@@ -33,6 +41,15 @@ export const collectionKinds = [
   // From release 0.31.0: dated predictions with a chart and a table
   // (`/predictions/<id>`).
   'predictions',
+  // From release 0.34.0: the lab genealogy records lab by lab, with the
+  // announced joinings and departures by year (`/labs/<id>`).
+  'labs',
+  // From release 0.35.0: families of methods and names in the technical
+  // history of machine intelligence, with a timeline (`/kinds/<id>`).
+  'kinds',
+  // From release 0.37.0: papers the record cites, on two stated bases, with
+  // what each says it contributes (`/papers/<id>`).
+  'papers',
 ] as const;
 export type CollectionKind = (typeof collectionKinds)[number];
 
@@ -52,7 +69,7 @@ export const applicationCollections: CollectionDefinition[] = [
     kind: 'question' as const,
     definition,
   })),
-  ...documentHistories.map((definition) => ({
+  ...documentHistoryFrames.map((definition) => ({
     kind: 'documents' as const,
     definition,
   })),
@@ -64,11 +81,15 @@ export const applicationCollections: CollectionDefinition[] = [
   // "Laws compared" (schema 2.31), by its frame in the same way
   // (src/reading/laws-compared.ts holds the reader text).
   { kind: 'compare' as const, definition: lawsComparedFrame },
-  ...controlStructures.map((definition) => ({
+  // "Model release terms compared" (schema 2.36, release 0.42.0), by its
+  // frame; the reader text (src/reading/release-terms.ts) loads only with
+  // its page.
+  { kind: 'compare' as const, definition: releaseTermsFrame },
+  ...controlStructureFrames.map((definition) => ({
     kind: 'control' as const,
     definition,
   })),
-  ...commitmentCollections.map((definition) => ({
+  ...commitmentFrames.map((definition) => ({
     kind: 'commitments' as const,
     definition,
   })),
@@ -80,6 +101,17 @@ export const applicationCollections: CollectionDefinition[] = [
   // "Predictions on record" (schema 2.32), by its frame; the reader text
   // (src/reading/predictions.ts) loads only with its page.
   { kind: 'predictions' as const, definition: predictionsFrame },
+  // "People and labs" (release 0.34.0), by its frame; its lab families and
+  // reader text (src/reading/people-and-labs.ts) load only with its page.
+  { kind: 'labs' as const, definition: peopleAndLabsFrame },
+  // "Kinds of AI and their names" (release 0.35.0), by its frame; its
+  // families, searches and reader text (src/reading/technical-history.ts)
+  // load only with its page.
+  { kind: 'kinds' as const, definition: technicalHistoryFrame },
+  // "Papers the record cites" (release 0.37.0), by its frame; its bases,
+  // works and reader text (src/reading/key-papers.ts, key-papers-text.ts)
+  // load only with its page.
+  { kind: 'papers' as const, definition: keyPapersFrame },
   // The compute guide (`computeGuides`) joins here at the release that
   // registers it; `collectionClaimIds` already reads it.
 ];
@@ -111,6 +143,11 @@ export function collectionClaimIds(
       data,
       definition as unknown as Parameters<typeof lawsComparedClaimIds>[1],
     );
+  if (kind === 'compare' && definition.id === releaseTermsFrame.id)
+    return releaseTermsClaimIds(
+      data,
+      definition as unknown as Parameters<typeof releaseTermsClaimIds>[1],
+    );
   if (kind === 'compare')
     return comparisonView(
       data,
@@ -131,6 +168,21 @@ export function collectionClaimIds(
       data,
       definition as unknown as Parameters<typeof frameworksLawView>[1],
     ).claimIds;
+  if (kind === 'labs')
+    return peopleAndLabsClaimIds(
+      data,
+      definition as unknown as Parameters<typeof peopleAndLabsClaimIds>[1],
+    );
+  if (kind === 'kinds')
+    return kindsClaimIds(
+      data,
+      definition as unknown as Parameters<typeof kindsClaimIds>[1],
+    );
+  if (kind === 'papers')
+    return keyPapersClaimIds(
+      data,
+      definition as unknown as Parameters<typeof keyPapersClaimIds>[1],
+    );
   if (kind === 'predictions')
     return predictionsClaimIds(
       data,

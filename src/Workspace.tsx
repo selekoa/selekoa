@@ -21,8 +21,7 @@ import {
   whenRecords,
 } from './ui/records';
 import { searchSource } from './ui/search-source';
-import { remember, selected, type Remembered } from './domain/memo';
-import type { Dataset } from './domain/schema';
+import { selected } from './domain/memo';
 import {
   dateOf,
   mapReadable,
@@ -62,32 +61,29 @@ import { pages, preloadPage } from './ui/page-modules';
 import { revealRow } from './ui/reveal-row';
 import { useInBrowser } from './ui/client';
 import { pageMeta } from './prerender/pages';
-import { documentHistory } from './domain/document-history';
-import { frontierSafetyFrameworks } from './reading/frontier-safety-frameworks';
+import { frontierSafetyFrameworksFrame } from './reading/frontier-safety-frameworks-frame';
 import { frameworkComparison } from './reading/framework-comparison';
 import { modelCardsId } from './reading/model-cards-page';
 import { lawsComparedId } from './reading/laws-compared-page';
+import { releaseTermsId } from './reading/release-terms-page';
 import { predictionsId } from './reading/predictions-page';
+import { peopleAndLabsId } from './reading/people-and-labs-page';
+import { kindsGuideId, kindsOfAiId } from './reading/kinds-of-ai-page';
+import { keyPapersId } from './reading/key-papers-page';
+import { KeyPapersHubEntry } from './ui/HubPapers';
 import { comparisonView } from './domain/framework-comparison';
-import { controlStructure } from './domain/control-structures';
-import { commitmentsView } from './domain/commitments';
-import { frameworksLawView } from './domain/frameworks-law';
 import { computeGuides, editionGuides, guides } from './reading/guides';
-import { frameworkChangesView } from './domain/framework-changes';
-import { computeBuildoutView } from './domain/compute-buildout';
-import { controlStructures } from './reading/control-structures';
+import { controlStructureFrames } from './reading/control-structures-frame';
 import {
   controlTimelinesId,
   controlTimelinesOrganisations,
   controlTimelinesTitle,
 } from './reading/control-timelines-page';
-import { externalCommitments } from './reading/commitments';
-import { questionStarters } from './reading/self-governance';
-import { questionStarterView } from './domain/question-starter';
+import { externalCommitmentsFrame } from './reading/commitments-frame';
+import { questionStarterFrames } from './reading/self-governance-frame';
 import { propositionFrames } from './reading/proposition-frames';
 import { chineseHistories } from './domain/landing';
 import { Landing } from './ui/Landing';
-import { HubPage } from './ui/Hub';
 import { NavLink, RecordHref } from './ui/NavLink';
 import { recordPath } from './ui/record-path';
 import { holdUntilRecords } from './ui/hold-until-records';
@@ -105,6 +101,7 @@ import {
   type NavTarget,
   type StartAction,
 } from './ui/SiteChrome';
+import type { RecordIndexId } from './domain/addresses';
 
 // Each page loads its code the first time it opens.
 const {
@@ -117,7 +114,14 @@ const {
   FrameworkComparison,
   ModelCards,
   LawsCompared,
+  ReleaseTerms,
   Predictions,
+  PeopleAndLabs,
+  PeopleIndex,
+  RecordIndex,
+  KindsOfAi,
+  KindsOfAiGuide,
+  KeyPapers,
   ControlStructure,
   ControlTimelines,
   Commitments,
@@ -130,6 +134,7 @@ const {
   Chronicle,
   About,
   Search,
+  HubPage,
 } = pages;
 
 const topicLabels: Record<Topic | 'all', string> = {
@@ -171,53 +176,42 @@ const datasetStatus = summary.status;
  * when other records are held (src/ui/records.ts).
  */
 const once = perRecords;
-const frameworkHistory = once(() =>
-  documentHistory(repository.data, frontierSafetyFrameworks),
-);
-/**
- * Each collection's view by ID, computed when its page is drawn, not every
- * collection's at once: a page drawn from its slice holds the records of its
- * own collection only (src/domain/slices.ts).
- */
-function viewsById<D extends { id: string }, V>(
-  definitions: readonly D[],
-  make: (data: Dataset, definition: D) => V,
-) {
-  return once(() => {
-    const views = new Map<string, Remembered<V>>();
-    const data = repository.data;
-    return {
-      get(id: string): V | undefined {
-        const definition = definitions.find((d) => d.id === id);
-        if (!definition) return undefined;
-        return remember(views, id, () => make(data, definition));
-      },
-    };
-  });
-}
-const controlViews = viewsById(controlStructures, controlStructure);
 /** The organisations whose dossiers link to the control timelines. */
 const timelineOrganisations = new Set(controlTimelinesOrganisations);
 const comparisonPage = once(() =>
   comparisonView(repository.data, frameworkComparison),
 );
-const commitmentsPage = once(() =>
-  commitmentsView(repository.data, externalCommitments),
-);
-// The latest check comes from the build's site facts, so that a guide is
-// drawn from its own records rather than from every passage.
-const guidePages = viewsById(guides, (data, g) =>
-  frameworksLawView(data, g, facts.latestCheck),
-);
-const changesPages = viewsById(editionGuides, (data, g) =>
-  frameworkChangesView(data, g, frameworkComparison),
-);
-const computePages = viewsById(computeGuides, computeBuildoutView);
-const starterViews = viewsById(questionStarters, questionStarterView);
 const searchIndex = once(() => createSearchIndex(repository.data));
 
 /** The width at which the reading layouts drop their side column. */
 const narrowQuery = '(max-width: 940px)';
+
+/** The latest About link followed: an earlier one's wait for About ends. */
+let aboutVisit = 0;
+
+/**
+ * Focuses About, or a heading on it, once About is drawn. Its code may still
+ * be loading, and a start-page link mounts the workspace afresh
+ * (src/ui/page-visits.ts), which on a slow or busy machine takes longer than
+ * any fixed number of frames. The wait ends when the heading appears, at the
+ * next About link, or after ten seconds. A section is scrolled to the top;
+ * under reduced motion the stylesheet keeps the scroll instant.
+ */
+function revealOnAbout(id: string) {
+  const visit = ++aboutVisit;
+  const until = performance.now() + 10_000;
+  const look = () => {
+    if (visit !== aboutVisit) return;
+    // The loading placeholder has the page's id too; the title is About's own.
+    const drawn = document.getElementById('about-title');
+    const heading = drawn && document.getElementById(id);
+    if (heading) {
+      if (id !== 'about') heading.scrollIntoView({ block: 'start' });
+      heading.focus({ preventScroll: true });
+    } else if (performance.now() < until) requestAnimationFrame(look);
+  };
+  requestAnimationFrame(look);
+}
 
 /**
  * Places a slot for the claim panel directly after the record row, list item
@@ -280,7 +274,7 @@ function locationState(address: string) {
   const starterId =
     target &&
     (target.kind === 'reading' || target.kind === 'question') &&
-    questionStarters.some((s) => s.id === target.id)
+    questionStarterFrames.some((s) => s.id === target.id)
       ? target.id
       : null;
   const view: View = starterId
@@ -309,23 +303,32 @@ function locationState(address: string) {
                         ? 'guide'
                         : target?.kind === 'predictions'
                           ? 'predictions'
-                          : target?.kind === 'propositions' ||
-                              target?.kind === 'stances'
-                            ? 'propositions'
-                            : target?.kind === 'year' ||
-                                target?.kind === 'years'
-                              ? 'year'
-                              : target?.kind === 'person'
-                                ? 'person'
-                                : target?.kind === 'document'
-                                  ? 'document'
-                                  : target?.kind === 'claim'
-                                    ? 'claim'
-                                    : target?.kind === 'search'
-                                      ? 'search'
-                                      : target || notice
-                                        ? 'map'
-                                        : 'home';
+                          : target?.kind === 'labs'
+                            ? 'labs'
+                            : target?.kind === 'kinds'
+                              ? 'kinds'
+                              : target?.kind === 'papers'
+                                ? 'papers'
+                                : target?.kind === 'people' ||
+                                    target?.kind === 'index'
+                                  ? 'people'
+                                  : target?.kind === 'propositions' ||
+                                      target?.kind === 'stances'
+                                    ? 'propositions'
+                                    : target?.kind === 'year' ||
+                                        target?.kind === 'years'
+                                      ? 'year'
+                                      : target?.kind === 'person'
+                                        ? 'person'
+                                        : target?.kind === 'document'
+                                          ? 'document'
+                                          : target?.kind === 'claim'
+                                            ? 'claim'
+                                            : target?.kind === 'search'
+                                              ? 'search'
+                                              : target || notice
+                                                ? 'map'
+                                                : 'home';
   return {
     notice,
     view,
@@ -352,6 +355,8 @@ function locationState(address: string) {
     guideId: target?.kind === 'guide' ? target.id : null,
     /** A chronicle page's id; null on the index of the years. */
     yearId: target?.kind === 'year' ? target.id : null,
+    /** The A–Z list shown in place of the People index, if any. */
+    indexId: target?.kind === 'index' ? target.id : null,
     starterId,
     starterSection:
       starterId && target && 'section' in target
@@ -422,6 +427,9 @@ export default function Workspace({
   const [compareFacet, setCompareFacet] = useState<string | null>(
     initial.compareFacet,
   );
+  // Laws compared and Model release terms compared share one layout.
+  const ComparisonPage =
+    compareId === lawsComparedId ? LawsCompared : ReleaseTerms;
   /** The developer whose cards Model cards compared shows, if chosen. */
   const [compareDeveloper, setCompareDeveloper] = useState<string | null>(
     initial.compareDeveloper,
@@ -440,6 +448,7 @@ export default function Workspace({
   const [stances, setStances] = useState(initial.stances);
   const [guideId, setGuideId] = useState<string | null>(initial.guideId);
   const [yearId, setYearId] = useState<string | null>(initial.yearId);
+  const [indexId, setIndexId] = useState<RecordIndexId | null>(initial.indexId);
   const [propositionFocus, setPropositionFocus] = useState<string | null>(null);
   const [starterId, setStarterId] = useState<string | null>(initial.starterId);
   const [starterSection, setStarterSection] = useState<string | null>(
@@ -684,22 +693,31 @@ export default function Workspace({
   const pathOpen = view === 'path' && !!path;
   const documentsOpen = view === 'documents';
   const compareOpen = view === 'compare';
+  // A control structure's, the commitments' and a question starter's pages
+  // compute their views from their whole collections, which load with
+  // their code (src/reading/frame-of.ts).
   const structure =
     view === 'control' && controlId
-      ? (controlViews().get(controlId) ?? null)
+      ? (controlStructureFrames.find((c) => c.id === controlId) ?? null)
       : null;
   // The timelines page computes its records in its own module, so that
   // the workspace, which every page loads, does not carry them.
   const timelines = view === 'control' && controlId === controlTimelinesId;
   const controlOpen = !!structure || !!timelines;
   const commitmentsOpen = view === 'commitments';
-  const guidePage =
-    view === 'guide' && guideId ? (guidePages().get(guideId) ?? null) : null;
-  const changesPage =
-    view === 'guide' && guideId ? (changesPages().get(guideId) ?? null) : null;
-  const computePage =
-    view === 'guide' && guideId ? (computePages().get(guideId) ?? null) : null;
-  const guideOpen = !!guidePage || !!changesPage || !!computePage;
+  // A guide's page computes its view from the whole guide, which loads with
+  // its code (src/reading/frame-of.ts).
+  const guideFrame = <G extends { id: string }>(list: readonly G[]) =>
+    view === 'guide' && guideId
+      ? (list.find((g) => g.id === guideId) ?? null)
+      : null;
+  const guidePage = guideFrame(guides);
+  const changesPage = guideFrame(editionGuides);
+  const computePage = guideFrame(computeGuides);
+  // The guide over "Kinds of AI" reads its steps in its own module.
+  const kindsGuideOpen = view === 'guide' && guideId === kindsGuideId;
+  const guideOpen =
+    !!guidePage || !!changesPage || !!computePage || kindsGuideOpen;
   // A propositions page computes its view from its collection, which it
   // loads whole (src/ui/proposition-text.ts).
   const stancesOpen = view === 'propositions' && stances;
@@ -709,15 +727,23 @@ export default function Workspace({
       : null;
   const propositionsOpen = !!propositionsPage || stancesOpen;
   const predictionsOpen = view === 'predictions';
+  const labsOpen = view === 'labs';
+  /** The lab family a dossier's link opens People and labs at. */
+  const [labsFocus, setLabsFocus] = useState<string | null>(null);
+  const peopleOpen = view === 'people';
+  const kindsOpen = view === 'kinds';
+  /** The family or name a link opens Kinds of AI at. */
+  const [kindsFocus, setKindsFocus] = useState<string | null>(null);
+  const papersOpen = view === 'papers';
   /** The year and topic of a chronicle page; null on the index. */
   const yearPage =
     view === 'year' && yearId ? parseYearPageId(records.data, yearId) : null;
   const yearOpen = view === 'year';
-  const starterView =
+  const starter =
     view === 'starter' && starterId
-      ? (starterViews().get(starterId) ?? null)
+      ? (questionStarterFrames.find((s) => s.id === starterId) ?? null)
       : null;
-  const starterOpen = !!starterView;
+  const starterOpen = !!starter;
   const profile = useMemo(
     () =>
       view === 'person' && filters.focusId
@@ -747,7 +773,10 @@ export default function Workspace({
     commitmentsOpen ||
     guideOpen ||
     propositionsOpen ||
-    predictionsOpen;
+    predictionsOpen ||
+    labsOpen ||
+    kindsOpen ||
+    papersOpen;
   /**
    * Why the map view shows the list instead: the whole dataset is never
    * drawn, and a set too large to read is not drawn either.
@@ -763,10 +792,10 @@ export default function Workspace({
     const item =
       path?.items.find((i) => i.claimId === bookmark?.claimId) ??
       path?.items[0];
-    const target: ReferenceTarget | null = starterView
+    const target: ReferenceTarget | null = starter
       ? {
           kind: 'question' as const,
-          id: starterView.definition.id,
+          id: starter.id,
           section: starterSection ?? undefined,
           inspect: claimId ?? undefined,
         }
@@ -787,7 +816,7 @@ export default function Workspace({
           : documentsOpen
             ? {
                 kind: 'documents' as const,
-                id: frontierSafetyFrameworks.id,
+                id: frontierSafetyFrameworksFrame.id,
                 inspect: claimId ?? undefined,
               }
             : compareOpen
@@ -799,41 +828,35 @@ export default function Workspace({
                     developer: compareDeveloper ?? undefined,
                     inspect: claimId ?? undefined,
                   }
-                : compareId === lawsComparedId
-                  ? {
-                      kind: 'compare' as const,
-                      id: compareId,
-                      facet: compareFacet ?? undefined,
-                      editions: compareEditions,
-                      inspect: claimId ?? undefined,
-                    }
-                  : {
-                      kind: 'compare' as const,
-                      id: frameworkComparison.id,
-                      facet: compareFacet ?? undefined,
-                      editions: compareEditions,
-                      frameworks: compareFrameworks ?? undefined,
-                      inspect: claimId ?? undefined,
-                    }
+                : // Compare frameworks, Laws compared, Model release terms
+                  // compared: only Compare frameworks sets `frameworks`, and
+                  // opening another comparison clears it (openCompare).
+                  {
+                    kind: 'compare' as const,
+                    id: compareId,
+                    facet: compareFacet ?? undefined,
+                    editions: compareEditions,
+                    frameworks: compareFrameworks ?? undefined,
+                    inspect: claimId ?? undefined,
+                  }
               : structure || timelines
                 ? {
                     kind: 'control' as const,
-                    id: structure
-                      ? structure.collection.id
-                      : controlTimelinesId,
+                    id: structure ? structure.id : controlTimelinesId,
                     inspect: claimId ?? undefined,
                   }
                 : commitmentsOpen
                   ? {
                       kind: 'commitments' as const,
-                      id: externalCommitments.id,
+                      id: externalCommitmentsFrame.id,
                       inspect: claimId ?? undefined,
                     }
-                  : guidePage || changesPage || computePage
+                  : guidePage || changesPage || computePage || kindsGuideOpen
                     ? {
                         kind: 'guide' as const,
-                        id: (guidePage ?? changesPage ?? computePage)!
-                          .collection.id,
+                        id: kindsGuideOpen
+                          ? kindsGuideId
+                          : (guidePage ?? changesPage ?? computePage)!.id,
                         inspect: claimId ?? undefined,
                       }
                     : predictionsOpen
@@ -842,71 +865,95 @@ export default function Workspace({
                           id: predictionsId,
                           inspect: claimId ?? undefined,
                         }
-                      : stancesOpen
+                      : labsOpen || kindsOpen || papersOpen
                         ? {
-                            kind: 'stances' as const,
-                            id: propositionsId || undefined,
+                            kind: labsOpen
+                              ? ('labs' as const)
+                              : kindsOpen
+                                ? ('kinds' as const)
+                                : ('papers' as const),
+                            id: labsOpen
+                              ? peopleAndLabsId
+                              : kindsOpen
+                                ? kindsOfAiId
+                                : keyPapersId,
                             inspect: claimId ?? undefined,
                           }
-                        : propositionsPage
-                          ? {
-                              kind: 'propositions' as const,
-                              id: propositionsPage.id,
-                              inspect: claimId ?? undefined,
-                            }
-                          : yearOpen
-                            ? yearId
+                        : peopleOpen
+                          ? indexId
+                            ? { kind: 'index' as const, id: indexId }
+                            : { kind: 'people' as const }
+                          : stancesOpen
+                            ? {
+                                kind: 'stances' as const,
+                                id: propositionsId || undefined,
+                                inspect: claimId ?? undefined,
+                              }
+                            : propositionsPage
                               ? {
-                                  kind: 'year' as const,
-                                  id: yearId,
+                                  kind: 'propositions' as const,
+                                  id: propositionsPage.id,
                                   inspect: claimId ?? undefined,
                                 }
-                              : { kind: 'years' as const }
-                            : recordOpen && filters.focusId
-                              ? {
-                                  kind: profile
-                                    ? ('person' as const)
-                                    : ('document' as const),
-                                  id: filters.focusId,
-                                  inspect: claimId ?? undefined,
-                                }
-                              : view === 'search'
-                                ? {
-                                    kind: 'search' as const,
-                                    q: searchQuery.trim() || undefined,
-                                    mode:
-                                      searchMode === 'names'
-                                        ? ('names' as const)
-                                        : undefined,
-                                    inspect: claimId ?? undefined,
-                                  }
-                                : view === 'map' &&
-                                    dossier &&
-                                    !exploreQuery.trim() &&
-                                    !claimId
+                              : yearOpen
+                                ? yearId
                                   ? {
-                                      kind: 'dossier' as const,
-                                      id: dossier.institution.id,
-                                      view: 'map' as const,
+                                      kind: 'year' as const,
+                                      id: yearId,
+                                      inspect: claimId ?? undefined,
                                     }
-                                  : claimId
-                                    ? { kind: 'claim' as const, id: claimId }
-                                    : view === 'home'
-                                      ? null
-                                      : view === 'about'
-                                        ? { kind: 'about' as const }
-                                        : view === 'hub'
-                                          ? { kind: 'hub' as const, id: hubId }
-                                          : {
-                                              kind: 'explore' as const,
-                                              q:
-                                                exploreQuery.trim() ||
-                                                undefined,
-                                              view:
-                                                view === 'timeline'
-                                                  ? ('timeline' as const)
-                                                  : undefined,
-                                            };
+                                  : { kind: 'years' as const }
+                                : recordOpen && filters.focusId
+                                  ? {
+                                      kind: profile
+                                        ? ('person' as const)
+                                        : ('document' as const),
+                                      id: filters.focusId,
+                                      inspect: claimId ?? undefined,
+                                    }
+                                  : view === 'search'
+                                    ? {
+                                        kind: 'search' as const,
+                                        q: searchQuery.trim() || undefined,
+                                        mode:
+                                          searchMode === 'names'
+                                            ? ('names' as const)
+                                            : undefined,
+                                        inspect: claimId ?? undefined,
+                                      }
+                                    : view === 'map' &&
+                                        dossier &&
+                                        !exploreQuery.trim() &&
+                                        !claimId
+                                      ? {
+                                          kind: 'dossier' as const,
+                                          id: dossier.institution.id,
+                                          view: 'map' as const,
+                                        }
+                                      : claimId
+                                        ? {
+                                            kind: 'claim' as const,
+                                            id: claimId,
+                                          }
+                                        : view === 'home'
+                                          ? null
+                                          : view === 'about'
+                                            ? { kind: 'about' as const }
+                                            : view === 'hub'
+                                              ? {
+                                                  kind: 'hub' as const,
+                                                  id: hubId,
+                                                }
+                                              : {
+                                                  kind: 'explore' as const,
+                                                  q:
+                                                    exploreQuery.trim() ||
+                                                    undefined,
+                                                  view:
+                                                    view === 'timeline'
+                                                      ? ('timeline' as const)
+                                                      : undefined,
+                                                };
     if (deferred.current) {
       deferred.current = false;
       return;
@@ -940,7 +987,7 @@ export default function Workspace({
       next,
     );
   }, [
-    starterView,
+    starter,
     starterSection,
     pathOpen,
     path,
@@ -959,8 +1006,14 @@ export default function Workspace({
     guidePage,
     changesPage,
     computePage,
+    kindsGuideOpen,
     propositionsPage,
     predictionsOpen,
+    labsOpen,
+    kindsOpen,
+    papersOpen,
+    peopleOpen,
+    indexId,
     stancesOpen,
     propositionsId,
     yearOpen,
@@ -1055,6 +1108,9 @@ export default function Workspace({
         view === 'starter' ||
         view === 'propositions' ||
         view === 'predictions' ||
+        view === 'labs' ||
+        view === 'kinds' ||
+        view === 'papers' ||
         view === 'year' ||
         view === 'guide' ||
         view === 'compare'
@@ -1098,6 +1154,10 @@ export default function Workspace({
       view === 'guide' ||
       view === 'propositions' ||
       view === 'predictions' ||
+      view === 'labs' ||
+      view === 'kinds' ||
+      view === 'papers' ||
+      view === 'people' ||
       view === 'year' ||
       view === 'search' ||
       view === 'hub' ||
@@ -1171,13 +1231,11 @@ export default function Workspace({
     setView('home');
     window.scrollTo(0, 0);
   };
-  const openAbout = () => {
+  const openAbout = (section = 'about') => {
     reset();
     setView('about');
     window.scrollTo(0, 0);
-    requestAnimationFrame(() =>
-      document.getElementById('about')?.focus({ preventScroll: true }),
-    );
+    revealOnAbout(section);
   };
   const openDocuments = () => {
     setLinkNotice(null);
@@ -1257,6 +1315,42 @@ export default function Workspace({
     setClaimId(null);
     setQuery('');
     setView('predictions');
+    window.scrollTo(0, 0);
+  };
+  const openLabs = (family: string | null = null) => {
+    setLabsFocus(family);
+    setLinkNotice(null);
+    setFilters((f) => ({ ...f, focusId: null }));
+    setClaimId(null);
+    setQuery('');
+    setView('labs');
+    window.scrollTo(0, 0);
+  };
+  const openKinds = (conceptId: string | null = null) => {
+    setKindsFocus(conceptId);
+    setLinkNotice(null);
+    setFilters((f) => ({ ...f, focusId: null }));
+    setClaimId(null);
+    setQuery('');
+    setView('kinds');
+    window.scrollTo(0, 0);
+  };
+  const openPapers = () => {
+    setLinkNotice(null);
+    setFilters((f) => ({ ...f, focusId: null }));
+    setClaimId(null);
+    setQuery('');
+    setView('papers');
+    window.scrollTo(0, 0);
+  };
+  /** Opens the People index, or with an id the organisation or document list. */
+  const openPeople = (index: RecordIndexId | null = null) => {
+    setLinkNotice(null);
+    setFilters((f) => ({ ...f, focusId: null }));
+    setClaimId(null);
+    setQuery('');
+    setIndexId(index);
+    setView('people');
     window.scrollTo(0, 0);
   };
   /**
@@ -1380,11 +1474,16 @@ export default function Workspace({
     else if (target.kind === 'guide') openGuide(target.id);
     else if (target.kind === 'propositions') openPropositions(target.id);
     else if (target.kind === 'predictions') openPredictions();
+    else if (target.kind === 'labs') openLabs();
+    else if (target.kind === 'kinds') openKinds();
+    else if (target.kind === 'papers') openPapers();
+    else if (target.kind === 'people') openPeople();
+    else if (target.kind === 'index') openPeople(target.id);
     else if (target.kind === 'stances') openStances(target.id);
     else if (target.kind === 'years') openYear(null);
     else if (target.kind === 'year') openYear(target.id);
     else if (target.kind === 'question' || target.kind === 'reading') {
-      if (questionStarters.some((s) => s.id === target.id))
+      if (questionStarterFrames.some((s) => s.id === target.id))
         openStarter(target.id);
       else {
         openQuestion(target.id);
@@ -1406,21 +1505,7 @@ export default function Workspace({
     selectEntity(id);
     setView(view === 'map' ? 'map' : 'dossier');
   };
-  const showAboutSection = (id: string) => {
-    openAbout();
-    // The About page can take a few frames to render after another view.
-    const reveal = (frames: number) =>
-      requestAnimationFrame(() => {
-        const heading = document.getElementById(id);
-        if (!heading) {
-          if (frames > 0) reveal(frames - 1);
-          return;
-        }
-        heading.scrollIntoView({ block: 'start' });
-        heading.focus({ preventScroll: true });
-      });
-    reveal(30);
-  };
+  const showAboutSection = (id: string) => openAbout(id);
   /** The banner's “How this works →”: How this was built, on About. */
   const showHowBuilt = () => showAboutSection('about-built');
   const perform = (action: StartAction) =>
@@ -1438,37 +1523,49 @@ export default function Workspace({
                 ? openPropositions(action.id)
                 : action.kind === 'predictions'
                   ? openPredictions()
-                  : action.kind === 'stances'
-                    ? openStances(action.id, action.authors)
-                    : action.kind === 'years'
-                      ? openYear(null)
-                      : action.kind === 'control'
-                        ? openControl(action.id)
-                        : action.kind === 'reading'
-                          ? openQuestion(researchPaths[0].id)
-                          : action.kind === 'question'
-                            ? openStarter(action.id)
-                            : action.kind === 'dossier'
-                              ? openDossier(action.id, action.view)
-                              : action.kind === 'person'
-                                ? openEntity(action.id)
-                                : action.kind === 'claim'
-                                  ? openClaim(action.id)
-                                  : action.kind === 'search'
-                                    ? openSearch(action.q ?? '')
-                                    : action.kind === 'explore'
-                                      ? openExplorer()
-                                      : action.kind === 'how-checked'
-                                        ? showHowBuilt()
-                                        : action.kind === 'not-covered'
-                                          ? showAboutSection(
-                                              'about-not-covered',
-                                            )
-                                          : action.kind === 'elsewhere'
-                                            ? showAboutSection(
-                                                'about-elsewhere',
-                                              )
-                                            : openAbout();
+                  : action.kind === 'labs'
+                    ? openLabs()
+                    : action.kind === 'kinds'
+                      ? openKinds(action.concept ?? null)
+                      : action.kind === 'papers'
+                        ? openPapers()
+                        : action.kind === 'people'
+                          ? openPeople()
+                          : action.kind === 'index'
+                            ? openPeople(action.id)
+                            : action.kind === 'stances'
+                              ? openStances(action.id, action.authors)
+                              : action.kind === 'years'
+                                ? openYear(null)
+                                : action.kind === 'control'
+                                  ? openControl(action.id)
+                                  : action.kind === 'reading'
+                                    ? openQuestion(researchPaths[0].id)
+                                    : action.kind === 'question'
+                                      ? openStarter(action.id)
+                                      : action.kind === 'dossier'
+                                        ? openDossier(action.id, action.view)
+                                        : action.kind === 'person'
+                                          ? openEntity(action.id)
+                                          : action.kind === 'claim'
+                                            ? openClaim(action.id)
+                                            : action.kind === 'search'
+                                              ? openSearch(action.q ?? '')
+                                              : action.kind === 'explore'
+                                                ? openExplorer()
+                                                : action.kind === 'how-checked'
+                                                  ? showHowBuilt()
+                                                  : action.kind ===
+                                                      'not-covered'
+                                                    ? showAboutSection(
+                                                        'about-not-covered',
+                                                      )
+                                                    : action.kind ===
+                                                        'elsewhere'
+                                                      ? showAboutSection(
+                                                          'about-elsewhere',
+                                                        )
+                                                      : openAbout();
   // A start-page link followed while the records loaded opens once.
   const pendingStart = useRef(start);
   useEffect(() => {
@@ -1496,6 +1593,9 @@ export default function Workspace({
               view === 'starter' ||
               view === 'propositions' ||
               view === 'predictions' ||
+              view === 'labs' ||
+              view === 'kinds' ||
+              view === 'papers' ||
               view === 'year' ||
               view === 'guide' ||
               view === 'compare') &&
@@ -1589,15 +1689,23 @@ export default function Workspace({
                         ? 'propositions'
                         : predictionsOpen
                           ? 'predictions'
-                          : yearOpen
-                            ? 'chronicle'
-                            : recordOpen
-                              ? 'record-page'
-                              : claimPageOpen
-                                ? 'claim-page'
-                                : pathOpen || starterOpen
-                                  ? 'question'
-                                  : 'explorer';
+                          : labsOpen
+                            ? 'labs'
+                            : kindsOpen
+                              ? 'kinds'
+                              : papersOpen
+                                ? 'papers'
+                                : peopleOpen
+                                  ? 'people'
+                                  : yearOpen
+                                    ? 'chronicle'
+                                    : recordOpen
+                                      ? 'record-page'
+                                      : claimPageOpen
+                                        ? 'claim-page'
+                                        : pathOpen || starterOpen
+                                          ? 'question'
+                                          : 'explorer';
   const readingPage =
     view === 'home' ||
     view === 'hub' ||
@@ -1610,6 +1718,10 @@ export default function Workspace({
     guideOpen ||
     propositionsOpen ||
     predictionsOpen ||
+    labsOpen ||
+    kindsOpen ||
+    papersOpen ||
+    peopleOpen ||
     yearOpen ||
     recordOpen ||
     claimPageOpen ||
@@ -1657,6 +1769,9 @@ export default function Workspace({
     else if (kind === 'propositions') openPropositions(id);
     else if (kind === 'guide') openGuide(id);
     else if (kind === 'predictions') openPredictions();
+    else if (kind === 'labs') openLabs();
+    else if (kind === 'kinds') openKinds();
+    else if (kind === 'papers') openPapers();
     else openQuestion(id, claim);
     // The row is drawn once the page's code and text have loaded (a
     // propositions collection loads whole with its page): wait for that
@@ -1750,7 +1865,7 @@ export default function Workspace({
                   ? 'search'
                   : !readingPage
                     ? 'explore'
-                    : computePage
+                    : computePage || kindsGuideOpen
                       ? 'institutions'
                       : documentsOpen ||
                           compareOpen ||
@@ -1761,7 +1876,13 @@ export default function Workspace({
                         ? 'governance'
                         : propositionsOpen || predictionsOpen
                           ? 'ideas'
-                          : dossierOpen || pathOpen || profile
+                          : dossierOpen ||
+                              pathOpen ||
+                              profile ||
+                              labsOpen ||
+                              kindsOpen ||
+                              papersOpen ||
+                              peopleOpen
                             ? 'institutions'
                             : null
         }
@@ -1787,16 +1908,25 @@ export default function Workspace({
         {view === 'home' ? (
           <Landing summary={summary} onAction={perform} />
         ) : view === 'hub' ? (
-          <HubPage hub={hubId} summary={summary} onAction={perform} />
+          <HubPage
+            hub={hubId}
+            summary={summary}
+            onAction={perform}
+            extra={
+              hubId === 'institutions' ? (
+                <KeyPapersHubEntry summary={summary} onAction={perform} />
+              ) : null
+            }
+          />
         ) : view === 'about' ? (
           <main className="about-page" id="about" tabIndex={-1}>
             <About
               status={datasetStatus}
-              controlTimelines={controlStructures.length}
+              controlTimelines={controlStructureFrames.length}
               propositionCollections={propositionFrames.length}
               dossiers={summary.dossiers.length}
               questions={researchPaths.length}
-              starters={questionStarters.length}
+              starters={questionStarterFrames.length}
               statements={summary.statements}
               onClaim={openClaim}
             />
@@ -1903,7 +2033,6 @@ export default function Workspace({
           <div className="reading-layout">
             <main className="reading-main" id="documents" tabIndex={-1}>
               <DocumentHistory
-                history={frameworkHistory()}
                 repository={repository}
                 selectedClaimId={claimId}
                 onClaim={selectClaim}
@@ -1949,10 +2078,11 @@ export default function Workspace({
             </main>
             {claimId && <div className="cmp-drawer">{readingInspector}</div>}
           </div>
-        ) : compareOpen && compareId === lawsComparedId ? (
+        ) : compareOpen &&
+          (compareId === lawsComparedId || compareId === releaseTermsId) ? (
           <div className="cmp-layout">
             <main className="reading-main" id="compare" tabIndex={-1}>
-              <LawsCompared
+              <ComparisonPage
                 repository={repository}
                 selectedClaimId={claimId}
                 onClaim={selectClaim}
@@ -2017,15 +2147,15 @@ export default function Workspace({
           <div className="reading-layout">
             <main className="reading-main" id="control" tabIndex={-1}>
               <ControlStructure
-                key={structure.collection.id}
-                structure={structure}
+                key={structure.id}
+                id={structure.id}
                 repository={repository}
                 selectedClaimId={claimId}
                 onClaim={selectClaim}
                 onEntity={openEntity}
                 others={[
-                  ...controlStructures
-                    .filter((c) => c.id !== structure.collection.id)
+                  ...controlStructureFrames
+                    .filter((c) => c.id !== structure.id)
                     .map((c) => ({ id: c.id, title: c.title })),
                   { id: controlTimelinesId, title: controlTimelinesTitle },
                 ]}
@@ -2056,12 +2186,11 @@ export default function Workspace({
           <div className="reading-layout">
             <main className="reading-main" id="commitments" tabIndex={-1}>
               <Commitments
-                view={commitmentsPage()}
                 repository={repository}
                 selectedClaimId={claimId}
                 onClaim={selectClaim}
                 onEntity={openEntity}
-                controls={controlStructures.map((c) => ({
+                controls={controlStructureFrames.map((c) => ({
                   id: c.id,
                   title: c.title,
                 }))}
@@ -2092,8 +2221,8 @@ export default function Workspace({
           <div className="reading-layout">
             <main className="reading-main" id="guide" tabIndex={-1}>
               <FrameworksLaw
-                key={guidePage.collection.id}
-                view={guidePage}
+                key={guidePage.id}
+                id={guidePage.id}
                 repository={repository}
                 selectedClaimId={claimId}
                 onClaim={selectClaim}
@@ -2128,8 +2257,8 @@ export default function Workspace({
           <div className="reading-layout">
             <main className="reading-main" id="guide" tabIndex={-1}>
               <FrameworkChanges
-                key={changesPage.collection.id}
-                view={changesPage}
+                key={changesPage.id}
+                id={changesPage.id}
                 repository={repository}
                 selectedClaimId={claimId}
                 onClaim={selectClaim}
@@ -2165,8 +2294,8 @@ export default function Workspace({
           <div className="reading-layout">
             <main className="reading-main" id="guide" tabIndex={-1}>
               <ComputeBuildout
-                key={computePage.collection.id}
-                view={computePage}
+                key={computePage.id}
+                id={computePage.id}
                 repository={repository}
                 selectedClaimId={claimId}
                 onClaim={selectClaim}
@@ -2233,6 +2362,148 @@ export default function Workspace({
               </aside>
             )}
           </div>
+        ) : labsOpen ? (
+          <div className="reading-layout">
+            <main className="reading-main" id="labs" tabIndex={-1}>
+              <PeopleAndLabs
+                repository={repository}
+                selectedClaimId={claimId}
+                onClaim={selectClaim}
+                onPerson={(id: string) => openEntity(id)}
+                onDossier={(id: string) => openDossier(id)}
+                focusFamily={labsFocus}
+              />
+            </main>
+            {claimId ? (
+              readingInspector
+            ) : (
+              <aside className="reading-aside" aria-label="Reading guide">
+                <h2>Inspect any record</h2>
+                <p>
+                  Select a statement to open its record here, with the source
+                  passage, where it sits in the source and when it was checked.
+                  Close the panel to return to your place.
+                </p>
+                <p>
+                  Each row is one record. Two rows about one person are two
+                  records, not a statement that the person went from one
+                  organisation to the other.
+                </p>
+              </aside>
+            )}
+          </div>
+        ) : kindsOpen ? (
+          <div className="reading-layout">
+            <main className="reading-main" id="kinds" tabIndex={-1}>
+              <KindsOfAi
+                repository={repository}
+                selectedClaimId={claimId}
+                onClaim={selectClaim}
+                onRecord={openRecord}
+                onGuide={openGuide}
+                focusConcept={kindsFocus}
+              />
+            </main>
+            {claimId ? (
+              readingInspector
+            ) : (
+              <aside className="reading-aside" aria-label="Reading guide">
+                <h2>Inspect any record</h2>
+                <p>
+                  Select a statement to open its record here, with the source
+                  passage, where it sits in the source and when it was checked.
+                  Close the panel to return to your place.
+                </p>
+                <p>
+                  Each row is one record. Two texts listed one after the other
+                  are two records: the order is the order of their dates.
+                </p>
+              </aside>
+            )}
+          </div>
+        ) : papersOpen ? (
+          <div className="reading-layout">
+            <main className="reading-main" id="papers" tabIndex={-1}>
+              <KeyPapers
+                repository={repository}
+                selectedClaimId={claimId}
+                onClaim={selectClaim}
+                onRecord={openRecord}
+                onPropositions={(id: string, claim: string) =>
+                  openInCollection('propositions', id, claim)
+                }
+              />
+            </main>
+            {claimId ? (
+              readingInspector
+            ) : (
+              <aside className="reading-aside" aria-label="Reading guide">
+                <h2>Inspect any record</h2>
+                <p>
+                  Select a statement or a citing document to open its record
+                  here, with the source passage, where it sits in the source and
+                  when it was checked. Close the panel to return to your place.
+                </p>
+                <p>
+                  Each work is listed on a stated basis. The order is the order
+                  of the works’ dates, not a ranking.
+                </p>
+              </aside>
+            )}
+          </div>
+        ) : kindsGuideOpen ? (
+          <div className="reading-layout">
+            <main className="reading-main" id="guide" tabIndex={-1}>
+              <KindsOfAiGuide
+                repository={repository}
+                selectedClaimId={claimId}
+                onClaim={selectClaim}
+                onKinds={(conceptId?: string) => openKinds(conceptId ?? null)}
+                onPropositions={openPropositions}
+                onPredictions={openPredictions}
+                onPapers={openPapers}
+                onRecord={openRecord}
+              />
+            </main>
+            {claimId ? (
+              readingInspector
+            ) : (
+              <aside className="reading-aside" aria-label="Reading guide">
+                <h2>Inspect any record</h2>
+                <p>
+                  Select a statement to open its record here, with the source
+                  passage, where it sits in the source and when it was checked.
+                  Close the panel to return to your place.
+                </p>
+                <p>
+                  The boxed guide text is a reading aid. The records below it
+                  carry the evidence.
+                </p>
+              </aside>
+            )}
+          </div>
+        ) : peopleOpen ? (
+          <div className="reading-layout">
+            <main className="reading-main" id="people" tabIndex={-1}>
+              {indexId ? (
+                <RecordIndex
+                  id={indexId}
+                  onRecord={(id: string) =>
+                    indexId === 'organisations'
+                      ? openDossier(id)
+                      : openEntity(id)
+                  }
+                  onIndex={(id: RecordIndexId) => openPeople(id)}
+                />
+              ) : (
+                <PeopleIndex
+                  repository={repository}
+                  onPerson={(id: string) => openEntity(id)}
+                  onLabs={() => openLabs()}
+                />
+              )}
+            </main>
+          </div>
         ) : predictionsOpen ? (
           <div className="reading-layout">
             <main className="reading-main" id="predictions" tabIndex={-1}>
@@ -2267,7 +2538,6 @@ export default function Workspace({
               <PropositionStances
                 key={propositionsId}
                 collectionId={propositionsId || null}
-                summary={summary}
                 repository={repository}
                 selectedClaimId={claimId}
                 onClaim={selectClaim}
@@ -2314,12 +2584,12 @@ export default function Workspace({
               </aside>
             )}
           </div>
-        ) : starterView ? (
+        ) : starter ? (
           <div className="reading-layout">
             <main className="reading-main" id="question" tabIndex={-1}>
               <QuestionStarter
-                key={starterView.definition.id}
-                view={starterView}
+                key={starter.id}
+                id={starter.id}
                 section={starterSection}
                 repository={repository}
                 selectedClaimId={claimId}
@@ -2399,6 +2669,7 @@ export default function Workspace({
                 repository={repository}
                 collections={claimCollections}
                 onEntity={openRecord}
+                onDossier={(id: string) => openDossier(id)}
                 onExplore={() => {
                   setFilters((f) => ({ ...f, focusId: claimPage!.subject }));
                   setView('claims');
@@ -2440,7 +2711,7 @@ export default function Workspace({
                     }
                     onHistory={
                       record.family &&
-                      frontierSafetyFrameworks.families.includes(
+                      frontierSafetyFrameworksFrame.families.includes(
                         record.family.family,
                       )
                         ? openDocuments
@@ -2554,6 +2825,16 @@ export default function Workspace({
                     </button>
                   </div>
                 )}
+                <NavLink
+                  className="text-button search-full-text"
+                  href={referencePath({ kind: 'search' })}
+                  onOpen={() => openSearch()}
+                >
+                  Search the full text of claims, passages and sources →
+                </NavLink>
+                <p className="small-note rail-note">
+                  This box finds names and aliases only.
+                </p>
                 <span className="eyebrow rail-label">Browse by topic</span>
                 <div className="view-nav">
                   {(['all', ...topics] as const).map((topic) => (
@@ -2575,6 +2856,14 @@ export default function Workspace({
                     </button>
                   ))}
                 </div>
+                <p className="small-note rail-note topic-count-note">
+                  The numbers count claims. All topics is every claim the
+                  explorer draws; the{' '}
+                  {(facts.claims - facts.explorable).toLocaleString('en-GB')}{' '}
+                  proposition records of the dataset’s{' '}
+                  {facts.claims.toLocaleString('en-GB')} claims are on their
+                  collection pages and in full-text search.
+                </p>
                 <span className="eyebrow rail-label">Core institutions</span>
                 <div className="anchor-nav">
                   {repository.data.meta.anchors.map((id) => (
@@ -2589,16 +2878,30 @@ export default function Workspace({
                     </button>
                   ))}
                 </div>
+                <NavLink
+                  className="text-button search-full-text"
+                  href={referencePath({ kind: 'index', id: 'organisations' })}
+                  onOpen={() => openPeople('organisations')}
+                >
+                  Every organisation, A–Z →
+                </NavLink>
+                <NavLink
+                  className="text-button search-full-text"
+                  href={referencePath({ kind: 'index', id: 'documents' })}
+                  onOpen={() => openPeople('documents')}
+                >
+                  Every document, A–Z →
+                </NavLink>
                 <span className="eyebrow rail-label">Document histories</span>
                 <div className="anchor-nav">
                   <NavLink
                     href={referencePath({
                       kind: 'documents',
-                      id: frontierSafetyFrameworks.id,
+                      id: frontierSafetyFrameworksFrame.id,
                     })}
                     onOpen={openDocuments}
                   >
-                    {frontierSafetyFrameworks.title}
+                    {frontierSafetyFrameworksFrame.title}
                     <span aria-hidden="true">↗</span>
                   </NavLink>
                 </div>
@@ -2819,8 +3122,8 @@ export default function Workspace({
                     </div>
                     <p className="result-count" role="status">
                       {/* Counted and drawn by their relations alone. */}
-                      {selected('entities', visible.entities).length} people,
-                      organisations and other records ·{' '}
+                      {selected('entities', visible.entities).length} records of
+                      the type shown ·{' '}
                       {
                         selected('claims', visible.claims).filter(
                           (c) => c.object.kind === 'entity',
@@ -2844,7 +3147,7 @@ export default function Workspace({
                     path={dossierPath}
                     onRead={() => dossierPath && openQuestion(dossierPath.id)}
                     control={(() => {
-                      const c = controlStructures.find(
+                      const c = controlStructureFrames.find(
                         (s) => s.organisationId === dossier.institution.id,
                       );
                       return c
@@ -2868,6 +3171,7 @@ export default function Workspace({
                         : undefined
                     }
                     onRecordPage={openEntity}
+                    onLabs={(familyId: string) => openLabs(familyId)}
                     repository={repository}
                     selectedClaimId={claimId}
                     onClaim={selectClaim}

@@ -17,26 +17,34 @@ import {
   type StoredLayout,
 } from './layout';
 import type { LayoutAnswer, LayoutRequest } from './layout-worker';
+import { fetchedParts } from './fetched-parts';
 
 const files = new Map<string, Promise<StoredLayout[]>>();
 
-/** The layouts stored at a path; none when the file cannot be read. */
+/**
+ * The layouts stored at a path; none when the file cannot be read. A
+ * dossier's map slice is in the same file (`mapSlicePath`): when the page
+ * has fetched it as a part of the records, its layouts are read from that.
+ */
 function stored(path: string) {
   let file = files.get(path);
   if (!file) {
-    file = fetch(path)
-      .then((response) => {
+    const part = fetchedParts.get(path) as
+      Promise<Partial<LayoutFile>> | undefined;
+    file = (
+      part ??
+      fetch(path).then((response) => {
         if (!response.ok) throw new Error(`${path}: ${response.status}`);
         return response.json() as Promise<LayoutFile>;
       })
-      .then(
-        (f) => f.layouts,
-        (error: unknown) => {
-          console.warn('No stored map layout; laying it out here', error);
-          files.delete(path);
-          return [];
-        },
-      );
+    ).then(
+      (f) => f.layouts ?? [],
+      (error: unknown) => {
+        console.warn('No stored map layout; laying it out here', error);
+        files.delete(path);
+        return [];
+      },
+    );
     files.set(path, file);
   }
   return file;

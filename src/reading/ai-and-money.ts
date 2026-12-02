@@ -45,6 +45,7 @@ export const aiAndMoney: PropositionsCollection = {
       'Every quotation was matched mechanically against the retrieved text, both times. Paraphrases are labelled as such. Quotations in Chinese, Danish, Finnish, Norwegian and Swedish keep the original with a working English translation.',
       'A fresh-context audit by a Claude model re-read a sample of records. Two checks by an OpenAI model followed, each answering blind before it compared its answers with the records. The maintainer decided the disagreements on 2026-11-03 and 2026-11-04.',
       'After admission, a blind audit by an OpenAI model of a sample of admitted records (2026-11-09) led to corrections applied on 2026-11-10: the J12 headline above, a committee’s voice for the Bank of England’s Financial Stability in Focus, and three events re-filed from announced to stated as under way. The maintainer decided the held items on 2026-11-10.',
+      'A second blind audit by an OpenAI model (2026-11-14) sampled the corrected records. It found that the new J12 headline only partly met the criterion. J12’s records were re-read against the criterion on 2026-11-14: three texts that leave open whether existing rules suffice are now context, and the J12 headline moved again (corrections below).',
     ],
     gaps: [
       'Securities regulators enter only through IOSCO and the bodies named. Two speeches by Scott W. Bauguess of the US Securities and Exchange Commission (21 October 2016 and 21 June 2017), on the SEC’s use of machine learning in supervision, are not recorded.',
@@ -109,12 +110,26 @@ export const aiAndMoney: PropositionsCollection = {
       replaced:
         'Brainard, “What Are We Learning about Artificial Intelligence in Financial Services?”, a speech of 13 November 2018, headlined as earliest located at admission on 2026-11-06.',
       reason:
-        'A blind audit by a model of another family, adjudicated on 2026-11-09, read the speech as a starting point: it calls existing guardrails “a good place to start” while the approach to AI is assessed, and does not state that existing rules broadly apply. Re-filed as context; Proudman, “Managing Machines: the governance of artificial intelligence”, a speech of 4 June 2019, is earliest located.',
+        'A blind audit by a model of another family, adjudicated on 2026-11-09, read the speech as a starting point: it calls existing guardrails “a good place to start” while the approach to AI is assessed, and does not state that existing rules broadly apply. Re-filed as context; Proudman, “Managing Machines: the governance of artificial intelligence”, a speech of 4 June 2019, was named earliest located until 2026-11-14 (next correction).',
       claimIds: [
         'am-u12-frb-2018-brainard-ai',
         'am-u12-boe-2019-proudman-managing-machines',
       ],
       recordedAt: '2026-11-10',
+    },
+    {
+      propositionId: 'existing-frameworks-cover-ai',
+      replaced:
+        'Proudman, “Managing Machines: the governance of artificial intelligence”, a speech of 4 June 2019, headlined as earliest located from 2026-11-09.',
+      reason:
+        'A second blind audit by a model of another family (2026-11-14) read the speech as applying existing governance and accountability rules to firms using AI while leaving open whether existing frameworks broadly suffice and whether AI needs rules of its own. Re-filed as context, with two later texts that leave the same question open: De Nederlandsche Bank’s discussion paper of 25 July 2019 and FSI Insights No 35 (August 2021). The joint consultation paper of BaFin and the Deutsche Bundesbank on machine learning in risk models (15 July 2021) is earliest located: it asks whether machine learning needs a fundamentally new supervisory approach and answers that the existing rules are largely transferable.',
+      claimIds: [
+        'am-u12-boe-2019-proudman-managing-machines',
+        'am-u12-dnb-2019-ai-principles',
+        'am-u12-fsi-2021-insights-35',
+        'am-u12-buba-2021-ml-risk-models-consultation',
+      ],
+      recordedAt: '2026-11-14',
     },
   ],
   limits: [

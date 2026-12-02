@@ -9,11 +9,16 @@ import { dateOf, timeLabel } from './query';
  * only orders matches by where and how completely the terms occur.
  */
 
+/**
+ * Record groups in the order results list them: people, organisations,
+ * documents and other named records first (maintainer decision 6 of
+ * 2026-11-15), then claims, evidence passages and sources.
+ */
 export const searchRecordTypes = [
+  'entity',
   'claim',
   'passage',
   'source',
-  'entity',
 ] as const;
 export type SearchRecordType = (typeof searchRecordTypes)[number];
 

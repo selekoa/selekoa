@@ -10,6 +10,9 @@ const admitted = '2026-10-30';
 /** The maintainer's answers of 2026-11-07 on the re-check sheet and the reads of that day. */
 const settled = '2026-11-07';
 
+/** The maintainer's answers of 2026-11-16 on the re-check retrieval (decision 2a). */
+const retrieval = '2026-11-16';
+
 export const orbitalCompute: PropositionsCollection = {
   id: frame.id,
   version: frame.version,
@@ -161,6 +164,19 @@ export const orbitalCompute: PropositionsCollection = {
       claimIds: ['cpo-orb-oc3-periola-kolawole-2019', 'cpo-orb-oc3-lumen-2024'],
       recordedAt: settled,
     },
+    {
+      propositionId: 'oc10-ground-bandwidth',
+      replaced:
+        'No earliest located headline: under re-check from 2026-11-02. Before that, Google Research’s Project Suncatcher post (2025) was headlined.',
+      reason:
+        'Moved on 2026-11-16 to Turyshev’s preprint of 29 April 2026, by the maintainer’s decision on the re-check retrieval (decision 2a). Both model families found that the Suncatcher post names high-bandwidth ground communications as a challenge without saying which workloads ground links limit, so its record is now context; Turyshev’s preprint, already recorded as stating the proposition, is the earliest located text that does. A text found by the retrieval of 2026-11-16, Sun and others’ preprint of 12 May 2026, is recorded after it.',
+      claimIds: [
+        'cpo-orb-oc10-turyshev-2026',
+        'cpo-orb-oc10-suncatcher-blog-2025',
+        'cpo-orb-oc10-sun-2026',
+      ],
+      recordedAt: retrieval,
+    },
   ],
   limits: [
     '“Earliest located” means the earliest text found by the searches described under “How we searched”. It is not a claim of first use.',
@@ -168,7 +184,6 @@ export const orbitalCompute: PropositionsCollection = {
     'Figures in arguments, such as launch prices or radiator areas, are each text’s own, under its own assumptions, and are not compared across texts.',
     'Each record carries the date its work is dated by. Where the quoted wording is known only from a later copy, the date from which it is attested is shown.',
     'The radiation proposition (O7) counts only texts that discuss computing placed in orbit for this purpose. Texts on radiation effects in space electronics in general are not counted; the 1989 paper recorded as context is one.',
-    'The codes O1 to O11 correspond to OC1 to OC11 in the research pack the records come from.',
     'A machine selected and classified these records, and machine checks from two model families re-examined them.',
   ],
   axis: frame.axis,

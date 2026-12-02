@@ -35,8 +35,8 @@ test('propositions page names earliest located texts, keeps dates apart and labe
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
     'Propositions about superintelligence, 1863–2025',
   );
-  // The scope is stated once, with the known gaps.
-  const search = page.locator('.prop-search');
+  // The scope is stated once, with the known gaps, in closed drawers.
+  const search = page.locator('.method-drawers');
   await expect(search).toContainText(
     'It is not a claim that no earlier text exists',
   );
@@ -137,11 +137,11 @@ test('Yudkowsky argument page pairs earlier views with later texts and shows con
     'Eliezer Yudkowsky’s arguments on common claims about AI',
   );
   // The scope is stated once; engagement follows the message-level rule.
-  const search = page.locator('.prop-search');
+  const search = page.locator('.method-drawers');
   await expect(search).toContainText(
     'passages from Yudkowsky’s own writing only',
   );
-  await search.getByText('Methods').click();
+  await search.locator('summary', { hasText: 'How we searched' }).click();
   await expect(search).toContainText('message-level rule');
   // Y02: an earlier view is listed with his later texts that contest it.
   const y02 = page.locator('#proposition-y02');
@@ -226,12 +226,12 @@ test('economics page names tier-1 and tier-2 earliest texts and shows conditions
     'Economics of machine intelligence: texts from 1952 to 2026 that state, contest or bear on its propositions',
   );
   // The scope is stated once, with the known gaps and the Finnish strand.
-  const search = page.locator('.prop-search');
+  const search = page.locator('.method-drawers');
   await expect(search).toContainText(
     'within tier 1 unless the page says tier 2',
   );
   await expect(search).toContainText('The Shape of Automation (1965)');
-  await search.getByText('Venues and years searched').click();
+  await search.locator('summary', { hasText: 'How we searched' }).click();
   await expect(search).toContainText('Kansantaloudellinen aikakauskirja');
   // G07: the tier-1 and tier-2 earliest texts are named separately.
   const g07 = page.locator('#proposition-g07');

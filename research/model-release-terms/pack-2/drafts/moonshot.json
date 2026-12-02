@@ -1,0 +1,609 @@
+{
+  "group": "moonshot",
+  "drafter": "Claude (Opus 5.5), pack session of 2026-11-26",
+  "texts": [
+    {
+      "id": "kimi-k2-licence",
+      "developer": "moonshot",
+      "family": "kimi-licence",
+      "familyLabel": "Kimi licence",
+      "kind": "licence",
+      "subtype": "Licence",
+      "readWith": [],
+      "status": "confirmed",
+      "inventory": ["already in the dataset"],
+      "label": "Modified MIT License (Kimi K2, 2025; reissued for Kimi K2-Thinking)",
+      "dates": {
+        "printed": null,
+        "published": {
+          "date": "2025-07-11",
+          "precision": "day",
+          "basis": "attested: Kimi-K2 initial commit (11 July 2025), as in the dataset; the text prints \"Copyright (c) 2025 Moonshot AI\""
+        }
+      },
+      "expressions": ["c2-src-kimi-k2-license", "c2-src-kimi-k2t-license"],
+      "primary": "c2-src-kimi-k2-license",
+      "copies": [
+        {
+          "source": "c2-src-kimi-k2-license",
+          "issuedAs": "Kimi-K2 LICENSE (GitHub)",
+          "attested": "2025-07-11 (d778e270)"
+        },
+        {
+          "source": "c2-src-kimi-k2t-license",
+          "issuedAs": "Kimi-K2-Thinking LICENSE (Hugging Face)",
+          "attested": "2025-11-06 (357b94ae)"
+        }
+      ],
+      "rule3": "The Kimi-K2-Thinking file is identical after normalisation, the model name \"Kimi K2\" included (tools.mjs cmp: 0 changed lines). The dataset holds it as a separate document, `kimi-k2-thinking-licence` (open question 6).",
+      "datasetDocument": "kimi-k2-licence"
+    },
+    {
+      "id": "kimi-k3-licence",
+      "developer": "moonshot",
+      "family": "kimi-licence",
+      "familyLabel": "Kimi licence",
+      "kind": "licence",
+      "subtype": "Licence",
+      "readWith": [],
+      "status": "confirmed",
+      "inventory": ["already in the dataset"],
+      "label": "Kimi K3 License (2026)",
+      "dates": {
+        "printed": null,
+        "published": {
+          "date": "2026-07-27",
+          "precision": "day",
+          "basis": "attested: Kimi-K3 LICENSE at 2496450e, as in the dataset; the text prints \"Copyright (c) 2026 Moonshot AI\""
+        }
+      },
+      "expressions": ["c2-src-kimi-k3-license"],
+      "primary": "c2-src-kimi-k3-license",
+      "datasetDocument": "kimi-k3-licence"
+    }
+  ],
+  "sources": [
+    {
+      "key": "c2-src-kimi-k2-license",
+      "text": "kimi-k2-licence",
+      "datasetSource": "c2-src-kimi-k2-license",
+      "title": "Kimi-K2 LICENSE (Modified MIT License)",
+      "publisher": "MoonshotAI (GitHub)",
+      "url": "https://raw.githubusercontent.com/MoonshotAI/Kimi-K2/d778e270ff3551ef3e42a085dd474760501a95b7/LICENSE",
+      "officialUrl": "https://raw.githubusercontent.com/MoonshotAI/Kimi-K2/d778e270ff3551ef3e42a085dd474760501a95b7/LICENSE",
+      "archive": {
+        "capture": "https://web.archive.org/web/20261028220827/https://raw.githubusercontent.com/MoonshotAI/Kimi-K2/d778e270ff3551ef3e42a085dd474760501a95b7/LICENSE",
+        "capturedAt": "2026-10-28",
+        "checked": true
+      },
+      "language": "en"
+    },
+    {
+      "key": "c2-src-kimi-k2t-license",
+      "text": "kimi-k2-licence",
+      "datasetSource": "c2-src-kimi-k2t-license",
+      "title": "Kimi-K2-Thinking LICENSE (Modified MIT License)",
+      "publisher": "moonshotai (Hugging Face)",
+      "url": "https://huggingface.co/moonshotai/Kimi-K2-Thinking/raw/357b94aee9d50ec88e5e6dd9550fd7f957cb1baa/LICENSE",
+      "officialUrl": "https://huggingface.co/moonshotai/Kimi-K2-Thinking/raw/357b94aee9d50ec88e5e6dd9550fd7f957cb1baa/LICENSE",
+      "archive": {
+        "capture": "https://web.archive.org/web/20261028220857/https://huggingface.co/moonshotai/Kimi-K2-Thinking/raw/357b94aee9d50ec88e5e6dd9550fd7f957cb1baa/LICENSE",
+        "capturedAt": "2026-10-28",
+        "checked": true
+      },
+      "language": "en"
+    },
+    {
+      "key": "c2-src-kimi-k3-license",
+      "text": "kimi-k3-licence",
+      "datasetSource": "c2-src-kimi-k3-license",
+      "title": "Kimi-K3 LICENSE (Kimi K3 License)",
+      "publisher": "moonshotai (Hugging Face)",
+      "url": "https://huggingface.co/moonshotai/Kimi-K3/raw/2496450e92e425c886db095102a52a6682ca3970/LICENSE",
+      "officialUrl": "https://huggingface.co/moonshotai/Kimi-K3/raw/2496450e92e425c886db095102a52a6682ca3970/LICENSE",
+      "archive": {
+        "capture": "https://web.archive.org/web/20261028223741/https://huggingface.co/moonshotai/Kimi-K3/raw/2496450e92e425c886db095102a52a6682ca3970/LICENSE",
+        "capturedAt": "2026-10-28",
+        "checked": true
+      },
+      "language": "en"
+    }
+  ],
+  "cells": [
+    {
+      "text": "kimi-k2-licence",
+      "question": "Q01",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (MIT text and the modification paragraph).",
+        "setAside": [
+          {
+            "locator": "Copyright line",
+            "reason": "\"Copyright (c) 2025 Moonshot AI\" is a copyright year (open question 3)."
+          }
+        ]
+      }
+    },
+    {
+      "text": "kimi-k2-licence",
+      "question": "Q02",
+      "status": "stated",
+      "passages": [
+        {
+          "source": "c2-src-kimi-k2-license",
+          "locator": "Permission paragraph",
+          "paraphrase": "The MIT permission to deal in the Software without restriction, including to use, copy, modify, merge, publish, distribute, sublicense and sell copies."
+        }
+      ]
+    },
+    {
+      "text": "kimi-k2-licence",
+      "question": "Q03",
+      "status": "stated",
+      "passages": [
+        {
+          "source": "c2-src-kimi-k2-license",
+          "locator": "Permission paragraph; modification",
+          "paraphrase": "Selling is permitted; commercial products above the threshold must display the model name."
+        }
+      ],
+      "note": "Permitted; no separate licence is required."
+    },
+    {
+      "text": "kimi-k2-licence",
+      "question": "Q04",
+      "status": "not-found",
+      "note": "The preparer read partly and the checker not found (cross-family check of 2026-11-27, RT2-040); not found is the adjudication of 2026-11-27: the criterion asks for a further licence or permission.",
+      "search": {
+        "read": "Whole licence (MIT text and the modification paragraph).",
+        "setAside": [
+          {
+            "locator": "LICENSE, final paragraph",
+            "reason": "Commercial products or services with more than 100 million monthly active users or 20 million US dollars monthly revenue must display \"Kimi K2\" prominently on their user interface (Q05, which cites the dataset claim): the consequence is a display duty, not a further licence or permission."
+          }
+        ]
+      }
+    },
+    {
+      "text": "kimi-k2-licence",
+      "question": "Q05",
+      "status": "stated",
+      "passages": [
+        {
+          "source": "c2-src-kimi-k2-license",
+          "locator": "LICENSE, final paragraph",
+          "paraphrase": "The licence’s final paragraph names its only modification: commercial products or services above 100 million monthly active users or 20 million US dollars monthly revenue must prominently display “Kimi K2” on their user interface.",
+          "evidence": "c2-ev-moonshot-k2-licence-display"
+        }
+      ],
+      "cites": [
+        {
+          "claim": "c2-moonshot-k2-licence-display"
+        }
+      ],
+      "note": "Commercial products above the threshold must display \"Kimi K2\" on their user interface; copies keep the MIT notices."
+    },
+    {
+      "text": "kimi-k2-licence",
+      "question": "Q06",
+      "status": "stated",
+      "passages": [
+        {
+          "source": "c2-src-kimi-k2-license",
+          "locator": "Condition",
+          "paraphrase": "The permission notice must be included in all copies or substantial portions."
+        }
+      ]
+    },
+    {
+      "text": "kimi-k2-licence",
+      "question": "Q07",
+      "status": "stated",
+      "passages": [
+        {
+          "source": "c2-src-kimi-k2-license",
+          "locator": "Permission paragraph; modification paragraph",
+          "paraphrase": "Modifying and merging are permitted; the display duty applies to derivative works too."
+        }
+      ]
+    },
+    {
+      "text": "kimi-k2-licence",
+      "question": "Q08",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (MIT text and the modification paragraph).",
+        "setAside": []
+      }
+    },
+    {
+      "text": "kimi-k2-licence",
+      "question": "Q09",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (MIT text and the modification paragraph).",
+        "setAside": []
+      }
+    },
+    {
+      "text": "kimi-k2-licence",
+      "question": "Q10",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (MIT text and the modification paragraph).",
+        "setAside": []
+      }
+    },
+    {
+      "text": "kimi-k2-licence",
+      "question": "Q11",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (MIT text and the modification paragraph).",
+        "setAside": []
+      }
+    },
+    {
+      "text": "kimi-k2-licence",
+      "question": "Q12",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (MIT text and the modification paragraph).",
+        "setAside": []
+      }
+    },
+    {
+      "text": "kimi-k2-licence",
+      "question": "Q13",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (MIT text and the modification paragraph).",
+        "setAside": []
+      }
+    },
+    {
+      "text": "kimi-k2-licence",
+      "question": "Q14",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (MIT text and the modification paragraph).",
+        "setAside": [
+          {
+            "locator": "Disclaimer or liability clause",
+            "reason": "\"Contract\" names a legal theory of liability; not terms for government users."
+          }
+        ]
+      }
+    },
+    {
+      "text": "kimi-k2-licence",
+      "question": "Q15",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (MIT text and the modification paragraph).",
+        "setAside": []
+      }
+    },
+    {
+      "text": "kimi-k2-licence",
+      "question": "Q16",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (MIT text and the modification paragraph).",
+        "setAside": []
+      }
+    },
+    {
+      "text": "kimi-k2-licence",
+      "question": "Q17",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (MIT text and the modification paragraph).",
+        "setAside": [
+          {
+            "locator": "Permission or grant clause",
+            "reason": "\"Modify\" concerns modifying the model; the licence states no right to change its own terms."
+          }
+        ]
+      }
+    },
+    {
+      "text": "kimi-k2-licence",
+      "question": "Q18",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (MIT text and the modification paragraph).",
+        "setAside": []
+      }
+    },
+    {
+      "text": "kimi-k2-licence",
+      "question": "Q19",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (MIT text and the modification paragraph).",
+        "setAside": []
+      }
+    },
+    {
+      "text": "kimi-k3-licence",
+      "question": "Q01",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (permission paragraph, Sections 1–5, contact line).",
+        "setAside": [
+          {
+            "locator": "Copyright line",
+            "reason": "\"Copyright (c) 2026 Moonshot AI\" is a copyright year (open question 3)."
+          }
+        ]
+      }
+    },
+    {
+      "text": "kimi-k3-licence",
+      "question": "Q02",
+      "status": "stated",
+      "passages": [
+        {
+          "source": "c2-src-kimi-k3-license",
+          "locator": "Permission paragraph",
+          "paraphrase": "Permission free of charge to deal in the Software (weights, parameters, configuration files, inference and training code, documentation) without restriction, including to use, copy, modify, merge, publish, distribute, sublicense and sell copies, and to run, deploy, fine-tune and create derivative works."
+        }
+      ]
+    },
+    {
+      "text": "kimi-k3-licence",
+      "question": "Q03",
+      "status": "stated",
+      "passages": [
+        {
+          "source": "c2-src-kimi-k3-license",
+          "locator": "LICENSE, Section 2, second paragraph, end",
+          "quote": "the Licensee must enter into a separate agreement with Moonshot AI",
+          "evidence": "c2-ev-moonshot-k3-licence-maas"
+        },
+        {
+          "source": "c2-src-kimi-k3-license",
+          "locator": "LICENSE, Section 2, second paragraph, with the definition in its first paragraph and the exemptions of Section 4",
+          "paraphrase": "Section 2 applies if the Licensee or any of its affiliates operates a Model as a Service business and the aggregate revenue of the Licensee and its affiliates exceeds 20 million US dollars, or the equivalent in other currencies, in total over any consecutive 12 months; Section 4 exempts internal use and use through Moonshot AI’s official products or certified inference partners.",
+          "evidence": "c2-ev-moonshot-k3-licence-maas-trigger"
+        }
+      ],
+      "cites": [
+        {
+          "claim": "c2-moonshot-k3-licence-maas"
+        }
+      ],
+      "note": "Commercial use is permitted except that a Model-as-a-Service business above the revenue threshold needs a separate agreement; internal use and use through Moonshot AI’s products or certified partners are excepted (Section 4)."
+    },
+    {
+      "text": "kimi-k3-licence",
+      "question": "Q04",
+      "status": "stated",
+      "passages": [
+        {
+          "source": "c2-src-kimi-k3-license",
+          "locator": "LICENSE, Section 2, second paragraph, with the definition in its first paragraph and the exemptions of Section 4",
+          "paraphrase": "Section 2 applies if the Licensee or any of its affiliates operates a Model as a Service business and the aggregate revenue of the Licensee and its affiliates exceeds 20 million US dollars, or the equivalent in other currencies, in total over any consecutive 12 months; Section 4 exempts internal use and use through Moonshot AI’s official products or certified inference partners.",
+          "evidence": "c2-ev-moonshot-k3-licence-maas-trigger"
+        },
+        {
+          "source": "c2-src-kimi-k3-license",
+          "locator": "Section 3",
+          "paraphrase": "Commercial products or services above 100 million monthly active users or 20 million US dollars in monthly revenue must display \"Kimi K3\"."
+        }
+      ],
+      "cites": [
+        {
+          "claim": "c2-moonshot-k3-licence-maas"
+        }
+      ],
+      "note": "Two thresholds: aggregate revenue above 20 million US dollars over any twelve months, for a Model-as-a-Service business, requires a separate agreement; the users-or-revenue threshold of Section 3 requires a displayed name."
+    },
+    {
+      "text": "kimi-k3-licence",
+      "question": "Q05",
+      "status": "stated",
+      "passages": [
+        {
+          "source": "c2-src-kimi-k3-license",
+          "locator": "Sections 1 and 3",
+          "paraphrase": "Copies keep the copyright and permission notices; commercial products above the threshold must prominently display \"Kimi K3\" on their user interface."
+        }
+      ]
+    },
+    {
+      "text": "kimi-k3-licence",
+      "question": "Q06",
+      "status": "stated",
+      "passages": [
+        {
+          "source": "c2-src-kimi-k3-license",
+          "locator": "Section 1",
+          "paraphrase": "The copyright and permission notices must be included in all copies or substantial portions."
+        }
+      ]
+    },
+    {
+      "text": "kimi-k3-licence",
+      "question": "Q07",
+      "status": "stated",
+      "passages": [
+        {
+          "source": "c2-src-kimi-k3-license",
+          "locator": "Permission paragraph; Sections 2–3",
+          "paraphrase": "Fine-tuning, modifying and creating derivative works are permitted; both conditions apply to derivative works."
+        }
+      ]
+    },
+    {
+      "text": "kimi-k3-licence",
+      "question": "Q08",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (permission paragraph, Sections 1–5, contact line).",
+        "setAside": [
+          {
+            "locator": "Permission paragraph",
+            "reason": "Permits fine-tuning the Software itself; nothing on training another model with it or its outputs."
+          }
+        ]
+      }
+    },
+    {
+      "text": "kimi-k3-licence",
+      "question": "Q09",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (permission paragraph, Sections 1–5, contact line).",
+        "setAside": [
+          {
+            "locator": "Sections 4 and 5",
+            "reason": "Outputs appear in the internal-use exception and the disclaimer; no statement of who holds rights in them."
+          }
+        ]
+      }
+    },
+    {
+      "text": "kimi-k3-licence",
+      "question": "Q10",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (permission paragraph, Sections 1–5, contact line).",
+        "setAside": []
+      }
+    },
+    {
+      "text": "kimi-k3-licence",
+      "question": "Q11",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (permission paragraph, Sections 1–5, contact line).",
+        "setAside": []
+      }
+    },
+    {
+      "text": "kimi-k3-licence",
+      "question": "Q12",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (permission paragraph, Sections 1–5, contact line).",
+        "setAside": []
+      }
+    },
+    {
+      "text": "kimi-k3-licence",
+      "question": "Q13",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (permission paragraph, Sections 1–5, contact line).",
+        "setAside": []
+      }
+    },
+    {
+      "text": "kimi-k3-licence",
+      "question": "Q14",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (permission paragraph, Sections 1–5, contact line).",
+        "setAside": [
+          {
+            "locator": "Disclaimer or liability clause",
+            "reason": "\"Contract\" names a legal theory of liability; not terms for government users."
+          }
+        ]
+      }
+    },
+    {
+      "text": "kimi-k3-licence",
+      "question": "Q15",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (permission paragraph, Sections 1–5, contact line).",
+        "setAside": []
+      }
+    },
+    {
+      "text": "kimi-k3-licence",
+      "question": "Q16",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (permission paragraph, Sections 1–5, contact line).",
+        "setAside": [
+          {
+            "locator": "Section 2, \"Model as a Service\"",
+            "reason": "\"Access to\" describes a kind of business; no condition on which rights end."
+          }
+        ]
+      }
+    },
+    {
+      "text": "kimi-k3-licence",
+      "question": "Q17",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (permission paragraph, Sections 1–5, contact line).",
+        "setAside": [
+          {
+            "locator": "Permission or grant clause",
+            "reason": "\"Modify\" concerns modifying the model; the licence states no right to change its own terms."
+          }
+        ]
+      }
+    },
+    {
+      "text": "kimi-k3-licence",
+      "question": "Q18",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (permission paragraph, Sections 1–5, contact line).",
+        "setAside": []
+      }
+    },
+    {
+      "text": "kimi-k3-licence",
+      "question": "Q19",
+      "status": "not-found",
+      "search": {
+        "read": "Whole licence (permission paragraph, Sections 1–5, contact line).",
+        "setAside": [
+          {
+            "locator": "Section 2, \"Model as a Service\"",
+            "reason": "Names a third party’s control over \"training data\"; nothing on the model’s training data."
+          }
+        ]
+      }
+    }
+  ],
+  "published": [
+    {
+      "text": "kimi-k2-licence",
+      "by": "moonshot",
+      "date": "2025-07-11",
+      "precision": "day",
+      "basis": "attested: Kimi-K2 initial commit (11 July 2025), as in the dataset; the text prints \"Copyright (c) 2025 Moonshot AI\"",
+      "existingClaim": null
+    },
+    {
+      "text": "kimi-k3-licence",
+      "by": "moonshot",
+      "date": "2026-07-27",
+      "precision": "day",
+      "basis": "attested: Kimi-K3 LICENSE at 2496450e, as in the dataset; the text prints \"Copyright (c) 2026 Moonshot AI\"",
+      "existingClaim": null
+    }
+  ],
+  "supersedes": [],
+  "changes": [],
+  "editions": [
+    {
+      "inventory": "Already in the dataset",
+      "decision": "Kimi K2 and K2-Thinking: one edition with two copies (rule 3)",
+      "text": "kimi-k2-licence",
+      "note": "The dataset holds kimi-k2-thinking-licence as a separate document (open question 6)."
+    }
+  ],
+  "omissions": [],
+  "retrievalFailures": [],
+  "openQuestions": []
+}

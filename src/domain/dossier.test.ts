@@ -240,14 +240,20 @@ describe('institutional dossier projection', () => {
     // Board records of the 2026-10-17 lab genealogy, part 2 of the
     // 2026-10-28 frameworks-to-law admission, and the 2026-10-30 AI and
     // biosecurity records (`ab-`) and the 2026-11-03 model-cards records
-    // (`mc-`) form their own groups.
+    // (`mc-`) and the 2026-11-24 release-terms records (`rt-`) form their own
+    // groups.
     const addedGenealogy = new Set([
       ...genealogy.added.claims,
       ...frameworksToLaw2.added.claims,
       ...dossier.sections.governance
         .flatMap((g) => g.claims)
         .map((c) => c.id)
-        .filter((id) => id.startsWith('ab-') || id.startsWith('mc-')),
+        .filter(
+          (id) =>
+            id.startsWith('ab-') ||
+            id.startsWith('mc-') ||
+            id.startsWith('rt-'),
+        ),
     ]);
     expect(
       dossier.sections.governance.filter((g) =>

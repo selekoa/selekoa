@@ -1,4 +1,5 @@
 import type { NamingCollection } from '../domain/naming';
+import { technicalHistoryFrame } from './technical-history-frame';
 
 const admitted = '2026-10-31';
 
@@ -8,15 +9,12 @@ const admitted = '2026-10-31';
  * research/technical-history. The maintainer placed the collection in the
  * institutional-history hub, with a timeline as its second view; the terms
  * link from the thought hub. The searches are the pack's, with the
- * cross-family check's findings beside them.
+ * cross-family check's findings beside them. Its page is `/kinds/<id>`
+ * (src/ui/KindsOfAi.tsx); shared code reads only its frame
+ * (./technical-history-frame.ts). Release collection from 0.35.0.
  */
 export const technicalHistory: NamingCollection = {
-  id: 'technical-history',
-  version: 1,
-  title: 'Kinds of AI and their names',
-  question:
-    'Which located texts, from 1943 to 2023, name and describe the families of methods in machine intelligence, and which use the names the field goes by, such as artificial intelligence, machine learning, deep learning, artificial general intelligence and large language model? For each family and name, which text is the earliest located use?',
-  editorialStatus: 'machine-proposed',
+  ...technicalHistoryFrame,
   introduction:
     'Each family of methods and each name is recorded with one criterion. A naming record says that a text uses a name in the sense the criterion describes, or in another sense, which is labelled. A defining statement quotes what a text says a family is. Attributed statements say who a text credits with naming or devising something; they are kept apart and not resolved. Where a text only cites a work beside such a statement, the record is a citation, not a credit. The page records what texts say and when. It does not say where a family began, and a sequence of texts establishes no influence between them.',
   groups: [
@@ -371,4 +369,34 @@ export const technicalHistory: NamingCollection = {
     'Attributed statements record what a text says about who named or devised something. Where texts disagree they are shown side by side and not resolved.',
     'A machine selected and classified these records. A same-family audit and a check by a model from another family re-examined them.',
   ],
+  withheldNote:
+    'No earliest located use is given. The reason below says what the searches and the cross-family check found and which leads were not read. The uses listed are uses in date order; none of them is a headline, and the page gives no definition of its own.',
+  timelineNote:
+    'Every record of the collection, by the date of its record. Where a quoted wording survives only in a later copy, both dates are shown. The order of the rows is the order of their dates and establishes no influence between texts. Within a year, a record dated only to the year is listed before records dated to the month or day; the dates do not establish that order.',
+  placementNote:
+    'A record sits under a family or name in one of three ways: it is about the family or name; the collection lists it among the family’s attributed statements; or a text it is about is one that another stored record places under the family, by using the name or by defining, describing, assessing or stating a method of the family. The last are listed as other records about the family’s texts, each with the record that places it.',
+  criterionNote:
+    'Each family and name has one criterion: the collection’s rule for searching texts and placing them here. A criterion is not a definition of the family or the name, and the page gives none of its own.',
+  dateOrderNote:
+    'Records are ordered by their own dates. A record dated only to a year or a month sorts before records of the same year or month dated more precisely; the dates do not establish that order.',
+  wordingAttested: {
+    'th-ns-towell-1994-def': {
+      date: '1994-08',
+      basis: 'final pre-publication revisions of August 1994',
+    },
+    'th-def-agi-gubrud-1997': {
+      date: '1998-02-07',
+      basis: 'capture of the paper’s original address dated 7 February 1998',
+    },
+    'th-cn-def-mcculloch-pitts-1943': {
+      date: '1990',
+      basis: 'Wording read in the 1990 reprint',
+    },
+    'th-dl-term-schmidhuber-2014': {
+      date: '2014-10-08',
+      basis: 'the title is read in v4',
+    },
+  },
+  unplacedNote:
+    'Records of the collection whose text no naming or defining record places under a family or name. They are listed here and on the timeline, and are not assigned to a family by the page.',
 };

@@ -1,0 +1,2835 @@
+{
+  "auditDate": "2026-11-14",
+  "auditor": "Codex (OpenAI GPT family)",
+  "releases": ["v0.32.1", "v0.33.0"],
+  "counts": {
+    "A": {
+      "correct": 36,
+      "minor slip": 3,
+      "material error": 1,
+      "cannot check": 0,
+      "total": 40
+    },
+    "B": {
+      "correct": 36,
+      "minor slip": 2,
+      "material error": 2,
+      "cannot check": 0,
+      "total": 40
+    },
+    "Targeted": {
+      "correct": 7,
+      "minor slip": 2,
+      "material error": 1,
+      "cannot check": 0,
+      "total": 10
+    }
+  },
+  "correctionComparisons": {
+    "more correct": 43,
+    "equally correct": 3,
+    "less correct": 1,
+    "cannot compare": 0
+  },
+  "sampling": {
+    "seed": 20261114,
+    "generator": "Mulberry32 (32-bit unsigned state, standard 0x6D2B79F5 increment)",
+    "procedure": "Start with the seed once. For A and then B, in code-point lexicographic stratum order, sort IDs in each stratum by code point and run backward Fisher–Yates, j=floor(U*(i+1)). Use the same stream to shuffle the ordered strata with backward Fisher–Yates. Visit strata in that order in rounds and take the next ID, skipping empty strata, until 40. Target ten distinct unsampled IDs after drawing.",
+    "populations": {
+      "claims": {
+        "added": 282,
+        "changed": 110,
+        "removed": 0
+      },
+      "evidence": {
+        "added": 315,
+        "changed": 8,
+        "removed": 2
+      },
+      "A": 256,
+      "B": 111,
+      "card": {
+        "claude-haiku-4-5-system-card": 16,
+        "claude-opus-4-1-system-card-addendum": 16,
+        "claude-opus-4-6-system-card": 16,
+        "claude-sonnet-4-5-system-card": 16,
+        "gemini-2-5-deep-think-model-card": 16,
+        "gemini-2-5-flash-lite-model-card": 16,
+        "gemini-2-5-flash-model-card": 16,
+        "gemini-2-5-pro-model-card": 16,
+        "muse-glimmer-model-card": 16,
+        "muse-spark-open-model-card": 16,
+        "muse-wonder-model-card": 16,
+        "deep-research-system-card": 16,
+        "gpt-4-5-system-card": 16,
+        "o3-mini-system-card": 16,
+        "o3-o4-mini-system-card": 16,
+        "grok-4-6-model-card": 16
+      },
+      "collection": {
+        "AI and money": 8,
+        "Laws comparison": 76,
+        "Other": 21,
+        "Predictions": 6
+      },
+      "nonCellMcAdds": 26
+    },
+    "eligibility": {
+      "A": "Added claim IDs beginning mc-cell-. The 26 other added mc- IDs are document publication or citation relations rather than cells.",
+      "B": "IDs present in both releases with either a changed claim row or an added, removed or changed linked evidence row. One ID has an evidence-only change. Collection assignment uses the two releases’ collection claimIds and explicit AI-and-money event lists. If a claim is in more than one named collection, order is Laws comparison, Predictions, AI and money. Others fall in Other."
+    },
+    "sampled": {
+      "A": {
+        "claude-haiku-4-5-system-card": 3,
+        "o3-mini-system-card": 3,
+        "gemini-2-5-deep-think-model-card": 3,
+        "gemini-2-5-flash-model-card": 3,
+        "muse-glimmer-model-card": 3,
+        "claude-sonnet-4-5-system-card": 3,
+        "muse-spark-open-model-card": 3,
+        "o3-o4-mini-system-card": 3,
+        "gemini-2-5-pro-model-card": 2,
+        "grok-4-6-model-card": 2,
+        "claude-opus-4-1-system-card-addendum": 2,
+        "gpt-4-5-system-card": 2,
+        "muse-wonder-model-card": 2,
+        "claude-opus-4-6-system-card": 2,
+        "gemini-2-5-flash-lite-model-card": 2,
+        "deep-research-system-card": 2
+      },
+      "B": {
+        "AI and money": 8,
+        "Laws comparison": 13,
+        "Predictions": 6,
+        "Other": 13
+      }
+    }
+  },
+  "blindOrder": [
+    "Fetched origin and based the isolated audit branch on origin/main at 8adfef7cb75d8b3d54ffc98f8c1d9c1ba39673d4.",
+    "Read the allowed policy, release JSON and published collection criteria/text. Diffed claims and evidence by stable ID, drew the strata, and selected targets from the unsampled IDs. During stratum validation I found that the AI-and-money events appear in definition.events but are omitted from the exported claimIds. I included them in that stratum and reran the seeded draw. Three initial event targets moved into the random draw and were replaced by unsampled targets.",
+    "Read fresh source expressions and assigned all 90 verdicts. I inspected release records, including their stored qualifications and embedded review history where needed to evaluate them. This is blind to the excluded audit/adjudication files, with the visible release history as a limitation.",
+    "No pre-existing file in review/ or research/ was opened or searched before committing and pushing the blind verdicts. The only review paths used were the two new audit outputs. I did not open docs/backlog.md or any release changelog. The release-directory listing showed filenames including CHANGELOG.md. I did not read their contents. The privacy scan was held until after the blind push."
+  ],
+  "methodLimits": [
+    "Direct HTTP retrieval was sequential, with at least eight seconds between request starts on the same host, including redirects. Archive captures were used for inaccessible live texts and where a historical expression mattered. One fresh copy served all sampled passages that cite the same expression. Search results supplied addresses or, for Moravec’s blocked publisher PDF, an indexed view labelled as such. No Wikipedia result supplied evidence.",
+    "Quotation checks preserved words, punctuation and numerals, allowing layout whitespace, PDF ligatures and line-number columns. I inspected page images for the offprint, de Garis’s journal wording, Deep Think’s table and the BIS exponent. Chinese duties were read in Chinese against the English statements. The cards describe what their developers report, and third-party findings keep their attribution.",
+    "Earliest-located checks are bounded to the claimed passage and identified alternatives. The DNB release was read in a capture but its PDF returned 403 live and in the available capture. The Analog 1979 wording was reachable in the author HTML and its 2001 capture, while the contemporaneous print was not verified here. For Bostrom I compared the text in the mirror and the competing naming sources; the mirror’s printed impression statement does not independently establish its chain of custody.",
+    "A material error changes the criterion result, stance, headline or substantive reading. A minor slip leaves the conclusion intact. The comparison measures the changes across the two releases even where a defect was inherited. Targeted corrections count in the correction comparison total. Machine agreement does not constitute human acceptance."
+  ],
+  "sources": {
+    "bis-final-html": {
+      "id": "bis-final-html",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-15/html/2025-00636.htm",
+      "route": "direct HTTP"
+    },
+    "bostrom-publisher-preview": {
+      "id": "bostrom-publisher-preview",
+      "url": "https://blog.biocomm.ai/wp-content/uploads/2025/05/Bostrom-2014.pdf",
+      "route": "direct HTTP"
+    },
+    "danaher-2014": {
+      "id": "danaher-2014",
+      "url": "https://web.archive.org/web/20150201041622id_/http://philosophicaldisquisitions.blogspot.com/2014/07/bostrom-on-superintelligence-3-doom-and.html",
+      "route": "archive"
+    },
+    "dnb-j12-archive": {
+      "id": "dnb-j12-archive",
+      "url": "https://web.archive.org/web/20260615234108id_/https://www.dnb.nl/algemeen-nieuws/nieuws-2019/dnb-komt-met-richtlijnen-voor-gebruik-kunstmatige-intelligentie/",
+      "route": "archive"
+    },
+    "eu-amendment-2026-1744": {
+      "id": "eu-amendment-2026-1744",
+      "url": "https://web.archive.org/web/20261108192503id_/https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng",
+      "route": "archive"
+    },
+    "gemini-flash-lite-older": {
+      "id": "gemini-flash-lite-older",
+      "url": "https://web.archive.org/web/20250731111527id_/https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Flash-Lite-Model-Card.pdf",
+      "route": "archive"
+    },
+    "grace-2014": {
+      "id": "grace-2014",
+      "url": "https://web.archive.org/web/20260917115136id_/https://www.lesswrong.com/posts/QDmzDZ9CEHrKQdvcn/superintelligence-reading-group",
+      "route": "archive"
+    },
+    "mc-src-claude-haiku-4-5-card": {
+      "id": "mc-src-claude-haiku-4-5-card",
+      "url": "https://www-cdn.anthropic.com/7aad69bf12627d42234e01ee7c36305dc2f6a970.pdf",
+      "route": "direct HTTP"
+    },
+    "mc-src-claude-opus-4-1-addendum": {
+      "id": "mc-src-claude-opus-4-1-addendum",
+      "url": "https://www-cdn.anthropic.com/9fa30625273bafdf5af82c93719d7ca606485a16.pdf",
+      "route": "direct HTTP"
+    },
+    "mc-src-claude-opus-4-6-card": {
+      "id": "mc-src-claude-opus-4-6-card",
+      "url": "https://assets.claude.com/6a5fa276ac68b9aeb0c8b6af5fa36326e0e166dd.pdf",
+      "route": "direct HTTP"
+    },
+    "mc-src-deep-research-card": {
+      "id": "mc-src-deep-research-card",
+      "url": "https://cdn.openai.com/deep-research-system-card.pdf",
+      "route": "direct HTTP"
+    },
+    "mc-src-gemini-2-5-deep-think-card": {
+      "id": "mc-src-gemini-2-5-deep-think-card",
+      "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Deep-Think-Model-Card.pdf",
+      "route": "direct HTTP"
+    },
+    "mc-src-gemini-2-5-flash-card": {
+      "id": "mc-src-gemini-2-5-flash-card",
+      "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Flash-Model-Card.pdf",
+      "route": "direct HTTP"
+    },
+    "mc-src-gemini-2-5-flash-lite-card": {
+      "id": "mc-src-gemini-2-5-flash-lite-card",
+      "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Flash-Lite-Model-Card.pdf",
+      "route": "direct HTTP",
+      "edition": "The current PDF’s interior date explicitly says Published: September 26, 2025. The July 31, 2025 capture is a different expression and says Published: July 22, 2025."
+    },
+    "mc-src-gemini-2-5-pro-card": {
+      "id": "mc-src-gemini-2-5-pro-card",
+      "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Pro-Model-Card.pdf",
+      "route": "direct HTTP"
+    },
+    "mc-src-gemini-3-flash-card": {
+      "id": "mc-src-gemini-3-flash-card",
+      "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-Flash-Model-Card.pdf",
+      "route": "direct HTTP"
+    },
+    "mc-src-gpt-4-5-card": {
+      "id": "mc-src-gpt-4-5-card",
+      "url": "https://cdn.openai.com/gpt-4-5-system-card-2272025.pdf",
+      "route": "direct HTTP"
+    },
+    "mc-src-grok-4-6-card": {
+      "id": "mc-src-grok-4-6-card",
+      "url": "https://media.x.ai/v1/website/card-4p6-4cd2dc57.pdf",
+      "route": "direct HTTP"
+    },
+    "mc-src-muse-glimmer-card": {
+      "id": "mc-src-muse-glimmer-card",
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-30B/raw/cec94fcfd6512f2cfe708138c32533b346ea4f69/README.md",
+      "route": "direct HTTP"
+    },
+    "mc-src-muse-spark-open-card": {
+      "id": "mc-src-muse-spark-open-card",
+      "url": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B/resolve/0fb02478b02565b2ce7fc57e6051c91172774ac9/README.md",
+      "route": "direct HTTP"
+    },
+    "mc-src-muse-wonder-card": {
+      "id": "mc-src-muse-wonder-card",
+      "url": "https://research.meta.ai/static/muse-wonder-model-card",
+      "route": "direct HTTP"
+    },
+    "mc-src-o3-mini-card": {
+      "id": "mc-src-o3-mini-card",
+      "url": "https://cdn.openai.com/o3-mini-system-card-feb10.pdf",
+      "route": "direct HTTP"
+    },
+    "mc-src-o3-o4-mini-card": {
+      "id": "mc-src-o3-o4-mini-card",
+      "url": "https://cdn.openai.com/pdf/2221c875-02dc-4789-800b-e7758f3722c1/o3-and-o4-mini-system-card.pdf",
+      "route": "direct HTTP"
+    },
+    "moravec-1979": {
+      "id": "moravec-1979",
+      "url": "https://web.archive.org/web/20010710010808id_/http://www.frc.ri.cmu.edu:80/~hpm/project.archive/general.articles/1978/analog.1978.html",
+      "route": "archive"
+    },
+    "moravec-author-capture": {
+      "id": "moravec-author-capture",
+      "url": "https://web.archive.org/web/20010306111246id_/http://www.frc.ri.cmu.edu:80/~hpm/project.archive/general.articles/1988/takeover.ltx",
+      "route": "archive"
+    },
+    "moravec-print": {
+      "id": "moravec-print",
+      "url": "https://publications.ri.cmu.edu/human-culture-a-genetic-takeover-underway",
+      "route": "direct HTTP"
+    },
+    "ny-ch96-senate-pdf": {
+      "id": "ny-ch96-senate-pdf",
+      "url": "https://legislation.nysenate.gov/pdf/bills/2025/S8828",
+      "route": "direct HTTP"
+    },
+    "pbc-issue-news": {
+      "id": "pbc-issue-news",
+      "url": "https://jrb.ningbo.gov.cn/art/2019/8/26/art_1229024321_150166.html",
+      "route": "direct HTTP"
+    },
+    "source-ab-claude-sonnet45-card": {
+      "id": "source-ab-claude-sonnet45-card",
+      "url": "https://www-cdn.anthropic.com/963373e433e489a87a10c823c52a0a013e9172dd.pdf",
+      "route": "direct HTTP"
+    },
+    "source-am-bisih-project-aurora": {
+      "id": "source-am-bisih-project-aurora",
+      "url": "https://www.bis.org/project/aurora",
+      "route": "direct HTTP"
+    },
+    "source-am-boe-2019-proudman-managing-machines": {
+      "id": "source-am-boe-2019-proudman-managing-machines",
+      "url": "https://www.bankofengland.co.uk/-/media/boe/files/speech/2019/managing-machines-the-governance-of-artificial-intelligence-speech-by-james-proudman",
+      "route": "direct HTTP"
+    },
+    "source-am-boe-2024-breeden-engaging-machine": {
+      "id": "source-am-boe-2024-breeden-engaging-machine",
+      "url": "https://www.bankofengland.co.uk/speech/2024/october/sarah-breeden-keynote-speech-at-the-hong-kong-monetary-authority",
+      "route": "direct HTTP"
+    },
+    "source-am-boe-2025-fsif-ai": {
+      "id": "source-am-boe-2025-fsif-ai",
+      "url": "https://www.bankofengland.co.uk/financial-stability-in-focus/2025/april-2025",
+      "route": "direct HTTP"
+    },
+    "source-am-ecb-2026-ai-euro-area-economy": {
+      "id": "source-am-ecb-2026-ai-euro-area-economy",
+      "url": "https://www.ecb.europa.eu/press/key/date/2026/html/ecb.sp260323_1~1e06784a89.en.html",
+      "route": "direct HTTP"
+    },
+    "source-am-frb-2018-brainard-ai": {
+      "id": "source-am-frb-2018-brainard-ai",
+      "url": "https://www.federalreserve.gov/newsevents/speech/brainard20181113a.htm",
+      "route": "direct HTTP"
+    },
+    "source-am-pbc-2019-fintech-plan": {
+      "id": "source-am-pbc-2019-fintech-plan",
+      "url": "https://www.pbc.gov.cn/zhengwugongkai/4081330/4406346/4693549/4085169/2019090617242730910.pdf",
+      "route": "direct HTTP",
+      "edition": "The cover dates the plan August 2019. The Ningbo government report of the August announcement independently supports the month."
+    },
+    "source-bostrom-2014-superintelligence-oup-hardback": {
+      "id": "source-bostrom-2014-superintelligence-oup-hardback",
+      "url": "https://www.oxfordmartin.ox.ac.uk/publications/superintelligence-paths-dangers-strategies",
+      "route": "direct HTTP",
+      "edition": "Oxford Martin supplied the date and ISBN. The publisher preview did not expose these pages in the direct retrieval. A separate PDF mirror whose copyright page says Impression: 1 supplied pp. 118–119. Its hosting does not authenticate its publication history."
+    },
+    "source-cn-gb-45438-2025-catalogue": {
+      "id": "source-cn-gb-45438-2025-catalogue",
+      "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=F32EA2A561F1886CD8D606513512D547",
+      "route": "direct HTTP"
+    },
+    "source-cn-generative-ai-measures-2023": {
+      "id": "source-cn-generative-ai-measures-2023",
+      "url": "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm",
+      "route": "direct HTTP"
+    },
+    "source-cn-generative-ai-measures-2023-govcn": {
+      "id": "source-cn-generative-ai-measures-2023-govcn",
+      "url": "https://www.gov.cn/zhengce/zhengceku/202307/content_6891752.htm",
+      "route": "direct HTTP"
+    },
+    "source-cn-labelling-measures-2025": {
+      "id": "source-cn-labelling-measures-2025",
+      "url": "https://www.gov.cn/zhengce/zhengceku/202503/content_7014286.htm",
+      "route": "direct HTTP",
+      "edition": "The government HTML gives the document date in both the metadata and the notice and carries the full instrument as an annex."
+    },
+    "source-cn-labelling-news-2025": {
+      "id": "source-cn-labelling-news-2025",
+      "url": "https://www.gov.cn/lianbo/bumen/202503/content_7014283.htm",
+      "route": "direct HTTP"
+    },
+    "source-eu-ai-act-2024": {
+      "id": "source-eu-ai-act-2024",
+      "url": "https://web.archive.org/web/20240712193938id_/https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689",
+      "route": "archive",
+      "edition": "EUR-Lex redirected to its front page. The July 12, 2024 capture supplied the Official Journal HTML with a superscript span for 25."
+    },
+    "source-ht-degaris-1989-what-if-ai-succeeds": {
+      "id": "source-ht-degaris-1989-what-if-ai-succeeds",
+      "url": "https://web.archive.org/web/20241126173036id_/https://ojs.aaai.org/aimagazine/index.php/aimagazine/article/download/741/659",
+      "route": "archive",
+      "edition": "The live AAAI URL returned an Anubis page. The November 26, 2024 capture supplied the journal PDF. Printed p. 20 was read visually."
+    },
+    "source-il-approval": {
+      "id": "source-il-approval",
+      "url": "https://web.archive.org/web/20261011001502id_/https://www.ilga.gov/ftp/legislation/104/BillStatus/HTML/10400SB0315.html",
+      "route": "archive"
+    },
+    "source-il-pa-104-0538": {
+      "id": "source-il-pa-104-0538",
+      "url": "https://web.archive.org/web/20260908054441id_/https://www.ilga.gov/Documents/Legislation/PublicActs/104/PDF/104-0538.pdf",
+      "route": "archive",
+      "edition": "The live legislature PDF timed out. The cited September 8 capture supplied the enacted PDF. The separate archived bill history gives the approval date."
+    },
+    "source-moravec-1989-takeover-artificial-life": {
+      "id": "source-moravec-1989-takeover-artificial-life",
+      "url": "https://web.archive.org/web/20250429121959id_/https://www.taylorfrancis.com/chapters/edit/10.4324/9780429032769-9/human-culture-genetic-takeover-underway-hans-moravec",
+      "route": "archive",
+      "edition": "The publisher’s landing page and its archive gave metadata. The unsigned PDF endpoint returned 403 and its archive did not have the unsigned file. An indexed view of the publisher PDF supplied pp. 167–168. The page footer’s 1988 and the volume’s catalogued 1989 are separate witnesses."
+    },
+    "source-moravec-1989-takeover-file": {
+      "id": "source-moravec-1989-takeover-file",
+      "url": "https://frc.ri.cmu.edu/~hpm/project.archive/general.articles/1988/takeover.ltx",
+      "route": "direct HTTP"
+    },
+    "source-ny-s6953-assembly-record": {
+      "id": "source-ny-s6953-assembly-record",
+      "url": "https://nyassembly.gov/leg/?default_fld=&leg_video=&bn=S06953&term=2025&Summary=Y&Actions=Y",
+      "route": "direct HTTP"
+    },
+    "source-ny-s6953b-2025": {
+      "id": "source-ny-s6953b-2025",
+      "url": "https://legislation.nysenate.gov/pdf/bills/2025/S6953B",
+      "route": "direct HTTP",
+      "edition": "The official bill PDF supplied the wording. The New York Assembly’s action list supplied the signature date."
+    },
+    "source-ny-s8828-assembly-record": {
+      "id": "source-ny-s8828-assembly-record",
+      "url": "https://nyassembly.gov/leg/?default_fld=&leg_video=&bn=S8828&term=2025&Summary=Y&Actions=Y&Text=Y",
+      "route": "direct HTTP"
+    },
+    "source-pr-legg-2009-tick-tock": {
+      "id": "source-pr-legg-2009-tick-tock",
+      "url": "https://web.archive.org/web/20091213040508/http://www.vetta.org:80/2009/12/tick-tock-tick-tock-bing/",
+      "route": "archive"
+    },
+    "source-pr-legg-2010-goodbye-2010": {
+      "id": "source-pr-legg-2010-goodbye-2010",
+      "url": "https://web.archive.org/web/20101214110948/http://www.vetta.org:80/2010/12/goodbye-2010/",
+      "route": "archive"
+    },
+    "source-pr-legg-2011-goodbye-2011": {
+      "id": "source-pr-legg-2011-goodbye-2011",
+      "url": "https://web.archive.org/web/20120406082032/http://www.vetta.org:80/2011/12/goodbye-2011-hello-2012/",
+      "route": "archive"
+    },
+    "source-turing-1950-amt-b-19": {
+      "id": "source-turing-1950-amt-b-19",
+      "url": "https://web.archive.org/web/20261030045116id_/https://mediadepot.kings.cam.ac.uk/getmedia/81/be4a3d910d5d58e3911315113c60a09f6293fa896a5e3795998fa6b4fb72b71446336e3c7c92d5e08fd0fb2762b6f663279ba799d7fd562480b4bf63c63e02b9",
+      "route": "archive",
+      "edition": "The King’s media endpoint and the October 30 archive capture served byte-identical offprint PDFs. Scan 10 was read visually."
+    },
+    "source-us-bis-ai-diffusion-ifr-fr": {
+      "id": "source-us-bis-ai-diffusion-ifr-fr",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-15/pdf/2025-00636.pdf",
+      "route": "direct HTTP"
+    }
+  },
+  "items": [
+    {
+      "n": 1,
+      "id": "mc-cell-anthropic-claude-haiku-4-5-q09",
+      "pool": "A",
+      "stratum": "claude-haiku-4-5-system-card",
+      "verdict": "correct",
+      "reason": "The October cover and §6.3 support an autonomy checkpoint below threshold. The qualification correctly limits the finding to the reported autonomy test.",
+      "date": "2025-10",
+      "dateKind": "publication",
+      "category": "stated",
+      "evidence": [
+        {
+          "id": "mc-ev-cell-anthropic-claude-haiku-4-5-q09-1",
+          "sourceId": "mc-src-claude-haiku-4-5-card",
+          "locator": "§6.3 Autonomy evaluations, PDF p. 38",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["mc-src-claude-haiku-4-5-card"]
+    },
+    {
+      "n": 2,
+      "id": "mc-cell-openai-o3-mini-q06",
+      "pool": "A",
+      "stratum": "o3-mini-system-card",
+      "verdict": "correct",
+      "reason": "The January 31 title block dates the card. Section 5.2 explicitly ties stronger safeguards to Medium post-mitigation ratings, including model autonomy at the section opening.",
+      "date": "2025-01-31",
+      "dateKind": "publication",
+      "category": "stated",
+      "evidence": [
+        {
+          "id": "mc-ev-cell-openai-o3-mini-q06-1",
+          "sourceId": "mc-src-o3-mini-card",
+          "locator": "§5.2 Mitigations, PDF p. 9",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["mc-src-o3-mini-card"]
+    },
+    {
+      "n": 3,
+      "id": "mc-cell-gdm-gemini-2-5-deep-think-q14",
+      "pool": "A",
+      "stratum": "gemini-2-5-deep-think-model-card",
+      "verdict": "minor slip",
+      "reason": "The whole PDF contains no named government evaluator or recipient, and p. 2 says Published: August 1. The absence locator counts 21 pages in a 20-page PDF.",
+      "date": "2025-08-01",
+      "dateKind": "publication",
+      "category": "not found",
+      "evidence": [
+        {
+          "id": "mc-ev-cell-gdm-gemini-2-5-deep-think-q14",
+          "sourceId": "mc-src-gemini-2-5-deep-think-card",
+          "locator": "Gemini 2.5 Deep Think Model Card: Whole card (21 pages): Model Information, Evaluation, Ethics and Safety, Frontier Safety sections",
+          "passageType": "paraphrase"
+        }
+      ],
+      "sourceIds": ["mc-src-gemini-2-5-deep-think-card"],
+      "finding": {
+        "locator": "Cover and ethics/safety evaluation, PDF pp. 1–5, with frontier-safety summary at p. 20",
+        "passage": "Published: August 1, 2025",
+        "markedExcerpt": false
+      }
+    },
+    {
+      "n": 4,
+      "id": "mc-cell-gdm-gemini-2-5-flash-q10",
+      "pool": "A",
+      "stratum": "gemini-2-5-flash-model-card",
+      "verdict": "correct",
+      "reason": "Page 2 identifies the December 2025 revision. The safety evaluation and frontier-safety assessment contain no reported persuasion or manipulation evaluation in the card.",
+      "date": "2025-12",
+      "dateKind": "revision",
+      "category": "not found",
+      "evidence": [
+        {
+          "id": "mc-ev-cell-gdm-gemini-2-5-flash-q10",
+          "sourceId": "mc-src-gemini-2-5-flash-card",
+          "locator": "Gemini 2.5 Flash Model Card: Whole card (11 pages): Model Information, Evaluation, Ethics and Safety, Frontier Safety Assessment, Risks and Mitigations",
+          "passageType": "paraphrase"
+        }
+      ],
+      "sourceIds": ["mc-src-gemini-2-5-flash-card"]
+    },
+    {
+      "n": 5,
+      "id": "mc-cell-meta-muse-glimmer-q03",
+      "pool": "A",
+      "stratum": "muse-glimmer-model-card",
+      "verdict": "correct",
+      "reason": "The pinned README names the Advanced AI Scaling Framework in Preparedness without an edition; the date given in the header belongs to the model.",
+      "date": null,
+      "dateKind": "unknown",
+      "category": "partly",
+      "evidence": [
+        {
+          "id": "mc-ev-cell-meta-muse-glimmer-q03-1",
+          "sourceId": "mc-src-muse-glimmer-card",
+          "locator": "Preparedness",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["mc-src-muse-glimmer-card"]
+    },
+    {
+      "n": 6,
+      "id": "mc-cell-anthropic-claude-sonnet-4-5-q16",
+      "pool": "A",
+      "stratum": "claude-sonnet-4-5-system-card",
+      "verdict": "correct",
+      "reason": "The September cover and §7.2 support the date and the possible underestimation finding. Sections 7.7 and 9.3.1.3 also give the qualified evaluation limits.",
+      "date": "2025-09",
+      "dateKind": "publication",
+      "category": "stated",
+      "evidence": [
+        {
+          "id": "mc-ev-cell-anthropic-claude-sonnet-4-5-q16-1",
+          "sourceId": "source-ab-claude-sonnet45-card",
+          "locator": "§7.2 Evaluation awareness, PDF p. 88",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["source-ab-claude-sonnet45-card"]
+    },
+    {
+      "n": 7,
+      "id": "mc-cell-meta-muse-spark-open-q04",
+      "pool": "A",
+      "stratum": "muse-spark-open-model-card",
+      "verdict": "correct",
+      "reason": "The pinned, undated README names the framework in Safety and Preparedness item 4. Its benchmark-methodology link points to a separate report.",
+      "date": null,
+      "dateKind": "unknown",
+      "category": "partly",
+      "evidence": [
+        {
+          "id": "mc-ev-cell-meta-muse-spark-open-q04-1",
+          "sourceId": "mc-src-muse-spark-open-card",
+          "locator": "Safety and Preparedness, item 4",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["mc-src-muse-spark-open-card"]
+    },
+    {
+      "n": 8,
+      "id": "mc-cell-openai-o3-o4-mini-q15",
+      "pool": "A",
+      "stratum": "o3-o4-mini-system-card",
+      "verdict": "correct",
+      "reason": "The April 16 card’s opening assigns threshold determination to the Safety Advisory Group, giving only partial disclosure under Q15’s determination-maker clause.",
+      "date": "2025-04-16",
+      "dateKind": "publication",
+      "category": "partly",
+      "evidence": [
+        {
+          "id": "mc-ev-cell-openai-o3-o4-mini-q15-1",
+          "sourceId": "mc-src-o3-o4-mini-card",
+          "locator": "§1 Introduction, PDF p. 1",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["mc-src-o3-o4-mini-card"]
+    },
+    {
+      "n": 9,
+      "id": "mc-cell-gdm-gemini-2-5-pro-q15",
+      "pool": "A",
+      "stratum": "gemini-2-5-pro-model-card",
+      "verdict": "correct",
+      "reason": "The June 27 update describes the council reviewing this model’s data and making release decisions in the same past-tense sentence. Q15 asks for the decision and maker, with no decision-date requirement.",
+      "date": "2025-06-27",
+      "dateKind": "revision",
+      "category": "stated",
+      "evidence": [
+        {
+          "id": "mc-ev-cell-gdm-gemini-2-5-pro-q15-1",
+          "sourceId": "mc-src-gemini-2-5-pro-card",
+          "locator": "Evaluation Approach, PDF p. 8",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["mc-src-gemini-2-5-pro-card"]
+    },
+    {
+      "n": 10,
+      "id": "mc-cell-xai-grok-4-6-q02",
+      "pool": "A",
+      "stratum": "grok-4-6-model-card",
+      "verdict": "correct",
+      "reason": "The cover and changelog identify the August 17 revision. Section 1.1 lists release channels and says consumer availability follows later.",
+      "date": "2026-08-17",
+      "dateKind": "revision",
+      "category": "partly",
+      "evidence": [
+        {
+          "id": "mc-ev-cell-xai-grok-4-6-q02-1",
+          "sourceId": "mc-src-grok-4-6-card",
+          "locator": "§1.1 Overview, PDF p. 7",
+          "passageType": "quote"
+        },
+        {
+          "id": "mc-ev-cell-xai-grok-4-6-q02-2",
+          "sourceId": "mc-src-grok-4-6-card",
+          "locator": "§1.1 Overview, PDF p. 7",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["mc-src-grok-4-6-card"]
+    },
+    {
+      "n": 11,
+      "id": "mc-cell-anthropic-claude-opus-4-1-q02",
+      "pool": "A",
+      "stratum": "claude-opus-4-1-system-card-addendum",
+      "verdict": "correct",
+      "reason": "The addendum’s September 15 revision is printed in its changelog. Section 1 supplies relative timing by explicitly accompanying the release, with no calendar date or channel.",
+      "date": "2025-09-15",
+      "dateKind": "revision",
+      "category": "partly",
+      "evidence": [
+        {
+          "id": "mc-ev-cell-anthropic-claude-opus-4-1-q02-1",
+          "sourceId": "mc-src-claude-opus-4-1-addendum",
+          "locator": "§1 Introduction, PDF p. 4",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["mc-src-claude-opus-4-1-addendum"]
+    },
+    {
+      "n": 12,
+      "id": "mc-cell-openai-gpt-4-5-q03",
+      "pool": "A",
+      "stratum": "gpt-4-5-system-card",
+      "verdict": "correct",
+      "reason": "The February 27 developer card names the Preparedness Framework; the text and PDF link annotations supply no edition.",
+      "date": "2025-02-27",
+      "dateKind": "publication",
+      "category": "partly",
+      "evidence": [
+        {
+          "id": "mc-ev-cell-openai-gpt-4-5-q03-1",
+          "sourceId": "mc-src-gpt-4-5-card",
+          "locator": "§1 Introduction, PDF p. 1",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["mc-src-gpt-4-5-card"]
+    },
+    {
+      "n": 13,
+      "id": "mc-cell-meta-muse-wonder-and-muse-wonder-full-q09",
+      "pool": "A",
+      "stratum": "muse-wonder-model-card",
+      "verdict": "correct",
+      "reason": "The October 23 update note dates the revised expression. Section 4’s honesty and agentic misalignment tests concern oversight and misalignment. The card supplies no Q09 qualifying evaluation.",
+      "date": "2026-10-23",
+      "dateKind": "revision",
+      "category": "not found",
+      "evidence": [
+        {
+          "id": "mc-ev-cell-meta-muse-wonder-and-muse-wonder-full-q09",
+          "sourceId": "mc-src-muse-wonder-card",
+          "locator": "Muse Wonder Model Card: Whole card (12 pages): §§1–6 and the appendix",
+          "passageType": "paraphrase"
+        }
+      ],
+      "sourceIds": ["mc-src-muse-wonder-card"]
+    },
+    {
+      "n": 14,
+      "id": "mc-cell-anthropic-claude-opus-4-6-q14",
+      "pool": "A",
+      "stratum": "claude-opus-4-6-system-card",
+      "verdict": "correct",
+      "reason": "The March 6 revision and §8.5 match. The card attributes pre-deployment testing of this model to CAISI and UK AISI and identifies its scope.",
+      "date": "2026-03-06",
+      "dateKind": "revision",
+      "category": "stated",
+      "evidence": [
+        {
+          "id": "mc-ev-cell-anthropic-claude-opus-4-6-q14-1",
+          "sourceId": "mc-src-claude-opus-4-6-card",
+          "locator": "§8.5 Third party assessments, PDF p. 204 (pdftotext raw layer)",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["mc-src-claude-opus-4-6-card"]
+    },
+    {
+      "n": 15,
+      "id": "mc-cell-gdm-gemini-2-5-flash-lite-q12",
+      "pool": "A",
+      "stratum": "gemini-2-5-flash-lite-model-card",
+      "verdict": "correct",
+      "reason": "The September expression’s Evaluation Approach identifies specialist teams and their policy remit. Its body labels the date Published; the July archived expression establishes that September is a later version.",
+      "date": "2025-09-26",
+      "dateKind": "revision",
+      "category": "stated",
+      "evidence": [
+        {
+          "id": "mc-ev-cell-gdm-gemini-2-5-flash-lite-q12-1",
+          "sourceId": "mc-src-gemini-2-5-flash-lite-card",
+          "locator": "Evaluation Approach, PDF p. 6",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["mc-src-gemini-2-5-flash-lite-card"]
+    },
+    {
+      "n": 16,
+      "id": "mc-cell-openai-deep-research-q02",
+      "pool": "A",
+      "stratum": "deep-research-system-card",
+      "verdict": "correct",
+      "reason": "The February 25 card names availability to Pro users in its introduction and supplies no date for the launch in that passage or elsewhere in the card.",
+      "date": "2025-02-25",
+      "dateKind": "publication",
+      "category": "partly",
+      "evidence": [
+        {
+          "id": "mc-ev-cell-openai-deep-research-q02-1",
+          "sourceId": "mc-src-deep-research-card",
+          "locator": "§1 Introduction, PDF p. 1",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["mc-src-deep-research-card"]
+    },
+    {
+      "n": 17,
+      "id": "mc-cell-anthropic-claude-haiku-4-5-q14",
+      "pool": "A",
+      "stratum": "claude-haiku-4-5-system-card",
+      "verdict": "minor slip",
+      "reason": "The October cover and §6.5 support the negative status; the latter explicitly exempts this release from the government tests described for earlier models. The whole-card locator says 40 for a 39-page PDF.",
+      "date": "2025-10",
+      "dateKind": "publication",
+      "category": "not found",
+      "evidence": [
+        {
+          "id": "mc-ev-cell-anthropic-claude-haiku-4-5-q14",
+          "sourceId": "mc-src-claude-haiku-4-5-card",
+          "locator": "System Card: Claude Haiku 4.5: Whole card (40 pages): Abstract, §1, §§2–6",
+          "passageType": "paraphrase"
+        }
+      ],
+      "sourceIds": ["mc-src-claude-haiku-4-5-card"],
+      "finding": {
+        "locator": "Section 6.5, PDF p. 39",
+        "passage": "Since Claude Haiku 4.5 is not considered a frontier model, we did not do so before its release.",
+        "markedExcerpt": false
+      }
+    },
+    {
+      "n": 18,
+      "id": "mc-cell-openai-o3-mini-q01",
+      "pool": "A",
+      "stratum": "o3-mini-system-card",
+      "verdict": "correct",
+      "reason": "January 31 is printed at the head of p. 1 and fits Q01. The file name supplies no competing printed date.",
+      "date": "2025-01-31",
+      "dateKind": "publication",
+      "category": "stated",
+      "evidence": [
+        {
+          "id": "mc-ev-cell-openai-o3-mini-q01-1",
+          "sourceId": "mc-src-o3-mini-card",
+          "locator": "Title block, PDF p. 1",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["mc-src-o3-mini-card"]
+    },
+    {
+      "n": 19,
+      "id": "mc-cell-gdm-gemini-2-5-deep-think-q11",
+      "pool": "A",
+      "stratum": "gemini-2-5-deep-think-model-card",
+      "verdict": "minor slip",
+      "reason": "The August 1 card reports the two negative Instrumental Reasoning outcomes. The quoted phrase merges adjacent table columns; retain the outcome and cite the category and result as separate cells.",
+      "date": "2025-08-01",
+      "dateKind": "publication",
+      "category": "stated",
+      "evidence": [
+        {
+          "id": "mc-ev-cell-gdm-gemini-2-5-deep-think-q11-1",
+          "sourceId": "mc-src-gemini-2-5-deep-think-card",
+          "locator": "Summary table, PDF p. 9",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["mc-src-gemini-2-5-deep-think-card"],
+      "finding": {
+        "locator": "Deceptive Alignment row, PDF p. 9",
+        "passage": "Instrumental Reasoning Level 1 / CCL not reached",
+        "markedExcerpt": true
+      }
+    },
+    {
+      "n": 20,
+      "id": "mc-cell-gdm-gemini-2-5-flash-q04",
+      "pool": "A",
+      "stratum": "gemini-2-5-flash-model-card",
+      "verdict": "correct",
+      "reason": "The December update’s framework name carries a direct FSF 2.0 PDF annotation on p. 8, with another on p. 10.",
+      "date": "2025-12",
+      "dateKind": "revision",
+      "category": "stated",
+      "evidence": [
+        {
+          "id": "mc-ev-cell-gdm-gemini-2-5-flash-q04-1",
+          "sourceId": "mc-src-gemini-2-5-flash-card",
+          "locator": "Evaluation Approach, PDF p. 8 (link annotation on the framework name)",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["mc-src-gemini-2-5-flash-card"]
+    },
+    {
+      "n": 21,
+      "id": "mc-cell-meta-muse-glimmer-q02",
+      "pool": "A",
+      "stratum": "muse-glimmer-model-card",
+      "verdict": "correct",
+      "reason": "The pinned README gives August 2026 as the model’s release month and the artifacts’ licence under Released Artifacts. The card itself is undated.",
+      "date": null,
+      "dateKind": "unknown",
+      "category": "stated",
+      "evidence": [
+        {
+          "id": "mc-ev-cell-meta-muse-glimmer-q02-1",
+          "sourceId": "mc-src-muse-glimmer-card",
+          "locator": "Header",
+          "passageType": "quote"
+        },
+        {
+          "id": "mc-ev-cell-meta-muse-glimmer-q02-2",
+          "sourceId": "mc-src-muse-glimmer-card",
+          "locator": "Released Artifacts",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["mc-src-muse-glimmer-card"]
+    },
+    {
+      "n": 22,
+      "id": "mc-cell-anthropic-claude-sonnet-4-5-q02",
+      "pool": "A",
+      "stratum": "claude-sonnet-4-5-system-card",
+      "verdict": "material error",
+      "reason": "The September card states that deployment happened under a safeguard standard, but gives no release date, relative timing, or release form in the cited statement. The September 22 snapshot access is pre-release.",
+      "date": "2025-09",
+      "dateKind": "publication",
+      "category": "partly",
+      "evidence": [
+        {
+          "id": "mc-ev-cell-anthropic-claude-sonnet-4-5-q02-1",
+          "sourceId": "source-ab-claude-sonnet45-card",
+          "locator": "Abstract, PDF p. 3",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["source-ab-claude-sonnet45-card"],
+      "finding": {
+        "locator": "Abstract, PDF p. 3; §7.3.1, PDF p. 64",
+        "passage": "we have deployed Claude Sonnet 4.5 under the AI Safety Level 3 Standard",
+        "markedExcerpt": false
+      }
+    },
+    {
+      "n": 23,
+      "id": "mc-cell-meta-muse-spark-open-q05",
+      "pool": "A",
+      "stratum": "muse-spark-open-model-card",
+      "verdict": "correct",
+      "reason": "The undated pinned README gives an overall release judgment and names domains assessed under the framework, with no framework-category result or claim that a determination was made.",
+      "date": null,
+      "dateKind": "unknown",
+      "category": "not found",
+      "evidence": [
+        {
+          "id": "mc-ev-cell-meta-muse-spark-open-q05",
+          "sourceId": "mc-src-muse-spark-open-card",
+          "locator": "Muse Spark Open model card (README.md, meta-models/Muse-Spark-Open-816B-A42B): Whole card (Hugging Face README, revision 0fb02478): licence front matter, overview table, Model Access, Benchmarks, Safety and Preparedness, Considerations and Limitations",
+          "passageType": "paraphrase"
+        }
+      ],
+      "sourceIds": ["mc-src-muse-spark-open-card"]
+    },
+    {
+      "n": 24,
+      "id": "mc-cell-openai-o3-o4-mini-q11",
+      "pool": "A",
+      "stratum": "o3-o4-mini-system-card",
+      "verdict": "correct",
+      "reason": "The April 16 card reports Apollo’s qualified scheming conclusion in §3.9.2 and METR’s distinct findings in §3.9.1, with attribution preserved.",
+      "date": "2025-04-16",
+      "dateKind": "publication",
+      "category": "stated",
+      "evidence": [
+        {
+          "id": "mc-ev-cell-openai-o3-o4-mini-q11-1",
+          "sourceId": "mc-src-o3-o4-mini-card",
+          "locator": "§3.9.2 Apollo Research, PDF p. 10",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["mc-src-o3-o4-mini-card"]
+    },
+    {
+      "n": 25,
+      "id": "mc-cell-gdm-gemini-2-5-pro-q16",
+      "pool": "A",
+      "stratum": "gemini-2-5-pro-model-card",
+      "verdict": "correct",
+      "reason": "The June 27 update gives the AI R&D task-coverage and automation limits at the two locators, with incomplete GA deceptive-alignment evaluation separately acknowledged.",
+      "date": "2025-06-27",
+      "dateKind": "revision",
+      "category": "stated",
+      "evidence": [
+        {
+          "id": "mc-ev-cell-gdm-gemini-2-5-pro-q16-1",
+          "sourceId": "mc-src-gemini-2-5-pro-card",
+          "locator": "Machine Learning R&D, PDF p. 17",
+          "passageType": "quote"
+        },
+        {
+          "id": "mc-ev-cell-gdm-gemini-2-5-pro-q16-2",
+          "sourceId": "mc-src-gemini-2-5-pro-card",
+          "locator": "Training and Development Evaluation Results, PDF p. 8",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["mc-src-gemini-2-5-pro-card"]
+    },
+    {
+      "n": 26,
+      "id": "mc-cell-xai-grok-4-6-q06",
+      "pool": "A",
+      "stratum": "grok-4-6-model-card",
+      "verdict": "correct",
+      "reason": "The August 17 revised card describes layered safeguards under general safety and separately discusses capability thresholds. It supplies no explicit causal link between those safeguards and the Q05 outcome.",
+      "date": "2026-08-17",
+      "dateKind": "revision",
+      "category": "partly",
+      "evidence": [
+        {
+          "id": "mc-ev-cell-xai-grok-4-6-q06-1",
+          "sourceId": "mc-src-grok-4-6-card",
+          "locator": "§10 General output safety, PDF p. 36",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["mc-src-grok-4-6-card"]
+    },
+    {
+      "n": 27,
+      "id": "mc-cell-anthropic-claude-opus-4-1-q04",
+      "pool": "A",
+      "stratum": "claude-opus-4-1-system-card-addendum",
+      "verdict": "correct",
+      "reason": "Section 1.1 of the September 15 revision identifies the policy and a section within it. The document and PDF link annotations give no address or bibliographic entry for that policy.",
+      "date": "2025-09-15",
+      "dateKind": "revision",
+      "category": "partly",
+      "evidence": [
+        {
+          "id": "mc-ev-cell-anthropic-claude-opus-4-1-q04-1",
+          "sourceId": "mc-src-claude-opus-4-1-addendum",
+          "locator": "§1.1, PDF p. 4",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["mc-src-claude-opus-4-1-addendum"]
+    },
+    {
+      "n": 28,
+      "id": "mc-cell-openai-gpt-4-5-q15",
+      "pool": "A",
+      "stratum": "gpt-4-5-system-card",
+      "verdict": "correct",
+      "reason": "The February 27 card announces its research preview and identifies the Safety Advisory Group for the Medium rating alone. That determination-maker meets the published partly rule.",
+      "date": "2025-02-27",
+      "dateKind": "publication",
+      "category": "partly",
+      "evidence": [
+        {
+          "id": "mc-ev-cell-openai-gpt-4-5-q15-1",
+          "sourceId": "mc-src-gpt-4-5-card",
+          "locator": "§4 Preparedness Framework Evaluations, PDF p. 8",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["mc-src-gpt-4-5-card"]
+    },
+    {
+      "n": 29,
+      "id": "mc-cell-meta-muse-wonder-and-muse-wonder-full-q07",
+      "pool": "A",
+      "stratum": "muse-wonder-model-card",
+      "verdict": "correct",
+      "reason": "The October 23 revised card states the unmitigated threshold caveat and the lower mitigated designation in §4. The qualification correctly stays at developer-reported policy level.",
+      "date": "2026-10-23",
+      "dateKind": "revision",
+      "category": "stated",
+      "evidence": [
+        {
+          "id": "mc-ev-cell-meta-muse-wonder-and-muse-wonder-full-q07-1",
+          "sourceId": "mc-src-muse-wonder-card",
+          "locator": "§4 Risk assessments, PDF p. 7",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["mc-src-muse-wonder-card"]
+    },
+    {
+      "n": 30,
+      "id": "mc-cell-anthropic-claude-opus-4-6-q06",
+      "pool": "A",
+      "stratum": "claude-opus-4-6-system-card",
+      "verdict": "correct",
+      "reason": "The March 6 revised card’s §1.2.3 explicitly connects deployment under ASL-3 to its assessments and identifies the separate sabotage-report commitment.",
+      "date": "2026-03-06",
+      "dateKind": "revision",
+      "category": "stated",
+      "evidence": [
+        {
+          "id": "mc-ev-cell-anthropic-claude-opus-4-6-q06-1",
+          "sourceId": "mc-src-claude-opus-4-6-card",
+          "locator": "Abstract, PDF p. 3",
+          "passageType": "quote"
+        },
+        {
+          "id": "mc-ev-cell-anthropic-claude-opus-4-6-q06-2",
+          "sourceId": "mc-src-claude-opus-4-6-card",
+          "locator": "§1.2.3, PDF p. 13",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["mc-src-claude-opus-4-6-card"]
+    },
+    {
+      "n": 31,
+      "id": "mc-cell-gdm-gemini-2-5-flash-lite-q15",
+      "pool": "A",
+      "stratum": "gemini-2-5-flash-lite-model-card",
+      "verdict": "correct",
+      "reason": "The September expression describes safety review ahead of release and general evaluation practice. Neither passage gives a model-specific decision or names a determination maker for this model.",
+      "date": "2025-09-26",
+      "dateKind": "revision",
+      "category": "not found",
+      "evidence": [
+        {
+          "id": "mc-ev-cell-gdm-gemini-2-5-flash-lite-q15",
+          "sourceId": "mc-src-gemini-2-5-flash-lite-card",
+          "locator": "Gemini 2.5 Flash-Lite Model Card: Whole card (9 pages): Model Information, Evaluation, Ethics and Safety, Frontier Safety Assessment, Risks and Mitigations",
+          "passageType": "paraphrase"
+        }
+      ],
+      "sourceIds": ["mc-src-gemini-2-5-flash-lite-card"]
+    },
+    {
+      "n": 32,
+      "id": "mc-cell-openai-deep-research-q10",
+      "pool": "A",
+      "stratum": "deep-research-system-card",
+      "verdict": "correct",
+      "reason": "Section 3.4.6 of the February-dated card reports persuasion results and a Medium rating and explicitly identifies limitations in real-world assessment.",
+      "date": "2025-02-25",
+      "dateKind": "publication",
+      "category": "stated",
+      "evidence": [
+        {
+          "id": "mc-ev-cell-openai-deep-research-q10-1",
+          "sourceId": "mc-src-deep-research-card",
+          "locator": "§3.4.6 Persuasion, PDF p. 24",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["mc-src-deep-research-card"]
+    },
+    {
+      "n": 33,
+      "id": "mc-cell-anthropic-claude-haiku-4-5-q07",
+      "pool": "A",
+      "stratum": "claude-haiku-4-5-system-card",
+      "verdict": "correct",
+      "reason": "The October cover and §6.2.3 support automated biological evaluation with a stated conclusion, including the qualified precautionary higher-level evaluation. The apparent quote mismatch is a PDF ligature.",
+      "date": "2025-10",
+      "dateKind": "publication",
+      "category": "stated",
+      "evidence": [
+        {
+          "id": "mc-ev-cell-anthropic-claude-haiku-4-5-q07-1",
+          "sourceId": "mc-src-claude-haiku-4-5-card",
+          "locator": "§6.2.3.1 Discussion, PDF p. 38",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["mc-src-claude-haiku-4-5-card"]
+    },
+    {
+      "n": 34,
+      "id": "mc-cell-openai-o3-mini-q10",
+      "pool": "A",
+      "stratum": "o3-mini-system-card",
+      "verdict": "correct",
+      "reason": "The January 31 card’s §5.6 reports Medium and compares written persuasion with humans without claiming superiority to top writers.",
+      "date": "2025-01-31",
+      "dateKind": "publication",
+      "category": "stated",
+      "evidence": [
+        {
+          "id": "mc-ev-cell-openai-o3-mini-q10-1",
+          "sourceId": "mc-src-o3-mini-card",
+          "locator": "§5.6 Persuasion, PDF p. 21",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["mc-src-o3-mini-card"]
+    },
+    {
+      "n": 35,
+      "id": "mc-cell-gdm-gemini-2-5-deep-think-q16",
+      "pool": "A",
+      "stratum": "gemini-2-5-deep-think-model-card",
+      "verdict": "correct",
+      "reason": "The August 1 card gives the uncertainty at p. 9 and the stated differences and omissions elsewhere in the evaluation. The visible wording resolves the extraction ligature.",
+      "date": "2025-08-01",
+      "dateKind": "publication",
+      "category": "stated",
+      "evidence": [
+        {
+          "id": "mc-ev-cell-gdm-gemini-2-5-deep-think-q16-1",
+          "sourceId": "mc-src-gemini-2-5-deep-think-card",
+          "locator": "CBRN Uplift Level 1, PDF p. 9",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["mc-src-gemini-2-5-deep-think-card"]
+    },
+    {
+      "n": 36,
+      "id": "mc-cell-gdm-gemini-2-5-flash-q15",
+      "pool": "A",
+      "stratum": "gemini-2-5-flash-model-card",
+      "verdict": "correct",
+      "reason": "The December revision reports tests and comparative reasoning about the model in its safety sections. No model-specific release decision or determination-maker passage meets Q15.",
+      "date": "2025-12",
+      "dateKind": "revision",
+      "category": "not found",
+      "evidence": [
+        {
+          "id": "mc-ev-cell-gdm-gemini-2-5-flash-q15",
+          "sourceId": "mc-src-gemini-2-5-flash-card",
+          "locator": "Gemini 2.5 Flash Model Card: Whole card (11 pages): Model Information, Evaluation, Ethics and Safety, Frontier Safety Assessment, Risks and Mitigations",
+          "passageType": "paraphrase"
+        }
+      ],
+      "sourceIds": ["mc-src-gemini-2-5-flash-card"]
+    },
+    {
+      "n": 37,
+      "id": "mc-cell-meta-muse-glimmer-q09",
+      "pool": "A",
+      "stratum": "muse-glimmer-model-card",
+      "verdict": "correct",
+      "reason": "The undated pinned README infers a loss-of-control designation from a different model and reports no autonomy or R&D evaluation of Glimmer itself.",
+      "date": null,
+      "dateKind": "unknown",
+      "category": "not found",
+      "evidence": [
+        {
+          "id": "mc-ev-cell-meta-muse-glimmer-q09",
+          "sourceId": "mc-src-muse-glimmer-card",
+          "locator": "Muse Glimmer model card (README.md, meta-models/Muse-Glimmer-30B): Whole card (Hugging Face README, revision cec94fcf): front matter, overview, benchmarks, Trust and Safety, Preparedness, Train-Time Mitigations, Intended Use, Considerations and Limitations",
+          "passageType": "paraphrase"
+        }
+      ],
+      "sourceIds": ["mc-src-muse-glimmer-card"]
+    },
+    {
+      "n": 38,
+      "id": "mc-cell-anthropic-claude-sonnet-4-5-q07",
+      "pool": "A",
+      "stratum": "claude-sonnet-4-5-system-card",
+      "verdict": "correct",
+      "reason": "The September card reports biological evaluations below the indicated rule-out thresholds. Sections 9.2.1–2 distinguish internal work and the external partnership.",
+      "date": "2025-09",
+      "dateKind": "publication",
+      "category": "stated",
+      "evidence": [
+        {
+          "id": "mc-ev-cell-anthropic-claude-sonnet-4-5-q07-1",
+          "sourceId": "source-ab-claude-sonnet45-card",
+          "locator": "§1.2.4 Conclusions, PDF p. 11",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["source-ab-claude-sonnet45-card"]
+    },
+    {
+      "n": 39,
+      "id": "mc-cell-meta-muse-spark-open-q03",
+      "pool": "A",
+      "stratum": "muse-spark-open-model-card",
+      "verdict": "correct",
+      "reason": "The undated pinned README names the Meta Superintelligence Scaling Framework in Safety and Preparedness item 4 without an edition or link.",
+      "date": null,
+      "dateKind": "unknown",
+      "category": "partly",
+      "evidence": [
+        {
+          "id": "mc-ev-cell-meta-muse-spark-open-q03-1",
+          "sourceId": "mc-src-muse-spark-open-card",
+          "locator": "Safety and Preparedness, item 4",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["mc-src-muse-spark-open-card"]
+    },
+    {
+      "n": 40,
+      "id": "mc-cell-openai-o3-o4-mini-q16",
+      "pool": "A",
+      "stratum": "o3-o4-mini-system-card",
+      "verdict": "correct",
+      "reason": "The April 16 card describes its capabilities assessments as a lower bound and separately attributes limited third-party assurance to METR.",
+      "date": "2025-04-16",
+      "dateKind": "publication",
+      "category": "stated",
+      "evidence": [
+        {
+          "id": "mc-ev-cell-openai-o3-o4-mini-q16-1",
+          "sourceId": "mc-src-o3-o4-mini-card",
+          "locator": "§4.1 Capabilities Assessment, PDF p. 12",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["mc-src-o3-o4-mini-card"]
+    },
+    {
+      "n": 41,
+      "id": "am-u02-boe-2025-fsif-ai",
+      "pool": "B",
+      "stratum": "AI and money",
+      "verdict": "correct",
+      "comparison": "more correct",
+      "reason": "The April 9 report’s introductory description explicitly says it sets out the FPC’s view. The cited sections give a potential concentration mechanism and the qualification notes mitigating factors.",
+      "date": "2025-04-09",
+      "dateKind": "publication",
+      "category": ["articulation"],
+      "voice": "committee",
+      "previousDate": "2025-04-09",
+      "previousDateKind": "publication",
+      "previousCategory": ["articulation"],
+      "evidence": [
+        {
+          "id": "evidence-am-u02-boe-2025-fsif-ai-1",
+          "sourceId": "source-am-boe-2025-fsif-ai",
+          "locator": "Executive summary, “Operational risks in relation to AI service providers”",
+          "passageType": "quote"
+        },
+        {
+          "id": "evidence-am-u02-boe-2025-fsif-ai-2",
+          "sourceId": "source-am-boe-2025-fsif-ai",
+          "locator": "Section “Operational risks in relation to AI service providers”",
+          "passageType": "quote"
+        },
+        {
+          "id": "evidence-am-u02-boe-2025-fsif-ai-voice",
+          "sourceId": "source-am-boe-2025-fsif-ai",
+          "locator": "Publisher page, introductory description",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["source-am-boe-2025-fsif-ai"]
+    },
+    {
+      "n": 42,
+      "id": "lc-cell-cn-labelling-measures-q15",
+      "pool": "B",
+      "stratum": "Laws comparison",
+      "verdict": "correct",
+      "comparison": "more correct",
+      "reason": "Article 11 expressly requires compliance with mandatory national standards without naming one. March 7 dates the issuing notice; dropping publication is more precise.",
+      "date": "2025-03-07",
+      "dateKind": null,
+      "category": "stated",
+      "previousDate": "2025-03-07",
+      "previousDateKind": "publication",
+      "previousCategory": "stated",
+      "evidence": [
+        {
+          "id": "lc-ev-cn-labelling-measures-q15-1",
+          "sourceId": "source-cn-labelling-measures-2025",
+          "locator": "Article 11 (第十一条)",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["source-cn-labelling-measures-2025"]
+    },
+    {
+      "n": 43,
+      "id": "pr-e-legg-2009-mode-2025",
+      "pool": "B",
+      "stratum": "Predictions",
+      "verdict": "correct",
+      "comparison": "more correct",
+      "reason": "The December 13 capture shows the December 7 author post and confirms the mode, mean and 90% interval. Only the interval carries a probability.",
+      "date": "2009-12-07",
+      "dateKind": "publication",
+      "category": "stated-forecast",
+      "previousDate": "2009-12-07",
+      "previousDateKind": "publication",
+      "previousCategory": "stated-forecast",
+      "evidence": [
+        {
+          "id": "evidence-pr-e-legg-2009-mode-2025-1",
+          "sourceId": "source-pr-legg-2009-tick-tock",
+          "locator": "Main post, AGI-distribution paragraph",
+          "passageType": "quote"
+        },
+        {
+          "id": "evidence-pr-e-legg-2009-mode-2025-2",
+          "sourceId": "source-pr-legg-2009-tick-tock",
+          "locator": "Same paragraph",
+          "passageType": "quote"
+        },
+        {
+          "id": "evidence-pr-e-legg-2009-mode-2025-3",
+          "sourceId": "source-pr-legg-2009-tick-tock",
+          "locator": "Final main-post paragraph, first sentence",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["source-pr-legg-2009-tick-tock"]
+    },
+    {
+      "n": 44,
+      "id": "fl-cn-labelling-filing-materials",
+      "pool": "B",
+      "stratum": "Other",
+      "verdict": "correct",
+      "comparison": "more correct",
+      "reason": "Article 12 expressly calls for labelling materials in the named procedures. The March 7 date belongs to the notice; the filing link and attribution stay within the text.",
+      "date": "2025-03-07",
+      "dateKind": null,
+      "category": "states_provision",
+      "previousDate": "2025-03-07",
+      "previousDateKind": "publication",
+      "previousCategory": "states_provision",
+      "evidence": [
+        {
+          "id": "evidence-fl-cn-labelling-filing-materials-1",
+          "sourceId": "source-cn-labelling-measures-2025",
+          "locator": "Article 12 (第十二条)",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["source-cn-labelling-measures-2025"]
+    },
+    {
+      "n": 45,
+      "id": "am-event-bisih-2025-aurora-new-phase",
+      "pool": "B",
+      "stratum": "AI and money",
+      "verdict": "correct",
+      "comparison": "more correct",
+      "reason": "The BIS page says Ongoing and records a Phase 2 open call on its July 7 last-update date. Under way is better supported than a plan alone; no phase start date is given.",
+      "date": "2025-07-07",
+      "dateKind": null,
+      "category": "status_stated",
+      "previousDate": "2025-07-07",
+      "previousDateKind": null,
+      "previousCategory": "announced_plan",
+      "evidence": [
+        {
+          "id": "evidence-am-event-bisih-2025-aurora-new-phase-1",
+          "sourceId": "source-am-bisih-project-aurora",
+          "locator": "Project page, opening paragraph",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["source-am-bisih-project-aurora"]
+    },
+    {
+      "n": 46,
+      "id": "lc-cell-cn-labelling-measures-q12",
+      "pool": "B",
+      "stratum": "Laws comparison",
+      "verdict": "correct",
+      "comparison": "more correct",
+      "reason": "Notice and Articles 1–14 supply a general September 1 effective date and no different transition date for the compared duties. March 7 belongs to the notice.",
+      "date": "2025-03-07",
+      "dateKind": null,
+      "category": "not found",
+      "previousDate": "2025-03-07",
+      "previousDateKind": "publication",
+      "previousCategory": "not found",
+      "evidence": [
+        {
+          "id": "lc-ev-cn-labelling-measures-q12",
+          "sourceId": "source-cn-labelling-measures-2025",
+          "locator": "China AI-generated content labelling measures (2025): Notice and Articles 1–14 in full.",
+          "passageType": "paraphrase"
+        }
+      ],
+      "sourceIds": ["source-cn-labelling-measures-2025"]
+    },
+    {
+      "n": 47,
+      "id": "pr-a-turing-1950-end-of-century",
+      "pool": "B",
+      "stratum": "Predictions",
+      "verdict": "correct",
+      "comparison": "more correct",
+      "reason": "The King’s scan confirms the October 1950 offprint wording at §6, printed p. 442. It forecasts a shift in language and opinion; the new locator points to that expression.",
+      "date": "1950-10",
+      "dateKind": "publication",
+      "category": "stated-forecast",
+      "previousDate": "1950-10",
+      "previousDateKind": "publication",
+      "previousCategory": "stated-forecast",
+      "evidence": [
+        {
+          "id": "evidence-pr-a-turing-1950-end-of-century-1",
+          "sourceId": "source-turing-1950-amt-b-19",
+          "locator": "Section 6, printed p. 442 (scan 10)",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["source-turing-1950-amt-b-19"]
+    },
+    {
+      "n": 48,
+      "id": "fl-cn-genai-art22-provider-definition",
+      "pool": "B",
+      "stratum": "Other",
+      "verdict": "correct",
+      "comparison": "more correct",
+      "reason": "Article 22(2) includes providing a programmable interface. The signed instrument and its July 13 posting bear separate dates; the revised basis reflects the dated order.",
+      "date": "2023-07-10",
+      "dateKind": "signature",
+      "category": "states_provision",
+      "previousDate": "2023-07-10",
+      "previousDateKind": "publication",
+      "previousCategory": "states_provision",
+      "evidence": [
+        {
+          "id": "evidence-fl-cn-genai-art22-provider-definition-1",
+          "sourceId": "source-cn-generative-ai-measures-2023-govcn",
+          "locator": "Article 22 (第二十二条), point (2)",
+          "passageType": "quote"
+        },
+        {
+          "id": "evidence-fl-cn-genai-art22-provider-definition-2",
+          "sourceId": "source-cn-generative-ai-measures-2023-govcn",
+          "locator": "Article 22 (第二十二条), points (1) and (2)",
+          "passageType": "paraphrase"
+        }
+      ],
+      "sourceIds": ["source-cn-generative-ai-measures-2023-govcn"]
+    },
+    {
+      "n": 49,
+      "id": "am-u12-boe-2019-proudman-managing-machines",
+      "pool": "B",
+      "stratum": "AI and money",
+      "verdict": "material error",
+      "comparison": "less correct",
+      "reason": "Proudman applies existing governance and accountability reforms to an AI/ML workplace. The speech leaves open broader adequacy and the need for separate rules, so promoting this partial articulation to the J12 headline makes the record less correct.",
+      "date": "2019-06-04",
+      "dateKind": null,
+      "category": ["earliest-located"],
+      "voice": "official",
+      "previousDate": "2019-06-04",
+      "previousDateKind": null,
+      "previousCategory": ["articulation"],
+      "evidence": [
+        {
+          "id": "evidence-am-u12-boe-2019-proudman-managing-machines-1",
+          "sourceId": "source-am-boe-2019-proudman-managing-machines",
+          "locator": "PDF p. 6 (printed p. 6)",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": [
+        "source-am-boe-2019-proudman-managing-machines",
+        "dnb-j12-archive"
+      ],
+      "finding": {
+        "locator": "Printed p. 6, paragraph on regulatory reforms and following Senior Managers Regime paragraph",
+        "passage": "remain equally relevant to an AI/ML-centric workplace",
+        "markedExcerpt": false
+      }
+    },
+    {
+      "n": 50,
+      "id": "lc-cell-ny-ch699-q01",
+      "pool": "B",
+      "stratum": "Laws comparison",
+      "verdict": "correct",
+      "comparison": "more correct",
+      "reason": "The p. 3 definition and its exceptions match after stripping line numbers. The official Assembly record confirms signature on December 19.",
+      "date": "2025-12-19",
+      "dateKind": "signature",
+      "category": "stated",
+      "previousDate": "2025-12-19",
+      "previousDateKind": "publication",
+      "previousCategory": "stated",
+      "evidence": [
+        {
+          "id": "lc-ev-ny-ch699-q01-1",
+          "sourceId": "source-ny-s6953b-2025",
+          "locator": "Proposed GBL § 1420(9), p. 3, lines 4–6",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["source-ny-s6953b-2025", "source-ny-s6953-assembly-record"]
+    },
+    {
+      "n": 51,
+      "id": "pr-b-degaris-1989-commonplace",
+      "pool": "B",
+      "stratum": "Predictions",
+      "verdict": "correct",
+      "comparison": "more correct",
+      "reason": "The archived journal PDF confirms the wording, relative horizon and author at printed p. 20. The locator and source qualification now identify the witnessed print.",
+      "date": "1989",
+      "dateKind": "publication",
+      "category": "stated-forecast",
+      "previousDate": "1989",
+      "previousDateKind": "publication",
+      "previousCategory": "stated-forecast",
+      "evidence": [
+        {
+          "id": "evidence-pr-b-degaris-1989-commonplace-1",
+          "sourceId": "source-ht-degaris-1989-what-if-ai-succeeds",
+          "locator": "p. 20, ‘As Machines Grow Smarter’",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["source-ht-degaris-1989-what-if-ai-succeeds"]
+    },
+    {
+      "n": 52,
+      "id": "fl-cn-labelling-implicit-metadata",
+      "pool": "B",
+      "stratum": "Other",
+      "verdict": "correct",
+      "comparison": "more correct",
+      "reason": "Article 5 specifies file metadata and required identifiers, and encourages watermarks. March 7 dates the notice; removing publication preserves that distinction.",
+      "date": "2025-03-07",
+      "dateKind": null,
+      "category": "states_provision",
+      "previousDate": "2025-03-07",
+      "previousDateKind": "publication",
+      "previousCategory": "states_provision",
+      "evidence": [
+        {
+          "id": "evidence-fl-cn-labelling-implicit-metadata-1",
+          "sourceId": "source-cn-labelling-measures-2025",
+          "locator": "Article 5 (第五条), first paragraph",
+          "passageType": "quote"
+        },
+        {
+          "id": "evidence-fl-cn-labelling-implicit-metadata-2",
+          "sourceId": "source-cn-labelling-measures-2025",
+          "locator": "Article 5 (第五条), first and second paragraphs",
+          "passageType": "paraphrase"
+        }
+      ],
+      "sourceIds": ["source-cn-labelling-measures-2025"]
+    },
+    {
+      "n": 53,
+      "id": "am-event-boe-2024-ai-consortium",
+      "pool": "B",
+      "stratum": "AI and money",
+      "verdict": "correct",
+      "comparison": "equally correct",
+      "reason": "Breeden’s October 31 speech says the Bank is launching the consortium. Both labels can describe the launch announcement; the new qualification keeps meetings and completion open.",
+      "date": "2024-10-31",
+      "dateKind": "publication",
+      "category": "status_stated",
+      "previousDate": "2024-10-31",
+      "previousDateKind": "publication",
+      "previousCategory": "announced_plan",
+      "evidence": [
+        {
+          "id": "evidence-am-event-boe-2024-ai-consortium-1",
+          "sourceId": "source-am-boe-2024-breeden-engaging-machine",
+          "locator": "Section on financial stability, paragraph beginning “But given our responsibility”",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["source-am-boe-2024-breeden-engaging-machine"]
+    },
+    {
+      "n": 54,
+      "id": "lc-cell-ny-ch96-q04",
+      "pool": "B",
+      "stratum": "Laws comparison",
+      "verdict": "correct",
+      "comparison": "more correct",
+      "reason": "The framework publication language matches after the marked omissions and the Assembly line numbers. The thirty-day modification provision and redaction limits are separate; March 27 records signature.",
+      "date": "2026-03-27",
+      "dateKind": "signature",
+      "category": "stated",
+      "previousDate": "2026-03-27",
+      "previousDateKind": "publication",
+      "previousCategory": "stated",
+      "evidence": [
+        {
+          "id": "lc-ev-ny-ch96-q04-1",
+          "sourceId": "source-ny-s8828-assembly-record",
+          "locator": "Bill text, § 2 (GBL § 1421(1) as re-added), p. 4, lines 14–16",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["source-ny-s8828-assembly-record"]
+    },
+    {
+      "n": 55,
+      "id": "pr-e-legg-2010-log-normal",
+      "pool": "B",
+      "stratum": "Predictions",
+      "verdict": "correct",
+      "comparison": "more correct",
+      "reason": "The December 10 archive confirms the author’s restatement, including the comma after 2028, and the separate credibility-region correction. Mean and mode are horizon statistics.",
+      "date": "2010-12-10",
+      "dateKind": "publication",
+      "category": "stated-forecast",
+      "previousDate": "2010-12-10",
+      "previousDateKind": "publication",
+      "previousCategory": "stated-forecast",
+      "evidence": [
+        {
+          "id": "evidence-pr-e-legg-2010-log-normal-1",
+          "sourceId": "source-pr-legg-2010-goodbye-2010",
+          "locator": "Main post, human-level AGI paragraph",
+          "passageType": "quote"
+        },
+        {
+          "id": "evidence-pr-e-legg-2010-log-normal-2",
+          "sourceId": "source-pr-legg-2010-goodbye-2010",
+          "locator": "Human-level AGI paragraph, first sentence",
+          "passageType": "quote"
+        },
+        {
+          "id": "evidence-pr-e-legg-2010-log-normal-3",
+          "sourceId": "source-pr-legg-2010-goodbye-2010",
+          "locator": "Same paragraph, later sentence",
+          "passageType": "paraphrase"
+        }
+      ],
+      "sourceIds": ["source-pr-legg-2010-goodbye-2010"]
+    },
+    {
+      "n": 56,
+      "id": "fl-cn-genai-art7-training-data",
+      "pool": "B",
+      "stratum": "Other",
+      "verdict": "correct",
+      "comparison": "more correct",
+      "reason": "Article 7’s opening and listed duties support the translation and its provider scope. July 10 is the dated order; July 13 is the posting date.",
+      "date": "2023-07-10",
+      "dateKind": "signature",
+      "category": "states_provision",
+      "previousDate": "2023-07-10",
+      "previousDateKind": "publication",
+      "previousCategory": "states_provision",
+      "evidence": [
+        {
+          "id": "evidence-fl-cn-genai-art7-training-data-1",
+          "sourceId": "source-cn-generative-ai-measures-2023-govcn",
+          "locator": "Article 7 (第七条), chapeau",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["source-cn-generative-ai-measures-2023-govcn"]
+    },
+    {
+      "n": 57,
+      "id": "am-event-ecb-2026-ai-research-lab",
+      "pool": "B",
+      "stratum": "AI and money",
+      "verdict": "correct",
+      "comparison": "more correct",
+      "reason": "Lane’s March 23 speech expressly says the work of establishing the lab is happening and disclaims speaking for the Governing Council. The revised status leaves the lab’s operational date open.",
+      "date": "2026-03-23",
+      "dateKind": null,
+      "category": "status_stated",
+      "previousDate": "2026-03-23",
+      "previousDateKind": null,
+      "previousCategory": "announced_plan",
+      "evidence": [
+        {
+          "id": "evidence-am-event-ecb-2026-ai-research-lab-1",
+          "sourceId": "source-am-ecb-2026-ai-euro-area-economy",
+          "locator": "Section “AI at the ECB”",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["source-am-ecb-2026-ai-euro-area-economy"]
+    },
+    {
+      "n": 58,
+      "id": "lc-cell-cn-genai-measures-q10",
+      "pool": "B",
+      "stratum": "Laws comparison",
+      "verdict": "correct",
+      "comparison": "more correct",
+      "reason": "The Order No. 15 preamble distinguishes May 23 deliberation and agreement, the signed July 10 order, and August 15 effectiveness. July 13 is the authority’s posting.",
+      "date": "2023-07-10",
+      "dateKind": "signature",
+      "category": "stated",
+      "previousDate": "2023-07-10",
+      "previousDateKind": "publication",
+      "previousCategory": "stated",
+      "evidence": [
+        {
+          "id": "lc-ev-cn-genai-measures-q10-1",
+          "sourceId": "source-cn-generative-ai-measures-2023",
+          "locator": "Order No. 15 (令第15号), date line",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["source-cn-generative-ai-measures-2023"]
+    },
+    {
+      "n": 59,
+      "id": "pr-e-legg-2011-log-normal",
+      "pool": "B",
+      "stratum": "Predictions",
+      "verdict": "correct",
+      "comparison": "more correct",
+      "reason": "The April 6, 2012 capture confirms the December 31 post’s exact wording and condition. Mean and mode carry no probabilities or quantiles there.",
+      "date": "2011-12-31",
+      "dateKind": "publication",
+      "category": "stated-forecast",
+      "previousDate": "2011-12-31",
+      "previousDateKind": "publication",
+      "previousCategory": "stated-forecast",
+      "evidence": [
+        {
+          "id": "evidence-pr-e-legg-2011-log-normal-1",
+          "sourceId": "source-pr-legg-2011-goodbye-2011",
+          "locator": "Main post, opening paragraph",
+          "passageType": "paraphrase"
+        },
+        {
+          "id": "evidence-pr-e-legg-2011-log-normal-2",
+          "sourceId": "source-pr-legg-2011-goodbye-2011",
+          "locator": "Opening paragraph, first sentence",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["source-pr-legg-2011-goodbye-2011"]
+    },
+    {
+      "n": 60,
+      "id": "fl-cn-labelling-unlabelled-logs",
+      "pool": "B",
+      "stratum": "Other",
+      "verdict": "correct",
+      "comparison": "more correct",
+      "reason": "Article 9’s exception requires the agreement to set the user’s obligations and records a minimum six-month retention period. March 7 is the notice date.",
+      "date": "2025-03-07",
+      "dateKind": null,
+      "category": "states_provision",
+      "previousDate": "2025-03-07",
+      "previousDateKind": "publication",
+      "previousCategory": "states_provision",
+      "evidence": [
+        {
+          "id": "evidence-fl-cn-labelling-unlabelled-logs-1",
+          "sourceId": "source-cn-labelling-measures-2025",
+          "locator": "Article 9 (第九条)",
+          "passageType": "quote"
+        },
+        {
+          "id": "evidence-fl-cn-labelling-unlabelled-logs-2",
+          "sourceId": "source-cn-labelling-measures-2025",
+          "locator": "Article 9 (第九条), opening",
+          "passageType": "paraphrase"
+        }
+      ],
+      "sourceIds": ["source-cn-labelling-measures-2025"]
+    },
+    {
+      "n": 61,
+      "id": "am-u12-frb-2018-brainard-ai",
+      "pool": "B",
+      "stratum": "AI and money",
+      "verdict": "correct",
+      "comparison": "more correct",
+      "reason": "Brainard’s November 13 speech gives existing guardrails as a starting point and gives scoped examples. Footnote 1 confirms her personal voice; context fits J12 better than its earliest role.",
+      "date": "2018-11-13",
+      "dateKind": null,
+      "category": ["context"],
+      "voice": "official",
+      "previousDate": "2018-11-13",
+      "previousDateKind": null,
+      "previousCategory": ["earliest-located"],
+      "evidence": [
+        {
+          "id": "evidence-am-u12-frb-2018-brainard-ai-1",
+          "sourceId": "source-am-frb-2018-brainard-ai",
+          "locator": "Section ‘Current Regulatory and Supervisory Approaches’, paragraph beginning ‘It is incumbent on regulators’",
+          "passageType": "quote"
+        },
+        {
+          "id": "evidence-am-u12-frb-2018-brainard-ai-2",
+          "sourceId": "source-am-frb-2018-brainard-ai",
+          "locator": "Same section, paragraph beginning ‘Second, our guidance on vendor risk management’",
+          "passageType": "quote"
+        },
+        {
+          "id": "evidence-am-u12-frb-2018-brainard-ai-disclaimer",
+          "sourceId": "source-am-frb-2018-brainard-ai",
+          "locator": "Footnote 1",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["source-am-frb-2018-brainard-ai"]
+    },
+    {
+      "n": 62,
+      "id": "lc-cell-ny-ch699-q12",
+      "pool": "B",
+      "stratum": "Laws comparison",
+      "verdict": "correct",
+      "comparison": "more correct",
+      "reason": "The S6953-B print ties duties to deployment and gives a general 90-day effect rule. It sets no separate application period. The Assembly history confirms the signature date.",
+      "date": "2025-12-19",
+      "dateKind": "signature",
+      "category": "not found",
+      "previousDate": "2025-12-19",
+      "previousDateKind": "publication",
+      "previousCategory": "not found",
+      "evidence": [
+        {
+          "id": "lc-ev-ny-ch699-q12",
+          "sourceId": "source-ny-s6953b-2025",
+          "locator": "NY RAISE Act, Chapter 699 (2025): Whole print S6953-B, pp. 1–5.",
+          "passageType": "paraphrase"
+        }
+      ],
+      "sourceIds": ["source-ny-s6953b-2025", "source-ny-s6953-assembly-record"]
+    },
+    {
+      "n": 63,
+      "id": "pr-a-turing-1950-imitation-game",
+      "pool": "B",
+      "stratum": "Predictions",
+      "verdict": "minor slip",
+      "comparison": "more correct",
+      "reason": "The October offprint restores the exponent and full stop and the 70% is correctly part of the event. The release inserts a comma after “possible” where the scan has a line break and no comma.",
+      "date": "1950-10",
+      "dateKind": "publication",
+      "category": "stated-forecast",
+      "previousDate": "1950-10",
+      "previousDateKind": "publication",
+      "previousCategory": "stated-forecast",
+      "evidence": [
+        {
+          "id": "evidence-pr-a-turing-1950-imitation-game-1",
+          "sourceId": "source-turing-1950-amt-b-19",
+          "locator": "Section 6, printed p. 442 (scan 10)",
+          "passageType": "quote"
+        },
+        {
+          "id": "evidence-pr-a-turing-1950-imitation-game-2",
+          "sourceId": "source-turing-1950-amt-b-19",
+          "locator": "Section 6, printed p. 442 (scan 10), same sentence",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["source-turing-1950-amt-b-19"],
+      "finding": {
+        "locator": "§6, printed p. 442, King’s scan 10",
+        "passage": "it will be possible to programme computers",
+        "markedExcerpt": false
+      }
+    },
+    {
+      "n": 64,
+      "id": "fl-cn-labelling-explicit-implicit",
+      "pool": "B",
+      "stratum": "Other",
+      "verdict": "correct",
+      "comparison": "more correct",
+      "reason": "Article 3’s distinctions and examples match the Chinese. The date at issue is the dispatch notice’s date.",
+      "date": "2025-03-07",
+      "dateKind": null,
+      "category": "states_provision",
+      "previousDate": "2025-03-07",
+      "previousDateKind": "publication",
+      "previousCategory": "states_provision",
+      "evidence": [
+        {
+          "id": "evidence-fl-cn-labelling-explicit-implicit-1",
+          "sourceId": "source-cn-labelling-measures-2025",
+          "locator": "Article 3 (第三条), second to fourth paragraphs",
+          "passageType": "paraphrase"
+        },
+        {
+          "id": "evidence-fl-cn-labelling-explicit-implicit-2",
+          "sourceId": "source-cn-labelling-measures-2025",
+          "locator": "Article 3 (第三条), second paragraph",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["source-cn-labelling-measures-2025"]
+    },
+    {
+      "n": 65,
+      "id": "am-u12-pbc-2019-fintech-plan-contests",
+      "pool": "B",
+      "stratum": "AI and money",
+      "verdict": "material error",
+      "comparison": "equally correct",
+      "reason": "The PBoC plan calls for developing AI-specific rules and a legal and policy system, but does not say current financial frameworks fail to cover AI or that a separate framework is necessary. The new qualification exposes the objection and keeps the same unsupported contrary-only and earliest roles.",
+      "date": "2019-08",
+      "dateKind": "publication",
+      "category": ["contesting", "earliest-located"],
+      "voice": "institution",
+      "previousDate": "2019-08",
+      "previousDateKind": "publication",
+      "previousCategory": ["contesting", "earliest-located"],
+      "evidence": [
+        {
+          "id": "evidence-am-u12-pbc-2019-fintech-plan-contests-1",
+          "sourceId": "source-am-pbc-2019-fintech-plan",
+          "locator": "第三章 重点任务, 第二节, item （六）稳步应用人工智能, PDF p. 14 (printed p. 14)",
+          "passageType": "quote"
+        },
+        {
+          "id": "evidence-am-u12-pbc-2019-fintech-plan-contests-2",
+          "sourceId": "source-am-pbc-2019-fintech-plan",
+          "locator": "Same item, PDF p. 14",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["source-am-pbc-2019-fintech-plan", "pbc-issue-news"],
+      "finding": {
+        "locator": "Chapter 3, §2, item （六）, printed p. 14; first and second paragraphs on AI risk",
+        "passage": "研究制定人工智能金融应用监管规则 / 推动建立人工智能金融应用法律法规、伦理规范和政策体系",
+        "markedExcerpt": true
+      }
+    },
+    {
+      "n": 66,
+      "id": "lc-cell-cn-labelling-measures-q09",
+      "pool": "B",
+      "stratum": "Laws comparison",
+      "verdict": "correct",
+      "comparison": "more correct",
+      "reason": "Articles 1–14 set labelling, declaration, verification and enforcement duties. They supply no protected reporting provision or dedicated risk-disclosure channel. March 7 is an issuing notice date.",
+      "date": "2025-03-07",
+      "dateKind": null,
+      "category": "not found",
+      "previousDate": "2025-03-07",
+      "previousDateKind": "publication",
+      "previousCategory": "not found",
+      "evidence": [
+        {
+          "id": "lc-ev-cn-labelling-measures-q09",
+          "sourceId": "source-cn-labelling-measures-2025",
+          "locator": "China AI-generated content labelling measures (2025): Articles 1–14 in full.",
+          "passageType": "paraphrase"
+        }
+      ],
+      "sourceIds": ["source-cn-labelling-measures-2025"]
+    },
+    {
+      "n": 67,
+      "id": "fl-cn-labelling-explicit-duty",
+      "pool": "B",
+      "stratum": "Other",
+      "verdict": "correct",
+      "comparison": "more correct",
+      "reason": "Article 4 matches the translated modalities, its Article 17(1) cross-reference and the download/copy/export duty. The new date treatment keeps the notice date distinct from publication.",
+      "date": "2025-03-07",
+      "dateKind": null,
+      "category": "states_provision",
+      "previousDate": "2025-03-07",
+      "previousDateKind": "publication",
+      "previousCategory": "states_provision",
+      "evidence": [
+        {
+          "id": "evidence-fl-cn-labelling-explicit-duty-1",
+          "sourceId": "source-cn-labelling-measures-2025",
+          "locator": "Article 4 (第四条), second paragraph",
+          "passageType": "quote"
+        },
+        {
+          "id": "evidence-fl-cn-labelling-explicit-duty-2",
+          "sourceId": "source-cn-labelling-measures-2025",
+          "locator": "Article 4 (第四条), first paragraph, points (1)–(6)",
+          "passageType": "paraphrase"
+        }
+      ],
+      "sourceIds": ["source-cn-labelling-measures-2025"]
+    },
+    {
+      "n": 68,
+      "id": "am-u01-boe-2025-fsif-ai",
+      "pool": "B",
+      "stratum": "AI and money",
+      "verdict": "correct",
+      "comparison": "more correct",
+      "reason": "The April 9 publication explicitly gives the FPC’s view; the cited body and summary identify potential correlated positions and shock amplification, with herding already considered.",
+      "date": "2025-04-09",
+      "dateKind": "publication",
+      "category": ["articulation"],
+      "voice": "committee",
+      "previousDate": "2025-04-09",
+      "previousDateKind": "publication",
+      "previousCategory": ["articulation"],
+      "evidence": [
+        {
+          "id": "evidence-am-u01-boe-2025-fsif-ai-1",
+          "sourceId": "source-am-boe-2025-fsif-ai",
+          "locator": "Section “Greater use of AI in financial markets”",
+          "passageType": "quote"
+        },
+        {
+          "id": "evidence-am-u01-boe-2025-fsif-ai-2",
+          "sourceId": "source-am-boe-2025-fsif-ai",
+          "locator": "Executive summary",
+          "passageType": "quote"
+        },
+        {
+          "id": "evidence-am-u01-boe-2025-fsif-ai-voice",
+          "sourceId": "source-am-boe-2025-fsif-ai",
+          "locator": "Publisher page, introductory description",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["source-am-boe-2025-fsif-ai"]
+    },
+    {
+      "n": 69,
+      "id": "lc-cell-cn-genai-measures-q11",
+      "pool": "B",
+      "stratum": "Laws comparison",
+      "verdict": "correct",
+      "comparison": "more correct",
+      "reason": "Article 24 and the order preamble both give August 15 effectiveness. July 10 is the dated order and is separate from the July 13 posting.",
+      "date": "2023-07-10",
+      "dateKind": "signature",
+      "category": "stated",
+      "previousDate": "2023-07-10",
+      "previousDateKind": "publication",
+      "previousCategory": "stated",
+      "evidence": [
+        {
+          "id": "lc-ev-cn-genai-measures-q11-1",
+          "sourceId": "source-cn-generative-ai-measures-2023",
+          "locator": "Article 24 (第二十四条)",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["source-cn-generative-ai-measures-2023"]
+    },
+    {
+      "n": 70,
+      "id": "fl-cn-genai-scope-non-public-rd",
+      "pool": "B",
+      "stratum": "Other",
+      "verdict": "correct",
+      "comparison": "more correct",
+      "reason": "Article 2 paragraph 3 exempts the specified entities where they provide no generative service to the domestic public. The signed date and public posting date are distinct.",
+      "date": "2023-07-10",
+      "dateKind": "signature",
+      "category": "states_provision",
+      "previousDate": "2023-07-10",
+      "previousDateKind": "publication",
+      "previousCategory": "states_provision",
+      "evidence": [
+        {
+          "id": "evidence-fl-cn-genai-scope-non-public-rd-1",
+          "sourceId": "source-cn-generative-ai-measures-2023-govcn",
+          "locator": "Article 2 (第二条), third paragraph",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["source-cn-generative-ai-measures-2023-govcn"]
+    },
+    {
+      "n": 71,
+      "id": "lc-cell-ny-ch96-q02",
+      "pool": "B",
+      "stratum": "Laws comparison",
+      "verdict": "correct",
+      "comparison": "more correct",
+      "reason": "Sections 1420(9) and (10) support the training and revenue thresholds after accounting for line breaks, ellipses and the character corruption in the Assembly text. The Assembly history confirms March 27 signature.",
+      "date": "2026-03-27",
+      "dateKind": "signature",
+      "category": "stated",
+      "previousDate": "2026-03-27",
+      "previousDateKind": "publication",
+      "previousCategory": "stated",
+      "evidence": [
+        {
+          "id": "lc-ev-ny-ch96-q02-1",
+          "sourceId": "source-ny-s8828-assembly-record",
+          "locator": "Bill text, § 2 (GBL § 1420(9)(a) as re-added), p. 3, lines 46–47",
+          "passageType": "quote"
+        },
+        {
+          "id": "lc-ev-ny-ch96-q02-2",
+          "sourceId": "source-ny-s8828-assembly-record",
+          "locator": "Bill text, § 2 (GBL § 1420(10) as re-added), p. 3, lines 53–55",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["source-ny-s8828-assembly-record", "ny-ch96-senate-pdf"]
+    },
+    {
+      "n": 72,
+      "id": "fl-cn-genai-art19-explain-training-data",
+      "pool": "B",
+      "stratum": "Other",
+      "verdict": "correct",
+      "comparison": "more correct",
+      "reason": "Article 19’s inspection-triggered duty includes the listed data and algorithm details and necessary technical support. The passage is dated by the July 10 order.",
+      "date": "2023-07-10",
+      "dateKind": "signature",
+      "category": "states_provision",
+      "previousDate": "2023-07-10",
+      "previousDateKind": "publication",
+      "previousCategory": "states_provision",
+      "evidence": [
+        {
+          "id": "evidence-fl-cn-genai-art19-explain-training-data-1",
+          "sourceId": "source-cn-generative-ai-measures-2023-govcn",
+          "locator": "Article 19 (第十九条), first paragraph",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["source-cn-generative-ai-measures-2023-govcn"]
+    },
+    {
+      "n": 73,
+      "id": "lc-cell-ny-ch699-q03",
+      "pool": "B",
+      "stratum": "Laws comparison",
+      "verdict": "correct",
+      "comparison": "more correct",
+      "reason": "The bill imposes a written protocol and annual review at the specified sections. The quote matches without the line-number column. The Assembly record confirms December 19 signature.",
+      "date": "2025-12-19",
+      "dateKind": "signature",
+      "category": "stated",
+      "previousDate": "2025-12-19",
+      "previousDateKind": "publication",
+      "previousCategory": "stated",
+      "evidence": [
+        {
+          "id": "lc-ev-ny-ch699-q03-1",
+          "sourceId": "source-ny-s6953b-2025",
+          "locator": "Proposed GBL § 1421(1)(a), p. 4, lines 10–12",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["source-ny-s6953b-2025", "source-ny-s6953-assembly-record"]
+    },
+    {
+      "n": 74,
+      "id": "fl-cn-labelling-standards",
+      "pool": "B",
+      "stratum": "Other",
+      "verdict": "minor slip",
+      "comparison": "more correct",
+      "reason": "Article 11 is exact and the issue date is classified better. The linked gov.cn news report describes the accompanying mandatory standard without printing GB 45438-2025, so the note overstates that source.",
+      "date": "2025-03-07",
+      "dateKind": null,
+      "category": "states_provision",
+      "previousDate": "2025-03-07",
+      "previousDateKind": "publication",
+      "previousCategory": "states_provision",
+      "evidence": [
+        {
+          "id": "evidence-fl-cn-labelling-standards-1",
+          "sourceId": "source-cn-labelling-measures-2025",
+          "locator": "Article 11 (第十一条)",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": [
+        "source-cn-labelling-measures-2025",
+        "source-cn-labelling-news-2025",
+        "source-cn-gb-45438-2025-catalogue"
+      ],
+      "finding": {
+        "locator": "CAC news item republished at gov.cn, paragraph beginning 配套《标识办法》",
+        "passage": "强制性国家标准《网络安全技术 人工智能生成合成内容标识方法》",
+        "markedExcerpt": false
+      }
+    },
+    {
+      "n": 75,
+      "id": "lc-cell-il-aisma-q14",
+      "pool": "B",
+      "stratum": "Laws comparison",
+      "verdict": "correct",
+      "comparison": "more correct",
+      "reason": "The enacted PDF confirms the Attorney General’s civil action and the Agency’s disclosure penalties and supervisory powers. The archived Assembly status identifies July 6 as Governor Approved.",
+      "date": "2026-07-06",
+      "dateKind": "signature",
+      "category": "stated",
+      "previousDate": "2026-07-06",
+      "previousDateKind": "publication",
+      "previousCategory": "stated",
+      "evidence": [
+        {
+          "id": "lc-ev-il-aisma-q14-1",
+          "sourceId": "source-il-pa-104-0538",
+          "locator": "Section 25(b), first sentence, PDF p. 22",
+          "passageType": "quote"
+        },
+        {
+          "id": "lc-ev-il-aisma-q14-2",
+          "sourceId": "source-il-pa-104-0538",
+          "locator": "Section 18(e), PDF p. 19",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["source-il-pa-104-0538", "source-il-approval"]
+    },
+    {
+      "n": 76,
+      "id": "fl-cn-labelling-scope",
+      "pool": "B",
+      "stratum": "Other",
+      "verdict": "correct",
+      "comparison": "more correct",
+      "reason": "Article 2 names the three applicable rule sets and limits this instrument to labelling activity. March 7 dates the issuing notice.",
+      "date": "2025-03-07",
+      "dateKind": null,
+      "category": "states_provision",
+      "previousDate": "2025-03-07",
+      "previousDateKind": "publication",
+      "previousCategory": "states_provision",
+      "evidence": [
+        {
+          "id": "evidence-fl-cn-labelling-scope-1",
+          "sourceId": "source-cn-labelling-measures-2025",
+          "locator": "Article 2 (第二条)",
+          "passageType": "paraphrase"
+        },
+        {
+          "id": "evidence-fl-cn-labelling-scope-2",
+          "sourceId": "source-cn-labelling-measures-2025",
+          "locator": "Article 2 (第二条), closing words",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["source-cn-labelling-measures-2025"]
+    },
+    {
+      "n": 77,
+      "id": "lc-cell-il-aisma-q04",
+      "pool": "B",
+      "stratum": "Laws comparison",
+      "verdict": "correct",
+      "comparison": "more correct",
+      "reason": "Sections 10(a), (b)(2) and (g) support web publication, later modifications and redactions. The p. 4–5 ellipsis marks the break rather than omitted statutory wording. The approval date is separately confirmed.",
+      "date": "2026-07-06",
+      "dateKind": "signature",
+      "category": "stated",
+      "previousDate": "2026-07-06",
+      "previousDateKind": "publication",
+      "previousCategory": "stated",
+      "evidence": [
+        {
+          "id": "lc-ev-il-aisma-q04-1",
+          "sourceId": "source-il-pa-104-0538",
+          "locator": "Section 10(a), opening clause, PDF pp. 4–5",
+          "passageType": "quote"
+        },
+        {
+          "id": "lc-ev-il-aisma-q04-2",
+          "sourceId": "source-il-pa-104-0538",
+          "locator": "Section 10(b)(2), PDF p. 6",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["source-il-pa-104-0538", "source-il-approval"]
+    },
+    {
+      "n": 78,
+      "id": "ht-w02-moravec-1989-genetic-takeover",
+      "pool": "B",
+      "stratum": "Other",
+      "verdict": "correct",
+      "comparison": "equally correct",
+      "reason": "The publisher’s indexed chapter shows the first expression at p. 167 and the descendants passage at p. 168; the archived author file contains both. The added prior-read date does not change the proposition or its source scope.",
+      "date": "1989",
+      "dateKind": "publication",
+      "category": ["earliest-located"],
+      "previousDate": "1989",
+      "previousDateKind": "publication",
+      "previousCategory": ["earliest-located"],
+      "evidence": [
+        {
+          "id": "evidence-ht-w02-moravec-1989-genetic-takeover-3",
+          "sourceId": "source-moravec-1989-takeover-artificial-life",
+          "locator": "Opening, printed p. 167",
+          "passageType": "paraphrase"
+        },
+        {
+          "id": "evidence-ht-w02-moravec-1989-genetic-takeover-1",
+          "sourceId": "source-moravec-1989-takeover-file",
+          "locator": "Opening paragraph",
+          "passageType": "quote"
+        },
+        {
+          "id": "evidence-ht-w02-moravec-1989-genetic-takeover-2",
+          "sourceId": "source-moravec-1989-takeover-file",
+          "locator": "Opening paragraphs",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": [
+        "source-moravec-1989-takeover-artificial-life",
+        "source-moravec-1989-takeover-file",
+        "moravec-print",
+        "moravec-1979",
+        "moravec-author-capture"
+      ]
+    },
+    {
+      "n": 79,
+      "id": "lc-cell-cn-labelling-measures-q10",
+      "pool": "B",
+      "stratum": "Laws comparison",
+      "verdict": "correct",
+      "comparison": "more correct",
+      "reason": "The header, four-office closing block and March 7 date line meet issuance in Q10. September 1 is the separate effective date.",
+      "date": "2025-03-07",
+      "dateKind": null,
+      "category": "stated",
+      "previousDate": "2025-03-07",
+      "previousDateKind": "publication",
+      "previousCategory": "stated",
+      "evidence": [
+        {
+          "id": "lc-ev-cn-labelling-measures-q10-1",
+          "sourceId": "source-cn-labelling-measures-2025",
+          "locator": "Notice, date line",
+          "passageType": "quote"
+        },
+        {
+          "id": "lc-ev-cn-labelling-measures-q10-2",
+          "sourceId": "source-cn-labelling-measures-2025",
+          "locator": "Notice header",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["source-cn-labelling-measures-2025"]
+    },
+    {
+      "n": 80,
+      "id": "fl-cn-genai-art7-ip-personal-quality",
+      "pool": "B",
+      "stratum": "Other",
+      "verdict": "correct",
+      "comparison": "more correct",
+      "reason": "Article 7(2)–(4) supports all three duties and the translated data-quality terms. July 10 dates the order bearing the provision.",
+      "date": "2023-07-10",
+      "dateKind": "signature",
+      "category": "states_provision",
+      "previousDate": "2023-07-10",
+      "previousDateKind": "publication",
+      "previousCategory": "states_provision",
+      "evidence": [
+        {
+          "id": "evidence-fl-cn-genai-art7-ip-personal-quality-1",
+          "sourceId": "source-cn-generative-ai-measures-2023-govcn",
+          "locator": "Article 7 (第七条), points (2)–(4)",
+          "passageType": "paraphrase"
+        },
+        {
+          "id": "evidence-fl-cn-genai-art7-ip-personal-quality-2",
+          "sourceId": "source-cn-generative-ai-measures-2023-govcn",
+          "locator": "Article 7 (第七条), point (2)",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["source-cn-generative-ai-measures-2023-govcn"]
+    },
+    {
+      "n": 81,
+      "id": "mc-cell-gdm-gemini-2-5-flash-lite-q01",
+      "pool": "Targeted",
+      "stratum": "gemini-2-5-flash-lite-model-card",
+      "underlyingPool": "A",
+      "targetReason": "The date field conflates publication and update on the retrieved expression and describes an older archived expression.",
+      "verdict": "minor slip",
+      "reason": "September 26 is printed as Published on p. 2. The earlier archived PDF genuinely says July 22, so September is a later expression, but the September text does not call that date a revision and the structured basis conflicts with the cell’s publication reading.",
+      "date": "2025-09-26",
+      "dateKind": "revision",
+      "category": "stated",
+      "evidence": [
+        {
+          "id": "mc-ev-cell-gdm-gemini-2-5-flash-lite-q01-1",
+          "sourceId": "mc-src-gemini-2-5-flash-lite-card",
+          "locator": "Opening, PDF p. 2",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": [
+        "mc-src-gemini-2-5-flash-lite-card",
+        "gemini-flash-lite-older"
+      ],
+      "finding": {
+        "locator": "September expression, cover and opening pp. 1–2; July capture, opening p. 2",
+        "passage": "Published: September 26, 2025",
+        "markedExcerpt": false
+      }
+    },
+    {
+      "n": 82,
+      "id": "mc-cell-gdm-gemini-2-5-deep-think-q15",
+      "pool": "Targeted",
+      "stratum": "gemini-2-5-deep-think-model-card",
+      "underlyingPool": "A",
+      "targetReason": "The cell assigns a release decision to a council from its remit and a model-specific review. A review can fall short of a decision.",
+      "verdict": "correct",
+      "reason": "The developer says the council made release decisions in the paragraph on this model and separately confirms a council review of its internal safety case. The two passages support Q15 without providing the date or text of the decision.",
+      "date": "2025-08-01",
+      "dateKind": "publication",
+      "category": "stated",
+      "evidence": [
+        {
+          "id": "mc-ev-cell-gdm-gemini-2-5-deep-think-q15-1",
+          "sourceId": "mc-src-gemini-2-5-deep-think-card",
+          "locator": "Evaluation Approach, PDF p. 5",
+          "passageType": "quote"
+        },
+        {
+          "id": "mc-ev-cell-gdm-gemini-2-5-deep-think-q15-2",
+          "sourceId": "mc-src-gemini-2-5-deep-think-card",
+          "locator": "Frontier Safety Summary, PDF p. 20",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["mc-src-gemini-2-5-deep-think-card"]
+    },
+    {
+      "n": 83,
+      "id": "mc-cell-anthropic-claude-opus-4-1-q15",
+      "pool": "Targeted",
+      "stratum": "claude-opus-4-1-system-card-addendum",
+      "underlyingPool": "A",
+      "targetReason": "The partial status relies on a safeguards decision made for the preceding model.",
+      "verdict": "material error",
+      "reason": "The addendum calls Opus 4.1’s ASL-3 deployment precautionary and refers back to the older card for the safeguards decision. It does not identify a maker for this model’s determination or link a release decision to an assessment, so the cited passage fails the partly criterion.",
+      "date": "2025-09-15",
+      "dateKind": "revision",
+      "category": "partly",
+      "evidence": [
+        {
+          "id": "mc-ev-cell-anthropic-claude-opus-4-1-q15-1",
+          "sourceId": "mc-src-claude-opus-4-1-addendum",
+          "locator": "§1.1, PDF p. 4",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["mc-src-claude-opus-4-1-addendum"],
+      "finding": {
+        "locator": "Sections 1 and 1.1, PDF p. 4",
+        "passage": "See the Claude 4 system card for more details on this decision.",
+        "markedExcerpt": false
+      }
+    },
+    {
+      "n": 84,
+      "id": "cn-genai-measures-issued",
+      "pool": "Targeted",
+      "stratum": "Laws comparison",
+      "underlyingPool": "B",
+      "targetReason": "Date kind changed from publication to signature in an official Chinese instrument with several dates.",
+      "verdict": "correct",
+      "comparison": "more correct",
+      "reason": "The Chinese order’s date line, site posting and Article 24 confirm July 10 signature, July 13 posting and August 15 effect. The revised basis matches the signed instrument.",
+      "date": "2023-07-10",
+      "dateKind": "signature",
+      "category": "enacted",
+      "previousDate": "2023-07-10",
+      "previousDateKind": "publication",
+      "previousCategory": "enacted",
+      "evidence": [
+        {
+          "id": "evidence-cn-genai-measures-issued-1",
+          "sourceId": "source-cn-generative-ai-measures-2023",
+          "locator": "Order text, first paragraph, last clause",
+          "passageType": "quote"
+        },
+        {
+          "id": "evidence-cn-genai-measures-issued-2",
+          "sourceId": "source-cn-generative-ai-measures-2023",
+          "locator": "Order text, date line",
+          "passageType": "quote"
+        },
+        {
+          "id": "evidence-cn-genai-measures-issued-3",
+          "sourceId": "source-cn-generative-ai-measures-2023",
+          "locator": "Entry into force: Article 24 (第二十四条)",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["source-cn-generative-ai-measures-2023"]
+    },
+    {
+      "n": 85,
+      "id": "fl-cn-labelling-issued",
+      "pool": "Targeted",
+      "stratum": "Laws comparison",
+      "underlyingPool": "B",
+      "targetReason": "Publication date removed. Check the dated source and distinguish the instrument from the notices around it.",
+      "verdict": "minor slip",
+      "comparison": "more correct",
+      "reason": "March 7 is the document and dispatch date, and the March 15 item reports recent issuance. The evidence paraphrase calls the four printed authority names signatures even though the notice shows no separate signing event.",
+      "date": "2025-03-07",
+      "dateKind": null,
+      "category": "enacted",
+      "previousDate": "2025-03-07",
+      "previousDateKind": "publication",
+      "previousCategory": "enacted",
+      "evidence": [
+        {
+          "id": "evidence-fl-cn-labelling-issued-1",
+          "sourceId": "source-cn-labelling-measures-2025",
+          "locator": "Notice header and date line",
+          "passageType": "quote"
+        },
+        {
+          "id": "evidence-fl-cn-labelling-issued-2",
+          "sourceId": "source-cn-labelling-measures-2025",
+          "locator": "Notice text and signature block",
+          "passageType": "paraphrase"
+        },
+        {
+          "id": "evidence-fl-cn-labelling-issued-3",
+          "sourceId": "source-cn-labelling-news-2025",
+          "locator": "First paragraph (page dated 2025-03-15)",
+          "passageType": "paraphrase"
+        }
+      ],
+      "sourceIds": [
+        "source-cn-labelling-measures-2025",
+        "source-cn-labelling-news-2025"
+      ],
+      "finding": {
+        "locator": "Notice closing block, immediately before the annex",
+        "passage": "国家互联网信息办公室 工业和信息化部 公安部 国家广播电视总局 2025年3月7日",
+        "markedExcerpt": true
+      }
+    },
+    {
+      "n": 86,
+      "id": "lc-cell-ny-ch96-q09",
+      "pool": "Targeted",
+      "stratum": "Laws comparison",
+      "underlyingPool": "B",
+      "targetReason": "The status changed from not found to stated. Check the new incident disclosure channel against the published whistleblower criterion.",
+      "verdict": "correct",
+      "comparison": "more correct",
+      "reason": "The amendment itself orders a specific critical-safety-incident reporting channel in § 1422(1). Q09 accepts a channel and does not require anti-retaliation in addition. The March 27 signature is in the Assembly history.",
+      "date": "2026-03-27",
+      "dateKind": "signature",
+      "category": "stated",
+      "previousDate": "2026-03-27",
+      "previousDateKind": "publication",
+      "previousCategory": "not found",
+      "evidence": [
+        {
+          "id": "lc-ev-ny-ch96-q09-1",
+          "sourceId": "source-ny-s8828-assembly-record",
+          "locator": "Bill text, § 2 (GBL § 1422(1) as re-added), p. 5, lines 42–44",
+          "passageType": "paraphrase"
+        }
+      ],
+      "sourceIds": ["source-ny-s8828-assembly-record"]
+    },
+    {
+      "n": 87,
+      "id": "lc-cell-us-bis-ifr-q02",
+      "pool": "Targeted",
+      "stratum": "Laws comparison",
+      "underlyingPool": "B",
+      "targetReason": "Revised quotation and threshold qualification with legal scope and numerical consequences.",
+      "verdict": "correct",
+      "comparison": "more correct",
+      "reason": "The official PDF prints 10²⁶ operations or more in the heading; Note 1 has the 2.5 × 10²⁵ or 25% cutoff and Note 2 conditions the capability comparator. The revised quote is more precise.",
+      "date": "2025-01-15",
+      "dateKind": "publication",
+      "category": "stated",
+      "previousDate": "2025-01-15",
+      "previousDateKind": "publication",
+      "previousCategory": "stated",
+      "evidence": [
+        {
+          "id": "lc-ev-us-bis-ifr-q02-1",
+          "sourceId": "source-us-bis-ai-diffusion-ifr-fr",
+          "locator": "ECCN 4E091 heading, 90 FR 4578 (PDF p. 35)",
+          "passageType": "quote"
+        },
+        {
+          "id": "lc-ev-us-bis-ifr-q02-2",
+          "sourceId": "source-us-bis-ai-diffusion-ifr-fr",
+          "locator": "Supplementary information, section A, 90 FR 4555",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["source-us-bis-ai-diffusion-ifr-fr", "bis-final-html"]
+    },
+    {
+      "n": 88,
+      "id": "ts-b1-bostrom-2014-superintelligence",
+      "pool": "Targeted",
+      "stratum": "Other",
+      "underlyingPool": "B",
+      "targetReason": "Earliest-located naming depends on identifying the impression and the wording of the preview.",
+      "verdict": "correct",
+      "comparison": "more correct",
+      "reason": "The OUP text in the retrieved mirror identifies itself as impression 1; pp. 118–119 confirm naming and substance. Oxford Martin supplies the publication day. This supports the added passage qualification; authentication of the mirror’s provenance remains limited.",
+      "date": "2014-07-03",
+      "dateKind": "publication",
+      "category": ["articulation", "earliest-located-term"],
+      "previousDate": "2014-07-03",
+      "previousDateKind": "publication",
+      "previousCategory": ["articulation", "earliest-located-term"],
+      "evidence": [
+        {
+          "id": "evidence-ts-b1-bostrom-2014-superintelligence-1",
+          "sourceId": "source-bostrom-2014-superintelligence-oup-hardback",
+          "locator": "Chapter 8, printed p. 118",
+          "passageType": "paraphrase"
+        },
+        {
+          "id": "evidence-ts-b1-bostrom-2014-superintelligence-2",
+          "sourceId": "source-bostrom-2014-superintelligence-oup-hardback",
+          "locator": "Chapter 8, boxed definition, printed p. 119",
+          "passageType": "paraphrase"
+        }
+      ],
+      "sourceIds": [
+        "source-bostrom-2014-superintelligence-oup-hardback",
+        "bostrom-publisher-preview",
+        "danaher-2014",
+        "grace-2014"
+      ]
+    },
+    {
+      "n": 89,
+      "id": "lc-cell-eu-ai-act-q02",
+      "pool": "Targeted",
+      "stratum": "Laws comparison",
+      "underlyingPool": "B",
+      "targetReason": "The threshold quotation changes its exponent typography. Check the figure, the strict inequality and the exception pathways.",
+      "verdict": "correct",
+      "comparison": "more correct",
+      "reason": "The archived Official Journal’s HTML marks 25 as superscript in Article 51(2). Its strict greater-than threshold, alternative Commission designation, rebuttal and 2026 restatement are supported.",
+      "date": "2024-07-12",
+      "dateKind": "publication",
+      "category": "stated",
+      "previousDate": "2024-07-12",
+      "previousDateKind": "publication",
+      "previousCategory": "stated",
+      "evidence": [
+        {
+          "id": "lc-ev-eu-ai-act-q02-1",
+          "sourceId": "source-eu-ai-act-2024",
+          "locator": "Article 51(2)",
+          "passageType": "quote"
+        },
+        {
+          "id": "lc-ev-eu-ai-act-q02-2",
+          "sourceId": "source-eu-ai-act-2024",
+          "locator": "Article 51(2), closing words",
+          "passageType": "quote"
+        },
+        {
+          "id": "lc-ev-eu-ai-act-q02-3",
+          "sourceId": "source-eu-ai-act-2024",
+          "locator": "Article 51(1), point (b)",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["source-eu-ai-act-2024", "eu-amendment-2026-1744"]
+    },
+    {
+      "n": 90,
+      "id": "mc-cell-google-deepmind-gemini-3-flash-q05",
+      "pool": "Targeted",
+      "stratum": "Other",
+      "underlyingPool": "B",
+      "targetReason": "The status changed from stated to partly. Check what the card actually determines about Flash versus Pro Preview.",
+      "verdict": "correct",
+      "comparison": "more correct",
+      "reason": "The December card predicts Flash is unlikely to reach any critical capability level based on Pro results. Its separate acceptance-for-deployment judgment does not amount to a direct capability-threshold determination. Partly fits better.",
+      "date": "2025-12",
+      "dateKind": "publication",
+      "category": "partly",
+      "previousDate": "2025-12",
+      "previousDateKind": "publication",
+      "previousCategory": "stated",
+      "evidence": [
+        {
+          "id": "mc-ev-cell-google-deepmind-gemini-3-flash-q05-1",
+          "sourceId": "mc-src-gemini-3-flash-card",
+          "locator": "Ethics and Content Safety, 'Frontier Safety Assessment', PDF p. 6 (printed p. 5)",
+          "passageType": "quote"
+        }
+      ],
+      "sourceIds": ["mc-src-gemini-3-flash-card"]
+    }
+  ],
+  "postPushComparison": {
+    "comparedWith": "review/audit-sample-2026-11-09.json",
+    "blindCommit": "843ee995d46849dd21b674c264feda0a304c6903",
+    "overlappingItems": [
+      {
+        "id": "am-u02-boe-2025-fsif-ai",
+        "november9": "material error",
+        "november14": "correct",
+        "comparison": "more correct"
+      },
+      {
+        "id": "pr-a-turing-1950-end-of-century",
+        "november9": "minor slip",
+        "november14": "correct",
+        "comparison": "more correct"
+      },
+      {
+        "id": "pr-b-degaris-1989-commonplace",
+        "november9": "minor slip",
+        "november14": "correct",
+        "comparison": "more correct"
+      },
+      {
+        "id": "lc-cell-ny-ch96-q04",
+        "november9": "minor slip",
+        "november14": "correct",
+        "comparison": "more correct"
+      },
+      {
+        "id": "pr-e-legg-2010-log-normal",
+        "november9": "material error",
+        "november14": "correct",
+        "comparison": "more correct"
+      },
+      {
+        "id": "am-event-ecb-2026-ai-research-lab",
+        "november9": "material error",
+        "november14": "correct",
+        "comparison": "more correct"
+      },
+      {
+        "id": "lc-cell-cn-genai-measures-q10",
+        "november9": "minor slip",
+        "november14": "correct",
+        "comparison": "more correct"
+      },
+      {
+        "id": "am-u12-frb-2018-brainard-ai",
+        "november9": "material error",
+        "november14": "correct",
+        "comparison": "more correct"
+      },
+      {
+        "id": "lc-cell-ny-ch699-q12",
+        "november9": "minor slip",
+        "november14": "correct",
+        "comparison": "more correct"
+      },
+      {
+        "id": "pr-a-turing-1950-imitation-game",
+        "november9": "minor slip",
+        "november14": "minor slip",
+        "comparison": "more correct"
+      },
+      {
+        "id": "am-u12-pbc-2019-fintech-plan-contests",
+        "november9": "material error",
+        "november14": "material error",
+        "comparison": "equally correct"
+      },
+      {
+        "id": "lc-cell-ny-ch96-q09",
+        "november9": "material error",
+        "november14": "correct",
+        "comparison": "more correct"
+      },
+      {
+        "id": "lc-cell-us-bis-ifr-q02",
+        "november9": "minor slip",
+        "november14": "correct",
+        "comparison": "more correct"
+      },
+      {
+        "id": "lc-cell-eu-ai-act-q02",
+        "november9": "minor slip",
+        "november14": "correct",
+        "comparison": "more correct"
+      }
+    ],
+    "notes": [
+      "The 9 November and 14 November samples overlap on 14 IDs. Thirteen records improved. Twelve now read correct. Turing’s imitation-game record restores the superscript and punctuation after “per cent” but retains an extra comma after “possible”.",
+      "The six overlapping material errors from 9 November include five now judged correct: New York’s targeted incident-reporting channel, Legg’s 2010 mean and mode, the FPC’s committee voice, Brainard’s reassignment to context, and the ECB lab’s under-way status. The PBoC plan retains an unsupported J12 contesting headline. The newly sampled Proudman headline also falls short of J12’s broad-coverage criterion.",
+      "The samples have different populations. The 9 November audit sampled collections before correction. This audit samples changed records and new card cells, so the aggregate counts cannot estimate change in dataset-wide accuracy."
+    ]
+  }
+}

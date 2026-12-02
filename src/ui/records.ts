@@ -27,6 +27,7 @@ import type { CollectionIndex } from '../domain/collection-index';
 import { settled, track, type Tracked } from './tracked';
 import { remember, type Remembered } from '../domain/memo';
 import { pageFailed } from './page-failure';
+import { fetchedParts } from './fetched-parts';
 
 /** A repository over part of the dataset. */
 export function repositoryOf(data: Dataset): Repository {
@@ -58,7 +59,7 @@ let fetchPart: ((url: string) => Promise<PlacedSlice>) | null = null;
 const partLoads = new Map<string, Tracked<void>>();
 const parts = new Map<string, PlacedSlice>();
 /** Files fetched, held or not, by file: a page's parts are fetched once. */
-const fetched = new Map<string, Tracked<PlacedSlice>>();
+const fetched = fetchedParts;
 /**
  * Counts the pages opened from their parts alone (`holdOnly`): a part still
  * loading for a page the reader has left is not held with the next one.

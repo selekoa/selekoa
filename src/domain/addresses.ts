@@ -7,6 +7,14 @@
  * The URL scheme is described in docs/architecture.md ("Addresses").
  */
 
+/** The complete A–Z lists (src/reading/record-index-page.ts). */
+export type RecordIndexId = 'organisations' | 'documents';
+/** Their addresses. `/documents/<id>` is a document history. */
+export const recordIndexPaths: Record<RecordIndexId, string> = {
+  organisations: '/organisations',
+  documents: '/documents-index',
+};
+
 type QuestionTarget = {
   id: string;
   section?: string;
@@ -46,6 +54,16 @@ export type ReferenceTarget =
   | { kind: 'propositions'; id: string; inspect?: string }
   /** Predictions on record: the chart and table of dated predictions. */
   | { kind: 'predictions'; id: string; inspect?: string }
+  /** People and labs: lab genealogy records, lab by lab and by year. */
+  | { kind: 'labs'; id: string; inspect?: string }
+  /** Kinds of AI: families of methods and names, and a timeline. */
+  | { kind: 'kinds'; id: string; inspect?: string }
+  /** Papers the record cites: works on two stated bases, by date. */
+  | { kind: 'papers'; id: string; inspect?: string }
+  /** The People index (`/people`). */
+  | { kind: 'people' }
+  /** Every organisation or every document, A–Z. */
+  | { kind: 'index'; id: RecordIndexId }
   /**
    * Propositions by author: the index of the collections (`/stances`), or
    * one collection's stances (`/stances/<collection>`).
@@ -69,6 +87,8 @@ export type ReferenceTarget =
 export function referencePath(target: ReferenceTarget) {
   if (target.kind === 'about') return '/about';
   if (target.kind === 'years') return '/years';
+  if (target.kind === 'people') return '/people';
+  if (target.kind === 'index') return recordIndexPaths[target.id];
   if (target.kind === 'stances' && !target.id) return '/stances';
   if (target.kind === 'hub') return `/${target.id}`;
   const params = new URLSearchParams();

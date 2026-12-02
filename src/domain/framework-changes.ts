@@ -30,6 +30,17 @@ export type FrameworkChangesCollection = {
   limits: string[];
 };
 
+/**
+ * What shared code reads of the guide: its identity and the records it
+ * selects, without its reader text (src/reading/framework-changes-frame.ts).
+ */
+export type FrameworkChangesFrame = Omit<
+  FrameworkChangesCollection,
+  'reading' | 'notCovered' | 'limits'
+> & {
+  notCovered: Omit<FrameworkChangesCollection['notCovered'][number], 'text'>[];
+};
+
 export const changesNotCoveredLabels = {
   scope: 'Outside the page’s bounds',
   archive: 'Editions read from archive copies',
@@ -83,9 +94,9 @@ export function editionDate(entity: Entity) {
  * cells, the editions' version records and their evidence. It adds no claim
  * and gives no reason for any difference.
  */
-export function frameworkChangesView(
+export function frameworkChangesView<C extends FrameworkChangesFrame>(
   data: Dataset,
-  collection: FrameworkChangesCollection,
+  collection: C,
   comparison: ComparisonCollection,
 ) {
   const compare = comparisonView(data, comparison);
@@ -232,7 +243,9 @@ export function frameworkChangesView(
   };
 }
 
-export type FrameworkChangesView = ReturnType<typeof frameworkChangesView>;
+export type FrameworkChangesView = ReturnType<
+  typeof frameworkChangesView<FrameworkChangesCollection>
+>;
 export type FrameworkChangesFamily = FrameworkChangesView['families'][number];
 export type FrameworkChangesQuestion =
   FrameworkChangesFamily['questions'][number];

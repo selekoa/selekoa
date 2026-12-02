@@ -102,6 +102,13 @@ export type PropositionsCollection = {
   events?: { claimId: string; stage: EventStage }[];
 };
 
+/**
+ * The limit a collection's page shows under its lead, as an index into
+ * `limits`: every collection's second limit says that a record documents what
+ * a text says and is not evidence that the proposition is true.
+ */
+export const mainLimit = 1;
+
 /** Schema 2.33: the stage an authority's own text states for its work. */
 export type EventStage = 'announced' | 'under-way' | 'stated-done';
 export const eventStageLabels: Record<EventStage, string> = {
@@ -281,11 +288,11 @@ export function laterContests(
   records: PropositionRecord[],
 ): PropositionRecord[] {
   if (r.stance !== 'articulates' || !r.wording) return [];
-  const own = new Set(r.authors.map(authorKey));
+  const own = new Set(bylineNames(r.authors).map(authorKey));
   return records.filter(
     (x) =>
       x.stance === 'contests' &&
-      x.authors.some((a) => own.has(authorKey(a))) &&
+      bylineNames(x.authors).some((a) => own.has(authorKey(a))) &&
       !!x.wording &&
       definitelyAfter(x.wording, r.wording!),
   );
@@ -301,6 +308,19 @@ export const authorKey = (name: string) =>
     .replace(/(^|\s)[a-z]\.(?=\s)/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
+
+/**
+ * Whether a byline entry is the mark of a cut-short author list rather than
+ * a name: the dataset writes the rest of a long list as "and others",
+ * sometimes with the group in brackets ("and others (Google DeepMind)").
+ * The mark is printed with the byline; it is never an author.
+ */
+export const isCutShortMark = (name: string) =>
+  /^and others(\s*\(.*\))?$/i.test(name.trim());
+
+/** The names a byline prints, without the cut-short mark. */
+export const bylineNames = (authors: readonly string[]) =>
+  authors.filter((a) => !isCutShortMark(a));
 
 /** Whether date `a` is later than date `b` whatever their precision. */
 function definitelyAfter(a: string, b: string) {

@@ -18,6 +18,12 @@ import {
 } from './model-cards';
 import { isLawFacetKey, lawFacetById, lawFacetKey } from './law-questions';
 import {
+  isReleaseTermsFacetKey,
+  releaseTermsFacetById,
+  releaseTermsFacetKey,
+  releaseTermsTextKind,
+} from './release-terms-questions';
+import {
   horizonKinds,
   normaliseWords,
   occasionKinds,
@@ -102,7 +108,9 @@ export const maxQuotedWords = (documentWords: number) =>
 /**
  * Under 2,000 words, one complete sentence of up to 25 words may be quoted
  * where 10% would leave a misleading fragment: the source's only quoted
- * passage, ending in sentence punctuation (2026-10-15).
+ * passage, ending in sentence punctuation (2026-10-15). A one-sentence post
+ * quoted whole is complete without final punctuation: the passage is then
+ * the whole document (maintainer decision 7 of 2026-11-17).
  */
 export const shortTextSentenceWords = 25;
 export const withinQuotationLimit = (
@@ -118,7 +126,7 @@ export const withinQuotationLimit = (
     documentWords < 2000 &&
     unique.length === 1 &&
     total <= shortTextSentenceWords &&
-    /[.!?][’”'")\]]*$/.test(unique[0])
+    (/[.!?][’”'")\]]*$/.test(unique[0]) || total === documentWords)
   );
 };
 const waybackTimestamp =
@@ -586,6 +594,10 @@ export const claimSchema = z.strictObject({
           // day after publication): the record is inferred, quotes the rule
           // and is dated by the computed date.
           computed: z.literal(true).optional(),
+          // Schema 2.36. A release-terms cell on a licence that rests on the
+          // usage-policy edition the licence incorporates by reference: that
+          // edition's ID (src/domain/release-terms-questions.ts).
+          readWith: id.optional(),
         })
         .optional(),
       // A control relation or restructuring step (schema 2.9): the right
@@ -1065,7 +1077,24 @@ export const sourceSchema = z.strictObject({
     'post',
   ]),
   accessedAt: checkDate,
-  reuse: z.strictObject({ attribution: text, licence: text, note: text }),
+  reuse: z.strictObject({
+    attribution: text,
+    licence: text,
+    note: text,
+    // Schema 2.37. The basis on which the quotation word limits do not apply
+    // (editorial policy, public-domain texts, maintainer decision of
+    // 2026-11-23): an official text that the issuing jurisdiction's law
+    // excludes from copyright, a work whose term has expired, or an EU
+    // document reusable under Commission Decision 2011/833/EU. `rule` names
+    // the provision or rule. Without it, every quotation from the source
+    // keeps the limits.
+    basis: z
+      .strictObject({
+        kind: z.enum(['official_text', 'term_expired', 'eu_reuse_decision']),
+        rule: text,
+      })
+      .optional(),
+  }),
   upstream: z
     .strictObject({
       dataset: text,
@@ -1150,6 +1179,9 @@ export const datasetSchema = z
         '2.32',
         '2.33',
         '2.34',
+        '2.35',
+        '2.36',
+        '2.37',
       ]),
       updatedAt: checkDate,
       title: text,
@@ -1261,6 +1293,12 @@ export const datasetSchema = z
     });
     const entities = new Map(data.entities.map((r) => [r.id, r]));
     const sources = new Map(data.sources.map((r) => [r.id, r]));
+    // Schema 2.37: a source whose reuse note records a basis is outside the
+    // quotation word limits; a passage from it meets a cell's 50-word cap.
+    const unlimited = (sourceId: string) =>
+      !!sources.get(sourceId)?.reuse.basis;
+    const withinQuoteCap = (e: { sourceId: string; passage: string }) =>
+      wordCount(e.passage) <= 50 || unlimited(e.sourceId);
     const claims = new Map(data.claims.map((r) => [r.id, r]));
     const evidence = new Map(data.evidence.map((r) => [r.id, r]));
     const versionKeys = new Set<string>();
@@ -1320,7 +1358,16 @@ export const datasetSchema = z
       if (versionKeys.has(key))
         issue(['entities', i], 'Duplicate framework version identity');
       versionKeys.add(key);
-      if (!version.publishedAt && !version.effectiveAt && !version.revisedAt)
+      // A standard licence text that prints no date and has none recorded
+      // (the MIT and CC BY-NC 4.0 texts of the release-terms collection,
+      // 2026-11-27) is versioned without one: unknown dates stay unknown,
+      // and its release-terms cells are undated (schema 2.36).
+      if (
+        !version.publishedAt &&
+        !version.effectiveAt &&
+        !version.revisedAt &&
+        entity.subtype !== 'Licence'
+      )
         issue(['entities', i], 'A version needs at least one sourced date');
     });
     data.sources.forEach((source, i) => {
@@ -1372,15 +1419,27 @@ export const datasetSchema = z
       // At most 50 words per quote; per source document (edition), the
       // length-scaled limit of maxQuotedWords, with the one-sentence allowance
       // for short texts (2026-10-15). A passage quoted for several claims
-      // counts once (clarified in schema 2.11).
+      // counts once (clarified in schema 2.11). Schema 2.37: the limits do
+      // not apply to a source whose reuse note records a basis (editorial
+      // policy, public-domain texts, 2026-11-23); every other source keeps
+      // them.
       const quoted = new Map<string, string[]>();
       data.evidence.forEach((e, i) => {
-        if (e.passageType !== 'quote') return;
+        if (e.passageType !== 'quote' || unlimited(e.sourceId)) return;
         if (wordCount(e.passage) > 50)
           issue(['evidence', i, 'passage'], 'A quote is at most 50 words');
         quoted.set(e.sourceId, [...(quoted.get(e.sourceId) ?? []), e.passage]);
       });
       data.sources.forEach((source, i) => {
+        const basis = source.reuse.basis;
+        if (
+          basis?.kind === 'eu_reuse_decision' &&
+          !basis.rule.includes('2011/833/EU')
+        )
+          issue(
+            ['sources', i, 'reuse', 'basis'],
+            `An EU reuse basis names Commission Decision 2011/833/EU: ${source.id}`,
+          );
         const passages = quoted.get(source.id);
         if (!passages) return;
         const length = source.documentWords?.count;
@@ -1866,7 +1925,7 @@ export const datasetSchema = z
             issue(path, 'A stated model-card cell is stated or partly');
           // Quoted in at most 50 words, or paraphrased with its locator
           // where the card's quotation limit would be exceeded (2026-11-03).
-          if (!fromCard.some((e) => wordCount(e!.passage) <= 50))
+          if (!fromCard.some((e) => withinQuoteCap(e!)))
             issue(
               path,
               'A stated model-card cell requires a supporting passage of the card, quoted or paraphrased in at most 50 words',
@@ -1898,8 +1957,161 @@ export const datasetSchema = z
       const law = card ? undefined : lawFacetById(provision?.facet?.id ?? '');
       if (provision && isLawFacetKey(provision.key) && !law)
         issue(path, 'A law-question key belongs only to law cells');
-      if (provision?.facet?.paraphrased && !law)
+      // Release-terms cells (schema 2.36), copied from law cells: one per
+      // text and question, in "Model release terms compared".
+      const terms =
+        card || law
+          ? undefined
+          : releaseTermsFacetById(provision?.facet?.id ?? '');
+      if (provision?.facet?.paraphrased && !law && !terms)
         issue(path, 'Only a law cell is marked as paraphrased');
+      if (provision && isReleaseTermsFacetKey(provision.key) && !terms)
+        issue(path, 'A release-terms key belongs only to release-terms cells');
+      if (provision?.readWith && !terms)
+        issue(path, 'Only a release-terms cell is read with another text');
+      if (terms) {
+        const facet = provision!.facet!;
+        const v = subject?.documentVersion;
+        if (!provisionClaim)
+          issue(
+            path,
+            'A release-terms question belongs only to provision claims',
+          );
+        if (subject?.type !== 'document' || !v)
+          issue(path, 'A release-terms cell belongs to a versioned document');
+        if (
+          subject &&
+          !(terms.appliesTo as readonly string[]).includes(
+            releaseTermsTextKind(subject.subtype),
+          )
+        )
+          issue(
+            path,
+            'A release-terms question is put only to the kinds of text it applies to',
+          );
+        if (provision!.kind !== terms.kind)
+          issue(
+            path,
+            'A release-terms cell carries the provision kind of its question',
+          );
+        if (provision!.key !== releaseTermsFacetKey(facet.id))
+          issue(path, 'A release-terms cell carries its question’s key');
+        if (c.object.kind !== 'literal' || c.object.value !== terms.label)
+          issue(path, 'A release-terms cell is named by its question’s label');
+        if (provision!.parties || provision!.computed)
+          issue(
+            path,
+            'A release-terms cell names no parties and computes no date',
+          );
+        // Dated by the text compared: one of its version's own dates.
+        const dates = v
+          ? ([
+              ['publication', v.publishedAt],
+              ['announcement', v.publishedAt],
+              ['effective', v.effectiveAt],
+              ['revision', v.revisedAt],
+            ].filter(([, d]) => d) as [string, string][])
+          : [];
+        if (
+          dates.length
+            ? c.time.kind !== 'event' ||
+              !dates.some(
+                ([basis, d]) =>
+                  c.time.kind === 'event' &&
+                  (c.time.basis ?? '') === basis &&
+                  c.time.date === d,
+              )
+            : c.time.kind !== 'unknown'
+        )
+          issue(
+            path,
+            'A release-terms cell is dated by a date of its text’s version, or is undated when the version has none',
+          );
+        // A licence cell may rest on the usage-policy edition the licence
+        // incorporates: a versioned usage policy with an exact expression.
+        const readWith = provision!.readWith
+          ? entities.get(provision!.readWith)
+          : undefined;
+        if (
+          provision!.readWith &&
+          (releaseTermsTextKind(subject?.subtype) !== 'licence' ||
+            readWith?.subtype !== 'Usage policy' ||
+            !readWith.documentVersion ||
+            !data.sources.some((s) => s.documentId === readWith.id))
+        )
+          issue(
+            path,
+            'A licence cell is read with a versioned usage policy that has an exact expression',
+          );
+        const readable = new Set(
+          [c.subject, provision!.readWith].filter(Boolean),
+        );
+        const supporting = links.filter(
+          (e) => e && e.support === 'supports' && e.sourceRole === 'primary',
+        );
+        if (
+          supporting.some(
+            (e) => !readable.has(sources.get(e!.sourceId)?.documentId ?? ''),
+          )
+        )
+          issue(
+            path,
+            'A release-terms cell rests on passages of its own text or of the policy it is read with',
+          );
+        if (
+          provision!.readWith &&
+          !supporting.some(
+            (e) => sources.get(e!.sourceId)?.documentId === provision!.readWith,
+          )
+        )
+          issue(
+            path,
+            'A cell read with a policy cites a passage of that policy',
+          );
+        if (c.predicate === 'states_provision') {
+          if (c.derivation !== 'explicit' || c.resolution !== 'supported')
+            issue(
+              path,
+              'A stated release-terms cell is explicit and supported',
+            );
+          if (facet.status !== 'stated' && facet.status !== 'partly')
+            issue(path, 'A stated release-terms cell is stated or partly');
+          const paraphrased = supporting.some(
+            (e) => e!.passageType === 'paraphrase',
+          );
+          if (!!facet.paraphrased !== paraphrased)
+            issue(
+              path,
+              'A release-terms cell resting on a paraphrase is marked as paraphrased, and only then',
+            );
+          if (!supporting.some((e) => withinQuoteCap(e!)))
+            issue(
+              path,
+              'A stated release-terms cell requires a supporting primary passage of at most 50 words',
+            );
+        } else if (c.predicate === 'provision_not_found') {
+          if (c.derivation !== 'inferred')
+            issue(
+              path,
+              'A recorded absence is a negative proposition and must be inferred',
+            );
+          if (facet.status || facet.paraphrased)
+            issue(path, 'A recorded absence has no stated status');
+          if (
+            !supporting.some(
+              (e) => sources.get(e!.sourceId)?.documentId === c.subject,
+            )
+          )
+            issue(
+              path,
+              'A recorded absence requires evidence giving the inspected scope of the text',
+            );
+        }
+        const cell = `${c.subject} ${facet.id}`;
+        if (comparisonCells.has(cell))
+          issue(path, `One release-terms cell per text and question: ${cell}`);
+        comparisonCells.add(cell);
+      }
       if (law) {
         const facet = provision!.facet!;
         const v = subject?.documentVersion;
@@ -1951,9 +2163,10 @@ export const datasetSchema = z
             issue(path, 'A stated law cell is explicit and supported');
           if (facet.status !== 'stated' && facet.status !== 'partly')
             issue(path, 'A stated law cell is stated or partly');
-          // Quoted in at most 50 words; or, marked on the cell, paraphrased
-          // with its locator where a quotation would pass the source's limit
-          // or the source's length is unknown (2026-11-05).
+          // Quoted in at most 50 words (or more from a source with a reuse
+          // basis, schema 2.37); or, marked on the cell, paraphrased with its
+          // locator where a quotation would pass the source's limit or the
+          // source's length is unknown (2026-11-05).
           const paraphrased = supporting.some(
             (e) => e!.passageType === 'paraphrase',
           );
@@ -1962,7 +2175,7 @@ export const datasetSchema = z
               path,
               'A law cell resting on a paraphrase is marked as paraphrased, and only then',
             );
-          if (!supporting.some((e) => wordCount(e!.passage) <= 50))
+          if (!supporting.some((e) => withinQuoteCap(e!)))
             issue(
               path,
               'A stated law cell requires a supporting primary passage of at most 50 words',
@@ -1990,7 +2203,7 @@ export const datasetSchema = z
           issue(path, `One law cell per text and question: ${cell}`);
         comparisonCells.add(cell);
       }
-      if (provisionClaim && !card && !law) {
+      if (provisionClaim && !card && !law && !terms) {
         const edition = subject?.documentVersion;
         // Schema 2.20: a stated provision may also belong to any document
         // with an exact expression, a source whose documentId is the
@@ -2104,8 +2317,7 @@ export const datasetSchema = z
                 (e) =>
                   e!.support === 'supports' &&
                   e!.sourceRole === 'primary' &&
-                  (e!.passageType === 'paraphrase' ||
-                    wordCount(e!.passage) <= 50),
+                  (e!.passageType === 'paraphrase' || withinQuoteCap(e!)),
               )
             )
               issue(
@@ -2118,7 +2330,7 @@ export const datasetSchema = z
                 e!.support === 'supports' &&
                 e!.sourceRole === 'primary' &&
                 e!.passageType === 'quote' &&
-                wordCount(e!.passage) <= 50,
+                withinQuoteCap(e!),
             )
           )
             issue(
@@ -2139,7 +2351,7 @@ export const datasetSchema = z
         }
       }
       // Framework comparison cells (schema 2.17).
-      const facet = card || law ? undefined : provision?.facet;
+      const facet = card || law || terms ? undefined : provision?.facet;
       if (facet && provision) {
         const definition = facetById(facet.id);
         if (!provisionClaim)
@@ -2170,7 +2382,7 @@ export const datasetSchema = z
         if (comparisonCells.has(cell))
           issue(path, `One comparison cell per edition and question: ${cell}`);
         comparisonCells.add(cell);
-      } else if (provision && isComparisonKey(provision.key) && !law)
+      } else if (provision && isComparisonKey(provision.key) && !law && !terms)
         issue(path, 'A comparison key belongs only to comparison cells');
       if (c.predicate === 'changes_from' && provision) {
         const stated = (doc: string) =>
@@ -2623,10 +2835,20 @@ export const datasetSchema = z
           issue(path, 'A platform figure, and only it, has a dated capture');
         if ((pr.form === 'public-bet') !== !!pr.bet)
           issue(path, 'A public bet, and only it, names its parties');
-        if ((pr.form === 'reported-statement') !== (k === 'unnamed'))
-          issue(path, 'A reported statement has an unnamed predictor');
-        if ((k === 'unnamed') !== !!pr.predictor.reporter)
-          issue(path, 'An unnamed predictor, and only it, has a reporter');
+        // Schema 2.35: a reported statement may name its predictor (a person
+        // a text quotes), and then names its reporter too. Not gated by the
+        // version: no earlier dataset holds such a record.
+        if (k === 'unnamed' && pr.form !== 'reported-statement')
+          issue(path, 'An unnamed predictor belongs to a reported statement');
+        if (
+          pr.form === 'reported-statement' &&
+          k !== 'unnamed' &&
+          k !== 'person' &&
+          k !== 'persons'
+        )
+          issue(path, 'A reported statement has an unnamed or named person');
+        if ((pr.form === 'reported-statement') !== !!pr.predictor.reporter)
+          issue(path, 'A reported statement, and only it, has a reporter');
         if (pr.mode && pr.form !== 'stated-forecast')
           issue(path, 'Only a stated forecast is marked as forecast or aim');
         if (k === 'person' && (pr.predictor.entityIds?.length ?? 0) > 1)

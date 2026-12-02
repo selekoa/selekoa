@@ -21,6 +21,8 @@ import keyPapers3 from '../../review/key-papers-admission-3-before-2026-10-31.js
 import technicalHistory1 from '../../review/technical-history-admission-1-before-2026-10-31.json';
 import technicalHistory2 from '../../review/technical-history-admission-2-before-2026-10-31.json';
 import prehistory from '../../review/prehistory-admission-before-2026-11-04.json';
+import philosophyOfAiExtension from '../../review/philosophy-of-ai-extension-admission-before-2026-11-18.json';
+import philosophyOfAi from '../../review/philosophy-of-ai-admission-before-2026-11-17.json';
 import predictions from '../../review/predictions-admission-before-2026-11-05.json';
 
 const filters: Filters = {
@@ -63,7 +65,8 @@ describe('exploration queries', () => {
     // the 2026-10-28 frameworks-to-law admission its records naming Anthropic
     // the 2026-10-30 AI and biosecurity admission its evaluation records and
     // the 2026-10-31 people admission its role record and the 2026-11-03
-    // model-cards admission its card publication records; all five are
+    // model-cards admission its card publication records, and the 2026-11-24
+    // release-terms admission its usage-policy records; all six are
     // excluded here.
     expect(
       result.claims.filter(
@@ -72,7 +75,8 @@ describe('exploration queries', () => {
           !c.id.startsWith('fl-') &&
           !c.id.startsWith('ab-') &&
           !c.id.startsWith('pp-') &&
-          !c.id.startsWith('mc-'),
+          !c.id.startsWith('mc-') &&
+          !c.id.startsWith('rt-'),
       ).length,
     ).toBe(41);
     expect(result.claims.map((c) => c.id)).toContain(
@@ -90,7 +94,9 @@ describe('exploration queries', () => {
     // 2026-10-31 key papers and technical history records aside, and the
     // texts before 1965 of the 2026-11-04 antecedent-texts admission and the
     // predictions of 2026-11-05, and Butler's authorship of 1865 admitted by
-    // the corrections of 2026-11-06.
+    // the corrections of 2026-11-06, and the texts before 1965 of the
+    // philosophy-and-AI admission of 2026-11-17 and its extension of
+    // 2026-11-18.
     const later = new Set([
       ...corrections.added.claims,
       ...predictions.added.claims,
@@ -101,6 +107,8 @@ describe('exploration queries', () => {
       ...technicalHistory1.added.claims,
       ...technicalHistory2.added.claims,
       ...prehistory.added.claims,
+      ...philosophyOfAi.added.claims,
+      ...philosophyOfAiExtension.added.claims,
     ]);
     expect(
       result.claims

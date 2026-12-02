@@ -1,0 +1,96 @@
+/* Papers the record cites: a list of works by date, no chart
+   (people-and-labs.css). */
+.papers-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+}
+.papers-index a {
+  overflow-wrap: anywhere;
+}
+.papers-basis {
+  margin-top: var(--space-5);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  scroll-margin-top: var(--space-6);
+}
+.papers-basis > p {
+  overflow-wrap: anywhere;
+}
+.papers-query {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-sm);
+}
+.papers-query div,
+.papers-facts div {
+  margin-bottom: var(--space-1);
+}
+.papers-query dt,
+.papers-facts dt {
+  display: inline;
+  font-weight: 600;
+}
+.papers-query dt::after,
+.papers-facts dt::after {
+  content: ': ';
+}
+.papers-query dd,
+.papers-facts dd {
+  display: inline;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.papers-entry {
+  scroll-margin-top: var(--space-6);
+}
+.papers-entry:focus:not(:focus-visible) {
+  outline: none;
+}
+.papers-title {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-base);
+}
+.papers-facts {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-sm);
+}
+.papers-label {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.papers-contributions {
+  margin: 0;
+  padding-left: var(--space-4);
+}
+.papers-contributions .labs-source,
+.papers-contributions .labs-meta {
+  display: block;
+}
+.papers-contributions li.is-selected {
+  background: var(--color-selected);
+}
+.papers-reading {
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+.papers-thought {
+  font-size: var(--text-sm);
+}
+.text-button.papers-wrap {
+  white-space: normal;
+}
+.papers-citations ol {
+  margin: var(--space-1) 0 0;
+  padding-left: var(--space-4);
+}
+.papers-citations li {
+  overflow-wrap: anywhere;
+}
+.papers-citations li.is-selected {
+  background: var(--color-selected);
+}

@@ -11,6 +11,7 @@ import { predictionsOnRecord as collection } from '../reading/predictions';
 import { predictionsCsvPath } from '../reading/predictions-page';
 import { ClaimLink, NavLink } from './NavLink';
 import { CopyLink } from './ReferenceActions';
+import { MethodDrawer, MethodDrawers, PageLimit } from './PageMethod';
 import './reading-first.css';
 import './predictions.css';
 
@@ -233,14 +234,21 @@ export function Predictions({
           Predictions · {rows.length} records · {collection.forms.length} forms
         </span>
         <h1>{collection.title}</h1>
-        <p className="doc-intro">{collection.question}</p>
-        <p className="doc-intro">{collection.introduction}</p>
-        <ul className="pred-not">
-          {collection.doesNot.map((t) => (
-            <li key={t}>{t}</li>
-          ))}
-        </ul>
+        <p className="landing-deck">{collection.question}</p>
+        <PageLimit>{collection.doesNot[0]}</PageLimit>
       </header>
+      <MethodDrawers>
+        <MethodDrawer title="How the records are dated and drawn">
+          <p className="doc-intro">{collection.introduction}</p>
+        </MethodDrawer>
+        <MethodDrawer title="What this page does not show">
+          <ul className="pred-not">
+            {collection.doesNot.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        </MethodDrawer>
+      </MethodDrawers>
 
       <section className="pred-controls" aria-label="Choose what to show">
         <fieldset className="pred-forms">

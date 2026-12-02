@@ -11,7 +11,7 @@
  */
 import { flushSync } from 'react-dom';
 import { normalisePath } from '../domain/addresses';
-import { dataNeeds } from '../domain/slices';
+import { dataNeeds, drawnApart } from '../domain/slices';
 import { currentAddress } from './location';
 import { loadAfresh } from './page-failure';
 import { preloadPage } from './page-modules';
@@ -125,7 +125,9 @@ export function visit(link: string, how: 'link' | 'history') {
       try {
         flushSync(() => {
           hold();
-          mount!(path);
+          // A dossier's map is mounted at its whole address: its path's
+          // page (the dossier) is not drawn from the map's slice.
+          mount!(drawnApart(address) ? address : path);
         });
       } catch (error) {
         console.error('The page could not be drawn in place', error);

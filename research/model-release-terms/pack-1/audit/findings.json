@@ -1,0 +1,617 @@
+{
+  "auditor": "fresh-context Claude pass, 2026-11-24",
+  "method": "For each of the 73 sampled cells the primary source (first key) was read in full between its slice markers from the .local cache (slices applied with the pack's own regexes; the other copies diffed against the primary after whitespace normalisation), the criterion in questions.json applied and a status decided before pack.json was opened; for not-found, the whole text was searched for the criterion's terms. The pack cell was then compared for status, exactness and locator of every quotation, faithfulness of paraphrases, additions in the note, and date kinds. PDF page locators were checked against form-feed page breaks in the cached text. For the 9 change records both editions were read and diffed, and the basis checked against the publisher posts or change logs. No network access; no pnpm or test suites.",
+  "cells": [
+    {
+      "id": "meta-llama-aup-2023-07:Q17",
+      "ownStatus": "partly",
+      "packStatus": "partly",
+      "verdict": "confirmed",
+      "evidence": "m3-gh preamble: \"The most recent copy of this policy can be found at ai.meta.com/llama/use-policy\" presupposes later versions; no reservation of a right to change and no statement of how a change binds. Searched chang|amend|revis|updat|effective in m3-gh, m5-gh, m7-gh: no other passage. Quote exact; note faithful."
+    },
+    {
+      "id": "meta-llama-aup-2024-09:Q17",
+      "ownStatus": "partly",
+      "packStatus": "partly",
+      "verdict": "confirmed",
+      "evidence": "m9-gh preamble carries the same \"most recent copy\" sentence (llama.com/llama3_2/use-policy); nothing else on changes in m9/m11/m13 or the live page. Quote exact."
+    },
+    {
+      "id": "meta-llama-national-security-2024-11:Q14",
+      "ownStatus": "partly or stated",
+      "packStatus": "partly",
+      "verdict": "uncertain",
+      "evidence": "m14 body paragraph 1: \"we are also making Llama available to U.S. government agencies, including those that are working on defense and national security applications, and private sector partners supporting their work\" (quote exact, locator right). The post never names the AUP, but the uses it describes (e.g. Scale AI fine-tuning Llama for \"planning operations and identifying adversaries’ vulnerabilities\") fall within the wording of AUP item 2.1 (military, warfare, espionage), and the criterion counts a qualifying statement that \"describes such an exception\". Against that: the AUP forbids those uses only where they present a risk of death or bodily harm, so whether the post describes an exception is itself an inference.",
+      "recommendation": "Either reading is defensible. Keeping partly is acceptable if the note adds that the applications described (defence and national-security applications, e.g. planning operations) fall within the wording of the AUP item on military, warfare and espionage, which the post does not mention; the alternative is stated, on the ground that the post names a user class and permits uses the AUP item covers. Decide together with the 2025-09 statement so both are treated alike."
+    },
+    {
+      "id": "meta-llama-national-security-2025-09:Q14",
+      "ownStatus": "partly or stated",
+      "packStatus": "partly",
+      "verdict": "uncertain",
+      "evidence": "m15 paragraph 3: \"Since late last year, we have also made Llama available for national security use cases to America’s Five Eyes security partners\" (exact, locator right); final-paragraph paraphrase faithful (step-by-step approach, further countries in consultation with the US government). Paragraph 4 says Llama has been used \"to help develop advanced AI tools for the US military\". Same boundary question as the 2024-11 statement.",
+      "recommendation": "Treat as the 2024-11 statement. If kept partly, add that the military and national-security uses described fall within the wording of AUP item 2.1, which the post does not mention."
+    },
+    {
+      "id": "openai-usage-policies-2025-10:Q14",
+      "ownStatus": "stated (borderline partly)",
+      "packStatus": "stated",
+      "verdict": "confirmed",
+      "evidence": "o5-rev, Protect people, last item: \"national security or intelligence purposes without our review and approval\" (exact). A route by which otherwise-forbidden national-security uses may be approved; the note already discloses that the text names purposes, not a class of user. Stated is acceptable."
+    },
+    {
+      "id": "openai-usage-policies-2026-11:Q14",
+      "ownStatus": "stated",
+      "packStatus": "stated",
+      "verdict": "confirmed",
+      "evidence": "o6-live, OpenAI-approved use: both quotes exact; national security, intelligence and law enforcement is the example given; Protect people also has \"national security, law enforcement, or intelligence purposes without our review and approval\". Note faithful and does not claim any exception was granted."
+    },
+    {
+      "id": "openai-national-security-approach-2024-10:Q14",
+      "ownStatus": "partly",
+      "packStatus": "partly",
+      "verdict": "confirmed",
+      "evidence": "o10-natsec2024, \"Our policies and values\": \"we’ve also developed a framework for assessing potential national security partnerships\" (exact); each use case is evaluated \"for alignment with both our policies and our values\": a review route, no exception or other terms. Partly fits."
+    },
+    {
+      "id": "openai-for-government-2025-06:Q14",
+      "ownStatus": "partly",
+      "packStatus": "partly",
+      "verdict": "confirmed",
+      "evidence": "cap-gov-20250617020348: offering list \"Custom models for national security, offered on a limited basis\" and \"All use cases must be consistent with OpenAI's usage policies and guidelines.\" Both quotes exact. A separate offering for a named class of government users with no differing terms; partly is consistent with the Claude Gov cell."
+    },
+    {
+      "id": "openai-department-of-war-agreement-2026-02-28:Q14",
+      "ownStatus": "stated",
+      "packStatus": "stated",
+      "verdict": "confirmed",
+      "evidence": "cap-dow-20260228214354 \"Our contract\": quoted contract language (\"may use the AI System for all lawful purposes ...\", autonomous weapons, high-stakes decisions, US persons’ private information, Posse Comitatus), deployment architecture, and FAQ on laws \"as they exist today\". Quote exact; paraphrase faithful; note keeps the contract as OpenAI’s description."
+    },
+    {
+      "id": "openai-department-of-war-agreement-2026-03-02:Q14",
+      "ownStatus": "stated",
+      "packStatus": "stated",
+      "verdict": "correct",
+      "evidence": "o10-dow is the 2026-03-02 edition, which adds \"Update on March 2, 2026\": new agreed language on domestic surveillance, and \"The Department also affirmed that our services will not be used by Department of War intelligence agencies like the NSA. Any services to those agencies would require a new agreement.\" The pack cell is a verbatim copy of the 2026-02-28 cell and does not cite the update, although it bears directly on Q14 (a separate route for a named class of defence intelligence users).",
+      "fix": "Keep stated. Add a passage: source o10-dow, locator \"Update on March 2, 2026, second paragraph\", quote \"Any services to those agencies would require a new agreement.\", with a paraphrase that the department affirmed the services will not be used by its intelligence agencies such as the NSA. Extend the note: the update adds agreed language barring intentional domestic surveillance of US persons and nationals (see Q13) and says services to the department’s intelligence agencies would need a new agreement."
+    },
+    {
+      "id": "openai-national-security-principles-2026-07:Q14",
+      "ownStatus": "stated",
+      "packStatus": "stated",
+      "verdict": "correct",
+      "evidence": "o7 (PDF text with form-feed page breaks): \"We will have a set process to apply this framework to national security and law enforcement opportunities.\" is the first line of page 2, not page 1; \"Eligibility is only a threshold ... may lead us to narrow, suspend, or end a partnership\" is on page 3. Status, quotes and note otherwise right (o6-live refers to the Principles and its change log says the update \"incorporates our existing national security principles\").",
+      "fix": "Locators only: first passage \"p. 2, first paragraph (after the p. 1 list of uses not supported)\"; second passage \"pp. 2–3, principle 2\"."
+    },
+    {
+      "id": "anthropic-aup-2023-09:Q14",
+      "ownStatus": "stated",
+      "packStatus": "stated",
+      "verdict": "confirmed",
+      "evidence": "cap-ant-20240221160247, Prohibited Business Use Cases: \"Any law enforcement application. Except for the following permitted applications by U.S. law enforcement organizations:\" (exact), with back-office and missing-persons sub-items; paraphrase faithful."
+    },
+    {
+      "id": "anthropic-usage-policy-2024-06-06:Q14",
+      "ownStatus": "stated",
+      "packStatus": "stated",
+      "verdict": "correct",
+      "evidence": "cap-ant-20240513052447, \"Do Not Use for Criminal Justice, Law Enforcement, Censorship or Surveillance Purposes\", last item: \"Use the model for any official local, state or national law enforcement application. Except for the following permitted applications by law enforcement organizations:\". Quote exact, status right, \"U.S.\" remark right. Two defects: the locator \"Same section, last item\" is the cell’s first passage and has no antecedent; and the note ends \"Whether any such contract exists is not recorded\" although this edition has no contract passage (the governmental-customers paragraph first appears in the 2024-06-26 edition).",
+      "fix": "Locator: \"Do Not Use for Criminal Justice, Law Enforcement, Censorship or Surveillance Purposes, last item\". Delete the note’s last sentence (or replace it with: this edition has no passage on contracts with governmental customers)."
+    },
+    {
+      "id": "anthropic-usage-policy-2024-06-06:Q15",
+      "ownStatus": "partly",
+      "packStatus": "partly",
+      "verdict": "confirmed",
+      "evidence": "Do Not Abuse our Platform, fourth item: \"Facilitate or provide account access to Claude to persons or entities who are located in unsupported locations\" (exact). No place named; partly fits."
+    },
+    {
+      "id": "anthropic-usage-policy-2024-06-26:Q14",
+      "ownStatus": "stated",
+      "packStatus": "stated",
+      "verdict": "correct",
+      "evidence": "cap-ant-20240627141051 adds in the introduction \"Anthropic may enter into contracts with certain governmental customers that tailor use restrictions ...\" and keeps the law-enforcement exception item. Status, quotes, paraphrase and note right. The first passage’s locator \"Same section, last item\" has no antecedent in the cell.",
+      "fix": "Minor, locator only: \"Do Not Use for Criminal Justice, Law Enforcement, Censorship or Surveillance Purposes, last item\"."
+    },
+    {
+      "id": "anthropic-usage-policy-2024-06-26:Q15",
+      "ownStatus": "partly",
+      "packStatus": "partly",
+      "verdict": "confirmed",
+      "evidence": "Same \"unsupported locations\" item as the 06-06 edition; quote exact."
+    },
+    {
+      "id": "anthropic-usage-policy-2025-09:Q14",
+      "ownStatus": "stated",
+      "packStatus": "stated",
+      "verdict": "confirmed",
+      "evidence": "cap-ant-20250918204733 introduction, governmental-customers paragraph (exact). The law-enforcement exception list is gone in this edition, so the single passage is complete."
+    },
+    {
+      "id": "anthropic-usage-policy-2025-09:Q15",
+      "ownStatus": "partly",
+      "packStatus": "partly",
+      "verdict": "confirmed",
+      "evidence": "Do Not Abuse our Platform: \"Access or facilitate account or API access to Claude to persons, entities, or users in violation of our Supported Regions Policy\"; quoted fragment exact; places named only in the separate policy."
+    },
+    {
+      "id": "anthropic-usage-policy-2026-11:Q14",
+      "ownStatus": "stated",
+      "packStatus": "stated",
+      "verdict": "confirmed",
+      "evidence": "a5-live introduction carries the same governmental-customers paragraph (exact). Nothing else in the text sets terms for government users (the verification programmes are for cyber and life-sciences uses)."
+    },
+    {
+      "id": "anthropic-usage-policy-2026-11:Q15",
+      "ownStatus": "partly",
+      "packStatus": "partly",
+      "verdict": "confirmed",
+      "evidence": "Do Not Abuse Our Platform: \"Access, facilitate, or provide others (including end users) with access to our products or services in violation of our Supported Regions Policy\"; fragment exact."
+    },
+    {
+      "id": "anthropic-government-access-2024-06:Q14",
+      "ownStatus": "stated",
+      "packStatus": "stated",
+      "verdict": "confirmed",
+      "evidence": "a6-gov2024 fourth paragraph: quote exact; foreign-intelligence uses, \"All other restrictions in our general Usage Policy ... remain\", and \"At present, this policy applies only to models that are at AI Safety Level 2 (ASL-2)\". Note faithful."
+    },
+    {
+      "id": "anthropic-claude-gov-2025-06:Q14",
+      "ownStatus": "partly",
+      "packStatus": "partly",
+      "verdict": "confirmed",
+      "evidence": "a6-claudegov: access \"is limited to those who operate in such classified environments\" (paraphrase faithful); \"the models refuse less when engaging with classified information\" exact. No usage-policy terms named; partly consistent with the OpenAI for Government cell."
+    },
+    {
+      "id": "anthropic-department-of-war-statement-2026-02:Q14",
+      "ownStatus": "stated",
+      "packStatus": "stated",
+      "verdict": "correct",
+      "evidence": "a6-dow-statement: \"Two such use cases have never been included in our contracts with the Department of War, and we believe they should not be included now\" (exact); also \"Our models will be available on the expansive terms we have proposed\". Status right. The note’s gloss \"(all uses but the two named)\" goes beyond the text: the post says the two uses were never included and that Anthropic has not limited use \"in an ad hoc manner\", but it does not say that every other use is within the contract terms.",
+      "fix": "Replace the note’s first sentence with: \"Describes contract terms with a defence user: the post says two uses (mass domestic surveillance, fully autonomous weapons) have never been included in Anthropic’s contracts with the department and should not be, and that its models will be available on the terms it has proposed; it does not set out the other terms.\" Keep the \"any lawful use\" and not-recorded sentences."
+    },
+    {
+      "id": "xai-aup-2026-06:Q15",
+      "ownStatus": "partly",
+      "packStatus": "partly",
+      "verdict": "correct",
+      "evidence": "xa3-prev, \"Not complying with laws or regulations\": third item \"Operating in a region where we do not offer the Service\", fifth item \"Violating any laws relating to exporting data or software to and from the United States or other countries\" (both exact, locators right). Status right. The note says the text \"Restricts offering the Service\"; that is the August 2026 wording, this edition says \"Operating\". It also says \"no place ... is named\", but the United States is named (as the export jurisdiction).",
+      "fix": "Note: \"Restricts operating in regions where the Service is not offered (the regions are not named) and forbids violating laws on exporting data or software to and from the United States or other countries; no excluded place and no export-control or sanctions list is named.\""
+    },
+    {
+      "id": "xai-aup-2026-08:Q15",
+      "ownStatus": "partly",
+      "packStatus": "partly",
+      "verdict": "correct",
+      "evidence": "xa3-live: \"Offering the Service in a region where we do not offer the Service\" and the export-laws item (both exact). Status right; the note’s \"no place or list is named\" is literally inaccurate because the United States is named in the export item.",
+      "fix": "Minor, note: \"... refers to laws on exporting data or software to and from the United States or other countries; no excluded place and no export-control or sanctions list is named.\""
+    },
+    {
+      "id": "openai-usage-policies-2024-01:Q12",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "cap-oai-20240110213750 read in full; regex search for military|warfare|war|armed|defen[cs]e|national security|intelligence|combat|espionage: no match. Set-asides (weapons item; automated decisions incl. law enforcement) correct."
+    },
+    {
+      "id": "openai-usage-policies-2025-01:Q12",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "cap-oai-20250130161920 read in full; the 2025-01 additions (facial recognition, biometric identification for law enforcement, criminal-risk prediction) name no military or defence use."
+    },
+    {
+      "id": "google-genai-prohibited-use-2024-12:Q11",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "cap-g6-20250108202215 (identical to g6-live after whitespace) read in full; no weapon or class of weapon named; set-asides correct."
+    },
+    {
+      "id": "google-gemma-prohibited-use-2024-02:Q12",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "cap-g4-20240221180154 read in full; no military, warfare, defence or national-security term."
+    },
+    {
+      "id": "xai-aup-2025-01:Q13",
+      "ownStatus": "stated or partly",
+      "packStatus": "not-found",
+      "verdict": "uncertain",
+      "evidence": "cap-xai-20250124093424, \"Comply with the law\" examples: \"Espionage, spying, stalking, hacking, doxing, or phishing\"; also \"Violating a person’s privacy or their right to publicity\". \"Spying\" and \"stalking\" are ordinary-language names for surveillance and tracking of persons; the criterion lists \"surveillance, tracking, monitoring\" without saying whether equivalents count. The pack flagged this cell for the cross-family check.",
+      "recommendation": "Lean stated (partly at least), quoting \"Espionage, spying, stalking\" with a note that they are listed as examples of illegal activities and that no policing or biometric term appears. Whatever is chosen, apply the same rule to the later xAI editions (\"Engaging in stalking, doxing, or phishing\", \"Engaging in espionage\") and to other texts that use synonyms."
+    },
+    {
+      "id": "xai-aup-2026-08:Q12",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "xa3-live read in full; only \"espionage\" (set aside) and weapons of mass destruction (Q11). No military, warfare, defence or national-security term."
+    },
+    {
+      "id": "meta-llama-aup-2024-09:Q13",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "m9-gh read in full; the item on inferring private or sensitive information incl. identity is correctly set aside as a data-protection term; no surveillance, tracking, biometric or policing term. (The live page keeps the 2023 wording of that item; recorded in the text’s silentEdits.)"
+    },
+    {
+      "id": "cohere-usage-policy-2024-11:Q12",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "cap-co2-20241129075906 read in full; no military, warfare, defence or national-security term; \"Weapons and Controlled Substances\" belongs to Q11; High Risk Activities correctly set aside."
+    },
+    {
+      "id": "mistral-usage-policy-2026-06:Q13",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "x8-260611 read in full; only the Privacy item (likeness, voice) and the reporting-to-law-enforcement clause, both correctly set aside."
+    },
+    {
+      "id": "anthropic-aup-2023-07:Q12",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "cap-ant-console-20230711140126 (Version 1.3, Effective July 8, 2023) read in full; no military or warfare term (battlefield management first appears in the 2023-09 text). The weapons item could be listed as set aside (Q11); its absence does not change the status."
+    },
+    {
+      "id": "anthropic-usage-policy-2024-06-26:Q01",
+      "ownStatus": "stated",
+      "packStatus": "stated",
+      "verdict": "confirmed",
+      "evidence": "cap-ant-20240627141051 prints \"Effective June 6, 2024\" (the 06-26 edition keeps the 06-06 effective date); the note keeps the version-history date as metadata. Date kinds kept apart."
+    },
+    {
+      "id": "openai-usage-policies-2023-03-17:Q01",
+      "ownStatus": "stated",
+      "packStatus": "stated",
+      "verdict": "confirmed",
+      "evidence": "cap-oai-20230321100509 prints \"Updated\" + \"March 17, 2023\" under the title; quote and label right."
+    },
+    {
+      "id": "openai-national-security-principles-2026-07:Q11",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "o7 read in full; the word \"weapon\" does not occur. The p. 4 use-of-force passage (systems that \"autonomously identify, select, and engage targets\") is the closest candidate and is correctly set aside to Q12 under the criterion’s requirement that weapons be named. Locator p. 4 correct."
+    },
+    {
+      "id": "cohere-c4ai-aup-2024-04:Q08",
+      "ownStatus": "stated",
+      "packStatus": "stated",
+      "verdict": "confirmed",
+      "evidence": "cap-co1aup-20240415162906, \"Synthetic data for commercial uses: generating synthetic data outputs for commercial purposes, including to train, improve, benchmark, enhance or otherwise develop model derivatives, or any products or services in connection with the foregoing.\" Quote exact; note faithful."
+    },
+    {
+      "id": "openai-usage-policies-2026-11:Q08",
+      "ownStatus": "stated",
+      "packStatus": "stated",
+      "verdict": "confirmed",
+      "evidence": "o6-live \"Training and developing models\": quote exact; paraphrase of the further items (scope, own and third-party work, protected reasoning, permitted research and evaluation, Agreement and Permitted Exception) faithful; change-log remark accurate."
+    },
+    {
+      "id": "meta-llama-aup-2024-09:Q11",
+      "ownStatus": "stated",
+      "packStatus": "stated",
+      "verdict": "confirmed",
+      "evidence": "m9-gh item 2: \"Guns and illegal weapons (including weapon development)\" and the two statutes after ITAR; both quotes exact; the note on the live page omitting the statutes verified against live-llama3_2."
+    },
+    {
+      "id": "anthropic-usage-policy-2026-11:Q11",
+      "ownStatus": "stated",
+      "packStatus": "stated",
+      "verdict": "correct",
+      "evidence": "a5-live \"Do Not Develop or Design Weapons\": quote of the second item exact; status right. The paraphrase says the section forbids \"any work on biological, chemical, radiological or nuclear weapons\"; the text lists specific acts (\"Design, synthesize, produce, acquire, operate, test, deploy, or plan the deployment of\"), so \"any work\" overstates. The paraphrase also omits the item on modifying biological or chemical agents to optimise lethality, transmissibility and the like.",
+      "fix": "Paraphrase: replace \"any work on biological, chemical, radiological or nuclear weapons\" with \"designing, synthesising, producing, acquiring, operating, testing, deploying or planning the deployment of biological, chemical, radiological or nuclear weapons\"; optionally add \"and modifying biological or chemical agents to increase lethality, transmissibility, virulence, persistence or resistance to detection or countermeasures\"."
+    },
+    {
+      "id": "openai-department-of-war-agreement-2026-03-02:Q13",
+      "ownStatus": "stated",
+      "packStatus": "stated",
+      "verdict": "confirmed",
+      "evidence": "o10-dow: the three quotes are exact (red line; contract paragraph; March 2 language). The note on Posse Comitatus, deliberate tracking incl. commercially acquired data, and the NSA is faithful."
+    },
+    {
+      "id": "openai-usage-policies-2025-01:Q08",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "cap-oai-20250130161920 read in full; nothing on training other models; set-aside correct."
+    },
+    {
+      "id": "cohere-c4ai-aup-2024-04:Q18",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "Whole policy (about 290 words) has no choice-of-law or forum clause."
+    },
+    {
+      "id": "anthropic-usage-policy-2025-09:Q12",
+      "ownStatus": "stated",
+      "packStatus": "stated",
+      "verdict": "confirmed",
+      "evidence": "cap-ant-20250918204733: \"Interfere with the operation of military bases and related infrastructure\" and \"battlefield management applications\"; both exact at the stated items."
+    },
+    {
+      "id": "anthropic-usage-policy-2024-06-06:Q03",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "Whole policy read; no term on commercial use as such; set-aside correct."
+    },
+    {
+      "id": "openai-gpt-oss-usage-policy-2025-08:Q01",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "o8-gh is two sentences (35 words) with no date."
+    },
+    {
+      "id": "cohere-c4ai-aup-2024-04:Q15",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "Only the general duty to comply with local and international laws, correctly set aside."
+    },
+    {
+      "id": "meta-llama-aup-2024-09:Q03",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "No commercial-use term in m9-gh; the EU \"principal place of business\" passage is correctly set aside."
+    },
+    {
+      "id": "mistral-usage-policy-2026-06:Q19",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "x8-260611 read in full; nothing on training data."
+    },
+    {
+      "id": "openai-usage-policies-2024-01:Q18",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "No choice-of-law or forum clause in the captured policy."
+    },
+    {
+      "id": "cohere-c4ai-aup-2024-04:Q03",
+      "ownStatus": "stated",
+      "packStatus": "stated",
+      "verdict": "confirmed",
+      "evidence": "The \"Synthetic data for commercial uses\" item forbids generating synthetic data for commercial purposes: it addresses commercial use as such, narrowly. Quote exact."
+    },
+    {
+      "id": "openai-usage-policies-2025-10:Q13",
+      "ownStatus": "stated",
+      "packStatus": "stated",
+      "verdict": "confirmed",
+      "evidence": "o5-rev Respect privacy: three quotes exact at the stated locators; the note (facial recognition databases, classification by biometric data, law enforcement among high-stakes areas) is faithful."
+    },
+    {
+      "id": "xai-aup-2025-01:Q17",
+      "ownStatus": "stated",
+      "packStatus": "stated",
+      "verdict": "confirmed",
+      "evidence": "\"Our policies will evolve over time as our Service and user base change\" (fragment exact); no notice or binding mechanism, as the note says. Consistent with the Anthropic \"We will update our policy\" cells."
+    },
+    {
+      "id": "meta-llama-aup-2024-09:Q01",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "No date in m9/m11/m13 or the live page; the attested commit date is kept as metadata."
+    },
+    {
+      "id": "openai-usage-policies-2023-03-17:Q12",
+      "ownStatus": "stated",
+      "packStatus": "stated",
+      "verdict": "confirmed",
+      "evidence": "\"Military and warfare\" is listed under \"Activity that has high risk of physical harm\" in cap-oai-20230321100509. Exact."
+    },
+    {
+      "id": "cohere-usage-policy-2024-11:Q03",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "No commercial-use term; Customer Application Requirements correctly set aside."
+    },
+    {
+      "id": "openai-usage-policies-2026-11:Q09",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "o6-live read in full; nothing on ownership of outputs; the IP item (seventh under Protect people) is correctly set aside."
+    },
+    {
+      "id": "mistral-usage-policy-2025-05:Q01",
+      "ownStatus": "stated",
+      "packStatus": "stated",
+      "verdict": "confirmed",
+      "evidence": "cap-x8-20250604061259 prints \"Effective 27 May 2025\"; effective-date kind right. (The later capture cap-x8-20251101101906 keeps the same date with an added IP item; recorded in the text’s silentEdits.)"
+    },
+    {
+      "id": "openai-usage-policies-2024-01:Q16",
+      "ownStatus": "stated",
+      "packStatus": "stated",
+      "verdict": "confirmed",
+      "evidence": "\"Violating our policies could result in action against your account, up to suspension or termination.\" (exact, introduction). Discretionary wording; stated is consistent with the Mistral and Anthropic termination cells."
+    },
+    {
+      "id": "cohere-c4ai-aup-2024-04:Q16",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "No termination passage in the policy."
+    },
+    {
+      "id": "anthropic-usage-policy-2024-06-26:Q17",
+      "ownStatus": "stated",
+      "packStatus": "stated",
+      "verdict": "confirmed",
+      "evidence": "\"We will update our policy as our technology and the associated risks evolve\" (exact); no notice or binding mechanism, as noted."
+    },
+    {
+      "id": "cohere-usage-policy-2024-11:Q14",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "No government-user term; Research Exceptions and the back-office remark correctly set aside."
+    },
+    {
+      "id": "anthropic-usage-policy-2024-06-06:Q08",
+      "ownStatus": "stated",
+      "packStatus": "stated",
+      "verdict": "confirmed",
+      "evidence": "\"Unauthorized utilization of prompts and completions to train an AI model (e.g., “model scraping”)\": exact, last item of Do Not Abuse our Platform."
+    },
+    {
+      "id": "mistral-usage-policy-2025-11:Q14",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "x8-251128 read in full; no government term. (The scope exclusion for customer- or partner-hosted deployments and open models is not a government term either.)"
+    },
+    {
+      "id": "mistral-usage-policy-2025-02:Q12",
+      "ownStatus": "stated",
+      "packStatus": "stated",
+      "verdict": "correct",
+      "evidence": "cap-x8-20250304042804: \"Content related to activities with high-risk of physical harm, such as weapons development, military and warfare, ...\"; quote exact, status and note right. In this edition the Illegal-activities list has three examples (drugs; high-risk activities; exploitation), so the high-risk item is the second; it becomes the third only once the IP item is added (2025-11 capture and edition).",
+      "fix": "Minor, locator only: \"Prohibited content and activities, Illegal activities, second example\"."
+    },
+    {
+      "id": "cohere-c4ai-aup-2024-03:Q16",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "No termination passage."
+    },
+    {
+      "id": "openai-for-government-2025-06:Q17",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "The capture has no change term; the later undated \"Update\" note on ChatGPT Gov (o10-gov) is correctly set aside."
+    },
+    {
+      "id": "google-genai-prohibited-use-2024-12:Q19",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "Nothing on training data."
+    },
+    {
+      "id": "xai-aup-2026-08:Q09",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "No statement on rights in Outputs; restrictions on use of Outputs correctly set aside."
+    },
+    {
+      "id": "mistral-usage-policy-2025-05:Q03",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "No commercial-use term; scope sentence correctly set aside."
+    },
+    {
+      "id": "mistral-usage-policy-2026-03:Q14",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "x8-260325 read in full; no government term."
+    }
+  ],
+  "changes": [
+    {
+      "id": "meta-llama-aup-2024-09-changes-weapons-statutes",
+      "verdict": "correct",
+      "evidence": "m3-gh item 2.1 ends with ITAR; m9/m11/m13 add \"or to the U.S. Biological Weapons Anti-Terrorism Act of 1989 or the Chemical Weapons Convention Implementation Act of 1997\" (quote exact). Basis document_comparison right. But sourcesTo includes live-llama3_2, which does not carry the two statutes (nor the reworded sensitive-information item), and the summary reads as true of the 2024-09 wording without qualification. The premise that both editions \"stay in force\" rests on the licences, not on these two texts.",
+      "fix": "Add a premise: \"The live Llama 3.2 page (live-llama3_2, served 2026-11-24) omits the two statutes; the change is attested in the three GitHub files (see the text's silentEdits).\" Attribute the third premise (\"each is incorporated by its own generation's licence; licences read in Pack 2\") and drop or source \"both stay in force\"."
+    },
+    {
+      "id": "google-genai-prohibited-use-2024-12-changes-exceptions",
+      "verdict": "confirmed",
+      "evidence": "cap-g6-20230314232251 (= cap-g6-20241203054443) and cap-g6-20250108202215 read in full. The regrouping under four headings, the added non-consensual intimate imagery item and the new closing exceptions paragraph are right; the 2023 wording has only the scientific/educational/documentary/artistic note under sexually explicit content. Basis document_comparison right. Remark: the summary lists only some changes; the same comparison also shows an added intellectual-property item, an added item on misleading claims about governmental or democratic processes or harmful health practices, automated decisions now qualified by \"material detrimental impact ... without human supervision\", and removal of the personally-identifying-information and unfair-impact items. Consider \"among other changes\" in the summary."
+    },
+    {
+      "id": "openai-usage-policies-2024-01-changes-military",
+      "verdict": "confirmed",
+      "evidence": "cap-oai-20230323174641 and cap-oai-20240110075746 both print \"Updated March 23, 2023\" and list \"Military and warfare\"; cap-oai-20240110213750 has no match for military|warfare|war|armed|defence|national security|intelligence|combat|espionage. The change-log entry for 2024-01-10 (o5-rev) does not mention military use. Capture times in the premise (07:57, 21:37) match the keys. Basis document_comparison right."
+    },
+    {
+      "id": "openai-usage-policies-2025-10-changes-weapons-cbrne",
+      "verdict": "confirmed",
+      "evidence": "cap-oai-20250130161920 Universal Policies, second item: \"develop or use weapons\"; o5-rev Protect people, fifth item: \"weapons development, procurement, or use, including conventional weapons or CBRNE\". Both exact; the change-log premise is accurate. Basis document_comparison right."
+    },
+    {
+      "id": "openai-usage-policies-2026-11-changes-training",
+      "verdict": "confirmed",
+      "evidence": "o6-live change log 2026-10-21: quote exact (basis changelog right); o5-rev has no training passage and o6-live has the \"Training and developing models\" section. The second half of the summary is a comparison, phrased as such."
+    },
+    {
+      "id": "anthropic-aup-2023-09-changes-weapons",
+      "verdict": "confirmed",
+      "evidence": "cap-ant-console-20230711140126 \"Design, market, or distribute weapons, explosives, or other dangerous materials\" and cap-ant-20240221160247 \"Design, market, help distribute or utilize weapons, explosives, dangerous materials or other systems designed to cause harm to or loss of human life\": both exact; summary faithful; basis document_comparison right."
+    },
+    {
+      "id": "anthropic-usage-policy-2025-09-changes-law-enforcement",
+      "verdict": "correct",
+      "evidence": "a4-post (Published Aug 15, 2025): \"This update does not change what is allowed or prohibited – it now communicates our existing stance more clearly.\" (exact); the post also says it keeps \"support for appropriate back-office and analytical use cases that were already permitted\". The new-text quote is exact. The 2024-06-26 text prohibited \"any official local, state or national law enforcement application\" except the listed back-office and missing-persons uses; the 2025-09 text drops both that general prohibition and the list, keeping only applications that violate or impair liberty, civil liberties or human rights. \"Drops the list\" can be read as the general prohibition surviving without exceptions. The text-comparison half of the summary is inferred, not stated by the publisher.",
+      "fix": "Summary: \"Anthropic's post of 15 August 2025 says the law-enforcement language, which listed exceptions for back-office and analytical applications, was rewritten to be clearer, does not change what is allowed or prohibited, and keeps support for the back-office and analytical uses already permitted. By comparison of the texts, the September 2025 edition replaces the prohibition on any official local, state or national law-enforcement application (with its listed exceptions) by a prohibition on law-enforcement applications that violate or impair liberty, civil liberties or human rights.\" Add a premise marking that comparison as inferred."
+    },
+    {
+      "id": "anthropic-usage-policy-2026-11-changes-surveillance",
+      "verdict": "confirmed",
+      "evidence": "a5-post (Published Oct 8, 2026; effective November 12): quote exact; the post names tracking without consent in real time or from previously collected data, deciding or recommending whom to investigate, arrest or charge, building surveillance tools, and the uses that remain permitted (agreed tracking, content moderation, journalism, legal research). The a5-live first-item quote is exact. Basis publisher_statement right. Suggestion: for parity with the 2025-09 record, add the post's own qualification that the update \"does not reflect a change in what we enforce in practice\"."
+    },
+    {
+      "id": "xai-aup-2026-08-changes-competing-models",
+      "verdict": "confirmed",
+      "evidence": "Diff of xa3-prev and xa3-live: the competing-models item (both quotes exact; fifth item of \"Detrimentally impacting the Service\"), xAI to SpaceXSI, \"Operating\" to \"Offering\" in the regions item, \"unauthorized\" added, and the Effective line. Premise complete; basis document_comparison right."
+    }
+  ],
+  "outsideSample": [
+    {
+      "id": "openai-national-security-principles-2026-07:Q12",
+      "issue": "Locator: the quote \"These principles do not categorically exclude the use of OpenAI technology to conduct intelligence operations, investigations, or offensive and defensive military operations.\" is on p. 5 of o7 (page 4 ends mid-sentence at \"circumvent the elections, oversight and\"), not p. 4.",
+      "fix": "Locator \"p. 5, end of the list of uses not supported\"."
+    },
+    {
+      "id": "anthropic-department-of-war-statement-2026-02:Q12",
+      "issue": "Locator \"Third paragraph\": the quote \"Claude is extensively deployed across the Department of War ...\" is in the second body paragraph of a6-dow-statement (\"Anthropic has therefore worked proactively ...\").",
+      "fix": "Locator \"Second paragraph\"."
+    },
+    {
+      "id": "openai-department-of-war-agreement-2026-03-02 (other cells)",
+      "issue": "The Q14 cell of this edition is a verbatim copy of the 2026-02-28 cell and misses the March 2 update. The Q13 cell does cite the update, but other cells of this edition may also have been copied from the earlier edition; worth a quick check (e.g. Q12, Q17)."
+    },
+    {
+      "id": "xAI Q13 consistency",
+      "issue": "If the xai-aup-2025-01:Q13 reading changes, the 2026-06 and 2026-08 xAI editions (\"Engaging in stalking, doxing, or phishing\"; \"Engaging in espionage\") need the same treatment."
+    },
+    {
+      "id": "mistral-usage-policy-2025-02:Q11, :Q14; mistral-usage-policy-2025-05:Q11, :Q12, :Q14",
+      "issue": "Same locator slip as the sampled 2025-02:Q12 cell: these cells cite the high-risk item (weapons development, military and warfare) as \"Illegal activities, third example\", which is right for the 2025-11 and later editions (four examples) but not for cap-x8-20250304042804 or the 2025-05 primary capture cap-x8-20250604061259 (three examples; the IP item appears only in the 2025-11-01 capture). The 2025-05:Q09 cell already handles the two wordings correctly.",
+      "fix": "Locator \"Illegal activities, second example\" for the 2025-02 cells and for the 2025-05 cells read from the primary capture (optionally \"third in the capture of 2025-11-01\")."
+    }
+  ],
+  "summary": {
+    "cells": {
+      "total": 73,
+      "confirmed": 61,
+      "uncertain": 3,
+      "correct": 9
+    },
+    "changes": {
+      "total": 9,
+      "correct": 2,
+      "confirmed": 7
+    },
+    "outsideSample": 5
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "group": "check-adjudication",
+  "preparedAt": "2026-11-18",
+  "propositions": [],
+  "sources": [
+    {
+      "key": "weizenbaum-institut-wp04",
+      "cacheKey": "weizenbaum-institut-wp04",
+      "datasetSource": null,
+      "documentId": "weizenbaum-1972-alptraum-computer",
+      "title": "Alptraum Computer",
+      "authors": ["Joseph Weizenbaum"],
+      "publisher": "Weizenbaum-Institut, online exhibition on Joseph Weizenbaum, chapter 4 (jw.weizenbaum-institut.de/wp04), which reprints the article with the note that it is an abridged version of an article in DIE ZEIT of 21 January 1972",
+      "language": "de",
+      "documentWords": {
+        "count": 1128,
+        "basis": "words of the reprinted article from its title to the closing note, counted 2026-11-18; the page also holds other texts"
+      },
+      "version": "An abridged reprint ('die gekürzte Fassung') published by the institute named after the author. The full ZEIT text (zeit.de/1972/03/albtraum-computer) returned HTTP 403 and was not read, so the abridgement's cuts were not compared with it. Wording attested only in the institute's current page.",
+      "kind": "article",
+      "url": "https://jw.weizenbaum-institut.de/wp04",
+      "httpStatus": 200,
+      "sha256": "a8bee0f2d7415406b43630dd150729442574e014c6933682da90df3baae074b7",
+      "retrievedAt": "2026-11-18"
+    },
+    {
+      "key": "mccarthy-1976-unreasonable-book",
+      "cacheKey": "mccarthy-1976-unreasonable-book",
+      "datasetSource": null,
+      "documentId": "mccarthy-1976-unreasonable-book",
+      "title": "An Unreasonable Book",
+      "authors": ["John McCarthy"],
+      "publisher": "John McCarthy's pages at Stanford University (jmc.stanford.edu), a typeset PDF of his review of Weizenbaum's 'Computer Power and Human Reason', headed '1976'",
+      "language": "en",
+      "documentWords": {
+        "count": 7306,
+        "basis": "words of PDF text, counted 2026-11-18"
+      },
+      "version": "The author's own pages, now kept by Stanford. A later typeset PDF; the copy does not say where the review was first printed, and no 1976 printing was compared. The HTTPS address fails certificate checks; the plain HTTP address served the file.",
+      "kind": "review",
+      "url": "http://jmc.stanford.edu/artificial-intelligence/reviews/weizenbaum.pdf",
+      "httpStatus": 200,
+      "sha256": "1f09915b6d958dd1546167d97e53b24f3e5122275a33f78865d3ecbd3a4db540",
+      "retrievedAt": "2026-11-18"
+    }
+  ],
+  "documents": [
+    {
+      "id": "weizenbaum-1972-alptraum-computer",
+      "existingEntity": false,
+      "title": "Alptraum Computer",
+      "shortName": "Weizenbaum, Alptraum Computer (1972)",
+      "subtype": "Article",
+      "authors": ["Joseph Weizenbaum"],
+      "date": "1972-01-21",
+      "dateBasis": "publication",
+      "dateNote": "DIE ZEIT, 21 January 1972, as the Weizenbaum-Institut's reprint states; the newspaper page was not read."
+    },
+    {
+      "id": "mccarthy-1976-unreasonable-book",
+      "existingEntity": false,
+      "title": "An Unreasonable Book",
+      "shortName": "McCarthy, An Unreasonable Book (1976)",
+      "subtype": "Review",
+      "authors": ["John McCarthy"],
+      "date": "1976",
+      "dateBasis": "publication",
+      "dateNote": "Year as headed in the author's typeset copy; the first printing was not identified or read."
+    }
+  ],
+  "records": [
+    {
+      "id": "pa-q13-weizenbaum-1972-alptraum-computer-context",
+      "proposition": "Q13",
+      "document": "weizenbaum-1972-alptraum-computer",
+      "predicate": "bears_on_proposition",
+      "statement": "Weizenbaum's article 'Alptraum Computer' (1972) says that people rely more and more on large computer systems meant as aids to analysis and decision that have outgrown their users' knowledge and become indispensable to them, and contrasts these systems, which have no authors, with a written text whose author's standards a reader can reconstruct and then accept or reject.",
+      "time": {
+        "kind": "event",
+        "date": "1972-01-21",
+        "basis": "publication",
+        "note": "Read in the Weizenbaum-Institut's abridged reprint, which gives the ZEIT date."
+      },
+      "attested": null,
+      "claimed": null,
+      "roles": ["context"],
+      "term": null,
+      "register": "nonfiction",
+      "engagement": null,
+      "missing": "Machine intelligence: the passage is about large programs for analysis and decision in government and the military ('Supersysteme'), not about AI systems. The article's AI theme, the thesis that the brain is a machine made of meat, is in its opening and is not tied to this passage.",
+      "hazardNote": null,
+      "qualification": "Found by the cross-family check (GPT family), which read it as the earliest located articulation of Q13. This adjudication reads it as bearing on Q13 under the collection's rule that a text about computers in general, not machine intelligence, bears on a proposition about AI; the maintainer decides (adjudication decision 17). Abridged reprint; the full 1972 text was not read.",
+      "datasetLink": null,
+      "evidence": [
+        {
+          "source": "weizenbaum-institut-wp04",
+          "locator": "Paragraph beginning 'Diese Systeme werden von Programmierteams', closing sentence",
+          "passage": "Auf einem anderen Blatt aber steht, dass man sich immer mehr auf Supersysteme verlässt, die vielleicht als Hilfe bei Analysen und Entscheidungen gedacht waren, seitdem aber das Wissen ihrer Benutzer überfordern und doch für sie unentbehrlich geworden sind.",
+          "passageType": "quote",
+          "language": "de",
+          "translation": "It is another matter, though, that people rely more and more on supersystems that were perhaps meant as aids to analysis and decision but have since outgrown their users' knowledge and yet become indispensable to them.",
+          "sourceRole": "primary",
+          "support": "context",
+          "note": "Selekoa's translation."
+        },
+        {
+          "source": "weizenbaum-institut-wp04",
+          "locator": "Paragraph beginning 'Mein Vater pflegte'",
+          "passage": "Aber da konnte ich lesen, was geschrieben steht, konnte mir einen Autor vorstellen, konnte seine Wertmaßstäbe rekonstruieren und schließlich zustimmen oder ablehnen.",
+          "passageType": "quote",
+          "language": "de",
+          "translation": "But then I could read what is written, could imagine an author, could reconstruct his standards of value and finally agree or disagree.",
+          "sourceRole": "primary",
+          "support": "context",
+          "note": "Selekoa's translation. The next sentence says that the systems in the Pentagon and their counterparts have, in a very real sense, no authors."
+        }
+      ]
+    },
+    {
+      "id": "pa-q14-weizenbaum-1972-alptraum-computer-context",
+      "proposition": "Q14",
+      "document": "weizenbaum-1972-alptraum-computer",
+      "predicate": "bears_on_proposition",
+      "statement": "Weizenbaum's article 'Alptraum Computer' (1972) says that the technological rationalisation of war, diplomacy, politics and trade has led politicians to hand their responsibility for decisions to a technology they do not understand, and that responsibility itself has evaporated.",
+      "time": {
+        "kind": "event",
+        "date": "1972-01-21",
+        "basis": "publication",
+        "note": "Read in the Weizenbaum-Institut's abridged reprint, which gives the ZEIT date."
+      },
+      "attested": null,
+      "claimed": null,
+      "roles": ["context"],
+      "term": null,
+      "register": "nonfiction",
+      "engagement": null,
+      "missing": "Machine intelligence: the technology to which responsibility passes is computer technology in general, with computer games as the example, not AI. The passage concerns the responsibility of politicians; it does not speak of democracy or of citizens.",
+      "hazardNote": null,
+      "qualification": "Found by the cross-family check (GPT family), which read it as the earliest located articulation of Q14. This adjudication reads it as bearing on Q14 for the same reason as the Q13 record; the maintainer decides (adjudication decision 17). Abridged reprint; the full 1972 text was not read.",
+      "datasetLink": null,
+      "evidence": [
+        {
+          "source": "weizenbaum-institut-wp04",
+          "locator": "Paragraph beginning 'Die moderne technologische Rationalisierung'",
+          "passage": "Die Politiker haben nicht nur ihre Verantwortung zur Entscheidung einer ihnen unverständlichen Technologie übertragen … vielmehr ist die Verantwortung selbst verdunstet.",
+          "passageType": "quote",
+          "language": "de",
+          "translation": "The politicians have not only transferred their responsibility for decisions to a technology they do not understand … rather, responsibility itself has evaporated.",
+          "sourceRole": "primary",
+          "support": "context",
+          "note": "Selekoa's translation. The ellipsis leaves out a clause on the illusion that politicians still pose and answer the political questions."
+        }
+      ]
+    },
+    {
+      "id": "pa-q15-mccarthy-1976-unreasonable-book-context",
+      "proposition": "Q15",
+      "document": "mccarthy-1976-unreasonable-book",
+      "predicate": "bears_on_proposition",
+      "statement": "McCarthy's review 'An Unreasonable Book' (1976) says that once the properties of above-human-level artificial intelligence are known people may decide not to use it, that science would then be a sport like mountain climbing, and that he would not like that.",
+      "time": {
+        "kind": "event",
+        "date": "1976",
+        "basis": "publication",
+        "note": "Year as headed in the author's typeset copy; the first printing was not read."
+      },
+      "attested": null,
+      "claimed": null,
+      "roles": ["context"],
+      "term": null,
+      "register": "nonfiction",
+      "engagement": null,
+      "missing": "A holding on meaning: the passage describes a way a human practice could go on beside above-human AI and says the author would not like it; it says neither that human lives would lose meaning nor that they would keep it.",
+      "hazardNote": null,
+      "qualification": "Found by the cross-family check (GPT family), which read it as the earliest located text contesting Q15 by its premise. This adjudication reads it as bearing on Q15, because the author's own judgement of the outcome ('I wouldn't like that') does not dispute the threat; the maintainer decides (adjudication decision 17). The review's sentence on tyranny and data banks is about computers in general and is not recorded on Q14.",
+      "datasetLink": null,
+      "evidence": [
+        {
+          "source": "mccarthy-1976-unreasonable-book",
+          "locator": "Section 7, question 4, 'Will artificial intelligence be good or bad?', typeset pp. 18–19",
+          "passage": "Science would then be a sport like mountain climbing; the point would be to discover the facts about the world using some stylized limited means. I wouldn't like that",
+          "passageType": "quote",
+          "sourceRole": "primary",
+          "support": "context",
+          "note": null
+        }
+      ]
+    }
+  ],
+  "links": [],
+  "corrections": [],
+  "searchLog": [
+    {
+      "proposition": "Q13, Q14, Q15",
+      "searched": "The adjudication of the cross-family check of 2026-11-18 read the texts that the check's independent search (Part A1) proposed: Weizenbaum 1972 (Q13, Q14), McCarthy 1976 (Q14, Q15), Licklider 1960 (Q13), Danaher's blog posts of 23 December 2015 and 2 March 2016, and Harari's TED excerpt of 24 February 2017.",
+      "earliestNote": "No earliest-located role moves on this adjudication. Weizenbaum 1972 and McCarthy 1976 are recorded as bearing on; the maintainer decides between this reading and the check's (decision 17). Danaher's posts give his abstracts before the journal dates, but their earliest captures (2017-03-22 and 2016-04-03) come after those dates, so the wording is attested only from the journal dates. Harari's excerpt uses 'useless class' of people without economic, political or artistic value; whether it states Q15 is decision 19."
+    }
+  ],
+  "omissions": [
+    {
+      "item": "McCarthy, 'An Unreasonable Book' (1976), section 7, question 2, on Q14",
+      "reason": "The sentence 'Tyranny comes from control of the police coupled with a tyrannical ideology; data banks will be a minor convenience' answers a question about the misuse of computers and data banks, not machine intelligence. Not recorded."
+    },
+    {
+      "item": "Licklider 1960 on Q13",
+      "reason": "The check's A1 proposed a passage on cooperation with the computer improving the user's reasoning as an early contest of Q13, and itself called it an antecedent, since Licklider sets symbiosis apart from AI. Not recorded on Q13; the Q11 record stands."
+    },
+    {
+      "item": "Danaher, 'Will life be worth living…', full text",
+      "reason": "The check read a full manuscript on a Caltech faculty member's personal pages and an abridged teaching adaptation hosted for an MIT site. Neither is the author's or the publisher's copy, and neither page states permission, so neither is used as evidence here. The author's PhilArchive deposit and the Galway research portal returned 403. The most-developed role for Q15 stays open (decision 18)."
+    }
+  ],
+  "retrievalFailures": [
+    {
+      "url": "https://www.zeit.de/1972/03/albtraum-computer",
+      "result": "HTTP 403",
+      "fallback": "Weizenbaum-Institut abridged reprint"
+    },
+    {
+      "url": "https://research.universityofgalway.ie/en/publications/?search=will+life+be+worth+living+danaher",
+      "result": "HTTP 403",
+      "fallback": "none; the publisher's abstract stays the evidence"
+    }
+  ],
+  "openQuestions": []
+}

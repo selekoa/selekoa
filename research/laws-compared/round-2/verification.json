@@ -1,0 +1,642 @@
+{
+  "checkedAt": "2026-11-20",
+  "method": "tools2.mjs verify: every quoted passage (cells, standing records, findings) is matched against the extracted text of two separate retrievals of its source (doc/ and doc-2/ in the ignored cache), after the normalisation of ../tools.mjs (Unicode compatibility forms, quotes, dashes, whitespace; Chinese and Japanese also without whitespace); \"…\" joins fragments that must occur in order. Words are counted as spaced words for English and Korean and as Han and kana characters for Chinese and Japanese. Limits: 50 words a quote (100 characters for Chinese and Japanese) and the editorial policy’s per-source budget, from the source’s own documentWords. Structural checks: one cell per instrument and question, a passage for each stated and partly cell, search terms for each not-found cell, a reason for each not-applicable cell, a translation for each non-English quotation, and a scan of notes for characterising words.",
+  "counts": {
+    "instruments": 6,
+    "cells": 90,
+    "byStatus": {
+      "stated": 42,
+      "partly": 20,
+      "not-found": 23,
+      "not-applicable": 5,
+      "not-retrieved": 0
+    },
+    "passages": 80,
+    "quoted": 79,
+    "matchedInBoth": 79
+  },
+  "sameBytesInBothRetrievals": {
+    "kr-aibasic": true,
+    "kr-aibasic-enacted": true,
+    "kr-decree": true,
+    "jp-ai-act": true,
+    "jp-ai-act-revisions": true,
+    "cn-deepsynth": true,
+    "cn-algorec": true,
+    "co-sl2024-198": true,
+    "co-sl2025b-3": true,
+    "co-sl2026-131": true,
+    "co-sb205-page": false,
+    "co-sb25b004-page": false,
+    "co-sb189-page": false
+  },
+  "problems": [],
+  "budgetOverruns": [],
+  "perSource": {
+    "kr-aibasic": {
+      "quoted": 130,
+      "documentWords": 6056,
+      "limit": 400
+    },
+    "kr-decree": {
+      "quoted": 18,
+      "documentWords": 5578,
+      "limit": 400
+    },
+    "kr-aibasic-enacted": {
+      "quoted": 18,
+      "documentWords": 5879,
+      "limit": 400
+    },
+    "jp-ai-act": {
+      "quoted": 285,
+      "documentWords": 5181,
+      "limit": 400
+    },
+    "cn-deepsynth": {
+      "quoted": 331,
+      "documentWords": 3520,
+      "limit": 400
+    },
+    "cn-algorec": {
+      "quoted": 382,
+      "documentWords": 4202,
+      "limit": 400
+    },
+    "co-sl2024-198": {
+      "quoted": 272,
+      "documentWords": 6253,
+      "limit": 400
+    },
+    "co-sb205-page": {
+      "quoted": 10,
+      "documentWords": 1946,
+      "limit": 194
+    },
+    "co-sl2025b-3": {
+      "quoted": 15,
+      "documentWords": 1819,
+      "limit": 181
+    },
+    "co-sl2026-131": {
+      "quoted": 137,
+      "documentWords": 5793,
+      "limit": 400
+    }
+  },
+  "quotes": [
+    {
+      "id": "kr-ai-basic-act:Q01#1",
+      "source": "kr-aibasic",
+      "words": 12,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "kr-ai-basic-act:Q01#2",
+      "source": "kr-aibasic",
+      "words": 13,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "kr-ai-basic-act:Q02#1",
+      "source": "kr-aibasic",
+      "words": 9,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "kr-ai-basic-act:Q02#2",
+      "source": "kr-decree",
+      "words": 18,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "kr-ai-basic-act:Q03#1",
+      "source": "kr-aibasic",
+      "words": 7,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "kr-ai-basic-act:Q05#1",
+      "source": "kr-aibasic",
+      "words": 8,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "kr-ai-basic-act:Q06#1",
+      "source": "kr-aibasic",
+      "words": 15,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "kr-ai-basic-act:Q08#1",
+      "source": "kr-aibasic",
+      "words": 11,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "kr-ai-basic-act:Q10#1",
+      "source": "kr-aibasic-enacted",
+      "words": 6,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "kr-ai-basic-act:Q11#1",
+      "source": "kr-aibasic-enacted",
+      "words": 8,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "kr-ai-basic-act:Q11#2",
+      "source": "kr-aibasic-enacted",
+      "words": 4,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "kr-ai-basic-act:Q13#1",
+      "source": "kr-aibasic",
+      "words": 19,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "kr-ai-basic-act:Q14#1",
+      "source": "kr-aibasic",
+      "words": 25,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "kr-ai-basic-act:Q14#2",
+      "source": "kr-aibasic",
+      "words": 2,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "kr-ai-basic-act:Q15#1",
+      "source": "kr-aibasic",
+      "words": 13,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "kr-ai-basic-act:Q15#2",
+      "source": "kr-aibasic",
+      "words": 7,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "jp-ai-promotion-act:Q01#1",
+      "source": "jp-ai-act",
+      "words": 75,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "jp-ai-promotion-act:Q01#2",
+      "source": "jp-ai-act",
+      "words": 55,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "jp-ai-promotion-act:Q02#1",
+      "source": "jp-ai-act",
+      "words": 26,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "jp-ai-promotion-act:Q10#1",
+      "source": "jp-ai-act",
+      "words": 11,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "jp-ai-promotion-act:Q10#2",
+      "source": "jp-ai-act",
+      "words": 1,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "jp-ai-promotion-act:Q11#1",
+      "source": "jp-ai-act",
+      "words": 15,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "jp-ai-promotion-act:Q11#2",
+      "source": "jp-ai-act",
+      "words": 62,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "jp-ai-promotion-act:Q15#1",
+      "source": "jp-ai-act",
+      "words": 66,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "cn-deep-synthesis:Q01#1",
+      "source": "cn-deepsynth",
+      "words": 55,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "cn-deep-synthesis:Q02#1",
+      "source": "cn-deepsynth",
+      "words": 27,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "cn-deep-synthesis:Q03#1",
+      "source": "cn-deepsynth",
+      "words": 23,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "cn-deep-synthesis:Q05#1",
+      "source": "cn-deepsynth",
+      "words": 19,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "cn-deep-synthesis:Q05#2",
+      "source": "cn-deepsynth",
+      "words": 37,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "cn-deep-synthesis:Q06#1",
+      "source": "cn-deepsynth",
+      "words": 17,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "cn-deep-synthesis:Q07#1",
+      "source": "cn-deepsynth",
+      "words": 16,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "cn-deep-synthesis:Q08#1",
+      "source": "cn-deepsynth",
+      "words": 32,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "cn-deep-synthesis:Q10#1",
+      "source": "cn-deepsynth",
+      "words": 3,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "cn-deep-synthesis:Q10#2",
+      "source": "cn-deepsynth",
+      "words": 26,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "cn-deep-synthesis:Q11#1",
+      "source": "cn-deepsynth",
+      "words": 10,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "cn-deep-synthesis:Q13#1",
+      "source": "cn-deepsynth",
+      "words": 15,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "cn-deep-synthesis:Q14#1",
+      "source": "cn-deepsynth",
+      "words": 32,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "cn-deep-synthesis:Q15#1",
+      "source": "cn-deepsynth",
+      "words": 19,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "cn-algorithm-recommendation:Q01#1",
+      "source": "cn-algorec",
+      "words": 46,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "cn-algorithm-recommendation:Q01#2",
+      "source": "cn-algorec",
+      "words": 21,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "cn-algorithm-recommendation:Q02#1",
+      "source": "cn-algorec",
+      "words": 24,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "cn-algorithm-recommendation:Q03#1",
+      "source": "cn-algorec",
+      "words": 24,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "cn-algorithm-recommendation:Q05#1",
+      "source": "cn-algorec",
+      "words": 35,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "cn-algorithm-recommendation:Q06#1",
+      "source": "cn-algorec",
+      "words": 22,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "cn-algorithm-recommendation:Q07#1",
+      "source": "cn-algorec",
+      "words": 28,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "cn-algorithm-recommendation:Q08#1",
+      "source": "cn-algorec",
+      "words": 33,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "cn-algorithm-recommendation:Q10#1",
+      "source": "cn-algorec",
+      "words": 3,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "cn-algorithm-recommendation:Q10#2",
+      "source": "cn-algorec",
+      "words": 26,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "cn-algorithm-recommendation:Q11#1",
+      "source": "cn-algorec",
+      "words": 10,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "cn-algorithm-recommendation:Q13#1",
+      "source": "cn-algorec",
+      "words": 33,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "cn-algorithm-recommendation:Q14#1",
+      "source": "cn-algorec",
+      "words": 31,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "cn-algorithm-recommendation:Q14#2",
+      "source": "cn-algorec",
+      "words": 27,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "cn-algorithm-recommendation:Q15#1",
+      "source": "cn-algorec",
+      "words": 19,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "co-sb24-205:Q01#1",
+      "source": "co-sl2024-198",
+      "words": 20,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "co-sb24-205:Q02#1",
+      "source": "co-sl2024-198",
+      "words": 23,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "co-sb24-205:Q03#1",
+      "source": "co-sl2024-198",
+      "words": 12,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "co-sb24-205:Q04#1",
+      "source": "co-sl2024-198",
+      "words": 28,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "co-sb24-205:Q05#1",
+      "source": "co-sl2024-198",
+      "words": 17,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "co-sb24-205:Q05#2",
+      "source": "co-sl2024-198",
+      "words": 15,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "co-sb24-205:Q06#1",
+      "source": "co-sl2024-198",
+      "words": 16,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "co-sb24-205:Q07#1",
+      "source": "co-sl2024-198",
+      "words": 24,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "co-sb24-205:Q07#2",
+      "source": "co-sl2024-198",
+      "words": 10,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "co-sb24-205:Q08#1",
+      "source": "co-sl2024-198",
+      "words": 20,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "co-sb24-205:Q10#1",
+      "source": "co-sl2024-198",
+      "words": 4,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "co-sb24-205:Q11#1",
+      "source": "co-sl2024-198",
+      "words": 15,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "co-sb24-205:Q11#2",
+      "source": "co-sb205-page",
+      "words": 10,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "co-sb24-205:Q12#1",
+      "source": "co-sl2024-198",
+      "words": 18,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "co-sb24-205:Q12#2",
+      "source": "co-sl2025b-3",
+      "words": 15,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "co-sb24-205:Q13#1",
+      "source": "co-sl2024-198",
+      "words": 20,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "co-sb24-205:Q14#1",
+      "source": "co-sl2024-198",
+      "words": 11,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "co-sb24-205:Q15#1",
+      "source": "co-sl2024-198",
+      "words": 19,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "co-sb26-189:Q01#1",
+      "source": "co-sl2026-131",
+      "words": 23,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "co-sb26-189:Q02#1",
+      "source": "co-sl2026-131",
+      "words": 15,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "co-sb26-189:Q08#1",
+      "source": "co-sl2026-131",
+      "words": 22,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "co-sb26-189:Q10#1",
+      "source": "co-sl2026-131",
+      "words": 4,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "co-sb26-189:Q11#1",
+      "source": "co-sl2026-131",
+      "words": 17,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "co-sb26-189:Q13#1",
+      "source": "co-sl2026-131",
+      "words": 23,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "co-sb26-189:Q14#1",
+      "source": "co-sl2026-131",
+      "words": 14,
+      "first": true,
+      "second": true
+    },
+    {
+      "id": "co-sb26-189:Q15#1",
+      "source": "co-sl2026-131",
+      "words": 19,
+      "first": true,
+      "second": true
+    }
+  ]
+}

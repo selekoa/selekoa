@@ -44,7 +44,10 @@ test('document page without authorship or date claims says what the source recor
   await expect(facts).toContainText(
     'No authorship claim recorded yet. The source record lists Carrie Arnold.',
   );
-  await expect(facts).toContainText('No date claim recorded yet.');
+  // The source record's date comes first, marked as not a dated claim.
+  await expect(facts.locator('.doc-unknown').last()).toHaveText(
+    '2023-09-22 · publication date in the source record, not a dated claim',
+  );
   await expect(facts).not.toContainText('no authorship record');
   await expect(facts).not.toContainText('no dated record');
 });
@@ -94,11 +97,12 @@ test('search explains prefix matching, offers whole words and names collections 
   ).not.toHaveCount(0);
 });
 
-test('search filters are folded on a phone and open on a wide screen', async ({
+test('search filters start folded on a wide screen and on a phone', async ({
   page,
 }) => {
+  // Results come first (maintainer decision 6 of 2026-11-15).
   await page.goto('/search#q=ASL-3');
-  await expect(page.locator('.search-filter-panel')).toHaveAttribute(
+  await expect(page.locator('.search-filter-panel')).not.toHaveAttribute(
     'open',
     '',
   );

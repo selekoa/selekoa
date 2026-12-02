@@ -1,0 +1,106 @@
+{
+  "collection": "philosophy-of-ai",
+  "title": "Philosophy and AI: bounded extension (candidate pack, 2026-11-18)",
+  "note": "Q13–Q15 are proposed new propositions of the admitted collection 'Philosophy and AI: propositions in located texts, 1950–2026' (Q01–Q12, v0.38.0), under the maintainer's decision 19 of 2026-11-17 (a bounded epistemology and political-philosophy extension). Codes Q13–Q15 are unused: data/entities.json has no proposition code Q13 or later (checked 2026-11-18). The codes listed under 'existing' name admitted propositions on which this pack adds records; build.mjs reads their criteria and usual names from data/entities.json, and nothing here changes them. W06 belongs to the machine succession collection and is listed only for the separate 'Machine Lock' section (decision 6). Criteria are worded as claims attributed to no one and imply nothing about their truth. Group labels describe subject matter, not schools.",
+  "groups": [
+    {
+      "id": "QD",
+      "label": "Knowledge, democracy and meaning under machine intelligence (proposed)",
+      "codes": ["Q13", "Q14", "Q15"]
+    }
+  ],
+  "propositions": [
+    {
+      "code": "Q13",
+      "id": "ai-reliance-diminishes-epistemic-agency",
+      "label": "Relying on AI diminishes people's own epistemic agency",
+      "criterion": "Relying on AI systems to find information, form judgements or make decisions diminishes, or risks diminishing, people's own epistemic capacities or agency: their ability to find, form, assess or revise beliefs and judgements for themselves. A text that holds only that AI outputs can be false or misleading, without saying that relying on them weakens the people who rely on them, does not meet the criterion.",
+      "terms": ["deskilling"],
+      "overlaps": [
+        {
+          "code": "Q14",
+          "id": "ai-threatens-democratic-self-government",
+          "note": "A text may hold Q13 and Q14 together (diminished epistemic agency of citizens endangers democracy); each record rests on its own passage."
+        },
+        {
+          "code": "R12",
+          "id": "present-harms-priority",
+          "note": "R12 (risk debate) concerns whether present harms such as misinformation deserve priority over catastrophic risks; Q13 concerns what reliance on AI does to the people who rely on it. A text recorded on R12 is not re-recorded unless it states Q13."
+        }
+      ]
+    },
+    {
+      "code": "Q14",
+      "id": "ai-threatens-democratic-self-government",
+      "label": "Machine intelligence threatens democratic self-government",
+      "criterion": "Machine intelligence undermines, or threatens to undermine, democratic self-government or the legitimacy of public decision-making: for example by diminishing citizens' political knowledge or agency, by displacing human participation in public decisions, or by concentrating the power to decide. A text that holds only that AI can be misused by particular actors, without saying that this endangers democratic self-government or legitimate public decision-making, does not meet the criterion.",
+      "terms": ["algocracy", "digital dictatorship"],
+      "overlaps": [
+        {
+          "code": "R09",
+          "id": "misuse-route",
+          "note": "R09 (risk debate) concerns deliberate misuse, including seizing or entrenching power, at the scale of catastrophe; Q14 concerns the conditions and legitimacy of democratic self-government. A text recorded on R09 is not re-recorded unless a passage states Q14."
+        },
+        {
+          "code": "R12",
+          "id": "present-harms-priority",
+          "note": "R12 names concentration of power among present harms and asks about priority; Q14 is the claim about democracy itself."
+        }
+      ]
+    },
+    {
+      "code": "Q15",
+      "id": "machine-superiority-threatens-meaning",
+      "label": "Machines that outdo people threaten the meaning of human lives",
+      "criterion": "Machine intelligence that can do people's work, or what people do generally, as well as or better than they can deprives, or threatens to deprive, human lives of meaning or purpose. A text that holds only that people will lose income or jobs, without saying that this threatens meaning or purpose, does not meet the criterion.",
+      "terms": ["useless class"],
+      "overlaps": [
+        {
+          "code": "Q08",
+          "id": "humanity-brings-forth-machine-intelligence",
+          "note": "Q08 concerns the role or purpose of humanity as a species (to bring forth machine intelligence); Q15 concerns whether machines that outdo people take meaning from human lives. A text that finds humanity's purpose in building machine intelligence may contest Q15; the passage decides the record."
+        },
+        {
+          "code": "Q09",
+          "id": "machines-displace-human-distinctiveness",
+          "note": "Q09 concerns a ground of human distinctiveness; Q15 concerns meaning or purpose in human lives. A text may hold both in separate passages."
+        }
+      ]
+    }
+  ],
+  "existing": [
+    {
+      "code": "Q01",
+      "id": "program-not-sufficient-for-understanding"
+    },
+    {
+      "code": "Q03",
+      "id": "thought-needs-body-and-world"
+    },
+    {
+      "code": "Q06",
+      "id": "ai-moral-status"
+    },
+    {
+      "code": "Q08",
+      "id": "humanity-brings-forth-machine-intelligence"
+    },
+    {
+      "code": "Q09",
+      "id": "machines-displace-human-distinctiveness"
+    },
+    {
+      "code": "Q10",
+      "id": "ai-changes-philosophy"
+    },
+    {
+      "code": "Q11",
+      "id": "ai-should-remain-a-tool"
+    },
+    {
+      "code": "W06",
+      "id": "capital-as-machine-intelligence",
+      "collection": "machine-succession"
+    }
+  ]
+}

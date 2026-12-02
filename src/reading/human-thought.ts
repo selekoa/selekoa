@@ -6,6 +6,7 @@ import { aiBioArguments } from './ai-bio-arguments';
 import { aiInScience } from './ai-in-science';
 import { riskDebate } from './risk-debate';
 import { machineSuccession } from './machine-succession';
+import { philosophyOfAi } from './philosophy-of-ai';
 import { antecedentTexts } from './antecedent-texts';
 import { aiAndMoney } from './ai-and-money';
 
@@ -23,6 +24,7 @@ export const propositionCollections = [
   riskDebate,
   yudkowskyArguments,
   machineSuccession,
+  philosophyOfAi,
   economicsOfMachineIntelligence,
   orbitalCompute,
   aiBioArguments,

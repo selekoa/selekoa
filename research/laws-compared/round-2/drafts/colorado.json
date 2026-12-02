@@ -1,0 +1,544 @@
+{
+  "group": "colorado",
+  "drafter": "Claude (Opus 5.5), 2026-11-19, from the Session Laws of Colorado chapters and bill pages retrieved that day",
+  "cells": [
+    {
+      "instrument": "co-sb24-205",
+      "question": "Q01",
+      "status": "stated",
+      "passages": [
+        {
+          "source": "co-sl2024-198",
+          "locator": "Section 1, C.R.S. 6-1-1701 (7), p. 1200",
+          "quote": "\"DEVELOPER\" MEANS A PERSON DOING BUSINESS IN THIS STATE THAT DEVELOPS OR INTENTIONALLY AND SUBSTANTIALLY MODIFIES AN ARTIFICIAL INTELLIGENCE SYSTEM."
+        }
+      ],
+      "note": "The developer duties compared here (6-1-1702) fall on a “developer of a high-risk artificial intelligence system”. Deployers (6-1-1701 (6)) bear the separate duties of 6-1-1703, set aside. Section 6-1-1704 adds a disclosure duty for any deployer or other developer of an AI system intended to interact with consumers."
+    },
+    {
+      "instrument": "co-sb24-205",
+      "question": "Q02",
+      "status": "partly",
+      "passages": [
+        {
+          "source": "co-sl2024-198",
+          "locator": "Section 1, C.R.S. 6-1-1701 (9)(a), p. 1201",
+          "quote": "\"HIGH-RISK ARTIFICIAL INTELLIGENCE SYSTEM\" MEANS ANY ARTIFICIAL INTELLIGENCE SYSTEM THAT, WHEN DEPLOYED, MAKES, OR IS A SUBSTANTIAL FACTOR IN MAKING, A CONSEQUENTIAL DECISION."
+        }
+      ],
+      "note": "The class is set by use in a consequential decision (education, employment, financial or lending services, essential government services, health care, housing, insurance or legal services; 6-1-1701 (3)), with listed exclusions (6-1-1701 (9)(b)), including natural-language technology that informs, refers or answers questions under an accepted use policy prohibiting discriminatory or harmful content; the listed technologies are excluded unless, when deployed, they make or are a substantial factor in making a consequential decision (6-1-1701 (9)(b)(II)). There is no compute, revenue, capability or user threshold for developers. (A small-deployer exemption in 6-1-1703 (6) concerns deployers.)",
+      "search": {
+        "read": "6-1-1701 to 6-1-1707",
+        "terms": ["THRESHOLD", "COMPUT", "REVENUE", "FEWER THAN", "EMPLOYS"],
+        "setAside": [
+          {
+            "locator": "6-1-1703 (6)",
+            "reason": "Exemption for deployers with fewer than fifty full-time employees, on conditions; a deployer rule."
+          }
+        ]
+      }
+    },
+    {
+      "instrument": "co-sb24-205",
+      "question": "Q03",
+      "status": "partly",
+      "passages": [
+        {
+          "source": "co-sl2024-198",
+          "locator": "Section 1, C.R.S. 6-1-1702 (4)(a)(II), p. 1204",
+          "quote": "HOW THE DEVELOPER MANAGES KNOWN OR REASONABLY FORESEEABLE RISKS OF ALGORITHMIC DISCRIMINATION"
+        }
+      ],
+      "note": "Developers must publish a statement summarizing how they manage known or reasonably foreseeable risks of algorithmic discrimination from the types of high-risk systems they make available. Partly: a summary statement on one kind of risk, not a framework, policy or protocol on the risks of their models. The act requires a “risk management policy and program” only of deployers (6-1-1703 (2)), set aside.",
+      "search": {
+        "read": "6-1-1702 and 6-1-1703",
+        "terms": [
+          "POLICY",
+          "PROGRAM",
+          "FRAMEWORK",
+          "PROTOCOL",
+          "RISK MANAGEMENT"
+        ],
+        "setAside": [
+          {
+            "locator": "6-1-1703 (2)(a)",
+            "reason": "The risk management policy and program, with reference to the NIST AI Risk Management Framework and ISO/IEC 42001, is a duty of deployers."
+          }
+        ]
+      }
+    },
+    {
+      "instrument": "co-sb24-205",
+      "question": "Q04",
+      "status": "stated",
+      "passages": [
+        {
+          "source": "co-sl2024-198",
+          "locator": "Section 1, C.R.S. 6-1-1702 (4)(a), p. 1204",
+          "quote": "A DEVELOPER SHALL MAKE AVAILABLE, IN A MANNER THAT IS CLEAR AND READILY AVAILABLE ON THE DEVELOPER'S WEBSITE OR IN A PUBLIC USE CASE INVENTORY, A STATEMENT SUMMARIZING"
+        }
+      ],
+      "note": "The Q03 statement is published on the developer's website or in a public use case inventory and updated as needed and within ninety days after an intentional and substantial modification (6-1-1702 (4)(b)). From 30 June 2026 as amended by SB 25B-004 (1 February 2026 as enacted). The Attorney General may also require the deployer documentation of 6-1-1702 (2) (6-1-1702 (7); see Q06)."
+    },
+    {
+      "instrument": "co-sb24-205",
+      "question": "Q05",
+      "status": "partly",
+      "passages": [
+        {
+          "source": "co-sl2024-198",
+          "locator": "Section 1, C.R.S. 6-1-1702 (1), p. 1203",
+          "quote": "SHALL USE REASONABLE CARE TO PROTECT CONSUMERS FROM ANY KNOWN OR REASONABLY FORESEEABLE RISKS OF ALGORITHMIC DISCRIMINATION"
+        },
+        {
+          "source": "co-sl2024-198",
+          "locator": "Section 1, C.R.S. 6-1-1702 (2)(c)(I), p. 1203",
+          "quote": "HOW THE HIGH-RISK ARTIFICIAL INTELLIGENCE SYSTEM WAS EVALUATED FOR PERFORMANCE AND MITIGATION OF ALGORITHMIC DISCRIMINATION"
+        }
+      ],
+      "note": "Developers owe reasonable care against risks of algorithmic discrimination and must document for deployers how the system was evaluated before it was made available. Partly: the act states a duty of care and a duty to describe an evaluation, not a stated duty to evaluate or test; 6-1-1702 (5)(a) refers to the developer's “ongoing testing and analysis” without requiring it. Deployers' impact assessments (6-1-1703 (3)) are set aside.",
+      "search": {
+        "read": "6-1-1702 and 6-1-1703",
+        "terms": ["EVALUAT", "TEST", "ASSESS", "RED TEAM"],
+        "setAside": [
+          {
+            "locator": "6-1-1703 (3)",
+            "reason": "Impact assessments are completed by deployers or third parties they contract."
+          },
+          {
+            "locator": "6-1-1706 (3)(a)(II)",
+            "reason": "Adversarial testing or red teaming appears as one route to an affirmative defence, not as a duty."
+          }
+        ]
+      }
+    },
+    {
+      "instrument": "co-sb24-205",
+      "question": "Q06",
+      "status": "partly",
+      "passages": [
+        {
+          "source": "co-sl2024-198",
+          "locator": "Section 1, C.R.S. 6-1-1702 (7), p. 1205",
+          "quote": "THE ATTORNEY GENERAL MAY EVALUATE SUCH STATEMENT OR DOCUMENTATION TO ENSURE COMPLIANCE WITH THIS PART 17"
+        }
+      ],
+      "note": "A power: the Attorney General may require a developer to disclose its statement or documentation within ninety days of a request and may evaluate it. An assessment of documents, not of the model. No assessment by an independent party is required of developers.",
+      "search": {
+        "read": "6-1-1702, 6-1-1703, 6-1-1706 and 6-1-1707",
+        "terms": ["THIRD PARTY", "INDEPENDENT", "AUDIT", "EVALUATE"],
+        "setAside": [
+          {
+            "locator": "6-1-1703 (3)(a)",
+            "reason": "A deployer or a third party contracted by the deployer completes impact assessments; a deployer duty."
+          }
+        ]
+      }
+    },
+    {
+      "instrument": "co-sb24-205",
+      "question": "Q07",
+      "status": "stated",
+      "passages": [
+        {
+          "source": "co-sl2024-198",
+          "locator": "Section 1, C.R.S. 6-1-1702 (5), p. 1205",
+          "quote": "SHALL DISCLOSE TO THE ATTORNEY GENERAL, IN A FORM AND MANNER PRESCRIBED BY THE ATTORNEY GENERAL, AND TO ALL KNOWN DEPLOYERS OR OTHER DEVELOPERS"
+        },
+        {
+          "source": "co-sl2024-198",
+          "locator": "Section 1, C.R.S. 6-1-1702 (5), p. 1205",
+          "quote": "WITHOUT UNREASONABLE DELAY BUT NO LATER THAN NINETY DAYS AFTER"
+        }
+      ],
+      "note": "The event is defined by the act: the developer discovers through its ongoing testing and analysis that a deployed system has caused, or is reasonably likely to have caused, algorithmic discrimination, or receives a credible report of it from a deployer (6-1-1702 (5)(a)–(b)); the developer then discloses the known or reasonably foreseeable risks of algorithmic discrimination. Deadline: without unreasonable delay, no later than ninety days. From 30 June 2026 as amended (1 February 2026 as enacted)."
+    },
+    {
+      "instrument": "co-sb24-205",
+      "question": "Q08",
+      "status": "stated",
+      "passages": [
+        {
+          "source": "co-sl2024-198",
+          "locator": "Section 1, C.R.S. 6-1-1702 (3)(a), p. 1204",
+          "quote": "THE DOCUMENTATION AND INFORMATION, THROUGH ARTIFACTS SUCH AS MODEL CARDS, DATASET CARDS, OR OTHER IMPACT ASSESSMENTS, NECESSARY FOR A DEPLOYER"
+        }
+      ],
+      "note": "Developers must make available to deployers and other developers a general statement and documentation on each high-risk system: training data summaries, limitations, purpose, evaluation, data governance, intended outputs, mitigation and use (6-1-1702 (2)), and, to the extent feasible, the documentation needed for impact assessments, when they make a system available on or after the start date (6-1-1702 (3)(a): 30 June 2026 as amended). The documentation goes to deployers, not to an authority, unless the Attorney General requires it (6-1-1702 (7)). Trade secrets are excepted (6-1-1702 (6)). A developer that is also the deployer need not generate the documentation unless the system is provided to an unaffiliated deployer (6-1-1702 (3)(b)). Section 6-1-1704 requires disclosure to consumers that they are interacting with an AI system (noted only)."
+    },
+    {
+      "instrument": "co-sb24-205",
+      "question": "Q09",
+      "status": "not-found",
+      "note": "No provision prohibiting retaliation against people who disclose risks or violations, or requiring a channel for such disclosures, was found.",
+      "search": {
+        "read": "Sections 1–3 of the act (6-1-1701 to 6-1-1707, 6-1-105 (1)(hhhh))",
+        "terms": ["RETALIAT", "WHISTLE", "EMPLOYEE", "PROTECT"],
+        "setAside": [
+          {
+            "locator": "6-1-1706 (3)(a)(I)",
+            "reason": "Feedback that a developer encourages deployers or users to provide is one route to an affirmative defence; not a protection of reporters."
+          }
+        ]
+      }
+    },
+    {
+      "instrument": "co-sb24-205",
+      "question": "Q10",
+      "status": "stated",
+      "passages": [
+        {
+          "source": "co-sl2024-198",
+          "locator": "Chapter 198, end of the act, p. 1217",
+          "quote": "Approved: May 17, 2024"
+        }
+      ],
+      "note": "Approval by the Governor, as printed in the session laws; the bill history gives 05/17/2024, “Governor Signed”. The amending act SB 25B-004 was approved on 28 August 2025 (its session law); its row of versions records it."
+    },
+    {
+      "instrument": "co-sb24-205",
+      "question": "Q11",
+      "status": "stated",
+      "passages": [
+        {
+          "source": "co-sl2024-198",
+          "locator": "Section 3, Safety clause, p. 1217",
+          "quote": "this act is necessary for the immediate preservation of the public peace, health, or safety"
+        },
+        {
+          "source": "co-sb205-page",
+          "locator": "Bill summary, closing line",
+          "quote": "APPROVED by Governor May 17, 2024 EFFECTIVE May 17, 2024"
+        }
+      ],
+      "note": "The act has no effective-date section; it carries a safety clause, and the Legislative Council staff summary on the bill page records it as effective on approval, 17 May 2024. That an act with a safety clause takes effect on approval comes from article V, section 1 (3) of the Colorado constitution, not from the act; the constitution was not retrieved. SB 25B-004 takes effect after the ninety-day referendum period (its Section 4; 25 November 2025 according to its bill summary)."
+    },
+    {
+      "instrument": "co-sb24-205",
+      "question": "Q12",
+      "status": "stated",
+      "passages": [
+        {
+          "source": "co-sl2024-198",
+          "locator": "Section 1, C.R.S. 6-1-1702 (1), p. 1203 (as enacted)",
+          "quote": "ON AND AFTER FEBRUARY 1, 2026, A DEVELOPER OF A HIGH-RISK ARTIFICIAL INTELLIGENCE SYSTEM SHALL USE REASONABLE CARE"
+        },
+        {
+          "source": "co-sl2025b-3",
+          "locator": "Section 1, C.R.S. 6-1-1702 (1) as amended, p. 8",
+          "quote": "JUNE 30, 2026, a developer of a high-risk artificial intelligence system shall use reasonable care"
+        }
+      ],
+      "note": "The developer duties apply from a date set in each subsection, separate from the act's effect on approval: 1 February 2026 as enacted, replaced by 30 June 2026 by SB 25B-004 in 6-1-1702 (1), (2), (3)(a), (4)(a), (5) and (7) (and in 6-1-1703 and 6-1-1704). Systems made available before the date: the documentation duty of 6-1-1702 (3)(a) attaches to systems made available on or after it. SB 26-189 repeals and re-enacts the part from 1 January 2027; the pack does not state which duties applied between 30 June 2026 and that date beyond the acts' own provisions."
+    },
+    {
+      "instrument": "co-sb24-205",
+      "question": "Q13",
+      "status": "partly",
+      "passages": [
+        {
+          "source": "co-sl2024-198",
+          "locator": "Section 1, C.R.S. 6-1-1706 (2), p. 1215",
+          "quote": "A VIOLATION OF THE REQUIREMENTS ESTABLISHED IN THIS PART 17 CONSTITUTES AN UNFAIR TRADE PRACTICE PURSUANT TO SECTION 6-1-105 (1)(hhhh)."
+        }
+      ],
+      "note": "Penalties by reference to the Colorado Consumer Protection Act; the act states no maximum of its own. The civil penalty provisions of that act (6-1-112, C.R.S.) were not retrieved. The part provides no basis for a private right of action (6-1-1706 (6)) and does not affect rights, claims or remedies available at law or in equity (6-1-1706 (5)). SB 26-189 gives its re-enacted 6-1-1706 (6), a joinder rule, effect on passage (14 May 2026); the acts do not say how that bears on this subsection before 1 January 2027 (see the versions)."
+    },
+    {
+      "instrument": "co-sb24-205",
+      "question": "Q14",
+      "status": "stated",
+      "passages": [
+        {
+          "source": "co-sl2024-198",
+          "locator": "Section 1, C.R.S. 6-1-1706 (1), p. 1215",
+          "quote": "THE ATTORNEY GENERAL HAS EXCLUSIVE AUTHORITY TO ENFORCE THIS PART 17."
+        }
+      ],
+      "note": "The Attorney General enforces, notwithstanding 6-1-103, and may adopt rules (6-1-1707)."
+    },
+    {
+      "instrument": "co-sb24-205",
+      "question": "Q15",
+      "status": "stated",
+      "passages": [
+        {
+          "source": "co-sl2024-198",
+          "locator": "Section 1, C.R.S. 6-1-1706 (3)(b)(I), p. 1215",
+          "quote": "THE LATEST VERSION OF THE \"ARTIFICIAL INTELLIGENCE RISK MANAGEMENT FRAMEWORK\" PUBLISHED BY THE NATIONAL INSTITUTE OF STANDARDS AND TECHNOLOGY"
+        }
+      ],
+      "note": "Relation: an affirmative defence. In an Attorney General action it is a defence that the developer, deployer or other person discovers and cures a violation through feedback, adversarial testing or red teaming, or internal review, and is otherwise in compliance with the NIST AI Risk Management Framework and ISO/IEC 42001, another recognised framework at least as demanding, or a framework the Attorney General designates (6-1-1706 (3)). Separately, a developer that complies with 6-1-1702 and any rules is presumed to have used reasonable care (rebuttable presumption, 6-1-1702 (1)). The act does not require a developer's own safety framework."
+    },
+    {
+      "instrument": "co-sb26-189",
+      "question": "Q01",
+      "status": "stated",
+      "passages": [
+        {
+          "source": "co-sl2026-131",
+          "locator": "Section 1, C.R.S. 6-1-1701 (8)(a)(I), p. 573",
+          "quote": "\"DEVELOPER\" MEANS A PERSON DOING BUSINESS IN COLORADO THAT: (I) DEVELOPS, OFFERS, SELLS, LEASES, LICENSES, OR OTHERWISE MAKES COMMERCIALLY AVAILABLE A COVERED ADMT"
+        }
+      ],
+      "note": "Also developers of a component designed, marketed, intended, documented, advertised, configured or contracted to be used as part of a covered ADMT, and persons who intentionally and substantially modify an ADMT so that it becomes covered (6-1-1701 (8)(a)(II)–(III)); excluded are developers for research or internal use only, a preceding developer whose ADMT an unaffiliated person modifies in a manner that changes its intended, documented, marketed, advertised, configured or contracted use, and a component developer without actual knowledge of its integration (6-1-1701 (8)(b)). Deployers' duties (6-1-1703 to 6-1-1705) are set aside."
+    },
+    {
+      "instrument": "co-sb26-189",
+      "question": "Q02",
+      "status": "partly",
+      "passages": [
+        {
+          "source": "co-sl2026-131",
+          "locator": "Section 1, C.R.S. 6-1-1701 (5), p. 572",
+          "quote": "\"COVERED ADMT\" MEANS AUTOMATED DECISION-MAKING TECHNOLOGY THAT IS USED TO MATERIALLY INFLUENCE A CONSEQUENTIAL DECISION."
+        }
+      ],
+      "note": "The class is set by use in consequential decisions in covered domains (education, employment, residential real estate, financial or lending services, insurance, health care, essential government services and public benefits; 6-1-1701 (6)). Excluded from ADMT are listed technologies and tools, and natural-language technology not intended for consequential decisions and subject to an acceptable use policy prohibiting such use (6-1-1701 (2)(b)). “Materially influence” requires both that an output is a non-de-minimis factor used in making the decision and that it affects the outcome (6-1-1701 (13)(a)). The documentation duty applies only where the ADMT was marketed, advertised, configured, contracted, sold or licensed for that use (6-1-1702 (3)); the section applies where a developer creates a covered ADMT intended or contracted for consequential decisions, or becomes aware that it is so used consistently with its intended and contracted uses (6-1-1702 (5)). No compute, revenue, capability or user threshold.",
+      "search": {
+        "read": "6-1-1701 to 6-1-1709",
+        "terms": [
+          "THRESHOLD",
+          "COMPUT",
+          "REVENUE",
+          "FOUNDATION MODEL",
+          "LARGE LANGUAGE"
+        ],
+        "setAside": [
+          {
+            "locator": "6-1-1701 (2)(b)(I)(L) and (3)(b)(III)",
+            "reason": "“Foundation models” and “large language models” appear only in exclusions for spreadsheets; not a threshold."
+          }
+        ]
+      }
+    },
+    {
+      "instrument": "co-sb26-189",
+      "question": "Q03",
+      "status": "not-found",
+      "note": "No provision requiring a developer to write or adopt a framework, policy or protocol on the risks of its technology was found; SB 26-189 has no counterpart to SB 24-205's published risk statement.",
+      "search": {
+        "read": "6-1-1701 to 6-1-1709",
+        "terms": [
+          "POLICY",
+          "PROGRAM",
+          "FRAMEWORK",
+          "RISK MANAGEMENT",
+          "MITIGATION"
+        ],
+        "setAside": [
+          {
+            "locator": "6-1-1702 (1)(c) and (2)(a)",
+            "reason": "Documentation of known limitations, including known risks, and notices of changes to risk mitigation, given to deployers; model information (Q08), not a framework."
+          }
+        ]
+      }
+    },
+    {
+      "instrument": "co-sb26-189",
+      "question": "Q04",
+      "status": "not-applicable",
+      "note": "Not applicable: Q03 finds no framework document whose publication or submission could be asked about."
+    },
+    {
+      "instrument": "co-sb26-189",
+      "question": "Q05",
+      "status": "not-found",
+      "note": "No duty on a developer to assess, evaluate or test its technology for risks was found.",
+      "search": {
+        "read": "6-1-1701 to 6-1-1709",
+        "terms": ["EVALUAT", "TEST", "ASSESS", "AUDIT", "RED TEAM"],
+        "setAside": [
+          {
+            "locator": "6-1-1702 (1)(c)",
+            "reason": "Documentation of known limitations and known risks; disclosure of what is known, not a duty to test."
+          }
+        ]
+      }
+    },
+    {
+      "instrument": "co-sb26-189",
+      "question": "Q06",
+      "status": "not-found",
+      "note": "No provision requiring, permitting or empowering an assessment of a developer's technology or practices by anyone other than the developer was found; SB 24-205's power of the Attorney General to require and evaluate documentation does not reappear.",
+      "search": {
+        "read": "6-1-1701 to 6-1-1709",
+        "terms": [
+          "EVALUATE",
+          "THIRD PARTY",
+          "INDEPENDENT",
+          "AUDIT",
+          "REQUIRE THAT A DEVELOPER DISCLOSE"
+        ],
+        "setAside": [
+          {
+            "locator": "6-1-1706 (1)–(3)",
+            "reason": "Enforcement through the Consumer Protection Act, with notice of violation and a sixty-day cure period; enforcement, not an assessment."
+          }
+        ]
+      }
+    },
+    {
+      "instrument": "co-sb26-189",
+      "question": "Q07",
+      "status": "not-found",
+      "note": "No duty on a developer to report incidents to a public authority was found.",
+      "search": {
+        "read": "6-1-1701 to 6-1-1709",
+        "terms": [
+          "ATTORNEY GENERAL",
+          "NOTIFY",
+          "DISCLOSE",
+          "NINETY DAYS",
+          "REPORT"
+        ],
+        "setAside": [
+          {
+            "locator": "6-1-1702 (2)(a)",
+            "reason": "Notice to deployers of material updates, modifications and changes to limitations or risk mitigation within a reasonable time; to deployers, not an authority, and not of incidents."
+          },
+          {
+            "locator": "6-1-1706 (3)(e)",
+            "reason": "The Attorney General's annual report to the legislature on enforcement; not a developer duty."
+          }
+        ]
+      }
+    },
+    {
+      "instrument": "co-sb26-189",
+      "question": "Q08",
+      "status": "stated",
+      "passages": [
+        {
+          "source": "co-sl2026-131",
+          "locator": "Section 1, C.R.S. 6-1-1702 (1), p. 575",
+          "quote": "ON AND AFTER JANUARY 1, 2027, A DEVELOPER SHALL MAKE AVAILABLE TO EACH DEPLOYER OF A COVERED ADMT DEVELOPED BY THE DEVELOPER"
+        }
+      ],
+      "note": "Contents (6-1-1702 (1)(a)–(e)): intended and known harmful or inappropriate uses, categories of training data to the extent known, known limitations including known risks, instructions for use, monitoring and meaningful human review, and information the deployer needs to meet 6-1-1704; notices of material updates within a reasonable time (6-1-1702 (2)); records kept for at least three years after their creation, or longer where other law requires (6-1-1702 (4)). To deployers, not an authority; trade secrets are protected."
+    },
+    {
+      "instrument": "co-sb26-189",
+      "question": "Q09",
+      "status": "not-found",
+      "note": "No provision prohibiting retaliation against people who disclose risks or violations, or requiring a channel for such disclosures, was found.",
+      "search": {
+        "read": "Sections 1–6 of the act",
+        "terms": ["RETALIAT", "WHISTLE", "EMPLOYEE", "PROTECT"],
+        "setAside": [
+          {
+            "locator": "6-1-1701 (4)(b)",
+            "reason": "Employees are “consumers” for decisions about them; not protection of reporters."
+          }
+        ]
+      }
+    },
+    {
+      "instrument": "co-sb26-189",
+      "question": "Q10",
+      "status": "stated",
+      "passages": [
+        {
+          "source": "co-sl2026-131",
+          "locator": "Chapter 131, end of the act, p. 585",
+          "quote": "Approved: May 14, 2026"
+        }
+      ],
+      "note": "Approval by the Governor, as printed in the session laws; the bill history gives 05/14/2026, “Governor Signed”, and the Senate's repassage on 12 May 2026."
+    },
+    {
+      "instrument": "co-sb26-189",
+      "question": "Q11",
+      "status": "stated",
+      "passages": [
+        {
+          "source": "co-sl2026-131",
+          "locator": "Section 5 (1), p. 585",
+          "quote": "Except as otherwise provided in subsection (2) of this section, this act takes effect January 1, 2027."
+        }
+      ],
+      "note": "Section 5 (2): the Attorney General rule-making provisions (6-1-1704 (4), 6-1-1705 (3)), 6-1-1706 (6), the insurance commissioner's rule power, the appropriation, Section 5 and the safety clause take effect on passage."
+    },
+    {
+      "instrument": "co-sb26-189",
+      "question": "Q12",
+      "status": "not-found",
+      "note": "No application date different from entry into force was found for the developer duties: 6-1-1702 (1) applies on and after 1 January 2027, the date the act takes effect.",
+      "search": {
+        "read": "Section 5 and 6-1-1702",
+        "terms": ["ON AND AFTER", "APPLIES TO", "takes effect"],
+        "setAside": [
+          {
+            "locator": "Section 5 (3)",
+            "reason": "“This act applies to consequential decisions made on or after January 1, 2027”: the same date as entry into force."
+          }
+        ]
+      }
+    },
+    {
+      "instrument": "co-sb26-189",
+      "question": "Q13",
+      "status": "partly",
+      "passages": [
+        {
+          "source": "co-sl2026-131",
+          "locator": "Section 1, C.R.S. 6-1-1706 (2)(a), p. 579",
+          "quote": "A VIOLATION OF THIS PART 17 IS A DECEPTIVE TRADE PRACTICE AND IS SUBJECT TO THE PROVISIONS OF THE \"COLORADO CONSUMER PROTECTION ACT\""
+        }
+      ],
+      "note": "Penalties by reference to the Colorado Consumer Protection Act; the act states no maximum of its own. Before an action, the Attorney General issues a notice of violation if the Attorney General deems a cure possible, and may sue if the violation is not cured within sixty days; no cure period is required where the Attorney General finds and can demonstrate a knowing or repeated violation (6-1-1706 (3), repealed 1 January 2030). No new private right of action (6-1-1706 (4), 6-1-1709 (1)); existing rights and remedies are not limited (6-1-1706 (4))."
+    },
+    {
+      "instrument": "co-sb26-189",
+      "question": "Q14",
+      "status": "stated",
+      "passages": [
+        {
+          "source": "co-sl2026-131",
+          "locator": "Section 1, C.R.S. 6-1-1706 (1)(a), p. 579",
+          "quote": "THE ATTORNEY GENERAL SHALL ENFORCE THIS PART 17 THROUGH THE \"COLORADO CONSUMER PROTECTION ACT\""
+        }
+      ],
+      "note": "Violations of the disclosure requirements and consumer rights in 6-1-1702 to 6-1-1705 are enforceable exclusively by the Attorney General (6-1-1706 (1)(b)), who may adopt rules (6-1-1706 (5))."
+    },
+    {
+      "instrument": "co-sb26-189",
+      "question": "Q15",
+      "status": "stated",
+      "passages": [
+        {
+          "source": "co-sl2026-131",
+          "locator": "Section 1, C.R.S. 6-1-1708 (1)(a), p. 582",
+          "quote": "SUBJECT TO THE REQUIREMENTS OF SECTION 10-3-1104.9 ARE IN COMPLIANCE WITH THIS PART 17 IN THE PRACTICE OF INSURANCE"
+        }
+      ],
+      "note": "Relation: deemed compliance with another regime, for insurers and affiliated entities subject to the insurance statute's rules on algorithms and predictive models (deployers). The deemed compliance does not extend to insurers' uses of covered ADMT in employment (6-1-1708 (2)). A creditor's notice under federal credit law satisfies the act's notice or disclosure duties only if it also meets them (6-1-1704 (6)(a)); FERPA processes are recognised on the terms of 6-1-1704 (9) and 6-1-1705 (2). No developer framework, code of practice or standard is named; SB 24-205's references to the NIST AI Risk Management Framework and ISO/IEC 42001 do not reappear.",
+      "search": {
+        "read": "6-1-1701 to 6-1-1709",
+        "terms": [
+          "NATIONAL INSTITUTE",
+          "42001",
+          "FRAMEWORK",
+          "STANDARD",
+          "CODE"
+        ],
+        "setAside": []
+      }
+    }
+  ],
+  "omissions": [
+    "SB 24-205 6-1-1703 (deployer risk management policy and program, impact assessments, notices) and 6-1-1704 (consumer disclosure of AI interaction): deployer and consumer-facing duties, noted only.",
+    "SB 24-205 6-1-1705 (exemptions, including for federal agencies' approved systems, insurers and banks): scope exemptions, not compared.",
+    "SB 26-189 6-1-1703 to 6-1-1705 (deployer records, notices, post-adverse-outcome disclosures, consumer rights) and 6-1-1707 (liability allocation and indemnification): deployer duties and civil liability, noted only."
+  ],
+  "retrievalFailures": [
+    "The signed acts on leg.colorado.gov are scans: SB 24-205 and SB 26-189 have OCR text layers with errors, SB 25B-004 none. The Session Laws chapters were used instead.",
+    "The Colorado Consumer Protection Act's penalty section (6-1-112, C.R.S.) and article V, section 1 (3) of the Colorado constitution were not retrieved."
+  ],
+  "openQuestions": [
+    "Inclusion: neither Colorado act addresses frontier or general-purpose models; both address AI used in consequential decisions. Recommendation: show them in a separate group, “Laws on AI in consequential decisions”, after the model-level laws, so that the page records what the parent decision asked for without mixing the two kinds; or record them as read and excluded, with these cells kept in the pack.",
+    "SB 24-205 Q05 stays partly (adjudication 2026-11-20): a duty of care and a duty to document how the system was evaluated, read as the first round read the framework-based assessments of SB 53 and New York; EO 14110 Q05 (not found) concerned reporting the results of any testing conducted. Both families agree.",
+    "SB 24-205 Q12 is stated from the subsection dates; whether those duties were in effect on any given day between 30 June 2026 and 1 January 2027 is not recorded. Recommendation: keep the acts' own dates and add no statement of current effect.",
+    "How SB 26-189 relates to SB 24-205 (adjudication 2026-11-20): SB 26-189 repeals and re-enacts part 17 from 1 January 2027 and applies to consequential decisions made on or after that date (Section 5 (1), (3)); three re-enacted subsections take effect on passage (Section 5 (2)), among them 6-1-1706 (6), which replaces SB 24-205's bar on a private right of action with a joinder rule. The acts do not say how those subsections operate beside part 17 as SB 24-205 left it before 1 January 2027. Recommendation: record the provisions and add no statement of which text applies."
+  ]
+}

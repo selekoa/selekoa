@@ -20,11 +20,13 @@ skips one.
    with the pack's answers in a separate verdicts file. A review note
    `review/<pack>-<date>.md` lists open questions, each with a recommended
    answer. `data/` is untouched. The template is `research/frameworks-to-law/`.
+   The pack also pushes a separate **brief branch** (see "Sealed briefs"
+   below), so the checker's working copy holds no answers.
 2. **Cross-family check.** A model from the other family runs the brief
-   blind first: it records its own answers before opening the verdicts file,
-   the pack or the audit, then adds a "Comparison" section. It writes only its
-   two report files on its own branch (`codex/<pack>-check` and similar) and
-   opens no pull request.
+   blind first, on the brief branch: it commits and pushes its own answers,
+   then merges the pack branch at the named commit, checks the sealed hashes
+   and adds a "Comparison" section. It writes only its two report files on its
+   own branch (`codex/<pack>-check` and similar) and opens no pull request.
 3. **Adjudication.** The reviewing thread reads the report and proposes, for
    each disagreement, a correction or a hold. The maintainer decides. Decisions
    are recorded in the pack's review note ("Maintainer decisions") before any
@@ -38,7 +40,11 @@ skips one.
    existing predicates first (a patch or minor release by the rule below),
    then the schema change and the records that need it (a minor release).
    The admission record `review/<name>-admission-<date>.md` lists what was
-   admitted, held and changed.
+   admitted, held and changed. Notes name a check in plain words (“read by
+   the cross-family check of 2026-11-27 (Codex;
+   research/held-persons/cross-family-check-2026-11-27.md)”, or “read by the
+   preparer only”), never by a pack cell or check-item code: the mapping
+   from items to records stays in the research files.
 5. **Review.** The reviewing thread checks the branch in its own worktree:
    up to date with `main` (`git merge-tree` clean), `pnpm -s validate:data`,
    `pnpm -s check:privacy`, `pnpm release X --check`, unit tests, and a read
@@ -106,6 +112,40 @@ A cross-family prompt also states the blind-first order, the files it must
 not open before its answers are committed, and that it writes only its report
 files. Past prompts that worked are kept with the reports they produced; the
 frameworks-to-law check is a good model.
+
+### Sealed briefs (from 2026-11-22)
+
+Until November 2026 the brief sat on the pack branch beside the pack, the
+drafts and the verdicts, so blindness rested on the checker not opening them;
+a search of its own working copy for a source title would have found the
+pack's answers. A Codex audit of 2026-11-22 noted that only the commit order
+could be verified. From the next pack on:
+
+1. **Brief branch.** The pack thread pushes `claude/<pack>-brief`, cut from
+   `origin/main`, holding only the brief folder
+   (`research/<pack>/cross-family-brief-<date>/`) and a `seal.json` in it. No
+   pack, draft, verdicts file, audit or review note is on that branch, and the
+   brief quotes none of the pack's answers.
+2. **Seal.** `seal.json` names the pack branch and its commit, and the SHA-256
+   of the verdicts file, `pack.json` and `verification.json` at that commit.
+   The pack's review note records the same.
+3. **Prompt.** The ready-to-paste prompt (the brief's `00-start.md`) has two
+   parts in one message:
+   - **Part 1, blind:** create `codex/<pack>-check` from
+     `origin/claude/<pack>-brief`; do not fetch, check out, diff, log or read
+     any other branch, and do not search outside the brief folder; answer every
+     item; commit and push after each brief file.
+   - **Part 2, compare:** only after the last answer commit is pushed, merge
+     `origin/<pack branch>` at the sealed commit, check the three hashes
+     against `seal.json` (a mismatch stops the comparison and is reported),
+     then write the comparison and coverage, and push.
+4. **Adjudication check.** The adjudicating thread verifies from Git that
+   every answer commit's tree lacks the pack's files, that the pack merge comes
+   after the last answer commit, that no answer changed after the merge, and
+   that the hashes match. It records the result under "Coverage", replacing
+   "rests on the checker's statement".
+
+The maintainer's step does not change: paste the prompt and say "codex done".
 
 ## Hosting and accounts (no credentials here)
 
@@ -183,8 +223,11 @@ loads more than its limit in `src/site/bundle-budget.ts` (gzip level 9, KB of
 1,000 bytes). The limits sit about 10% above the sizes measured when they
 were set. On v0.23.2 the Search page is the tightest (about 272 of 275 KB)
 and the start page next (about 109 of 115 KB); the latest full table is in
-`review/lab-genealogy-2-admission-2026-11-01.md`. The file budget is 15,000
-files in `dist/` (`scripts/prerender.ts`; the host limit is 20,000).
+`review/lab-genealogy-2-admission-2026-11-01.md`. The file budget is 18,000
+files in `dist/` (`scripts/prerender.ts`, raised from 15,000 on 2026-11-18).
+It leaves a margin of 2,000 under Cloudflare Pages' free-plan limit of 20,000
+files per site; paid plans allow 100,000, and any file may be at most 25 MiB
+(limits checked 2026-11-18).
 
 A session that goes over a limit finds room instead of raising it:
 
@@ -197,38 +240,83 @@ A session that goes over a limit finds room instead of raising it:
    index lost its sort keys; persons are listed by name alone when the
    identifier is the name's slug).
 4. Move text into the page's slice rather than the bundle (the split already
-   applied to propositions; see backlog I8 for the kinds still to split).
+   applied to propositions, and on 2026-11-26 to the question starter, the
+   guides, control structures, commitments and the frontier frameworks
+   history: shared code reads frames in `src/reading/*-frame.ts`, kept equal
+   to the whole collections by `src/reading/frames.test.ts`; see backlog I8
+   for what remains). A whole reading module imported by any shared module
+   (another reading module included) brings its text back into every page.
 
 Raising a limit is a separate commit with a reason, and a maintainer
 decision. Never raise one to make a data branch pass.
 
 ### Checks
 
-Run checks proportionate to the change (`AGENTS.md` lists the rules):
+Run checks proportionate to the change (`AGENTS.md` lists the rules).
+`pnpm check:changed` chooses the tier from the paths the branch changes
+against its merge base with `origin/main` (uncommitted and untracked files
+included), prints the tier and the paths that set it, runs the tier's steps
+and ends with each step's time
+([development](development.md#checks-by-tier)):
 
-| Change                        | Gates                                                                                                                                                                                                                                                    |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Documentation or review notes | `npx prettier --check <changed files>`; `pnpm check:privacy`                                                                                                                                                                                             |
-| Research pack (no `data/`)    | Prettier and ESLint on the pack's scripts and JSON; `pnpm check:privacy`                                                                                                                                                                                 |
-| Data correction or admission  | `pnpm check` (format, lint, types, unit tests, build with budgets); `pnpm check:privacy`; `pnpm -s validate:data`; `pnpm release X --check`; the browser suite once; after a `main` merge, the unit tests and the browser specs that freeze counts again |
-| Interface change              | `pnpm check`; `pnpm check:privacy`; the browser suite once and after each later UI change; open the app and read the console                                                                                                                             |
+| Tier     | Chosen when the branch changes                                                                                                                                                            | `pnpm check:changed` runs                                                                                                                                                                             |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **docs** | only `docs/`, `design/`, `review/` and `research/` files (not their `.ts` or before-snapshots), `README.md`, `AGENTS.md`, licence texts                                                   | Prettier and ESLint on the changed files; the editorial tests and every test that names a changed file; `docs:coverage --check`; `check:privacy`                                                      |
+| **data** | also `data/`, a new `release/v…/`, the release changelog and removals, before-snapshots, tests and specs, one-off admission scripts, or a new head in `src/editorial/historical-views.ts` | Prettier, ESLint, types, every unit test with the latest and any new release rebuilt (not every earlier one), the build with budgets (it starts with `validate:data`), `check:privacy`, browser suite |
+| **full** | anything else: `src/` code (`src/reading` included), `scripts/`, configuration, dependencies, an existing release; or `--full` (a release candidate)                                      | the steps of `pnpm check` (every release rebuilt), `check:privacy`, browser suite                                                                                                                     |
 
-The full browser suite (about 320 tests, one worker) takes about 20 to 33
-minutes on an idle machine and 45 to 50 minutes under load. Run it once per
-branch; while iterating, run single specs
-(`pnpm test:browser tests/browser/<name>.spec.ts`). A run is not valid if
-another preview server holds port 4173.
+- **GitHub Actions (from 2026-11-28).** Every pull request to `main` runs
+  `pnpm check:changed --no-browser` on GitHub's machines
+  (`.github/workflows/checks.yml`; record
+  [github-actions-2026-11-27](../review/github-actions-2026-11-27.md)). On a
+  data- or full-tier branch the session does not run the whole unit run,
+  lint, types or budgets locally: it runs the focused tests it changed,
+  Prettier and ESLint on the changed files and `pnpm check:privacy` while
+  iterating, then once before handoff `pnpm build` and the browser suite
+  (`pnpm test:browser`). The planning thread opens the pull request, reads
+  the run (`gh run list --branch <branch>`, `gh run view --log-failed`) and
+  sends a failure back to the session that owns the branch. If the run
+  cannot start because the month's 2,000 free minutes are used up, run
+  `pnpm check:changed` locally as before. Docs-tier branches keep running
+  `pnpm check:changed` locally: it takes about two minutes.
+- Data correction or admission: the steps above. A release cut on the
+  branch is reproduced by the unit tests on Actions, so `pnpm release X
+--check` is no longer a separate step. After a `main` merge, run the unit tests and the
+  browser specs that freeze counts again.
+- Interface change: the steps above (full tier on Actions); open the app
+  and read the console. Run the browser suite again after each later UI change.
+- Documentation, review notes or a research pack: `pnpm check:changed`
+  (docs tier).
+- `pnpm check:changed --no-browser` stops before the browser suite, for
+  iterating; `--dry-run` prints the tier and steps only; `--full` runs
+  everything. `pnpm check` stays the full unit-level run.
+
+The browser suite needs the built preview: `pnpm check:changed` and
+`pnpm check` build it first; before a standalone `pnpm test:browser`, run
+`pnpm build`. It runs on installed Microsoft Edge (`channel: 'msedge'`); no
+Playwright browser download is used. The full suite (about 400 tests, three
+workers) took about 21 to 23 minutes under load in November 2026
+([faster checks](faster-checks-2026-11.md)). Run it once per branch; while
+iterating, run single specs (`pnpm test:browser tests/browser/<name>.spec.ts`).
+A run is not valid if another preview server holds port 4173.
+
+A unit run that fails only because a file of the `whole-dataset` project
+(hydration, search index, search page, releases) timed out is a timeout
+under load, not yet a verdict: `pnpm check:changed` reruns those files on
+their own with a 30-minute limit and reports "passed after a timeout under
+load". After `pnpm check`, rerun the file the same way by hand
+([development](development.md#checks-by-tier)). Any other failure stands.
 
 ### Codex
 
 Codex (run locally by the maintainer) saves Claude usage on work that does
 not need this repository's context:
 
-- **Cross-family checks:** a Claude pack writes the brief
-  (`research/<pack>/cross-family-input-<date>.md`) and the verdicts file; the
-  maintainer gives Codex the brief and the branch name
-  `codex/<pack>-check`. Codex answers blind first, then compares, and writes
-  only its report files.
+- **Cross-family checks:** a Claude pack writes the brief and the verdicts
+  file, and pushes the brief alone on `claude/<pack>-brief` with its seal
+  ("Sealed briefs" above); the maintainer pastes the brief's start prompt.
+  Codex answers blind on the brief branch, then merges the pack, checks the
+  seal and compares, and writes only its report files on `codex/<pack>-check`.
 - **Archive retrieval:** cloud sessions get 403 or reset connections from
   web.archive.org, SEC, nrc.gov and others. Batch these reads into one Codex
   brief (backlog D14, D16, R5) instead of retrying from a cloud session.

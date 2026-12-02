@@ -13,6 +13,8 @@ export type NamingCollection = {
   title: string;
   question: string;
   editorialStatus: 'machine-proposed';
+  /** The record IDs of the collection begin with one of these. */
+  claimIdPrefixes?: string[];
   introduction: string;
   groups: {
     id: string;
@@ -44,6 +46,25 @@ export type NamingCollection = {
     recordedAt: string;
   }[];
   limits: string[];
+  /** Shown once beside a family or name whose earliest located use is withheld. */
+  withheldNote?: string;
+  /** Shown once above the timeline. */
+  timelineNote?: string;
+  /** How a record comes to sit under a family or name on the page. */
+  placementNote?: string;
+  /** Above the records that no stored record places under a family or name. */
+  unplacedNote?: string;
+  /** Said once: a criterion is a rule for searching, not a definition. */
+  criterionNote?: string;
+  /** Said where rows are exported in date order: what the order does not establish. */
+  dateOrderNote?: string;
+  /**
+   * Records other than naming records whose qualification or date note
+   * states the date from which the quoted wording is attested. `basis` is
+   * the record's own words that state it; a unit test checks that they are
+   * in the record.
+   */
+  wordingAttested?: Record<string, { date: string; basis: string }>;
 };
 
 export type NamingUse = {

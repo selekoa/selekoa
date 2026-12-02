@@ -1,0 +1,195 @@
+{
+  "collection": "philosophy-of-ai",
+  "title": "Philosophy of AI: what machines are and what powerful AI means, propositions in located texts",
+  "note": "Codes Q01–Q12 are unused elsewhere: no proposition code beginning with Q appears in data/entities.json, src/reading, research/ or review/ on any branch of the repository (checked 2026-11-17; laws-compared uses facet identifiers L.Q01 and following, a different namespace). Each proposition has one criterion; a text that meets it articulates it, a text that disputes it or a premise it depends on contests it, and a text that comes close bears on it. Criteria are worded as claims attributed to no one and imply nothing about their truth. Group labels describe subject matter, not who holds a proposition or any school of thought. Usual names (terms) are names of the proposition itself, matched as the dataset's validation matches them (case-insensitive substring of an evidence passage); Q03, Q05, Q07 and Q11 have none.",
+  "groups": [
+    {
+      "id": "QA",
+      "label": "Thinking, understanding and meaning in machines",
+      "codes": ["Q01", "Q02", "Q03"]
+    },
+    {
+      "id": "QB",
+      "label": "Consciousness, moral status and moral agency of machines",
+      "codes": ["Q04", "Q05", "Q06", "Q07", "Q12"]
+    },
+    {
+      "id": "QC",
+      "label": "What powerful machine intelligence means for humanity and for philosophy",
+      "codes": ["Q08", "Q09", "Q10", "Q11"]
+    }
+  ],
+  "propositions": [
+    {
+      "code": "Q01",
+      "id": "program-not-sufficient-for-understanding",
+      "label": "Running a program is not sufficient for understanding",
+      "criterion": "Carrying out a program, that is, manipulating symbols according to formal rules, is not by itself sufficient for understanding, meaning or intentionality, however the system behaves. A text that holds only that present programs do not understand, without saying that running a program could not be sufficient, does not meet the criterion.",
+      "terms": ["Chinese room", "symbol grounding"],
+      "overlaps": [
+        {
+          "code": "C1",
+          "id": "behavioural-tests-as-evidence",
+          "note": "C1 concerns whether behavioural tests are good evidence of what a system is; Q01 concerns whether computation can amount to understanding at all. A text recorded on C1 is not re-recorded unless it states Q01."
+        },
+        {
+          "code": "R14",
+          "id": "llms-lack-agency",
+          "note": "R14 (risk debate) holds texts saying that large language models lack goals, agency or understanding; texts recorded there (Bender and Koller 2020, Marcus, Shanahan and others) are not re-recorded here."
+        },
+        {
+          "code": "U02",
+          "id": "machines-could-think",
+          "note": "U02 (antecedent texts, before 1965) is the general proposition that a machine could think. Q01 is narrower: it denies one route (programming) while allowing that some machines, such as brains, think."
+        }
+      ]
+    },
+    {
+      "code": "Q02",
+      "id": "goedel-sets-minds-apart",
+      "label": "Gödel's theorems set minds apart from machines",
+      "criterion": "Gödel's incompleteness theorems, or results like them, show that the human mind is not a machine or a computer program, or that a mind can do something that no machine of the kind the theorems cover can do.",
+      "terms": ["Gödelian argument", "Lucas-Penrose"],
+      "overlaps": [
+        {
+          "code": "U02",
+          "id": "machines-could-think",
+          "note": "A text that uses the incompleteness theorems against machine thought contests U02 as well; only texts after 1965, or not recorded on U02, are recorded here."
+        }
+      ]
+    },
+    {
+      "code": "Q03",
+      "id": "thought-needs-body-and-world",
+      "label": "Thought needs a body and a world that a rule-following machine lacks",
+      "criterion": "Intelligence or understanding of the human kind depends on being embodied, situated or involved in a world, on life, or on a background of skills and concerns that cannot be stated as explicit rules, so that a digital computer following formal rules cannot have it. A text that holds that embodiment is needed but that machines could have it contests the 'cannot' element.",
+      "terms": [],
+      "overlaps": [
+        {
+          "code": "U02",
+          "id": "machines-could-think",
+          "note": "A text meeting Q03 contests U02 for digital computers; Q03 records the specific ground (body, world, background)."
+        }
+      ]
+    },
+    {
+      "code": "Q04",
+      "id": "consciousness-from-organisation",
+      "label": "Consciousness depends on organisation, not on the material",
+      "criterion": "Whether a system is conscious depends on its functional or computational organisation and not on what it is made of, so that a machine with the right organisation would be conscious.",
+      "terms": [
+        "organizational invariance",
+        "substrate-independence",
+        "substrate independence",
+        "computational functionalism"
+      ],
+      "overlaps": [
+        {
+          "code": "U02",
+          "id": "machines-could-think",
+          "note": "U02 includes the possibility that a machine could have consciousness, stated generally. Q04 is the claim about what consciousness depends on. Texts recorded on U02 (to 1961) are not re-recorded."
+        }
+      ]
+    },
+    {
+      "code": "Q05",
+      "id": "present-ai-conscious",
+      "label": "An existing AI system is conscious or sentient",
+      "criterion": "An AI system that exists at the date of the text, such as a large language model of that time, is conscious or sentient, has experiences or feelings, or may be so. A statement that only a future system could be conscious does not meet the criterion, nor does a statement that an existing system is probably not conscious.",
+      "terms": [],
+      "overlaps": []
+    },
+    {
+      "code": "Q06",
+      "id": "ai-moral-status",
+      "label": "AI systems could have moral status",
+      "criterion": "Some actual or possible AI systems have, or could have, moral status: their welfare, interests or rights would deserve moral consideration for the systems' own sake, not only for the sake of the people affected.",
+      "terms": [
+        "model welfare",
+        "AI welfare",
+        "moral patient",
+        "robot rights",
+        "rights of artificial intelligences"
+      ],
+      "overlaps": []
+    },
+    {
+      "code": "Q07",
+      "id": "do-not-create-possible-sufferers",
+      "label": "Do not create machines that could suffer or whose moral status is unclear",
+      "criterion": "AI systems that could be conscious or could suffer, or whose moral status would be unclear, should not be created, at least until conditions that the text states are met.",
+      "terms": [],
+      "pairedWith": "Q06: a text can hold Q06 and Q07 together (moral status is possible, so such systems should not be built yet) or hold Q06 and contest Q07 (such systems may be built, with their welfare respected).",
+      "overlaps": []
+    },
+    {
+      "code": "Q08",
+      "id": "humanity-brings-forth-machine-intelligence",
+      "label": "Humanity's role is to bring machine intelligence into being",
+      "criterion": "The role, purpose or meaning of humanity, or of biological life, is, or may turn out to be, to bring a machine or digital intelligence into existence, as a stage, a starting mechanism or a means. A text that says only that machines will succeed humans, without saying that this is humanity's role or purpose, does not meet the criterion (see W01).",
+      "terms": ["biological boot loader", "biological bootloader"],
+      "overlaps": [
+        {
+          "code": "W01",
+          "id": "machine-succession",
+          "note": "W01 (machine succession) concerns replacement or succession as the leading intelligence; Q08 concerns what humanity's existence is for. A text is recorded here only for a passage about humanity's role or purpose."
+        },
+        {
+          "code": "W09",
+          "id": "cosmic-process",
+          "note": "W09 concerns machine intelligence as part of a physical or cosmic process; Q08 requires a statement about humanity's role in it."
+        },
+        {
+          "code": "Y22",
+          "id": "build-superintelligence-fast",
+          "note": "Y22 (Yudkowsky texts only) records the call to build superintelligence as fast as possible; Staring into the Singularity is recorded on Q08 only for its passage on the meaning of life."
+        }
+      ]
+    },
+    {
+      "code": "Q09",
+      "id": "machines-displace-human-distinctiveness",
+      "label": "Machine intelligence removes a ground of human distinctiveness",
+      "criterion": "Machine intelligence removes or diminishes a ground on which human beings have understood themselves as unique, central or superior, such as reason, intelligence, language or creativity, in the way that earlier discoveries are said to have done.",
+      "terms": ["fourth revolution", "fourth discontinuity"],
+      "overlaps": []
+    },
+    {
+      "code": "Q10",
+      "id": "ai-changes-philosophy",
+      "label": "Machine intelligence changes what philosophy is or does",
+      "criterion": "Machine intelligence turns philosophical questions into empirical or engineering questions, requires philosophy to change its methods, questions or priorities, or makes philosophy obsolete or newly urgent.",
+      "terms": ["philosophy with a deadline"],
+      "overlaps": []
+    },
+    {
+      "code": "Q11",
+      "id": "ai-should-remain-a-tool",
+      "label": "AI should be built and treated as a tool serving people, not as a person",
+      "criterion": "AI systems should be built, described and treated as tools or instruments for human purposes, and not as persons, as agents with ends of their own, or as successors to human beings.",
+      "terms": [],
+      "overlaps": [
+        {
+          "code": "W02",
+          "id": "succession-acceptable",
+          "note": "A text holding that succession by machines would be undesirable contests W02 (machine succession). Q11 is the different claim that AI should be a tool and not a person; a text is recorded here only for such a passage."
+        }
+      ]
+    },
+    {
+      "code": "Q12",
+      "id": "machine-moral-agency",
+      "label": "A machine could be a moral agent",
+      "criterion": "An actual or possible machine or artificial agent is, or could be, a moral agent: a source of actions that are morally good or evil and open to moral evaluation as its own. A text that holds only that machines should be designed to behave ethically, without saying they are or could be moral agents, does not meet the criterion; nor does a text about who is responsible for a machine's actions.",
+      "terms": [],
+      "pairedWith": "Q06: Q06 concerns machines as moral patients (owed consideration), Q12 machines as moral agents (performing moral actions).",
+      "overlaps": [
+        {
+          "code": "Q11",
+          "id": "ai-should-remain-a-tool",
+          "note": "A text that holds only humans are moral agents may also articulate Q11; the passage decides the record."
+        }
+      ]
+    }
+  ]
+}

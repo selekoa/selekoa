@@ -334,6 +334,9 @@ function csvRow(type: RecordType, r: Row): unknown[] {
       r.upstream,
       // An array of objects, written as one JSON value, not as a list.
       r.authorNames === undefined ? undefined : canonicalJson(r.authorNames),
+
+      // Schema 2.37, format 1.11: one JSON value.
+      reuse.basis === undefined ? undefined : canonicalJson(reuse.basis),
     ];
   }
   return [

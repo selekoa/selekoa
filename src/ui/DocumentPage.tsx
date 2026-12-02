@@ -1,4 +1,5 @@
 import { quoted } from './quote';
+import { quotationLang, Translation } from './Translation';
 import type { ReactNode } from 'react';
 import type { DocumentRecord } from '../domain/document-record';
 import { startHref } from './SiteChrome';
@@ -247,10 +248,9 @@ export function DocumentPage({
               ))}
               {!dateRows.length && (
                 <li className="doc-unknown">
-                  No date claim recorded yet.
                   {sourceDates.length
-                    ? ` ${sourceNote} ${described.length > 1 ? 'give' : 'gives'} the publication date as ${listed(sourceDates)}.`
-                    : ' A missing record is a gap in coverage.'}
+                    ? `${listed(sourceDates)} · publication ${sourceDates.length > 1 ? 'dates' : 'date'} in ${described.length > 1 ? 'the source records' : 'the source record'}, not a dated claim`
+                    : 'No date claim recorded yet. A missing record is a gap in coverage.'}
                 </li>
               )}
             </ul>
@@ -597,9 +597,19 @@ export function DocumentPage({
                     const e = repository.evidence.get(id)!;
                     return (
                       <span className="row-excerpt" key={id}>
-                        {e.passageType === 'quote'
-                          ? quoted(e.passage)
-                          : `Paraphrase: ${e.passage}`}{' '}
+                        {e.passageType === 'quote' ? (
+                          <span
+                            lang={quotationLang(
+                              e,
+                              repository.sources.get(e.sourceId),
+                            )}
+                          >
+                            {quoted(e.passage)}
+                          </span>
+                        ) : (
+                          `Paraphrase: ${e.passage}`
+                        )}{' '}
+                        <Translation evidence={e} inline />
                         <span className="row-excerpt-locator">{e.locator}</span>
                       </span>
                     );
@@ -653,7 +663,15 @@ export function DocumentPage({
                   const e = repository.evidence.get(id)!;
                   return (
                     <span className="row-excerpt" key={id}>
-                      {quoted(e.passage)}{' '}
+                      <span
+                        lang={quotationLang(
+                          e,
+                          repository.sources.get(e.sourceId),
+                        )}
+                      >
+                        {quoted(e.passage)}
+                      </span>{' '}
+                      <Translation evidence={e} inline />
                       <span className="row-excerpt-locator">{e.locator}</span>
                     </span>
                   );

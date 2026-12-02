@@ -266,9 +266,13 @@ export function searchEntities(data: Dataset, query: string): Entity[] {
  * See review/launch-polish-2026-10-26.md and review/map-followup-2026-10-26.md
  * for the cases inspected.
  */
+// The focused limit was raised from 150 records and 225 relationships on
+// 2026-11-16, when the sixth model-cards batch (31 OpenAI card documents)
+// took OpenAI's star map to 155 records; the map was inspected at 375 and
+// 1,440 px (review/model-cards-admission-6-2026-11-16.md).
 export const mapLimits = {
   unfocused: { records: 100, relationships: 150 },
-  focused: { records: 150, relationships: 225 },
+  focused: { records: 175, relationships: 250 },
 };
 export function mapSize(view: { entities: unknown[]; claims: Claim[] }) {
   return {

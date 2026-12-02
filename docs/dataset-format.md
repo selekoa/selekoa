@@ -195,7 +195,7 @@ the text's words) and dated by the document, never by the target. Its
 `attributes.prediction` holds the `form` (`stated-forecast`, `public-bet`,
 `expert-survey`, `platform-question` or `reported-statement`), an optional `mode`
 (`forecast-or-aim`), the `predictor` (`kind`, `label`, optional `entityIds`, and a
-`reporter` for an unnamed predictor), the `event` (`type` `quote` or `paraphrase`, `text`,
+`reporter` for a reported statement), the `event` (`type` `quote` or `paraphrase`, `text`,
 `note`), the `horizon` (`asStated`, its quoted `words`, `kind`, `years` only where printed
 and only for `absolute` and `quantile` horizons, a relative horizon's `interval`, never
 converted to a year, `relation`, `precision`, `note`), an `occasion` the horizon counts
@@ -206,6 +206,27 @@ horizon, and its version and date where a text gives two versions), `conditions`
 or version), required for a contested or unresolved record. There is no outcome field.
 The collection kind `predictions` is added for the collection's page
 (`/predictions/<id>`). No file or column changes, so the format version stays 1.10.
+
+Release 0.34.0 (2026-11-15) adds the collection kind `labs` for "People and labs"
+(`/labs/<id>`): the lab genealogy records, whose IDs begin `lg-` or `lg2-`, read lab
+family by lab family, with the announced joinings and departures by year. The
+collection's definition carries its lab families. No record, file or column changes,
+so the schema stays 2.34 and the format version stays 1.10.
+
+Release 0.35.0 (2026-11-16) adds the collection kind `kinds` for "Kinds of AI and their
+names" (`/kinds/<id>`): the records of the technical-history admission of 2026-10-31,
+whose IDs begin `th-`, read family by family and name by name and as one timeline. The
+collection's definition carries its families and names, each one's search and the
+headlines replaced since the search. No record, file or column changes, so the schema
+stays 2.34 and the format version stays 1.10.
+
+Release 0.37.0 (2026-11-16) adds the collection kind `papers` for "Papers the record
+cites" (`/papers/<id>`): the works on its two stated bases (basis 1, cited by at least
+five dataset documents; basis 2, a citation index's count with its query and date), with
+what each work states it contributes (`states_contribution`) and each stored citation of a
+listed work (`cites`). The collection's definition carries both bases, the works on each,
+the index's rank and count for each basis-2 work, and its reader notes. No record, file or
+column changes, so the format version stays 1.10.
 
 Dataset schema 2.33 (2026-11-06) adds, inside `attributes.thought`, an optional `voice`
 for "AI and money": who a text speaks for, `institution` (the authority's own text),
@@ -225,6 +246,35 @@ only carry the kind `publication`. It applies the corrections of the blind audit
 2026-11-09 (`review/audit-corrections-and-model-cards-5-2026-11-10.md`). No field
 changes, so the format version stays 1.10; the CSV column `time_basis` is then
 `signature` or blank.
+
+Dataset schema 2.35 (2026-11-16) lets a prediction of the form `reported-statement`
+name its predictor: a `person` (or `persons`) whose words a text reports, with the
+reporting author as `reporter`. Until 2.34 a reported statement had an unnamed
+predictor only. Every reported statement has a `reporter`, and an unnamed predictor
+belongs to a reported statement. The first such record is Brad Darrach's report in
+_Life_ (1970) of Marvin Minsky's forecast
+(`review/recheck-decisions-2026-11-16.md`). No field changes, so the format version
+stays 1.10.
+
+Dataset schema 2.36 (2026-11-24) adds the release-terms questions for "Model release
+terms compared": nineteen identifiers, `RT.Q01` to `RT.Q19`, defined in
+`src/domain/release-terms-questions.ts` and kept apart from the framework, card and law
+questions. A release-terms cell is copied from a law cell: a `states_provision` (status
+`stated` or `partly`) or `provision_not_found` record on a versioned text (a licence, a
+usage policy or a qualifying statement), with the question's provision kind, the key
+`comparison-terms-q01` to `comparison-terms-q19` and `attributes.provision.facet.id`
+naming the question. A question is put only to the kinds of text it applies to (by the
+text's subtype: `Licence`, `Usage policy`, anything else a statement). One addition:
+`attributes.provision.readWith` names the usage-policy edition a licence cell rests on,
+where the licence incorporates the policy by reference; the cell then cites a passage of
+that edition. Attributes are a nested value, so the format version stays 1.10.
+
+Dataset schema 2.37 (2026-11-26) adds `reuse.basis` to a source: the ground on which the
+quotation word limits do not apply to it, as `kind` (`official_text`, `term_expired` or
+`eu_reuse_decision`) and `rule` (the provision or rule, or the dates on which the term
+expired). Every source without it keeps the limits. Format 1.11 adds the source CSV column
+`reuse_basis_json`; the JSON files carry the basis inside `reuse`. Releases written in
+earlier formats stay as they are.
 
 A release is never overwritten. `pnpm release` refuses an existing or earlier version,
 and `pnpm release <version> --check` regenerates an existing release and compares it
@@ -425,34 +475,35 @@ CSV: `id`, `claim_id`, `source_id`, `source_role`, `support`, `locator`, `passag
 
 ## Sources
 
-| Field             | Meaning                                                                                                             | Class         | Stability   |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------- | ------------- | ----------- |
-| `id`              | Stable source ID                                                                                                    | structured    | stable      |
-| `documentId`      | Document entity this source is an expression of                                                                     | structured    | stable      |
-| `title`           | Title as published                                                                                                  | bibliographic | stable      |
-| `authors`         | Authors as credited                                                                                                 | bibliographic | stable      |
-| `authorNames`     | From schema 2.14: the credited authors split for citation, one entry per `authors` entry (see below)                | bibliographic | provisional |
-| `publisher`       | Publisher as named                                                                                                  | bibliographic | stable      |
-| `publisherId`     | Publisher entity ID                                                                                                 | structured    | stable      |
-| `publicationDate` | Publication date, or `null` when unknown                                                                            | structured    | stable      |
-| `version`         | Description of the inspected version                                                                                | selekoa       | stable      |
-| `versionDate`     | Date of that version                                                                                                | structured    | stable      |
-| `canonicalUrl`    | Canonical address of the work                                                                                       | structured    | stable      |
-| `evidenceUrl`     | Address of the inspected expression                                                                                 | structured    | stable      |
-| `language`        | BCP 47 language of the inspected expression                                                                         | structured    | stable      |
-| `archivedUrl`     | An existing archive capture                                                                                         | structured    | stable      |
-| `archivedAt`      | Capture date; a capture does not authenticate earlier bytes                                                         | structured    | stable      |
-| `documentWords`   | Approximate length (`count`) and how it was counted (`basis`), for the quotation limit                              | selekoa       | provisional |
-| `kind`            | `announcement`, `paper`, `report`, `dataset`, `article`, `filing` or, from schema 2.11, `book`, `message` or `post` | structured    | stable      |
-| `accessedAt`      | Date the source was accessed                                                                                        | structured    | stable      |
-| `reuse`           | Selekoa's reuse practice for the source: `attribution`, `licence` (as asserted by the source, if any) and `note`    | selekoa       | provisional |
-| `upstream`        | For imported dataset rows: `dataset`, `version`, `retrievedAt`, `recordLocator` and `termsUrl`                      | selekoa       | provisional |
+| Field             | Meaning                                                                                                                                                       | Class         | Stability   |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- | ----------- |
+| `id`              | Stable source ID                                                                                                                                              | structured    | stable      |
+| `documentId`      | Document entity this source is an expression of                                                                                                               | structured    | stable      |
+| `title`           | Title as published                                                                                                                                            | bibliographic | stable      |
+| `authors`         | Authors as credited                                                                                                                                           | bibliographic | stable      |
+| `authorNames`     | From schema 2.14: the credited authors split for citation, one entry per `authors` entry (see below)                                                          | bibliographic | provisional |
+| `publisher`       | Publisher as named                                                                                                                                            | bibliographic | stable      |
+| `publisherId`     | Publisher entity ID                                                                                                                                           | structured    | stable      |
+| `publicationDate` | Publication date, or `null` when unknown                                                                                                                      | structured    | stable      |
+| `version`         | Description of the inspected version                                                                                                                          | selekoa       | stable      |
+| `versionDate`     | Date of that version                                                                                                                                          | structured    | stable      |
+| `canonicalUrl`    | Canonical address of the work                                                                                                                                 | structured    | stable      |
+| `evidenceUrl`     | Address of the inspected expression                                                                                                                           | structured    | stable      |
+| `language`        | BCP 47 language of the inspected expression                                                                                                                   | structured    | stable      |
+| `archivedUrl`     | An existing archive capture                                                                                                                                   | structured    | stable      |
+| `archivedAt`      | Capture date; a capture does not authenticate earlier bytes                                                                                                   | structured    | stable      |
+| `documentWords`   | Approximate length (`count`) and how it was counted (`basis`), for the quotation limit                                                                        | selekoa       | provisional |
+| `kind`            | `announcement`, `paper`, `report`, `dataset`, `article`, `filing` or, from schema 2.11, `book`, `message` or `post`                                           | structured    | stable      |
+| `accessedAt`      | Date the source was accessed                                                                                                                                  | structured    | stable      |
+| `reuse`           | Selekoa's reuse practice for the source: `attribution`, `licence` (as asserted by the source, if any), `note` and, from schema 2.37, `basis` (`kind`, `rule`) | selekoa       | provisional |
+| `upstream`        | For imported dataset rows: `dataset`, `version`, `retrievedAt`, `recordLocator` and `termsUrl`                                                                | selekoa       | provisional |
 
 CSV: `id`, `document_id`, `title`, `authors`, `publisher`, `publisher_id`,
 `publication_date`, `version`, `version_date`, `canonical_url`, `evidence_url`,
 `language`, `archived_url`, `archived_at`, `document_words`, `document_words_basis`,
 `kind`, `accessed_at`, `reuse_attribution`, `reuse_licence`, `reuse_note`,
-`upstream_json` and, from format 1.5, `author_names_json`.
+`upstream_json`, from format 1.5, `author_names_json` and, from format 1.11,
+`reuse_basis_json`.
 
 `authorNames` gives each name in `authors`, in the same order, as `family`, `given` and
 an optional `suffix` (such as “Jr.”) for a person, or as a `literal` for an organisation,
@@ -471,19 +522,21 @@ collection of propositions with the texts that articulate, contest or bear on th
 (`propositions`), and also a framework comparison (`compare`) and, from release 0.12.0,
 a guided reading that brings several collections' records together (`guide`) and, from
 release 0.31.0, a collection of dated predictions with its chart and table
-(`predictions`). It adds no facts;
+(`predictions`) and, from release 0.34.0, the lab genealogy records lab by lab
+(`labs`) and, from release 0.35.0, the families of methods and names of the field
+(`kinds`). It adds no facts;
 its text frames the claims it lists.
 
-| Field             | Meaning                                                                                                     | Class      | Stability   |
-| ----------------- | ----------------------------------------------------------------------------------------------------------- | ---------- | ----------- |
-| `id`              | `<kind>/<id>`                                                                                               | structured | stable      |
-| `kind`            | `question`, `documents`, `compare`, `control`, `commitments`, `propositions`, `guide` or `predictions`      | structured | stable      |
-| `version`         | The collection's own version number                                                                         | structured | stable      |
-| `title`           | Page title                                                                                                  | selekoa    | stable      |
-| `question`        | The research question the collection addresses                                                              | selekoa    | stable      |
-| `editorialStatus` | `machine-proposed`: no human has reviewed the selection or framing                                          | structured | stable      |
-| `claimIds`        | Every claim the page reads, computed from the definition with the application's own readers                 | structured | stable      |
-| `definition`      | The full authored definition: introduction, limits, open questions, set-aside questions and selection rules | selekoa    | provisional |
+| Field             | Meaning                                                                                                                 | Class      | Stability   |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------- | ---------- | ----------- |
+| `id`              | `<kind>/<id>`                                                                                                           | structured | stable      |
+| `kind`            | `question`, `documents`, `compare`, `control`, `commitments`, `propositions`, `guide`, `predictions`, `labs` or `kinds` | structured | stable      |
+| `version`         | The collection's own version number                                                                                     | structured | stable      |
+| `title`           | Page title                                                                                                              | selekoa    | stable      |
+| `question`        | The research question the collection addresses                                                                          | selekoa    | stable      |
+| `editorialStatus` | `machine-proposed`: no human has reviewed the selection or framing                                                      | structured | stable      |
+| `claimIds`        | Every claim the page reads, computed from the definition with the application's own readers                             | structured | stable      |
+| `definition`      | The full authored definition: introduction, limits, open questions, set-aside questions and selection rules             | selekoa    | provisional |
 
 CSV: `id`, `kind`, `version`, `title`, `question`, `editorial_status`, `claim_ids`,
 `definition_json`.

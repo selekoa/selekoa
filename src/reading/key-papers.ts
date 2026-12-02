@@ -1,14 +1,18 @@
+import { keyPapersFrame } from './key-papers-frame';
+
 /**
  * Papers the record cites (maintainer decisions 1 and 8 of 2026-10-28, on the
  * key papers pack; review/key-papers-pack-2026-10-28.md). Each work entered on
  * a stated basis, never on a judgement of importance. Basis 1: cited by at
  * least five dataset documents on the check date; the count shown is
  * recomputed from the stored citation records at each release. Basis 2: a
- * citation count stated by a named index, with the query and the date.
+ * citation count stated by a named index, with the query and the date. Its
+ * page is `/papers/<id>` (src/ui/KeyPapers.tsx), with reader text in
+ * ./key-papers-text.ts; shared code reads only its frame
+ * (./key-papers-frame.ts). Release collection from 0.37.0 (kind `papers`).
  */
 export const keyPapers = {
-  id: 'key-papers',
-  title: 'Papers the record cites',
+  ...keyPapersFrame,
   checkDate: '2026-10-28',
   basis1: {
     threshold: 5,

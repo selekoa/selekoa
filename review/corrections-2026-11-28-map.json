@@ -1,0 +1,619 @@
+{
+  "title": "Corrections of 2026-11-28: map",
+  "date": "2026-11-28",
+  "record": "review/corrections-2026-11-28.md",
+  "decisions": {
+    "1": "review/held-persons-admission-2026-11-27.md, open decision 4 (answered “as rec.” on 2026-11-28; review/decisions/answers-2026-11-28.md)",
+    "2": "review/quotation-basis-and-i22-2026-11-26.md, open decision 3 (answered “as rec.” on 2026-11-27; review/decisions/answers-2026-11-27.md)",
+    "3": "review/quotation-basis-and-i22-2026-11-26.md, open decision 4 (answered “as rec.” on 2026-11-27; review/decisions/answers-2026-11-27.md)"
+  },
+  "entries": [
+    {
+      "key": "p1-tom-brown-aliases",
+      "op": "set",
+      "table": "entities",
+      "id": "tom-brown",
+      "path": "aliases",
+      "old": [],
+      "new": ["Tom B. Brown"]
+    },
+    {
+      "key": "p1-tom-brown-description",
+      "op": "set",
+      "table": "entities",
+      "id": "tom-brown",
+      "path": "description",
+      "old": "The Tom Brown identified in Anthropic’s founder slide as a former OpenAI GPT-3 engineering lead.",
+      "new": "The Tom Brown identified in Anthropic’s founder slide as a former OpenAI GPT-3 engineering lead. Credited as “Tom B. Brown”, with the affiliation “OpenAI”, in the bylines of “Scaling Laws for Neural Language Models” and “Language Models are Few-Shot Learners” (2020)."
+    },
+    {
+      "key": "p1-tom-brown-sources",
+      "op": "set",
+      "table": "entities",
+      "id": "tom-brown",
+      "path": "sourceIds",
+      "old": ["source-anthropic-reinvent-2024"],
+      "new": [
+        "source-anthropic-reinvent-2024",
+        "source-scaling-laws-v1-2020",
+        "source-kp-language-models-few-shot-learners-2020-v1"
+      ]
+    },
+    {
+      "key": "p1-claim-scaling-laws",
+      "op": "add",
+      "table": "claims",
+      "id": "hp-au-tom-brown-scaling-laws",
+      "row": {
+        "id": "hp-au-tom-brown-scaling-laws",
+        "subject": "tom-brown",
+        "predicate": "authored",
+        "object": {
+          "kind": "entity",
+          "entityId": "scaling-laws"
+        },
+        "topic": "ideas",
+        "statement": "“Scaling Laws for Neural Language Models” (2020) credits Tom B. Brown as one of its 10 authors.",
+        "time": {
+          "kind": "event",
+          "date": "2020-01-23",
+          "basis": "publication",
+          "note": "First arXiv submission date of the inspected v1 expression; not the method invention date or a claim about later revisions."
+        },
+        "derivation": "explicit",
+        "resolution": "supported",
+        "qualification": "Credited authorship as printed in the byline of the text read; it allocates no part of the text and implies no role. The identifying sources establish no role.",
+        "evidenceIds": [
+          "evidence-hp-au-tom-brown-scaling-laws-1",
+          "evidence-hp-au-tom-brown-scaling-laws-2"
+        ],
+        "editorialState": "seed",
+        "recordedAt": "2026-11-28"
+      }
+    },
+    {
+      "key": "p1-evidence-scaling-laws-1",
+      "op": "add",
+      "table": "evidence",
+      "id": "evidence-hp-au-tom-brown-scaling-laws-1",
+      "row": {
+        "id": "evidence-hp-au-tom-brown-scaling-laws-1",
+        "claimId": "hp-au-tom-brown-scaling-laws",
+        "sourceId": "source-scaling-laws-v1-2020",
+        "sourceRole": "primary",
+        "support": "supports",
+        "locator": "Byline and affiliations (first page, or the page’s author list)",
+        "passage": "Tom B. Brown … OpenAI",
+        "passageType": "quote",
+        "verification": "machine_checked",
+        "checkedAt": "2026-11-27",
+        "note": "Held persons pack (research/held-persons). The printed name, with what the author block prints beside it, was found in the text retrieved for the held persons pack on 2026-11-27 and matched mechanically (research/held-persons/verification.json). Matching ignored differences of whitespace, case, quotation marks, dashes and line-break hyphens; “…” separates fragments found in order. Identity (basis: affiliation line, with the stored person’s own source): the affiliation printed with the name ties it to an OpenAI author of 2020; Anthropic’s founder slide, the source of the stored person “Tom Brown”, names him a former GPT-3 Engineering Lead at OpenAI, and “Language Models are Few-Shot Learners” is the paper whose abstract says “we train GPT-3”. A printed affiliation is not a role. The admission of 2026-11-27 held the credit because a stored person bears the same name; it was joined to that person on 2026-11-28, under the maintainer’s answer of that date to the admission’s open decision 4 (review/held-persons-admission-2026-11-27.md). Read by the cross-family check of 2026-11-27 (Codex; research/held-persons/cross-family-check-2026-11-27.md), which answered the identity question blind and agreed; it did not consider the stored person. No human editorial review.",
+        "retrievalRoute": "direct"
+      }
+    },
+    {
+      "key": "p1-evidence-scaling-laws-2",
+      "op": "add",
+      "table": "evidence",
+      "id": "evidence-hp-au-tom-brown-scaling-laws-2",
+      "row": {
+        "id": "evidence-hp-au-tom-brown-scaling-laws-2",
+        "claimId": "hp-au-tom-brown-scaling-laws",
+        "sourceId": "source-anthropic-reinvent-2024",
+        "sourceRole": "primary",
+        "support": "context",
+        "locator": "PDF page 6, “Our business”, Tom Brown row",
+        "passage": "Brown’s row records prior GPT-3 engineering leadership at OpenAI.",
+        "passageType": "paraphrase",
+        "verification": "machine_checked",
+        "checkedAt": "2026-11-28",
+        "note": "Supports the identity mapping only (basis: the stored person’s own source): Anthropic’s founder slide, from which the stored person “Tom Brown” was recorded, names him a former GPT-3 Engineering Lead at OpenAI, and the 2020 OpenAI bylines print “Tom B. Brown” with the affiliation “OpenAI”. Joined on 2026-11-28 under the maintainer’s answer of that date to the held persons admission’s open decision 4. The paraphrase’s verbatim anchor “Former GPT-3 Engineering Lead at OpenAI” matched the text layer of PDF page 6, retrieved again on 2026-11-28 from the address the source names (SHA-256 9d3c4c49b57be08c74279a98e6239b04d2054f29770c8ce7025a9a396708bd85). The paraphrase is Selekoa’s; only the anchor is the source’s wording. The slide was read by the preparer only. No human editorial review.",
+        "retrievalRoute": "direct"
+      }
+    },
+    {
+      "key": "p1-claim-kp-language-models-few-shot-learners-2020",
+      "op": "add",
+      "table": "claims",
+      "id": "hp-au-tom-brown-kp-language-models-few-shot-learners-2020",
+      "row": {
+        "id": "hp-au-tom-brown-kp-language-models-few-shot-learners-2020",
+        "subject": "tom-brown",
+        "predicate": "authored",
+        "object": {
+          "kind": "entity",
+          "entityId": "kp-language-models-few-shot-learners-2020"
+        },
+        "topic": "ideas",
+        "statement": "“Language Models are Few-Shot Learners” (2020) credits Tom B. Brown as one of its 31 authors.",
+        "time": {
+          "kind": "event",
+          "date": "2020",
+          "basis": "publication",
+          "note": "Date of the work’s earliest recorded version (2020), at the precision its source gives."
+        },
+        "derivation": "explicit",
+        "resolution": "supported",
+        "qualification": "Credited authorship as printed in the byline of the text read; it allocates no part of the text and implies no role. The identifying sources establish no role.",
+        "evidenceIds": [
+          "evidence-hp-au-tom-brown-kp-language-models-few-shot-learners-2020-1",
+          "evidence-hp-au-tom-brown-kp-language-models-few-shot-learners-2020-2"
+        ],
+        "editorialState": "seed",
+        "recordedAt": "2026-11-28"
+      }
+    },
+    {
+      "key": "p1-evidence-kp-language-models-few-shot-learners-2020-1",
+      "op": "add",
+      "table": "evidence",
+      "id": "evidence-hp-au-tom-brown-kp-language-models-few-shot-learners-2020-1",
+      "row": {
+        "id": "evidence-hp-au-tom-brown-kp-language-models-few-shot-learners-2020-1",
+        "claimId": "hp-au-tom-brown-kp-language-models-few-shot-learners-2020",
+        "sourceId": "source-kp-language-models-few-shot-learners-2020-v1",
+        "sourceRole": "primary",
+        "support": "supports",
+        "locator": "Byline and affiliations (first page, or the page’s author list)",
+        "passage": "Tom B. Brown … OpenAI",
+        "passageType": "quote",
+        "verification": "machine_checked",
+        "checkedAt": "2026-11-27",
+        "note": "Held persons pack (research/held-persons). The printed name, with what the author block prints beside it, was found in the text retrieved for the held persons pack on 2026-11-27 and matched mechanically (research/held-persons/verification.json). Matching ignored differences of whitespace, case, quotation marks, dashes and line-break hyphens; “…” separates fragments found in order. Identity (basis: affiliation line, with the stored person’s own source): the affiliation printed with the name ties it to an OpenAI author of 2020; Anthropic’s founder slide, the source of the stored person “Tom Brown”, names him a former GPT-3 Engineering Lead at OpenAI, and “Language Models are Few-Shot Learners” is the paper whose abstract says “we train GPT-3”. A printed affiliation is not a role. The admission of 2026-11-27 held the credit because a stored person bears the same name; it was joined to that person on 2026-11-28, under the maintainer’s answer of that date to the admission’s open decision 4 (review/held-persons-admission-2026-11-27.md). Read by the cross-family check of 2026-11-27 (Codex; research/held-persons/cross-family-check-2026-11-27.md), which answered the identity question blind and agreed; it did not consider the stored person. No human editorial review.",
+        "retrievalRoute": "direct"
+      }
+    },
+    {
+      "key": "p1-evidence-kp-language-models-few-shot-learners-2020-2",
+      "op": "add",
+      "table": "evidence",
+      "id": "evidence-hp-au-tom-brown-kp-language-models-few-shot-learners-2020-2",
+      "row": {
+        "id": "evidence-hp-au-tom-brown-kp-language-models-few-shot-learners-2020-2",
+        "claimId": "hp-au-tom-brown-kp-language-models-few-shot-learners-2020",
+        "sourceId": "source-anthropic-reinvent-2024",
+        "sourceRole": "primary",
+        "support": "context",
+        "locator": "PDF page 6, “Our business”, Tom Brown row",
+        "passage": "Brown’s row records prior GPT-3 engineering leadership at OpenAI.",
+        "passageType": "paraphrase",
+        "verification": "machine_checked",
+        "checkedAt": "2026-11-28",
+        "note": "Supports the identity mapping only (basis: the stored person’s own source): Anthropic’s founder slide, from which the stored person “Tom Brown” was recorded, names him a former GPT-3 Engineering Lead at OpenAI, and the 2020 OpenAI bylines print “Tom B. Brown” with the affiliation “OpenAI”. Joined on 2026-11-28 under the maintainer’s answer of that date to the held persons admission’s open decision 4. The paraphrase’s verbatim anchor “Former GPT-3 Engineering Lead at OpenAI” matched the text layer of PDF page 6, retrieved again on 2026-11-28 from the address the source names (SHA-256 9d3c4c49b57be08c74279a98e6239b04d2054f29770c8ce7025a9a396708bd85). The paraphrase is Selekoa’s; only the anchor is the source’s wording. The slide was read by the preparer only. No human editorial review.",
+        "retrievalRoute": "direct"
+      }
+    },
+    {
+      "key": "p2-evidence-fl-us-ny-ch96-changes-frontier-model-2-passage",
+      "op": "set",
+      "table": "evidence",
+      "id": "evidence-fl-us-ny-ch96-changes-frontier-model-2",
+      "path": "passage",
+      "old": "\"Frontier model\" means a foundation model that was trained … using a quantity of computing power greater than",
+      "new": "\"Frontier model\" means a foundation model that was trained using a quantity of computing power greater than"
+    },
+    {
+      "key": "p2-evidence-fl-us-ny-ch96-changes-frontier-model-2-checkedAt",
+      "op": "set",
+      "table": "evidence",
+      "id": "evidence-fl-us-ny-ch96-changes-frontier-model-2",
+      "path": "checkedAt",
+      "old": "2026-10-28",
+      "new": "2026-11-28"
+    },
+    {
+      "key": "p2-evidence-fl-us-ny-ch96-changes-frontier-model-2-note",
+      "op": "set",
+      "table": "evidence",
+      "id": "evidence-fl-us-ny-ch96-changes-frontier-model-2",
+      "path": "note",
+      "old": "Candidate pack passage, frameworks to law (research/frameworks-to-law). The quotation (17 words) matched the text retrieved for the candidate pack on 2026-10-27 and again at admission on 2026-10-28, in a fresh retrieval of the same address (the page’s bytes had changed). Read directly from nyassembly.gov. Matching ignored differences of whitespace, case, quotation marks, dashes and Unicode compatibility forms, so the source’s typography can differ. The ellipsis marks a margin line number; the passage continues with the exponent (garbled on the page) and \"integer or floating-point operations\". A cross-family machine check (2026-10-28, item 58) answered the record’s question blind from fresh retrievals and agreed in part; its corrections were applied at admission. No human editorial review.",
+      "new": "Candidate pack passage, frameworks to law (research/frameworks-to-law). Until 2026-11-28 the quotation was abridged; that abridged quotation (17 words) matched the text retrieved for the candidate pack on 2026-10-27 and again at admission on 2026-10-28, in a fresh retrieval of the same address (the page’s bytes had changed). Read directly from nyassembly.gov. Matching ignored differences of whitespace, case, quotation marks, dashes and Unicode compatibility forms, so the source’s typography can differ. Re-quoted on 2026-11-28 as one continuous string, checked that day against the Assembly bill-search page retrieved that day (SHA-256 2f1d060ce1c0c5b6438aa29efaab1de34800a28980ebeddd39b64bc9b75c7c87): matching compared letters only, ignoring whitespace, case, punctuation, the page’s margin line numbers and line-break hyphens. The ellipses had skipped only the page’s margin line numbers. The source’s reuse basis (schema 2.37) lifts the quotation limits; the re-quotation follows the maintainer’s answer of 2026-11-27 to open decision 3 of review/quotation-basis-and-i22-2026-11-26.md. The passage continues with the exponent (garbled on the page) and \"integer or floating-point operations\". A cross-family machine check (2026-10-28, item 58) answered the record’s question blind from fresh retrievals and agreed in part; its corrections were applied at admission. No human editorial review."
+    },
+    {
+      "key": "p2-evidence-fl-us-ny-ch96-changes-large-developer-2-passage",
+      "op": "set",
+      "table": "evidence",
+      "id": "evidence-fl-us-ny-ch96-changes-large-developer-2",
+      "path": "passage",
+      "old": "\"Large frontier developer\" means a frontier developer that … collectively had annual gross revenues in excess … of five hundred million dollars in the preceding calendar year",
+      "new": "\"Large frontier developer\" means a frontier developer that together with its affiliates collectively had annual gross revenues in excess of five hundred million dollars in the preceding calendar year"
+    },
+    {
+      "key": "p2-evidence-fl-us-ny-ch96-changes-large-developer-2-checkedAt",
+      "op": "set",
+      "table": "evidence",
+      "id": "evidence-fl-us-ny-ch96-changes-large-developer-2",
+      "path": "checkedAt",
+      "old": "2026-10-28",
+      "new": "2026-11-28"
+    },
+    {
+      "key": "p2-evidence-fl-us-ny-ch96-changes-large-developer-2-note",
+      "op": "set",
+      "table": "evidence",
+      "id": "evidence-fl-us-ny-ch96-changes-large-developer-2",
+      "path": "note",
+      "old": "Candidate pack passage, frameworks to law (research/frameworks-to-law). The quotation (25 words) matched the text retrieved for the candidate pack on 2026-10-27 and again at admission on 2026-10-28, in a fresh retrieval of the same address (the page’s bytes had changed). Read directly from nyassembly.gov. Matching ignored differences of whitespace, case, quotation marks, dashes and Unicode compatibility forms, so the source’s typography can differ. Ellipses mark a line break with hyphenation (\"togeth-/er with its affiliates\") and a margin line number. A cross-family machine check (2026-10-28, item 59) answered the record’s question blind from fresh retrievals and agreed with the record. No human editorial review.",
+      "new": "Candidate pack passage, frameworks to law (research/frameworks-to-law). Until 2026-11-28 the quotation was abridged; that abridged quotation (25 words) matched the text retrieved for the candidate pack on 2026-10-27 and again at admission on 2026-10-28, in a fresh retrieval of the same address (the page’s bytes had changed). Read directly from nyassembly.gov. Matching ignored differences of whitespace, case, quotation marks, dashes and Unicode compatibility forms, so the source’s typography can differ. Re-quoted on 2026-11-28 as one continuous string, checked that day against the Assembly bill-search page retrieved that day (SHA-256 2f1d060ce1c0c5b6438aa29efaab1de34800a28980ebeddd39b64bc9b75c7c87): matching compared letters only, ignoring whitespace, case, punctuation, the page’s margin line numbers and line-break hyphens. The ellipses had skipped the page’s margin line numbers and the words “together with its affiliates”. The source’s reuse basis (schema 2.37) lifts the quotation limits; the re-quotation follows the maintainer’s answer of 2026-11-27 to open decision 3 of review/quotation-basis-and-i22-2026-11-26.md. A cross-family machine check (2026-10-28, item 59) answered the record’s question blind from fresh retrievals and agreed with the record. No human editorial review."
+    },
+    {
+      "key": "p2-lc-ev-ny-ch96-q01-1-passage",
+      "op": "set",
+      "table": "evidence",
+      "id": "lc-ev-ny-ch96-q01-1",
+      "path": "passage",
+      "old": "\"Large frontier developer\" means a frontier developer that … collectively had annual gross revenues in excess … of five hundred million dollars in the preceding calendar year",
+      "new": "\"Large frontier developer\" means a frontier developer that together with its affiliates collectively had annual gross revenues in excess of five hundred million dollars in the preceding calendar year"
+    },
+    {
+      "key": "p2-lc-ev-ny-ch96-q01-1-checkedAt",
+      "op": "set",
+      "table": "evidence",
+      "id": "lc-ev-ny-ch96-q01-1",
+      "path": "checkedAt",
+      "old": "2026-11-04",
+      "new": "2026-11-28"
+    },
+    {
+      "key": "p2-lc-ev-ny-ch96-q01-1-note",
+      "op": "set",
+      "table": "evidence",
+      "id": "lc-ev-ny-ch96-q01-1",
+      "path": "note",
+      "old": "Candidate pack passage, laws compared (research/laws-compared), cell ny-ch96:Q01. The quotation (27 words) matched the text retrieved for the candidate pack on 2026-11-01 (SHA-256 ddbb80276023826e3a762e9ca69e33984a22af61533c0955ec15404fd9bd800e) and again in fresh retrievals on 2026-11-02 and 2026-11-04. Matching ignored differences of whitespace, case, quotation marks, dashes, PDF line-break hyphens and Unicode compatibility forms, so the source’s typography can differ. Abridged quotation: the ellipsis marks omitted words, so it is not one continuous string. The same words are quoted in an earlier record of the dataset, so they add nothing to the source’s quotation count. A cross-family machine check (2026-11-02, item 104) checked this cell directly and found it supported. No human editorial review.",
+      "new": "Candidate pack passage, laws compared (research/laws-compared), cell ny-ch96:Q01. Until 2026-11-28 the quotation was abridged; that abridged quotation (27 words) matched the text retrieved for the candidate pack on 2026-11-01 (SHA-256 ddbb80276023826e3a762e9ca69e33984a22af61533c0955ec15404fd9bd800e) and again in fresh retrievals on 2026-11-02 and 2026-11-04. Matching ignored differences of whitespace, case, quotation marks, dashes, PDF line-break hyphens and Unicode compatibility forms, so the source’s typography can differ. Re-quoted on 2026-11-28 as one continuous string, checked that day against the Assembly bill-search page retrieved that day (SHA-256 2f1d060ce1c0c5b6438aa29efaab1de34800a28980ebeddd39b64bc9b75c7c87): matching compared letters only, ignoring whitespace, case, punctuation, the page’s margin line numbers and line-break hyphens. The ellipses had skipped the page’s margin line numbers and the words “together with its affiliates”. The source’s reuse basis (schema 2.37) lifts the quotation limits; the re-quotation follows the maintainer’s answer of 2026-11-27 to open decision 3 of review/quotation-basis-and-i22-2026-11-26.md. The same words are quoted in an earlier record of the dataset, so they add nothing to the source’s quotation count. A cross-family machine check (2026-11-02, item 104) checked this cell directly and found it supported. No human editorial review."
+    },
+    {
+      "key": "p2-lc-ev-ny-ch96-q02-1-passage",
+      "op": "set",
+      "table": "evidence",
+      "id": "lc-ev-ny-ch96-q02-1",
+      "path": "passage",
+      "old": "\"Frontier model\" means a foundation model that was trained … using a quantity of computing power greater than",
+      "new": "\"Frontier model\" means a foundation model that was trained using a quantity of computing power greater than"
+    },
+    {
+      "key": "p2-lc-ev-ny-ch96-q02-1-checkedAt",
+      "op": "set",
+      "table": "evidence",
+      "id": "lc-ev-ny-ch96-q02-1",
+      "path": "checkedAt",
+      "old": "2026-11-04",
+      "new": "2026-11-28"
+    },
+    {
+      "key": "p2-lc-ev-ny-ch96-q02-1-note",
+      "op": "set",
+      "table": "evidence",
+      "id": "lc-ev-ny-ch96-q02-1",
+      "path": "note",
+      "old": "Candidate pack passage, laws compared (research/laws-compared), cell ny-ch96:Q02. The quotation (18 words) matched the text retrieved for the candidate pack on 2026-11-01 (SHA-256 ddbb80276023826e3a762e9ca69e33984a22af61533c0955ec15404fd9bd800e) and again in fresh retrievals on 2026-11-02 and 2026-11-04. Matching ignored differences of whitespace, case, quotation marks, dashes, PDF line-break hyphens and Unicode compatibility forms, so the source’s typography can differ. Abridged quotation: the ellipsis marks omitted words, so it is not one continuous string. The same words are quoted in an earlier record of the dataset, so they add nothing to the source’s quotation count. A cross-family machine check (2026-11-02, item 32) answered this cell blind and agreed with the pack. No human editorial review.",
+      "new": "Candidate pack passage, laws compared (research/laws-compared), cell ny-ch96:Q02. Until 2026-11-28 the quotation was abridged; that abridged quotation (18 words) matched the text retrieved for the candidate pack on 2026-11-01 (SHA-256 ddbb80276023826e3a762e9ca69e33984a22af61533c0955ec15404fd9bd800e) and again in fresh retrievals on 2026-11-02 and 2026-11-04. Matching ignored differences of whitespace, case, quotation marks, dashes, PDF line-break hyphens and Unicode compatibility forms, so the source’s typography can differ. Re-quoted on 2026-11-28 as one continuous string, checked that day against the Assembly bill-search page retrieved that day (SHA-256 2f1d060ce1c0c5b6438aa29efaab1de34800a28980ebeddd39b64bc9b75c7c87): matching compared letters only, ignoring whitespace, case, punctuation, the page’s margin line numbers and line-break hyphens. The ellipses had skipped only the page’s margin line numbers. The source’s reuse basis (schema 2.37) lifts the quotation limits; the re-quotation follows the maintainer’s answer of 2026-11-27 to open decision 3 of review/quotation-basis-and-i22-2026-11-26.md. The same words are quoted in an earlier record of the dataset, so they add nothing to the source’s quotation count. A cross-family machine check (2026-11-02, item 32) answered this cell blind and agreed with the pack. No human editorial review."
+    },
+    {
+      "key": "p2-lc-ev-ny-ch96-q02-2-passage",
+      "op": "set",
+      "table": "evidence",
+      "id": "lc-ev-ny-ch96-q02-2",
+      "path": "passage",
+      "old": "\"Large frontier developer\" means a frontier developer that … collectively had annual gross revenues in excess … of five hundred million dollars in the preceding calendar year",
+      "new": "\"Large frontier developer\" means a frontier developer that together with its affiliates collectively had annual gross revenues in excess of five hundred million dollars in the preceding calendar year"
+    },
+    {
+      "key": "p2-lc-ev-ny-ch96-q02-2-checkedAt",
+      "op": "set",
+      "table": "evidence",
+      "id": "lc-ev-ny-ch96-q02-2",
+      "path": "checkedAt",
+      "old": "2026-11-04",
+      "new": "2026-11-28"
+    },
+    {
+      "key": "p2-lc-ev-ny-ch96-q02-2-note",
+      "op": "set",
+      "table": "evidence",
+      "id": "lc-ev-ny-ch96-q02-2",
+      "path": "note",
+      "old": "Candidate pack passage, laws compared (research/laws-compared), cell ny-ch96:Q02. The quotation (27 words) matched the text retrieved for the candidate pack on 2026-11-01 (SHA-256 ddbb80276023826e3a762e9ca69e33984a22af61533c0955ec15404fd9bd800e) and again in fresh retrievals on 2026-11-02 and 2026-11-04. Matching ignored differences of whitespace, case, quotation marks, dashes, PDF line-break hyphens and Unicode compatibility forms, so the source’s typography can differ. Abridged quotation: the ellipsis marks omitted words, so it is not one continuous string. The same words are quoted in an earlier record of the dataset, so they add nothing to the source’s quotation count. No human editorial review.",
+      "new": "Candidate pack passage, laws compared (research/laws-compared), cell ny-ch96:Q02. Until 2026-11-28 the quotation was abridged; that abridged quotation (27 words) matched the text retrieved for the candidate pack on 2026-11-01 (SHA-256 ddbb80276023826e3a762e9ca69e33984a22af61533c0955ec15404fd9bd800e) and again in fresh retrievals on 2026-11-02 and 2026-11-04. Matching ignored differences of whitespace, case, quotation marks, dashes, PDF line-break hyphens and Unicode compatibility forms, so the source’s typography can differ. Re-quoted on 2026-11-28 as one continuous string, checked that day against the Assembly bill-search page retrieved that day (SHA-256 2f1d060ce1c0c5b6438aa29efaab1de34800a28980ebeddd39b64bc9b75c7c87): matching compared letters only, ignoring whitespace, case, punctuation, the page’s margin line numbers and line-break hyphens. The ellipses had skipped the page’s margin line numbers and the words “together with its affiliates”. The source’s reuse basis (schema 2.37) lifts the quotation limits; the re-quotation follows the maintainer’s answer of 2026-11-27 to open decision 3 of review/quotation-basis-and-i22-2026-11-26.md. The same words are quoted in an earlier record of the dataset, so they add nothing to the source’s quotation count. No human editorial review."
+    },
+    {
+      "key": "p2-lc-ev-ny-ch96-q03-1-passage",
+      "op": "set",
+      "table": "evidence",
+      "id": "lc-ev-ny-ch96-q03-1",
+      "path": "passage",
+      "old": "A large frontier developer shall … write, implement, comply with, and clearly and conspicuously publish on … its internet website a frontier AI framework",
+      "new": "A large frontier developer shall write, implement, comply with, and clearly and conspicuously publish on its internet website a frontier AI framework"
+    },
+    {
+      "key": "p2-lc-ev-ny-ch96-q03-1-checkedAt",
+      "op": "set",
+      "table": "evidence",
+      "id": "lc-ev-ny-ch96-q03-1",
+      "path": "checkedAt",
+      "old": "2026-11-04",
+      "new": "2026-11-28"
+    },
+    {
+      "key": "p2-lc-ev-ny-ch96-q03-1-note",
+      "op": "set",
+      "table": "evidence",
+      "id": "lc-ev-ny-ch96-q03-1",
+      "path": "note",
+      "old": "Candidate pack passage, laws compared (research/laws-compared), cell ny-ch96:Q03. The quotation (24 words) matched the text retrieved for the candidate pack on 2026-11-01 (SHA-256 ddbb80276023826e3a762e9ca69e33984a22af61533c0955ec15404fd9bd800e) and again in fresh retrievals on 2026-11-02 and 2026-11-04. Matching ignored differences of whitespace, case, quotation marks, dashes, PDF line-break hyphens and Unicode compatibility forms, so the source’s typography can differ. Abridged quotation: the ellipsis marks omitted words, so it is not one continuous string. No human editorial review.",
+      "new": "Candidate pack passage, laws compared (research/laws-compared), cell ny-ch96:Q03. Until 2026-11-28 the quotation was abridged; that abridged quotation (24 words) matched the text retrieved for the candidate pack on 2026-11-01 (SHA-256 ddbb80276023826e3a762e9ca69e33984a22af61533c0955ec15404fd9bd800e) and again in fresh retrievals on 2026-11-02 and 2026-11-04. Matching ignored differences of whitespace, case, quotation marks, dashes, PDF line-break hyphens and Unicode compatibility forms, so the source’s typography can differ. Re-quoted on 2026-11-28 as one continuous string, checked that day against the Assembly bill-search page retrieved that day (SHA-256 2f1d060ce1c0c5b6438aa29efaab1de34800a28980ebeddd39b64bc9b75c7c87): matching compared letters only, ignoring whitespace, case, punctuation, the page’s margin line numbers and line-break hyphens. The ellipses had skipped only the page’s margin line numbers. The source’s reuse basis (schema 2.37) lifts the quotation limits; the re-quotation follows the maintainer’s answer of 2026-11-27 to open decision 3 of review/quotation-basis-and-i22-2026-11-26.md. No human editorial review."
+    },
+    {
+      "key": "p2-lc-ev-ny-ch96-q04-1-passage",
+      "op": "set",
+      "table": "evidence",
+      "id": "lc-ev-ny-ch96-q04-1",
+      "path": "passage",
+      "old": "A large frontier developer shall … write, implement, comply with, and clearly and conspicuously publish on … its internet website a frontier AI framework",
+      "new": "A large frontier developer shall write, implement, comply with, and clearly and conspicuously publish on its internet website a frontier AI framework"
+    },
+    {
+      "key": "p2-lc-ev-ny-ch96-q04-1-checkedAt",
+      "op": "set",
+      "table": "evidence",
+      "id": "lc-ev-ny-ch96-q04-1",
+      "path": "checkedAt",
+      "old": "2026-11-04",
+      "new": "2026-11-28"
+    },
+    {
+      "key": "p2-lc-ev-ny-ch96-q04-1-note",
+      "op": "set",
+      "table": "evidence",
+      "id": "lc-ev-ny-ch96-q04-1",
+      "path": "note",
+      "old": "Candidate pack passage, laws compared (research/laws-compared), cell ny-ch96:Q04. The quotation (24 words) matched the text retrieved for the candidate pack on 2026-11-01 (SHA-256 ddbb80276023826e3a762e9ca69e33984a22af61533c0955ec15404fd9bd800e) and again in fresh retrievals on 2026-11-02 and 2026-11-04. Matching ignored differences of whitespace, case, quotation marks, dashes, PDF line-break hyphens and Unicode compatibility forms, so the source’s typography can differ. Abridged quotation: the ellipsis marks omitted words, so it is not one continuous string. No human editorial review.",
+      "new": "Candidate pack passage, laws compared (research/laws-compared), cell ny-ch96:Q04. Until 2026-11-28 the quotation was abridged; that abridged quotation (24 words) matched the text retrieved for the candidate pack on 2026-11-01 (SHA-256 ddbb80276023826e3a762e9ca69e33984a22af61533c0955ec15404fd9bd800e) and again in fresh retrievals on 2026-11-02 and 2026-11-04. Matching ignored differences of whitespace, case, quotation marks, dashes, PDF line-break hyphens and Unicode compatibility forms, so the source’s typography can differ. Re-quoted on 2026-11-28 as one continuous string, checked that day against the Assembly bill-search page retrieved that day (SHA-256 2f1d060ce1c0c5b6438aa29efaab1de34800a28980ebeddd39b64bc9b75c7c87): matching compared letters only, ignoring whitespace, case, punctuation, the page’s margin line numbers and line-break hyphens. The ellipses had skipped only the page’s margin line numbers. The source’s reuse basis (schema 2.37) lifts the quotation limits; the re-quotation follows the maintainer’s answer of 2026-11-27 to open decision 3 of review/quotation-basis-and-i22-2026-11-26.md. No human editorial review."
+    },
+    {
+      "key": "p2-lc-ev-ny-ch96-q05-2-passage",
+      "op": "set",
+      "table": "evidence",
+      "id": "lc-ev-ny-ch96-q05-2",
+      "path": "passage",
+      "old": "A large frontier developer shall … write, implement, comply with, and clearly and conspicuously publish on … its internet website a frontier AI framework",
+      "new": "A large frontier developer shall write, implement, comply with, and clearly and conspicuously publish on its internet website a frontier AI framework"
+    },
+    {
+      "key": "p2-lc-ev-ny-ch96-q05-2-checkedAt",
+      "op": "set",
+      "table": "evidence",
+      "id": "lc-ev-ny-ch96-q05-2",
+      "path": "checkedAt",
+      "old": "2026-11-04",
+      "new": "2026-11-28"
+    },
+    {
+      "key": "p2-lc-ev-ny-ch96-q05-2-note",
+      "op": "set",
+      "table": "evidence",
+      "id": "lc-ev-ny-ch96-q05-2",
+      "path": "note",
+      "old": "Candidate pack passage, laws compared (research/laws-compared), cell ny-ch96:Q05. The quotation (24 words) matched the text retrieved for the candidate pack on 2026-11-01 (SHA-256 ddbb80276023826e3a762e9ca69e33984a22af61533c0955ec15404fd9bd800e) and again in fresh retrievals on 2026-11-02 and 2026-11-04. Matching ignored differences of whitespace, case, quotation marks, dashes, PDF line-break hyphens and Unicode compatibility forms, so the source’s typography can differ. Abridged quotation: the ellipsis marks omitted words, so it is not one continuous string. No human editorial review.",
+      "new": "Candidate pack passage, laws compared (research/laws-compared), cell ny-ch96:Q05. Until 2026-11-28 the quotation was abridged; that abridged quotation (24 words) matched the text retrieved for the candidate pack on 2026-11-01 (SHA-256 ddbb80276023826e3a762e9ca69e33984a22af61533c0955ec15404fd9bd800e) and again in fresh retrievals on 2026-11-02 and 2026-11-04. Matching ignored differences of whitespace, case, quotation marks, dashes, PDF line-break hyphens and Unicode compatibility forms, so the source’s typography can differ. Re-quoted on 2026-11-28 as one continuous string, checked that day against the Assembly bill-search page retrieved that day (SHA-256 2f1d060ce1c0c5b6438aa29efaab1de34800a28980ebeddd39b64bc9b75c7c87): matching compared letters only, ignoring whitespace, case, punctuation, the page’s margin line numbers and line-break hyphens. The ellipses had skipped only the page’s margin line numbers. The source’s reuse basis (schema 2.37) lifts the quotation limits; the re-quotation follows the maintainer’s answer of 2026-11-27 to open decision 3 of review/quotation-basis-and-i22-2026-11-26.md. No human editorial review."
+    },
+    {
+      "key": "p2-lc-ev-ny-ch96-q07-1-passage",
+      "op": "set",
+      "table": "evidence",
+      "id": "lc-ev-ny-ch96-q07-1",
+      "path": "passage",
+      "old": "shall report any critical safety incident … to the office within seventy-two hours",
+      "new": "shall report any critical safety incident pertaining to one or more of its frontier models to the office within seventy-two hours"
+    },
+    {
+      "key": "p2-lc-ev-ny-ch96-q07-1-checkedAt",
+      "op": "set",
+      "table": "evidence",
+      "id": "lc-ev-ny-ch96-q07-1",
+      "path": "checkedAt",
+      "old": "2026-11-04",
+      "new": "2026-11-28"
+    },
+    {
+      "key": "p2-lc-ev-ny-ch96-q07-1-note",
+      "op": "set",
+      "table": "evidence",
+      "id": "lc-ev-ny-ch96-q07-1",
+      "path": "note",
+      "old": "Candidate pack passage, laws compared (research/laws-compared), cell ny-ch96:Q07. The quotation (13 words) matched the text retrieved for the candidate pack on 2026-11-01 (SHA-256 ddbb80276023826e3a762e9ca69e33984a22af61533c0955ec15404fd9bd800e) and again in fresh retrievals on 2026-11-02 and 2026-11-04. Matching ignored differences of whitespace, case, quotation marks, dashes, PDF line-break hyphens and Unicode compatibility forms, so the source’s typography can differ. Abridged quotation: the ellipsis marks omitted words, so it is not one continuous string. A cross-family machine check (2026-11-02, item 105) checked this cell directly and found it supported. No human editorial review.",
+      "new": "Candidate pack passage, laws compared (research/laws-compared), cell ny-ch96:Q07. Until 2026-11-28 the quotation was abridged; that abridged quotation (13 words) matched the text retrieved for the candidate pack on 2026-11-01 (SHA-256 ddbb80276023826e3a762e9ca69e33984a22af61533c0955ec15404fd9bd800e) and again in fresh retrievals on 2026-11-02 and 2026-11-04. Matching ignored differences of whitespace, case, quotation marks, dashes, PDF line-break hyphens and Unicode compatibility forms, so the source’s typography can differ. Re-quoted on 2026-11-28 as one continuous string, checked that day against the Assembly bill-search page retrieved that day (SHA-256 2f1d060ce1c0c5b6438aa29efaab1de34800a28980ebeddd39b64bc9b75c7c87): matching compared letters only, ignoring whitespace, case, punctuation, the page’s margin line numbers and line-break hyphens. The ellipses had skipped the page’s margin line numbers and the words “pertaining to one or more of its frontier models”. The source’s reuse basis (schema 2.37) lifts the quotation limits; the re-quotation follows the maintainer’s answer of 2026-11-27 to open decision 3 of review/quotation-basis-and-i22-2026-11-26.md. A cross-family machine check (2026-11-02, item 105) checked this cell directly and found it supported. No human editorial review."
+    },
+    {
+      "key": "p2-lc-ev-ny-ch96-q08-1-passage",
+      "op": "set",
+      "table": "evidence",
+      "id": "lc-ev-ny-ch96-q08-1",
+      "path": "passage",
+      "old": "Before, or concurrently with, deploying a new frontier model or … tier developer shall clearly and conspicuously publish on its internet … website a transparency report",
+      "new": "Before, or concurrently with, deploying a new frontier model or a substantially modified version of an existing frontier model, a frontier developer shall clearly and conspicuously publish on its internet website a transparency report"
+    },
+    {
+      "key": "p2-lc-ev-ny-ch96-q08-1-checkedAt",
+      "op": "set",
+      "table": "evidence",
+      "id": "lc-ev-ny-ch96-q08-1",
+      "path": "checkedAt",
+      "old": "2026-11-04",
+      "new": "2026-11-28"
+    },
+    {
+      "key": "p2-lc-ev-ny-ch96-q08-1-note",
+      "op": "set",
+      "table": "evidence",
+      "id": "lc-ev-ny-ch96-q08-1",
+      "path": "note",
+      "old": "Candidate pack passage, laws compared (research/laws-compared), cell ny-ch96:Q08. The quotation (26 words) matched the text retrieved for the candidate pack on 2026-11-01 (SHA-256 ddbb80276023826e3a762e9ca69e33984a22af61533c0955ec15404fd9bd800e) and again in fresh retrievals on 2026-11-02 and 2026-11-04. Matching ignored differences of whitespace, case, quotation marks, dashes, PDF line-break hyphens and Unicode compatibility forms, so the source’s typography can differ. Abridged quotation: the ellipsis marks omitted words, so it is not one continuous string. No human editorial review.",
+      "new": "Candidate pack passage, laws compared (research/laws-compared), cell ny-ch96:Q08. Until 2026-11-28 the quotation was abridged; that abridged quotation (26 words) matched the text retrieved for the candidate pack on 2026-11-01 (SHA-256 ddbb80276023826e3a762e9ca69e33984a22af61533c0955ec15404fd9bd800e) and again in fresh retrievals on 2026-11-02 and 2026-11-04. Matching ignored differences of whitespace, case, quotation marks, dashes, PDF line-break hyphens and Unicode compatibility forms, so the source’s typography can differ. Re-quoted on 2026-11-28 as one continuous string, checked that day against the Assembly bill-search page retrieved that day (SHA-256 2f1d060ce1c0c5b6438aa29efaab1de34800a28980ebeddd39b64bc9b75c7c87): matching compared letters only, ignoring whitespace, case, punctuation, the page’s margin line numbers and line-break hyphens. The ellipses had skipped the page’s margin line numbers and the words “a substantially modified version of an existing frontier model, a fron-”. The source’s reuse basis (schema 2.37) lifts the quotation limits; the re-quotation follows the maintainer’s answer of 2026-11-27 to open decision 3 of review/quotation-basis-and-i22-2026-11-26.md. No human editorial review."
+    },
+    {
+      "key": "p2-lc-ev-ny-ch96-q11-1-passage",
+      "op": "set",
+      "table": "evidence",
+      "id": "lc-ev-ny-ch96-q11-1",
+      "path": "passage",
+      "old": "This act shall take effect immediately; provided, however that … sections one, two and four of this act shall take … effect on the same date",
+      "new": "This act shall take effect immediately; provided, however that the provisions of sections one, two and four of this act shall take effect on the same date and in the same manner as a chapter of the laws of 2025 amending the general business law relating to the training and use of artificial intelligence frontier models, as proposed in legislative bills numbers S. 6953-B and A. 6453-B, takes effect."
+    },
+    {
+      "key": "p2-lc-ev-ny-ch96-q11-1-checkedAt",
+      "op": "set",
+      "table": "evidence",
+      "id": "lc-ev-ny-ch96-q11-1",
+      "path": "checkedAt",
+      "old": "2026-11-04",
+      "new": "2026-11-28"
+    },
+    {
+      "key": "p2-lc-ev-ny-ch96-q11-1-note",
+      "op": "set",
+      "table": "evidence",
+      "id": "lc-ev-ny-ch96-q11-1",
+      "path": "note",
+      "old": "Candidate pack passage, laws compared (research/laws-compared), cell ny-ch96:Q11. The quotation (26 words) matched the text retrieved for the candidate pack on 2026-11-01 (SHA-256 ddbb80276023826e3a762e9ca69e33984a22af61533c0955ec15404fd9bd800e) and again in fresh retrievals on 2026-11-02 and 2026-11-04. Matching ignored differences of whitespace, case, quotation marks, dashes, PDF line-break hyphens and Unicode compatibility forms, so the source’s typography can differ. Abridged quotation: the ellipsis marks omitted words, so it is not one continuous string. A cross-family machine check (2026-11-02, item 37) answered this cell blind and agreed with the pack. No human editorial review.",
+      "new": "Candidate pack passage, laws compared (research/laws-compared), cell ny-ch96:Q11. Until 2026-11-28 the quotation was abridged; that abridged quotation (26 words) matched the text retrieved for the candidate pack on 2026-11-01 (SHA-256 ddbb80276023826e3a762e9ca69e33984a22af61533c0955ec15404fd9bd800e) and again in fresh retrievals on 2026-11-02 and 2026-11-04. Matching ignored differences of whitespace, case, quotation marks, dashes, PDF line-break hyphens and Unicode compatibility forms, so the source’s typography can differ. Re-quoted on 2026-11-28 as one continuous string, checked that day against the Assembly bill-search page retrieved that day (SHA-256 2f1d060ce1c0c5b6438aa29efaab1de34800a28980ebeddd39b64bc9b75c7c87): matching compared letters only, ignoring whitespace, case, punctuation, the page’s margin line numbers and line-break hyphens. The ellipses had skipped the page’s margin line numbers and the words “the provisions of”. The quotation now runs to the end of the sentence, within the locator’s lines. The source’s reuse basis (schema 2.37) lifts the quotation limits; the re-quotation follows the maintainer’s answer of 2026-11-27 to open decision 3 of review/quotation-basis-and-i22-2026-11-26.md. A cross-family machine check (2026-11-02, item 37) answered this cell blind and agreed with the pack. No human editorial review."
+    },
+    {
+      "key": "p2-lc-ev-ny-ch96-q11-2-passage",
+      "op": "set",
+      "table": "evidence",
+      "id": "lc-ev-ny-ch96-q11-2",
+      "path": "passage",
+      "old": "§ 3. This act shall take effect [on the ninetieth day after it shall … have become a law] January 1, 2027.",
+      "new": "§ 3. This act shall take effect [on the ninetieth day after it shall have become a law] January 1, 2027."
+    },
+    {
+      "key": "p2-lc-ev-ny-ch96-q11-2-checkedAt",
+      "op": "set",
+      "table": "evidence",
+      "id": "lc-ev-ny-ch96-q11-2",
+      "path": "checkedAt",
+      "old": "2026-11-04",
+      "new": "2026-11-28"
+    },
+    {
+      "key": "p2-lc-ev-ny-ch96-q11-2-note",
+      "op": "set",
+      "table": "evidence",
+      "id": "lc-ev-ny-ch96-q11-2",
+      "path": "note",
+      "old": "Candidate pack passage, laws compared (research/laws-compared), cell ny-ch96:Q11. The quotation (22 words) matched the text retrieved for the candidate pack on 2026-11-01 (SHA-256 ddbb80276023826e3a762e9ca69e33984a22af61533c0955ec15404fd9bd800e) and again in fresh retrievals on 2026-11-02 and 2026-11-04. Matching ignored differences of whitespace, case, quotation marks, dashes, PDF line-break hyphens and Unicode compatibility forms, so the source’s typography can differ. Abridged quotation: the ellipsis marks omitted words, so it is not one continuous string. No human editorial review.",
+      "new": "Candidate pack passage, laws compared (research/laws-compared), cell ny-ch96:Q11. Until 2026-11-28 the quotation was abridged; that abridged quotation (22 words) matched the text retrieved for the candidate pack on 2026-11-01 (SHA-256 ddbb80276023826e3a762e9ca69e33984a22af61533c0955ec15404fd9bd800e) and again in fresh retrievals on 2026-11-02 and 2026-11-04. Matching ignored differences of whitespace, case, quotation marks, dashes, PDF line-break hyphens and Unicode compatibility forms, so the source’s typography can differ. Re-quoted on 2026-11-28 as one continuous string, checked that day against the Assembly bill-search page retrieved that day (SHA-256 2f1d060ce1c0c5b6438aa29efaab1de34800a28980ebeddd39b64bc9b75c7c87): matching compared letters only, ignoring whitespace, case, punctuation, the page’s margin line numbers and line-break hyphens. The ellipses had skipped only the page’s margin line numbers. The source’s reuse basis (schema 2.37) lifts the quotation limits; the re-quotation follows the maintainer’s answer of 2026-11-27 to open decision 3 of review/quotation-basis-and-i22-2026-11-26.md. No human editorial review."
+    },
+    {
+      "key": "p2-q01-qualification",
+      "op": "set",
+      "table": "claims",
+      "id": "lc-cell-ny-ch96-q01",
+      "path": "qualification",
+      "old": "Two defined terms bear the duties: “frontier developer” (transparency report, incident reporting, statements) and “large frontier developer” (framework, internal-use summaries, disclosure statement under § 1428, penalties under § 1427). § 1426 excludes accredited colleges and universities engaged in academic research and the Empire AI consortium. Ellipses in quotes from this record skip omitted words or the printed line numbers. These duties are in Article 44-B as re-added, which takes effect on 1 January 2027 (Q11). What the instrument’s text states, from the expression read. A cell records what the text requires of the parties it defines: not whether any developer falls within them, or complied.",
+      "new": "Two defined terms bear the duties: “frontier developer” (transparency report, incident reporting, statements) and “large frontier developer” (framework, internal-use summaries, disclosure statement under § 1428, penalties under § 1427). § 1426 excludes accredited colleges and universities engaged in academic research and the Empire AI consortium. These duties are in Article 44-B as re-added, which takes effect on 1 January 2027 (Q11). What the instrument’s text states, from the expression read. A cell records what the text requires of the parties it defines: not whether any developer falls within them, or complied."
+    },
+    {
+      "key": "p2-q03-qualification",
+      "op": "set",
+      "table": "claims",
+      "id": "lc-cell-ny-ch96-q03",
+      "path": "qualification",
+      "old": "The same wording is quoted in an earlier record of the dataset, split at the printed line numbers. “Frontier AI framework” is defined in § 1420(7) as documented technical and organizational protocols to manage, assess and mitigate catastrophic risks; § 1421(1)(a)–(j) lists what it describes “in detail”. Annual review under § 1421(2)(a). What the instrument’s text states, from the expression read. A cell records what the text requires of the parties it defines: not whether any developer falls within them, or complied.",
+      "new": "The same wording is quoted in an earlier record of the dataset. “Frontier AI framework” is defined in § 1420(7) as documented technical and organizational protocols to manage, assess and mitigate catastrophic risks; § 1421(1)(a)–(j) lists what it describes “in detail”. Annual review under § 1421(2)(a). What the instrument’s text states, from the expression read. A cell records what the text requires of the parties it defines: not whether any developer falls within them, or complied."
+    }
+  ],
+  "rules": [
+    {
+      "key": "r1-cell",
+      "pattern": ", cells? [a-z0-9-]+:Q\\d+",
+      "replacement": "",
+      "expected": 268
+    },
+    {
+      "key": "r2-paren",
+      "pattern": "(\\((?=[^()]*(?:\\d{4}-\\d\\d-\\d\\d|\\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December) \\d{4}|cross-family|[Cc]heck|\\.md\\b|\\.json\\b|adjudication|audit))[^()]*?), (?:check )?items? (?:[A-Z]+\\d*-)?[A-Z]*\\d+[a-z]?(?:(?: and |–)(?:[A-Z]+\\d*-)?[A-Z]*\\d+[a-z]?)*(?=[);,])",
+      "replacement": "$1",
+      "expected": 3890
+    },
+    {
+      "key": "r2b-second-report",
+      "pattern": "(\\.md), items? (?:[A-Z]+\\d*-)?[A-Z]*\\d+[a-z]?(?=[);,])",
+      "replacement": "$1",
+      "expected": 1
+    },
+    {
+      "key": "r3-paren-semicolon",
+      "pattern": "(?<=(?:cross-family|[Cc]heck)[^.()]{0,160} )\\(items? (?:[A-Z]+\\d*-)?[A-Z]*\\d+[a-z]?; ",
+      "replacement": "(",
+      "expected": 19
+    },
+    {
+      "key": "r4-paren-alone",
+      "pattern": "(?<=(?:cross-family|[Cc]hecker|[Cc]heck decision \\d+)[^.()]{0,200}) \\((?:check )?items? (?:[A-Z]+\\d*-)?[A-Z]*\\d+[a-z]?(?:(?: and |–)(?:[A-Z]+\\d*-)?[A-Z]*\\d+[a-z]?)*\\)",
+      "replacement": "",
+      "expected": 43
+    },
+    {
+      "key": "r5-sentence-colon",
+      "pattern": "Cross-family check item \\d+: ",
+      "replacement": "Noted by the cross-family check: ",
+      "expected": 3
+    },
+    {
+      "key": "r6-sentence-alone",
+      "pattern": "Cross-family check item \\d+\\. (?=A cross-family machine check)",
+      "replacement": "",
+      "expected": 1
+    },
+    {
+      "key": "r7-two-items",
+      "pattern": " \\(item [A-Z]\\d+ for P\\d, [A-Z]\\d+ for P\\d\\)",
+      "replacement": "",
+      "expected": 4
+    },
+    {
+      "key": "r8-after-sentence",
+      "pattern": "(?<=says what it lacks\\.) \\(item \\d+\\)\\.",
+      "replacement": "",
+      "expected": 1
+    },
+    {
+      "key": "r9-set-asides",
+      "pattern": "\\(re-search \\(check item \\d+ set-asides\\);",
+      "replacement": "(re-search of the check’s set-asides;",
+      "expected": 1
+    },
+    {
+      "key": "r10-bare-codes",
+      "pattern": "(?<=(?:cross-family|[Cc]heck|admission|[Aa]djudication)[^.()]{0,200}) \\((?:HP-[A-F]\\d{3}|[A-Z]\\d{3})(?:, (?:HP-[A-F]\\d{3}|[A-Z]\\d{3}))*\\)",
+      "replacement": "",
+      "expected": 49
+    },
+    {
+      "key": "r11-bare-codes-lead",
+      "pattern": "(?<=[Aa]djudication of \\d{4}-\\d\\d-\\d\\d )\\((?:HP-[A-F]\\d{3}|[A-Z]\\d{3})(?:, (?:HP-[A-F]\\d{3}|[A-Z]\\d{3}))*, ",
+      "replacement": "(",
+      "expected": 1
+    },
+    {
+      "key": "r12-code-with-stop",
+      "pattern": "(?<=admission) \\(K\\d{3}\\.\\)",
+      "replacement": "",
+      "expected": 1
+    }
+  ],
+  "residual": [
+    "\\bcells? [a-z0-9-]+:Q\\d",
+    "\\b[Ii]tems? (?:[A-Z]+\\d*-[A-Z]*\\d+|[A-Z]{1,2}\\d{2,})\\b",
+    "(?:cross-family|[Cc]hecker|audit sample|adjudication)[^.]{0,200}\\b[Ii]tems? \\d",
+    "\\.(?:md|json), items? ",
+    "[Cc]ross-family check item",
+    "\\bHP-[A-F]\\d{3}\\b",
+    "\\(K\\d{3}\\b",
+    "(?:cross-family|[Cc]heck|admission|[Aa]djudication)[^.()]{0,200}\\((?:[A-Z]{1,3}\\d?-)?[A-Z]\\d{3}\\b"
+  ]
+}

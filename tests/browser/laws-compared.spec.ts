@@ -33,19 +33,25 @@ test('the table opens from the Governance hub: questions as rows, instruments as
     'Laws compared',
   );
   const table = page.locator('.lc-table table');
-  // Groups, with the revoked and rescission-announced texts last.
+  // Groups, with the revoked and rescission-announced texts after the laws
+  // in force, and Colorado's laws on AI in consequential decisions last.
   await expect(table.locator('.lc-group-row th')).toHaveText([
     'European Union',
     'United States: states',
     'China',
+    'Republic of Korea',
+    'Japan',
     'Revoked, or rescission announced',
+    'Laws on AI in consequential decisions',
   ]);
-  // The question column and nine instruments, each with its standing.
+  // The question column and fourteen instruments, each with its standing.
   const heads = table.locator('thead tr:last-child th');
-  await expect(heads).toHaveCount(10);
+  await expect(heads).toHaveCount(15);
   await expect(heads.nth(2)).toContainText('Compliance route, not binding');
   await expect(heads.nth(4)).toContainText('As amended, Chapter 96 of 2026');
-  await expect(heads.nth(9)).toContainText('Rescission announced');
+  await expect(heads.nth(10)).toContainText('Korea AI Basic Act');
+  await expect(heads.nth(13)).toContainText('Rescission announced');
+  await expect(heads.nth(14)).toContainText('SB 26-189 (2026)');
   // Fifteen questions, numbered as the criteria cite them.
   await expect(table.locator('tbody th[scope="row"]')).toHaveCount(15);
   await expect(table.locator('tbody th[scope="row"]').first()).toContainText(
@@ -83,17 +89,23 @@ test('a cell opens its passages, locator and note below its row, and closes', as
   // A paraphrased cell says so; a Chinese quotation has its translation.
   await page
     .getByRole('button', {
-      name: /^Partly ?: California SB 53, Q05 Risk evaluation$/,
+      name: /^Stated ?: Illinois AI Safety Measures Act, Q10 Adopted or signed$/,
     })
     .click();
-  await expect(detail.locator('.lc-paraphrase')).toContainText('Paraphrase:');
+  await expect(detail.locator('.lc-paraphrase').first()).toContainText(
+    'Paraphrase:',
+  );
   await page
     .getByRole('button', {
       name: /^Stated ?: China, generative AI services \(2023\), Q01 Who is covered$/,
     })
     .click();
-  await expect(detail.locator('.lc-translation').first()).toContainText(
-    'Working translation:',
+  // The quotation keeps its language; Selekoa's translation follows it.
+  await expect(
+    detail.locator('blockquote[lang="zh-Hans"]').first(),
+  ).toBeVisible();
+  await expect(detail.locator('.translation').first()).toContainText(
+    'Selekoa’s translation, not checked by a person:',
   );
   // A recorded absence shows its search; a question that does not arise, its reason.
   await page
@@ -108,6 +120,39 @@ test('a cell opens its passages, locator and note below its row, and closes', as
     })
     .click();
   await expect(detail).toContainText('no written framework document');
+  expect(errors).toEqual([]);
+});
+
+test('a Korean cell quotes the act with its translation, and Colorado switches to SB 24-205', async ({
+  page,
+}) => {
+  const errors = collectErrors(page);
+  await page.goto('/compare/laws-compared');
+  await page
+    .getByRole('button', {
+      name: /^Stated ?: Korea AI Basic Act, Q02 Threshold$/,
+    })
+    .click();
+  const detail = page.locator('.mc-detail');
+  await expect(detail.locator('blockquote[lang="ko"]').first()).toBeVisible();
+  await expect(detail.locator('.translation').first()).toContainText(
+    'Selekoa’s translation, not checked by a person:',
+  );
+  await page
+    .getByLabel('Colorado, AI in consequential decisions')
+    .selectOption('colorado-sb-24-205');
+  await expect(page).toHaveURL(
+    /\/compare\/laws-compared\?edition=colorado-sb-24-205$/,
+  );
+  await expect(page.getByRole('status')).toContainText(
+    'Showing an earlier text',
+  );
+  await page
+    .getByRole('button', {
+      name: /^Stated ?: Colorado, AI in consequential decisions \(SB 24-205, as amended by SB 25B-004\), Q07 Incident reporting$/,
+    })
+    .click();
+  await expect(detail).toContainText('NINETY DAYS');
   expect(errors).toEqual([]);
 });
 
@@ -161,13 +206,13 @@ test('every cell is also listed instrument by instrument, by keyboard', async ({
   await list.locator('summary').focus();
   await page.keyboard.press('Enter');
   await expect(list).toHaveAttribute('open', '');
-  // Nine instruments, New York with both its texts.
-  await expect(list.locator('.mc-list-card')).toHaveCount(10);
+  // Fourteen instruments, New York and Colorado with both their texts.
+  await expect(list.locator('.mc-list-card')).toHaveCount(16);
   await expect(list.locator('.mc-list-card > dl > div > dt')).toHaveCount(
-    10 * 15,
+    16 * 15,
   );
   await expect(list.locator('h2').last()).toHaveText(
-    'Revoked, or rescission announced',
+    'Laws on AI in consequential decisions',
   );
 });
 
@@ -181,8 +226,8 @@ test('each question has a page listing every instrument’s cell', async ({
   await expect(page.locator('#lc-question-title')).toContainText(
     'Whistleblowers',
   );
-  // Every text: nine instruments, New York with both its texts.
-  await expect(page.locator('.cmp-question .cmp-rows > li')).toHaveCount(10);
+  // Every text: fourteen instruments, New York and Colorado with both their texts.
+  await expect(page.locator('.cmp-question .cmp-rows > li')).toHaveCount(16);
   const nav = page.getByRole('navigation', { name: 'Every question' });
   await expect(nav.getByRole('link')).toHaveCount(15);
   await nav.getByRole('link', { name: 'Q14 Enforcer' }).click();
@@ -203,9 +248,9 @@ test('the CSV link downloads one row per text and question', async ({
   expect(
     text.startsWith('instrument,jurisdiction,instrument_standing,text,'),
   ).toBe(true);
-  // A header row and 150 cells (both New York texts); fields break lines
-  // only with a bare line feed.
-  expect(text.split('\r\n')).toHaveLength(1 + 150 + 1);
+  // A header row and 240 cells (both New York and both Colorado texts);
+  // fields break lines only with a bare line feed.
+  expect(text.split('\r\n')).toHaveLength(1 + 240 + 1);
 });
 
 test('Compare frameworks and the frameworks-and-law page link to the laws', async ({
@@ -265,7 +310,7 @@ test.describe('without JavaScript', () => {
     await expect(page.locator('.lc-table tbody th[scope="row"]')).toHaveCount(
       15,
     );
-    await expect(page.locator('.mc-list .mc-list-card')).toHaveCount(10);
+    await expect(page.locator('.mc-list .mc-list-card')).toHaveCount(16);
     await page.goto('/compare/laws-compared/l-q07');
     await expect(
       page.locator('.cmp-question blockquote').first(),

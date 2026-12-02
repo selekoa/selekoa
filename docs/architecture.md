@@ -52,6 +52,11 @@ Every page has a real path from the site root, built from stable IDs
 | Commitments                    | `/commitments/<collection-id>`               |
 | Propositions                   | `/propositions/<collection-id>`              |
 | Chronicle: years, a year       | `/years`, `/year/<yyyy>`                     |
+| Predictions on record          | `/predictions/<collection-id>`               |
+| People and labs (a lab family) | `/labs/<collection-id>#lab-<family-id>`      |
+| Kinds of AI (a family or name) | `/kinds/<collection-id>#kind-<concept-id>`   |
+| Papers the record cites (work) | `/papers/<collection-id>#paper-<doc-id>`     |
+| People index                   | `/people`                                    |
 | Chronicle: one topic of a year | `/year/<yyyy>-<topic>`                       |
 | Question or guided reading     | `/question/<id>?section=…&claim=…`           |
 | Institutional dossier          | `/dossier/<organisation-id>`                 |

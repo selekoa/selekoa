@@ -1,0 +1,201 @@
+{
+  "id": "model-release-terms",
+  "title": "Model release terms compared",
+  "question": "What does each licence or usage policy under which a developer releases or offers a model say on the same questions, edition by edition?",
+  "prepared": "2026-11-23",
+  "status": "Proposed by the scoping session; not yet used to classify any passage. The pack session may reword a criterion before drafting and records any change; once drafting starts the set is fixed.",
+  "introduction": "Each column is one licence or policy family of one developer; its texts are the family's editions. Each row is one question, worded so that it fits every text. The questions are Selekoa’s; a text’s own terms appear only in quotation marks.",
+  "legend": {
+    "stated": "A passage of the text, or of a policy it incorporates by reference and is read with, meets the question’s criterion as worded, however conditional or narrow its scope. The condition or scope is in the note.",
+    "partly": "A passage has what the criterion asks for, but in a weaker form than the criterion’s own words: for example, a statement that the developer may require something where the criterion asks for a requirement.",
+    "not-found": "No passage meeting the criterion was found in the recorded search. The cell lists the sections read, the search terms and every passage set aside, with the reason. It does not show that the text lacks such a term elsewhere, or that no other agreement with the developer contains one.",
+    "not-applicable": "The question does not arise for this kind of text, for the reason given in the question’s applicability rule.",
+    "not-retrieved": "The edition is known from another source but its text could not be retrieved, so the question could not be checked.",
+    "held": "The cross-family checker and the preparer disagree on the status. The cell shows the preparer’s status and is held, with both reasons, for the maintainer’s decision."
+  },
+  "rules": [
+    "Every stated or partly cell rests on the text’s own words, quoted or paraphrased with its section or paragraph. Explainers by law firms, the press or licence trackers are leads, not evidence.",
+    "A licence cell may rest on the usage policy it incorporates by reference. The cell names the policy edition it read, and says so in the note.",
+    "A term says what the text permits or forbids. It is not evidence that the developer enforces it, that any user complied, or that a separate contract does not vary it.",
+    "Dates keep their kind: the date printed in the text, the announcement date, the effective date and a commit or capture date are different dates.",
+    "No ranking, scoring or characterisation of texts or developers. Columns are in a fixed order by developer, then date."
+  ],
+  "kinds": {
+    "licence": "A licence attached to released weights: it grants rights to use, copy, modify or distribute the model.",
+    "policy": "A usage, acceptable-use or prohibited-use policy: it lists permitted or forbidden uses and grants no rights in weights.",
+    "qualifying statement": "A developer’s published statement that varies or qualifies a policy for named users, such as government or defence users."
+  },
+  "questions": [
+    {
+      "id": "Q01",
+      "short": "Edition date",
+      "kind": "date",
+      "appliesTo": ["licence", "policy", "qualifying statement"],
+      "question": "What date does the text itself print for this edition, and of what kind is it?",
+      "criterion": "A date printed in the text that dates the edition (a version release date, a last-modified or last-updated date, an effective date), quoted with the label the text gives it. Dates found only in a commit, a capture, an announcement or a change log elsewhere are recorded in the text’s version metadata, not here.",
+      "notApplicable": null
+    },
+    {
+      "id": "Q02",
+      "short": "Rights granted",
+      "kind": "statement",
+      "appliesTo": ["licence"],
+      "question": "What rights in the model does the text grant, and on what stated terms (exclusive or not, territory, royalty)?",
+      "criterion": "The grant clause: the acts permitted (use, reproduce, distribute, copy, create derivative works, modify) and the stated qualities of the grant, in the text’s words.",
+      "notApplicable": "A policy or qualifying statement grants no rights in weights."
+    },
+    {
+      "id": "Q03",
+      "short": "Commercial use",
+      "kind": "statement",
+      "appliesTo": ["licence", "policy"],
+      "question": "Does the text permit commercial use, forbid it, or permit it only on a condition?",
+      "criterion": "A passage that permits, forbids or conditions commercial use, by those words or by an equivalent (non-commercial or research purposes only; a separate commercial licence; production use). The condition goes in the note. A policy is stated only if it addresses commercial use as such.",
+      "notApplicable": null
+    },
+    {
+      "id": "Q04",
+      "short": "Size threshold",
+      "kind": "threshold",
+      "appliesTo": ["licence"],
+      "question": "Does the text set a threshold of users, revenue or another measure above which the licensee needs a further licence or permission?",
+      "criterion": "A stated threshold quoted with its figure, measure and the date or period it is measured on (for example monthly active users in a named month), and the consequence of passing it.",
+      "notApplicable": "A policy or qualifying statement sets no licence threshold."
+    },
+    {
+      "id": "Q05",
+      "short": "Attribution and naming",
+      "kind": "required_action",
+      "appliesTo": ["licence"],
+      "question": "Does the text require an attribution notice, a displayed phrase, or a name for derivative models?",
+      "criterion": "A requirement to display a phrase or notice (for example on a website or in documentation), to keep a notice file, or to include a mark or name in the name of a derivative model, quoted where the phrase or name is fixed.",
+      "notApplicable": "A policy or qualifying statement imposes no attribution duty."
+    },
+    {
+      "id": "Q06",
+      "short": "Passing terms on",
+      "kind": "required_action",
+      "appliesTo": ["licence"],
+      "question": "Must a licensee who redistributes the model, or a derivative, pass the licence or its use restrictions on to its recipients?",
+      "criterion": "A requirement to provide a copy of the licence, to include use restrictions in the licensee’s own agreement with recipients, or to make recipients bound by the usage policy.",
+      "notApplicable": "A policy or qualifying statement governs no redistribution."
+    },
+    {
+      "id": "Q07",
+      "short": "Derivative models",
+      "kind": "statement",
+      "appliesTo": ["licence"],
+      "question": "Does the text permit modified or derivative models, and on what terms?",
+      "criterion": "A passage that defines derivative works or modifications and permits or conditions creating or distributing them (same licence, separate terms, ownership of modifications).",
+      "notApplicable": "A policy or qualifying statement governs no derivatives."
+    },
+    {
+      "id": "Q08",
+      "short": "Training other models",
+      "kind": "statement",
+      "appliesTo": ["licence", "policy"],
+      "question": "Does the text restrict or permit using the model or its outputs to develop, train or improve another model?",
+      "criterion": "A passage that forbids, restricts or expressly permits using the model, its outputs or results to train, improve or develop another model, with any exception (for example for derivatives of the same model), or that brings such a model within the definition of a derivative.",
+      "notApplicable": null
+    },
+    {
+      "id": "Q09",
+      "short": "Rights in outputs",
+      "kind": "statement",
+      "appliesTo": ["licence", "policy"],
+      "question": "Does the text say who holds rights in the model’s outputs?",
+      "criterion": "A passage that claims, disclaims, assigns or leaves to the user rights in outputs generated with the model.",
+      "notApplicable": null
+    },
+    {
+      "id": "Q10",
+      "short": "Usage policy",
+      "kind": "statement",
+      "appliesTo": ["licence"],
+      "question": "Does the text incorporate a separate usage policy, and does it say the developer may change that policy?",
+      "criterion": "A passage that makes use subject to a named acceptable-use or prohibited-use policy (by reference, link or attachment), with any statement that the policy may be updated and how the update binds.",
+      "notApplicable": "A policy is itself the use policy; a qualifying statement is recorded under Q14."
+    },
+    {
+      "id": "Q11",
+      "short": "Weapons",
+      "kind": "statement",
+      "appliesTo": ["licence", "policy", "qualifying statement"],
+      "question": "Does the text forbid or restrict use to develop, produce or use weapons, and which kinds does it name?",
+      "criterion": "A passage that names weapons, or a class of weapons (chemical, biological, radiological, nuclear, explosives, firearms), as a forbidden or restricted use, quoted with the classes named. A general ban on illegal or harmful activity is not enough.",
+      "notApplicable": null
+    },
+    {
+      "id": "Q12",
+      "short": "Military and warfare",
+      "kind": "statement",
+      "appliesTo": ["licence", "policy", "qualifying statement"],
+      "question": "Does the text address military, warfare or defence use as such, apart from weapons?",
+      "criterion": "A passage that names military, warfare, armed conflict, defence or national-security use, whether it forbids, restricts or permits it. Which of the three goes in the note. A passage that names only weapons is recorded under Q11.",
+      "notApplicable": null
+    },
+    {
+      "id": "Q13",
+      "short": "Surveillance and policing",
+      "kind": "statement",
+      "appliesTo": ["licence", "policy", "qualifying statement"],
+      "question": "Does the text forbid or restrict surveillance, tracking or identification of people, or use in law enforcement or criminal justice?",
+      "criterion": "A passage that names surveillance, tracking, monitoring, facial or biometric identification, predictive policing or law-enforcement or criminal-justice decisions as forbidden or restricted uses, quoted with the uses named.",
+      "notApplicable": null
+    },
+    {
+      "id": "Q14",
+      "short": "Government users",
+      "kind": "exception",
+      "appliesTo": ["licence", "policy", "qualifying statement"],
+      "question": "Does the text, or a statement the developer publishes about it, provide an exception, separate terms or a separate route for government, national-security, intelligence or defence users?",
+      "criterion": "A passage that permits uses otherwise forbidden, or sets other terms, for a named class of government or defence user, or states that the developer may agree such terms by contract. A qualifying statement is stated here when it describes such an exception; whether a contract exists is not recorded.",
+      "notApplicable": null
+    },
+    {
+      "id": "Q15",
+      "short": "Places and persons excluded",
+      "kind": "statement",
+      "appliesTo": ["licence", "policy"],
+      "question": "Does the text exclude or restrict use in named places, or by persons domiciled or established there?",
+      "criterion": "A passage that withholds rights, or forbids use, in a named jurisdiction or for persons domiciled or established in it (for example the European Union), or that names export-control or sanctions lists as a condition. A general duty to comply with applicable law is not enough.",
+      "notApplicable": null
+    },
+    {
+      "id": "Q16",
+      "short": "Termination",
+      "kind": "statement",
+      "appliesTo": ["licence", "policy"],
+      "question": "On what stated conditions do the rights or access end?",
+      "criterion": "A passage that ends the licence or access on a stated condition (breach, bringing a claim against the developer, notice), with what the user must then do and what survives.",
+      "notApplicable": null
+    },
+    {
+      "id": "Q17",
+      "short": "Changes to the terms",
+      "kind": "revision",
+      "appliesTo": ["licence", "policy", "qualifying statement"],
+      "question": "Does the text say that the developer may change it, and how a change takes effect?",
+      "criterion": "A passage that reserves the right to change the text, or states how users are told of changes and when a change binds them (on posting, after notice, by continued use).",
+      "notApplicable": null
+    },
+    {
+      "id": "Q18",
+      "short": "Governing law",
+      "kind": "statement",
+      "appliesTo": ["licence", "policy"],
+      "question": "Which law governs the text, and which courts or forum decide disputes?",
+      "criterion": "A choice-of-law or forum clause, quoted with the jurisdiction named.",
+      "notApplicable": null
+    },
+    {
+      "id": "Q19",
+      "short": "Training data",
+      "kind": "statement",
+      "appliesTo": ["licence", "policy"],
+      "question": "Does the text say anything about the data the model was trained on?",
+      "criterion": "A passage in the text that describes, discloses, or disclaims a statement about the model’s training data (sources, cut-off, licences, personal data). Statements in a model card or technical report are not this text and are not recorded here.",
+      "notApplicable": null
+    }
+  ]
+}

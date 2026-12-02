@@ -44,8 +44,25 @@ export const pages = {
   LawsCompared: loadable(() =>
     import('./LawsCompared').then((m) => m.LawsCompared),
   ),
+  ReleaseTerms: loadable(() =>
+    import('./ReleaseTerms').then((m) => m.ReleaseTerms),
+  ),
   Predictions: loadable(() =>
     import('./Predictions').then((m) => m.Predictions),
+  ),
+  PeopleAndLabs: loadable(() =>
+    import('./PeopleAndLabs').then((m) => m.PeopleAndLabs),
+  ),
+  KindsOfAi: loadable(() => import('./KindsOfAi').then((m) => m.KindsOfAi)),
+  KindsOfAiGuide: loadable(() =>
+    import('./KindsOfAiGuide').then((m) => m.KindsOfAiGuide),
+  ),
+  KeyPapers: loadable(() => import('./KeyPapers').then((m) => m.KeyPapers)),
+  PeopleIndex: loadable(() =>
+    import('./PeopleIndex').then((m) => m.PeopleIndex),
+  ),
+  RecordIndex: loadable(() =>
+    import('./RecordIndex').then((m) => m.RecordIndex),
   ),
   ControlStructure: loadable(() =>
     import('./ControlStructure').then((m) => m.ControlStructure),
@@ -77,6 +94,7 @@ export const pages = {
   Chronicle: loadable(() => import('./Chronicle').then((m) => m.Chronicle)),
   About: loadable(() => import('./About').then((m) => m.About)),
   Search: loadable(() => import('./Search').then((m) => m.Search)),
+  HubPage: loadable(() => import('./HubPage').then((m) => m.HubPage)),
 };
 
 /**

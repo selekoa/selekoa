@@ -1,4 +1,4 @@
-import { Fragment, useLayoutEffect } from 'react';
+import { Fragment, useLayoutEffect, useMemo } from 'react';
 import type { Repository } from '../domain/repository';
 import { startHref } from './SiteChrome';
 import { startIds } from './start-ids';
@@ -11,8 +11,18 @@ import { commitmentLinkLabels } from '../domain/commitments';
 import {
   chronologyKindLabels,
   claimSources,
-  type QuestionStarterView,
+  questionStarterView,
+  starterQuestions,
 } from '../domain/question-starter';
+import { questionStarters } from '../reading/self-governance';
+import { commitmentCollections } from '../reading/commitments';
+import { documentHistories } from '../reading/frontier-safety-frameworks';
+
+/** The collections whose open questions a starter reuses, whole. */
+const sources = {
+  commitments: commitmentCollections,
+  histories: documentHistories,
+};
 import { CopyLink, ExportQuestionStarter } from './ReferenceActions';
 import {
   changeBasis,
@@ -26,6 +36,7 @@ import { ReviewMarkers } from './ReviewMarkers';
 import { ArchiveLink, SourceLanguage } from './SourceArchive';
 import { nonEnglishLanguage } from '../domain/source-archive';
 import { StopList } from './ControlStructure';
+import { MethodDrawer, MethodDrawers, PageLimit } from './PageMethod';
 import './reading-first.css';
 import './control-commitments.css';
 import './record-pages.css';
@@ -134,9 +145,10 @@ function StarterRow({
           Inspect claim & evidence ↗
         </span>
       </ClaimLink>
-      <p className="qs-qualification">
-        <strong>Qualification.</strong> {claim.qualification}
-      </p>
+      <details className="qs-qualification">
+        <summary>Qualification</summary>
+        <p>{claim.qualification}</p>
+      </details>
       <OriginalSources claim={claim} repository={repository} />
     </li>
   );
@@ -175,7 +187,7 @@ function RecordButtons({
 const headingId = (id: string) => 'question-heading-' + id;
 
 export function QuestionStarter({
-  view,
+  id,
   section: openAt,
   repository,
   selectedClaimId,
@@ -184,7 +196,8 @@ export function QuestionStarter({
   onDocuments,
   onCommitments,
 }: {
-  view: QuestionStarterView;
+  /** The starter's ID: the page reads it whole, with its reader text. */
+  id: string;
   /** A part to open at, from a section link. */
   section?: string | null;
   repository: Repository;
@@ -194,6 +207,14 @@ export function QuestionStarter({
   onDocuments: () => void;
   onCommitments: () => void;
 }) {
+  // The starter and the collections whose open questions it reuses, whole,
+  // with their reader text, which loads with this page.
+  const view = useMemo(() => {
+    const whole = questionStarters.find((d) => d.id === id);
+    if (!whole) throw new Error('No question starter ' + id);
+    const v = questionStarterView(repository.data, whole);
+    return { ...v, ...starterQuestions(v, sources) };
+  }, [repository.data, id]);
   const { definition } = view;
   const props = { repository, selectedClaimId, onClaim };
   useLayoutEffect(() => {
@@ -217,10 +238,12 @@ export function QuestionStarter({
         <h1>{definition.title}</h1>
         <p className="landing-deck">{definition.question}</p>
         <p className="doc-intro">{definition.scope}</p>
+        <PageLimit>{definition.limits[0]}</PageLimit>
         <div className="doc-actions">
           <ExportQuestionStarter
             data={repository.data}
             definition={definition}
+            sources={sources}
           />
           <CopyLink
             target={{ kind: 'question', id: definition.id }}
@@ -246,6 +269,15 @@ export function QuestionStarter({
           </NavLink>
         </p>
       </header>
+      <MethodDrawers>
+        <MethodDrawer title="Limits of this page" className="doc-limits-box">
+          <ul className="doc-limits">
+            {definition.limits.map((limit) => (
+              <li key={limit}>{limit}</li>
+            ))}
+          </ul>
+        </MethodDrawer>
+      </MethodDrawers>
       <nav className="commit-toc" aria-label="Parts of this page">
         <ol>
           {parts.map((p) => (
@@ -257,14 +289,6 @@ export function QuestionStarter({
           ))}
         </ol>
       </nav>
-      <details className="doc-limits-box">
-        <summary>Limits of this page</summary>
-        <ul className="doc-limits">
-          {definition.limits.map((limit) => (
-            <li key={limit}>{limit}</li>
-          ))}
-        </ul>
-      </details>
       <section
         className="doc-family qs-part"
         aria-labelledby={headingId('chronology')}

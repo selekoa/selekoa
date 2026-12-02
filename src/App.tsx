@@ -87,7 +87,13 @@ function preloadData(address: string) {
       : null,
   ]);
 }
-const loadWorkspace = Workspace.preload;
+/**
+ * Loads the workspace with the code and data of the page the browser opened
+ * at: a page drawn afresh rather than taken over (a dossier's map) is drawn
+ * once they have loaded, so that the built page stays until then
+ * (src/main.tsx).
+ */
+export const loadWorkspace = Workspace.preload;
 
 type Theme = 'light' | 'dark';
 const darkQuery = '(prefers-color-scheme: dark)';
@@ -171,8 +177,12 @@ export default function App({
       if (!isStartAddress(currentAddress())) setOpen(true);
     };
     const prefetch = (event: Event) => {
-      if ((event.target as Element | null)?.closest?.('button, a'))
-        void loadWorkspace();
+      const control = (event.target as Element | null)?.closest?.('button, a');
+      if (!control) return;
+      void loadWorkspace();
+      // With the code of the page a link opens, such as a hub's.
+      if (control instanceof HTMLAnchorElement)
+        void preloadPage(new URL(control.href).pathname).catch(() => {});
     };
     window.addEventListener('popstate', follow);
     document.addEventListener('pointerover', prefetch);

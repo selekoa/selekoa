@@ -21,6 +21,14 @@
   border-bottom: 1px solid var(--color-border);
   text-align: left;
 }
+/* A second header row (release terms: each developer's policies and
+   statements) reads as names, under the developers' row. */
+.lc-subgroup-row th {
+  font-size: var(--text-xs);
+  letter-spacing: normal;
+  text-transform: none;
+  vertical-align: bottom;
+}
 .lc-instrument {
   display: block;
   font-weight: 600;
@@ -38,12 +46,8 @@
 .lc-meta .lc-standing {
   display: block;
 }
-.lc-paraphrase,
-.lc-translation {
+.lc-paraphrase {
   margin: 0 0 var(--space-1);
-}
-.lc-translation {
-  color: var(--color-text-muted);
 }
 .lc-rules {
   margin: var(--space-1) 0 var(--space-2);
@@ -63,4 +67,10 @@
     min-width: 8rem;
     max-width: 9rem;
   }
+}
+/* Release terms (backlog I25): a licence cell read with an incorporated
+   usage policy says so under its status in the table. */
+.cmp-cell-mark {
+  display: block;
+  color: var(--color-text-muted);
 }

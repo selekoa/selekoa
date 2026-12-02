@@ -25,6 +25,12 @@ export type PageHtmlInput = {
   modules?: string[];
   /** The files of the page's slice, fetched with the scripts (docs/data-loading-design-c.md). */
   data?: string[] | null;
+  /**
+   * An address beside the page, drawn from another file (a dossier's map,
+   * `?view=map`): at that address the page fetches that file in place of
+   * `data`, chosen by a short script as the page is read.
+   */
+  beside?: { query: string; file: string } | null;
 };
 
 /**
@@ -42,6 +48,7 @@ export function pageHtml({
   baseUrl,
   modules = [],
   data = null,
+  beside = null,
 }: PageHtmlInput) {
   const replace = (html: string, pattern: RegExp, value: string) => {
     if (!pattern.test(html))
@@ -96,6 +103,15 @@ export function pageHtml({
       '</title>\n    <meta name="robots" content="noindex" />',
     );
   }
+  // The start page names the site for search engines (schema.org JSON-LD),
+  // so that "Selekoa" at this address is told apart from similar names.
+  if (path === '/' && address)
+    html = replace(
+      html,
+      /\n?\s*<\/head>/,
+      `\n    <script type="application/ld+json">${siteJsonLd(address, meta.description)}</script>` +
+        '\n  </head>',
+    );
   html = replace(html, /\s*<noscript>[\s\S]*?<\/noscript>/, '');
   if (modules.length)
     html = replace(
@@ -108,7 +124,17 @@ export function pageHtml({
         )
         .join('') + '\n  </head>',
     );
-  if (data)
+  // The link the script adds is fetched as the written link would be.
+  if (data?.length === 1 && beside) {
+    const quoted = (text: string) =>
+      JSON.stringify(text).replaceAll('<', '\\u003c');
+    html = replace(
+      html,
+      /\n?\s*<\/head>/,
+      `\n    <script>(function(){var l=document.createElement('link');l.rel='preload';l.as='fetch';l.crossOrigin='';l.href=location.search===${quoted(beside.query)}?${quoted(beside.file)}:${quoted(data[0])};document.head.appendChild(l)})()</script>` +
+        '\n  </head>',
+    );
+  } else if (data)
     html = replace(
       html,
       /\n?\s*<\/head>/,
@@ -127,6 +153,38 @@ export function pageHtml({
       : `<div id="root" data-path="${escapeHtml(path)}">${body}</div>`,
   );
   return html;
+}
+
+/** The public source repository, named as the site's other address. */
+export const sourceRepository = 'https://github.com/selekoa/selekoa';
+
+/**
+ * The start page's structured data: the website and the project that
+ * publishes it, with the site's own description. `<` is escaped so the text
+ * cannot close the script element.
+ */
+export function siteJsonLd(address: string, description: string) {
+  return JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': `${address}#website`,
+        name: 'Selekoa',
+        url: address,
+        description,
+        inLanguage: 'en',
+        publisher: { '@id': `${address}#project` },
+      },
+      {
+        '@type': 'Organization',
+        '@id': `${address}#project`,
+        name: 'Selekoa',
+        url: address,
+        sameAs: [sourceRepository],
+      },
+    ],
+  }).replaceAll('<', '\\u003c');
 }
 
 /** The file a page's path is written to: `/person/x` → `person/x.html`. */

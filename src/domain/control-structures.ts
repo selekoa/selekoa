@@ -39,6 +39,20 @@ export type ControlStructureCollection = {
   stops: StopItem[];
 };
 
+/**
+ * What shared code reads of a collection: its identity and the records it
+ * selects, without its reader text (introduction, limits, the text of its
+ * open questions and stopped items), which only its own page, its starter
+ * and the release read (src/reading/control-structures-frame.ts).
+ */
+export type ControlStructureFrame = Omit<
+  ControlStructureCollection,
+  'introduction' | 'limits' | 'openQuestions' | 'stops'
+> & {
+  openQuestions: { id: string; claimIds: string[] }[];
+  stops: Omit<StopItem, 'text'>[];
+};
+
 export const controlRightLabels = {
   controls: 'Controls',
   sole_member: 'Sole member',
@@ -127,7 +141,7 @@ export function entryStage(claim: Claim) {
  */
 export function controlEntries(
   data: Dataset,
-  collection: ControlStructureCollection,
+  collection: ControlStructureFrame,
 ) {
   const entities = new Map(data.entities.map((e) => [e.id, e]));
   const organisation = entities.get(collection.organisationId);
@@ -187,9 +201,9 @@ export function controlEntries(
  * and assessments of control. It returns stored claims and adds no assertion;
  * in particular it never infers a control chain from adjacent records.
  */
-export function controlStructure(
+export function controlStructure<C extends ControlStructureFrame>(
   data: Dataset,
-  collection: ControlStructureCollection,
+  collection: C,
 ) {
   const { entities, organisation, entries } = controlEntries(data, collection);
   const years = [
@@ -232,5 +246,7 @@ export function controlStructure(
   };
 }
 
-export type ControlStructure = ReturnType<typeof controlStructure>;
+export type ControlStructure = ReturnType<
+  typeof controlStructure<ControlStructureCollection>
+>;
 export type ControlEntry = ControlStructure['entries'][number];

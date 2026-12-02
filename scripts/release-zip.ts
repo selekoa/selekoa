@@ -1,8 +1,17 @@
 // Builds the "download dataset" archive of each release directory when the
 // application is built or served. The archive is derived from the tracked
 // release files and is never tracked itself.
-import { readdir, readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import {
+  mkdir,
+  readdir,
+  readFile,
+  rename,
+  rm,
+  writeFile,
+} from 'node:fs/promises';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { crc32, deflateRawSync } from 'node:zlib';
 import type { Plugin } from 'vite';
 import { dataLicenceFiles } from '../src/site/machine-readable.ts';
@@ -69,6 +78,45 @@ export function zip(entries: { name: string; data: Buffer }[], date: string) {
  */
 export const archiveLicenceFiles = dataLicenceFiles;
 
+/**
+ * Where built archives are kept between builds, by a hash of everything that
+ * goes into them: this file's code, each entry's name and bytes, and the
+ * date. A release never changes, so after the first build its archive is read
+ * back instead of compressed again (about 1.6 GB at level 9). Delete the
+ * folder to start afresh; nothing else uses it.
+ */
+const archiveCache = path.join(
+  'node_modules',
+  '.cache',
+  'selekoa-release-zips',
+);
+const zipCode = createHash('sha256')
+  .update(await readFile(fileURLToPath(import.meta.url)))
+  .digest('hex');
+
+async function cachedZip(
+  entries: { name: string; data: Buffer }[],
+  date: string,
+) {
+  const hash = createHash('sha256').update(zipCode).update(date);
+  for (const { name, data } of entries)
+    hash
+      .update(`\0${name}\0${data.length}\0`)
+      .update(createHash('sha256').update(data).digest());
+  const file = path.join(archiveCache, `${hash.digest('hex')}.zip`);
+  try {
+    return await readFile(file);
+  } catch {
+    const archive = zip(entries, date);
+    await mkdir(archiveCache, { recursive: true });
+    // Written beside and then renamed, so a stopped build leaves no half file.
+    const partial = `${file}.${process.pid}.part`;
+    await writeFile(partial, archive);
+    await rename(partial, file).catch(() => rm(partial, { force: true }));
+    return archive;
+  }
+}
+
 /** One archive per release directory: its manifest's files and the licence files. */
 export async function releaseArchives(root = releaseRoot) {
   const names = (await readdir(root).catch(() => [] as string[])).filter((n) =>
@@ -98,7 +146,7 @@ export async function releaseArchives(root = releaseRoot) {
       entries.sort((a, b) => (a.name < b.name ? -1 : 1));
       return {
         fileName: `release/${archiveName(directory)}`,
-        source: zip(entries, manifest.releasedAt),
+        source: await cachedZip(entries, manifest.releasedAt),
       };
     }),
   );

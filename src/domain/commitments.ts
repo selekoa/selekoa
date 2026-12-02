@@ -4,6 +4,7 @@ import { dateOf } from './query';
 import { provisionKinds } from './document-history';
 import type { StopItem } from './control-structures';
 import { isLawCell } from './law-questions';
+import { isReleaseTermsCell } from './release-terms-questions';
 
 export type CommitmentsCollection = {
   id: string;
@@ -22,6 +23,18 @@ export type CommitmentsCollection = {
     claimIds: string[];
   }[];
   stops: StopItem[];
+};
+
+/**
+ * What shared code reads of a collection: its identity and the records it
+ * selects, without its reader text (src/reading/commitments-frame.ts).
+ */
+export type CommitmentsFrame = Omit<
+  CommitmentsCollection,
+  'introduction' | 'limits' | 'openQuestions' | 'stops'
+> & {
+  openQuestions: { id: string; documentId: string; claimIds: string[] }[];
+  stops: Omit<StopItem, 'text'>[];
 };
 
 export const commitmentStageLabels = {
@@ -55,9 +68,9 @@ const provisionOrder = (a: Claim, b: Claim) =>
  * link themselves to each. A pure projection of stored claims: a signature
  * or a link is never presented as compliance.
  */
-export function commitmentsView(
+export function commitmentsView<C extends CommitmentsFrame>(
   data: Dataset,
-  collection: CommitmentsCollection,
+  collection: C,
 ) {
   const entities = new Map(data.entities.map((e) => [e.id, e]));
   const documents = collection.documentIds.map((id) => {
@@ -79,7 +92,7 @@ export function commitmentsView(
       declined: toward('declined_commitment'),
       // Law cells (schema 2.31) belong to "Laws compared".
       provisions: about('states_provision')
-        .filter((c) => !isLawCell(c))
+        .filter((c) => !isLawCell(c) && !isReleaseTermsCell(c))
         .sort(provisionOrder),
       assessments: [
         ...about('provision_assessed'),
@@ -157,5 +170,7 @@ export function commitmentsView(
   };
 }
 
-export type CommitmentsView = ReturnType<typeof commitmentsView>;
+export type CommitmentsView = ReturnType<
+  typeof commitmentsView<CommitmentsCollection>
+>;
 export type CommitmentDocument = CommitmentsView['documents'][number];

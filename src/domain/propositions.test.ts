@@ -3,7 +3,12 @@ import { repository } from './repository';
 import { datasetSchema, type Dataset } from './schema';
 import { propositionStances } from './predicates';
 import { isPropositionRecord, queryDataset } from './query';
-import { earliestMarks, propositionsView, recordDates } from './propositions';
+import {
+  earliestMarks,
+  mainLimit,
+  propositionsView,
+  recordDates,
+} from './propositions';
 import {
   propositionsStarter,
   propositionsStarterMarkdown,
@@ -174,6 +179,13 @@ describe('propositions and proposition records (schema 2.11)', () => {
 describe('the propositions collection page and its starter', () => {
   const view = propositionsView(data, superintelligencePropositions);
   const entries = view.groups.flatMap((g) => g.propositions);
+
+  it('shows, under each lead, the limit that a record is not evidence of truth', () => {
+    for (const collection of propositionCollections)
+      expect(collection.limits[mainLimit], collection.id).toMatch(
+        /^A record documents what (a|one) text says[^.]*\. It is not evidence that/,
+      );
+  });
 
   it('shows every proposition record once, in date order', () => {
     const ids = new Set(entries.map((e) => e.entity.id));

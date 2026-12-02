@@ -51,7 +51,10 @@ for (const [id, fixture] of Object.entries(examples)) {
       name: 'Evidence inspector',
     });
     for (const [section, claimId] of Object.entries(fixture.sections)) {
-      await dossier.getByRole('button', { name: section, exact: true }).click();
+      // Each section tab names its record count: "Governance (98)".
+      await dossier
+        .getByRole('button', { name: new RegExp(`^${section} \\(\\d+\\)$`) })
+        .click();
       const claim = dossier.locator(`[data-claim-id="${claimId}"]`);
       const group = dossier.locator('.dossier-group').filter({
         has: page.locator(`[data-claim-id="${claimId}"]`),
@@ -137,7 +140,7 @@ test('DeepMind is discoverable and its combination path reaches two separate pre
   });
   await expect(brain).toBeVisible();
   await brain
-    .getByRole('button', { name: 'Ideas & documents', exact: true })
+    .getByRole('button', { name: /^Ideas & documents \(\d+\)$/ })
     .click();
   await expect(
     brain.locator('summary').filter({ hasText: /Attention Is All You Need/ }),

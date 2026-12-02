@@ -3,8 +3,8 @@ import { coverage } from './coverage';
 import { chinaScope } from './landing';
 import { documentHistory } from './document-history';
 import { commitmentsView } from './commitments';
-import { frontierSafetyFrameworks } from '../reading/frontier-safety-frameworks';
-import { externalCommitments } from '../reading/commitments';
+import { frontierSafetyFrameworksFrame } from '../reading/frontier-safety-frameworks-frame';
+import { externalCommitmentsFrame } from '../reading/commitments-frame';
 
 /**
  * The dataset-wide figures About & method shows, computed by the build from
@@ -12,7 +12,7 @@ import { externalCommitments } from '../reading/commitments';
  * without the records (docs/data-loading-design-c.md, stage c4).
  */
 export function aboutFacts(data: Dataset) {
-  const history = documentHistory(data, frontierSafetyFrameworks);
+  const history = documentHistory(data, frontierSafetyFrameworksFrame);
   return {
     coverage: coverage(data),
     chinaScope: chinaScope(data),
@@ -20,7 +20,7 @@ export function aboutFacts(data: Dataset) {
     frameworks: history.families.length,
     editions: history.families.reduce((n, f) => n + f.editions.length, 0),
     /** Texts on the external commitments page. */
-    commitmentTexts: commitmentsView(data, externalCommitments).documents
+    commitmentTexts: commitmentsView(data, externalCommitmentsFrame).documents
       .length,
   };
 }

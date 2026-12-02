@@ -1,3 +1,7 @@
+import {
+  recordIndexIds,
+  recordIndexQuestions,
+} from '../reading/record-index-page';
 /**
  * The reading pages search lists above the records, with the text search
  * reads on each (its question and introduction): computed by the build for
@@ -15,11 +19,20 @@ import { modelCards } from '../reading/model-cards';
 import { controlStructures } from '../reading/control-structures';
 import { controlTimelines } from '../reading/control-timelines';
 import { commitmentCollections } from '../reading/commitments';
-import { computeGuides, editionGuides, guides } from '../reading/guides';
+// The guides whole: shared code reads their frames (../reading/guides.ts).
+import { frontierFrameworksAndLaw } from '../reading/frameworks-and-law';
+import { frameworkChanges } from '../reading/framework-changes';
+import { computeBuildout } from '../reading/compute-buildout';
 import { questionStarters } from '../reading/self-governance';
 import { propositionCollections } from '../reading/human-thought';
 import { stancesQuestion } from '../reading/proposition-stances-page';
 import { predictionsOnRecord } from '../reading/predictions';
+import { peopleAndLabs } from '../reading/people-and-labs';
+import { peopleIndexQuestion } from '../reading/people-and-labs-page';
+import { technicalHistory } from '../reading/technical-history';
+import { kindsGuide } from '../reading/kinds-of-ai-guide';
+import { keyPapers } from '../reading/key-papers';
+import { keyPapersText } from '../reading/key-papers-text';
 import { hubOutline, hubSubtitles } from '../ui/Hub';
 import { chronicleIndexOf } from '../domain/chronicle-index';
 import { chronicleText } from '../reading/chronicle';
@@ -66,7 +79,7 @@ export function searchablePages(data: Dataset): PageEntry[] {
       undefined,
       pageMeta(data, '/explore')!.description,
     ),
-    ...guides.map((c) =>
+    ...[frontierFrameworksAndLaw].map((c) =>
       entry(
         { kind: 'guide', id: c.id },
         'Guided reading',
@@ -74,7 +87,7 @@ export function searchablePages(data: Dataset): PageEntry[] {
         [c.coverage, ...c.orientation.map((o) => o.text)].join(' '),
       ),
     ),
-    ...editionGuides.map((c) =>
+    ...[frameworkChanges].map((c) =>
       entry(
         { kind: 'guide', id: c.id },
         'Guided reading',
@@ -82,7 +95,7 @@ export function searchablePages(data: Dataset): PageEntry[] {
         c.reading.join(' '),
       ),
     ),
-    ...computeGuides.map((c) =>
+    ...[computeBuildout].map((c) =>
       entry(
         { kind: 'guide', id: c.id },
         'Guided reading',
@@ -161,6 +174,45 @@ export function searchablePages(data: Dataset): PageEntry[] {
       'Predictions',
       predictionsOnRecord.question,
       predictionsOnRecord.introduction,
+    ),
+    entry(
+      { kind: 'labs', id: peopleAndLabs.id },
+      'People and labs',
+      peopleAndLabs.question,
+      peopleAndLabs.introduction,
+    ),
+    entry(
+      { kind: 'kinds', id: technicalHistory.id },
+      'Kinds of AI',
+      technicalHistory.question,
+      [
+        technicalHistory.introduction,
+        ...technicalHistory.groups.map((g) => g.description),
+      ].join(' '),
+    ),
+    entry(
+      { kind: 'guide', id: kindsGuide.id },
+      'Guided reading',
+      kindsGuide.question,
+      [kindsGuide.introduction, ...kindsGuide.steps.map((s) => s.title)].join(
+        ' ',
+      ),
+    ),
+    entry(
+      { kind: 'papers', id: keyPapers.id },
+      'Papers the record cites',
+      keyPapers.question,
+      [
+        keyPapersText.introduction,
+        keyPapersText.basis1Label,
+        keyPapers.basis1.definition,
+        keyPapersText.basis2Label,
+        keyPapers.basis2.definition,
+      ].join(' '),
+    ),
+    entry({ kind: 'people' }, 'People', peopleIndexQuestion),
+    ...recordIndexIds.map((id) =>
+      entry({ kind: 'index', id }, 'Records', recordIndexQuestions[id]),
     ),
     entry({ kind: 'stances' }, 'Propositions', stancesQuestion),
     entry(

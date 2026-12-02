@@ -150,7 +150,8 @@ test('internal navigation is made of real links that open in place or in a new t
   await opened.close();
   await person.click();
   await expect(page).toHaveURL(new RegExp(personHref!.replace('?', '\\?')));
-  // "Appears in" entries on a person page are links to collection pages.
+  // "Appears in" entries on a person page are links to collection pages
+  // and, from 2026-11-15, to the dossiers that hold the person's records.
   await page.goto('/person/eliezer-yudkowsky');
   const appears = page.locator('.record-appears a');
   expect(await appears.count()).toBeGreaterThan(0);
@@ -158,7 +159,7 @@ test('internal navigation is made of real links that open in place or in a new t
     links.map((a) => a.getAttribute('href')),
   ))
     expect(href).toMatch(
-      /^\/(propositions|stances|documents|control|commitments|question)\//,
+      /^\/(propositions|stances|documents|control|commitments|question|labs|dossier)\//,
     );
   // A record link in the claim panel names its page's address.
   await page.goto('/propositions/yudkowsky-arguments');
@@ -221,7 +222,8 @@ test('on a phone the claim panel opens below the tapped record, and Close return
   const errors = collectErrors(page);
   const cases: [string, string, () => Promise<void>][] = [
     ['/propositions/yudkowsky-arguments', '[data-claim-id]', async () => {}],
-    ['/search#q=Yudkowsky', '.search-hit', async () => {}],
+    // A claim's hit: people and documents are listed first (2026-11-15).
+    ['/search#q=Yudkowsky', '.search-hit[data-claim-id]', async () => {}],
     [
       '/documents/frontier-safety-frameworks',
       'td [data-claim-id]',

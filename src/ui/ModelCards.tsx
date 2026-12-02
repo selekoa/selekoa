@@ -26,6 +26,7 @@ import { frameworkComparison } from '../reading/framework-comparison';
 import { remember, type Remembered } from '../domain/memo';
 import { CopyLink } from './ReferenceActions';
 import { quoted } from './quote';
+import { PageLimit } from './PageMethod';
 import './reading-first.css';
 import './framework-comparison.css';
 import './model-cards.css';
@@ -664,11 +665,11 @@ export function ModelCards(props: Props) {
           Comparison · {facetCount} questions · {view.rows.length} cards
         </span>
         <h1>{modelCards.title}</h1>
-        <p className="cmp-scope">
+        <PageLimit className="cmp-scope">
           A cell records what a card states. It does not show that an evaluation
           was run as described or that a safeguard works, and a shared question
           does not make two cards’ answers equivalent.
-        </p>
+        </PageLimit>
         <p className="doc-intro">
           {modelCards.question} {modelCards.introduction}
         </p>

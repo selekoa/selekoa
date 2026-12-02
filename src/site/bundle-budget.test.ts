@@ -85,6 +85,8 @@ describe('bundle budget', () => {
 
   it('measures pages the build writes', () => {
     const paths = new Set(pagePaths(repository.data));
-    for (const type of pageTypes) expect(paths, type.path).toContain(type.path);
+    // A dossier's map is drawn at its dossier's built page.
+    for (const type of pageTypes)
+      expect(paths, type.path).toContain(type.path.split('?')[0]);
   });
 });

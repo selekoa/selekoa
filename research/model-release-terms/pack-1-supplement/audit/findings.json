@@ -1,0 +1,467 @@
+{
+  "auditor": "fresh-context Claude pass (same model family as the preparer), 2026-11-25",
+  "method": "Read questions.json and audit/input.json; read every text between its slice markers with tools.mjs (slice, text, grep) and diffed all listed copies, plus the extra cached captures named in silentEdits (OpenAI 2026-04-01, 2026-11-15; xAI 2025-07-14 19:45, 2025-07-28, 2026-04-23), with tools.mjs cmp. Recorded own statuses for all 51 cells in a scratch draft before opening pack.json, then compared statuses, quotations (exact match in the cited source), paraphrases, notes and not-found search scopes. Checked the version history in the page data of the s-ant-regions-live HTML (three entries: 2023-05-12, 2025-09-04, 2026-11-12, linked by previousVersionId), the two Anthropic posts (s-ant-post-regions-2025-09, s-ant-post-usage-2026-10), the boundary captures (2025-09-02/05; 2026-10-08 07:07/20:12) and the list counts in regions-lists.json; compared the API and Claude.ai lists of 2026-10-08 07:07 (identical, 185 each). Re-ran regions-lists.mjs: its output is semantically identical to the committed file but not byte-identical (it writes arrays one item per line; the committed file has short arrays inline), so I restored the committed file with git checkout; the working tree was clean afterwards apart from this findings file. Not verified: the HTTP 308 redirect of anthropic.com/supported-countries (no cached record), that the 2023-05-12 capture is the earliest (no network/CDX check for that URL), and that the Usage Policy editions link this page (their captures are not cached here; only the quoted wording in Pack 1 pack.json was checked). No network, no pnpm.",
+  "cells": [
+    {
+      "id": "openai-genai-mil-2026-02:Q01",
+      "ownStatus": "stated",
+      "packStatus": "stated",
+      "verdict": "confirmed",
+      "evidence": "Dateline 'February 9, 2026' above the title (cap-s-oai-20260209230022); unlabelled publication date."
+    },
+    {
+      "id": "openai-genai-mil-2026-02:Q11",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "Whole post read; no weapon or class named ('cyber defenders', 'deter adversaries' are not weapons)."
+    },
+    {
+      "id": "openai-genai-mil-2026-02:Q12",
+      "ownStatus": "stated",
+      "packStatus": "stated",
+      "verdict": "confirmed",
+      "evidence": "'next phase of our national security work'; 'approved for the Department’s unclassified work'; 'American service members' (permits, as an offering). Pack quote exact; paraphrase faithful."
+    },
+    {
+      "id": "openai-genai-mil-2026-02:Q13",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "Whole post read; no surveillance or law-enforcement use named."
+    },
+    {
+      "id": "openai-genai-mil-2026-02:Q14",
+      "ownStatus": "partly",
+      "packStatus": "partly",
+      "verdict": "confirmed",
+      "evidence": "'Securely built for the Department of War', first item: 'supporting all lawful uses'. Custom ChatGPT for a named defence user; no usage policy named and no exception stated, so partly under convention (a). Quote exact, paraphrases faithful; note does not overstate and keeps term and conduct apart."
+    },
+    {
+      "id": "openai-genai-mil-2026-02:Q17",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "Whole post read; nothing on changes."
+    },
+    {
+      "id": "anthropic-supported-regions-2023-05:Q01",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "No date printed in the 2023-05-12 capture (only the '© 2023 Anthropic PBC' footer); the version-history date belongs in dates."
+    },
+    {
+      "id": "anthropic-supported-regions-2023-05:Q03",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "'commercial API access' (from 2023-11-29) names a product, not commercial use as such; set aside correctly."
+    },
+    {
+      "id": "anthropic-supported-regions-2023-05:Q08",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "Page is a heading, one sentence and a list of places (2023-05-12); later captures of the edition add 'API'/'commercial API' wording and a Claude.ai list; nothing meeting the criterion."
+    },
+    {
+      "id": "anthropic-supported-regions-2023-05:Q09",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "Page is a heading, one sentence and a list of places (2023-05-12); later captures of the edition add 'API'/'commercial API' wording and a Claude.ai list; nothing meeting the criterion."
+    },
+    {
+      "id": "anthropic-supported-regions-2023-05:Q11",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "Page is a heading, one sentence and a list of places (2023-05-12); later captures of the edition add 'API'/'commercial API' wording and a Claude.ai list; nothing meeting the criterion."
+    },
+    {
+      "id": "anthropic-supported-regions-2023-05:Q12",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "Page is a heading, one sentence and a list of places (2023-05-12); later captures of the edition add 'API'/'commercial API' wording and a Claude.ai list; nothing meeting the criterion."
+    },
+    {
+      "id": "anthropic-supported-regions-2023-05:Q13",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "Page is a heading, one sentence and a list of places (2023-05-12); later captures of the edition add 'API'/'commercial API' wording and a Claude.ai list; nothing meeting the criterion."
+    },
+    {
+      "id": "anthropic-supported-regions-2023-05:Q14",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "Page is a heading, one sentence and a list of places (2023-05-12); later captures of the edition add 'API'/'commercial API' wording and a Claude.ai list; nothing meeting the criterion."
+    },
+    {
+      "id": "anthropic-supported-regions-2023-05:Q15",
+      "ownStatus": "partly",
+      "packStatus": "stated",
+      "verdict": "uncertain",
+      "evidence": "'Here are the countries, regions, and territories we can currently support access from:' and 'Ukraine (except Crimea, Donetsk, and Luhansk regions)'. Quotes exact; counts 159/161/97/175/174 match regions-lists.json.",
+      "issue": "Defensible disagreement (the pack's own open question). The page describes where Anthropic 'can currently support access from'; it neither withholds rights nor forbids use, which is the weaker form the legend describes as partly. The Ukraine exception names excepted regions only as a limit on support. Proposed: partly; keep stated only if the maintainer reads a supported-places list as withholding access. Either way the note is accurate as written."
+    },
+    {
+      "id": "anthropic-supported-regions-2023-05:Q16",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "Page is a heading, one sentence and a list of places (2023-05-12); later captures of the edition add 'API'/'commercial API' wording and a Claude.ai list; nothing meeting the criterion."
+    },
+    {
+      "id": "anthropic-supported-regions-2023-05:Q17",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "Page is a heading, one sentence and a list of places (2023-05-12); later captures of the edition add 'API'/'commercial API' wording and a Claude.ai list; nothing meeting the criterion."
+    },
+    {
+      "id": "anthropic-supported-regions-2023-05:Q18",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "Page is a heading, one sentence and a list of places (2023-05-12); later captures of the edition add 'API'/'commercial API' wording and a Claude.ai list; nothing meeting the criterion."
+    },
+    {
+      "id": "anthropic-supported-regions-2023-05:Q19",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "Page is a heading, one sentence and a list of places (2023-05-12); later captures of the edition add 'API'/'commercial API' wording and a Claude.ai list; nothing meeting the criterion."
+    },
+    {
+      "id": "anthropic-supported-regions-2025-09:Q01",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "Heading, sub-heading, ownership sentence and two lists (2025-09-05); later captures identical in wording apart from list additions and the heading renamed 'Supported Regions Policy' (2026-09-30); nothing meeting the criterion."
+    },
+    {
+      "id": "anthropic-supported-regions-2025-09:Q03",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "'Commercial API access and Claude.ai.' and the list heading name a product; set aside correctly."
+    },
+    {
+      "id": "anthropic-supported-regions-2025-09:Q08",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "Heading, sub-heading, ownership sentence and two lists (2025-09-05); later captures identical in wording apart from list additions and the heading renamed 'Supported Regions Policy' (2026-09-30); nothing meeting the criterion."
+    },
+    {
+      "id": "anthropic-supported-regions-2025-09:Q09",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "'Ownership' refers to entities; set aside correctly."
+    },
+    {
+      "id": "anthropic-supported-regions-2025-09:Q11",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "Heading, sub-heading, ownership sentence and two lists (2025-09-05); later captures identical in wording apart from list additions and the heading renamed 'Supported Regions Policy' (2026-09-30); nothing meeting the criterion."
+    },
+    {
+      "id": "anthropic-supported-regions-2025-09:Q12",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "Heading, sub-heading, ownership sentence and two lists (2025-09-05); later captures identical in wording apart from list additions and the heading renamed 'Supported Regions Policy' (2026-09-30); nothing meeting the criterion."
+    },
+    {
+      "id": "anthropic-supported-regions-2025-09:Q13",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "Heading, sub-heading, ownership sentence and two lists (2025-09-05); later captures identical in wording apart from list additions and the heading renamed 'Supported Regions Policy' (2026-09-30); nothing meeting the criterion."
+    },
+    {
+      "id": "anthropic-supported-regions-2025-09:Q14",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "Heading, sub-heading, ownership sentence and two lists (2025-09-05); later captures identical in wording apart from list additions and the heading renamed 'Supported Regions Policy' (2026-09-30); nothing meeting the criterion."
+    },
+    {
+      "id": "anthropic-supported-regions-2025-09:Q15",
+      "ownStatus": "partly",
+      "packStatus": "stated",
+      "verdict": "uncertain",
+      "evidence": "'To the extent permitted by law, Anthropic reserves the right to not provide its products or services to entities whose majority direct or indirect ownership is attributable to nations other than those listed…', lists 'where we currently offer commercial API access', Ukraine five-region exception. Quotes exact; counts 175 (2025-09-05) and 185 (2026-09-30) match regions-lists.json.",
+      "issue": "Defensible disagreement, linked to the 2023 cell. The pack's own note says the ownership sentence is 'a reserved right, not a prohibition' (the legend's example of partly), so stated rests on the lists of places where access is offered, the same reading as the 2023 cell. Proposed: partly, consistent with the note; if the 2023 cell stays stated, this one should too. The Usage Policy cross-reference in the note is context only: this page does not incorporate the Usage Policy, so the incorporation rule cannot carry the status."
+    },
+    {
+      "id": "anthropic-supported-regions-2025-09:Q16",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "Ownership sentence ('reserves the right to not provide') states no condition on which existing access ends; set aside correctly."
+    },
+    {
+      "id": "anthropic-supported-regions-2025-09:Q17",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "Heading, sub-heading, ownership sentence and two lists (2025-09-05); later captures identical in wording apart from list additions and the heading renamed 'Supported Regions Policy' (2026-09-30); nothing meeting the criterion."
+    },
+    {
+      "id": "anthropic-supported-regions-2025-09:Q18",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "Heading, sub-heading, ownership sentence and two lists (2025-09-05); later captures identical in wording apart from list additions and the heading renamed 'Supported Regions Policy' (2026-09-30); nothing meeting the criterion."
+    },
+    {
+      "id": "anthropic-supported-regions-2025-09:Q19",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "Heading, sub-heading, ownership sentence and two lists (2025-09-05); later captures identical in wording apart from list additions and the heading renamed 'Supported Regions Policy' (2026-09-30); nothing meeting the criterion."
+    },
+    {
+      "id": "anthropic-supported-regions-2026-11:Q01",
+      "ownStatus": "stated",
+      "packStatus": "stated",
+      "verdict": "confirmed",
+      "evidence": "Header 'Effective' 'Nov 12, 2026' (s-ant-regions-live; captures from 2026-10-23); captures 2026-10-13 and 2026-10-16 print 'Effective May 12, 2026'; capture 2026-10-08 20:12 prints no header date; PDF prints none. Version history effectiveDate 2026-11-12T20:20Z and no May 2026 entry. Note accurate."
+    },
+    {
+      "id": "anthropic-supported-regions-2026-11:Q03",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "Whole policy (header, two paragraphs, three cases, list) in s-ant-regions-live; PDF and captures 2026-10-08 20:12 to 2026-11-24 same wording except the header; no passage meeting the criterion (grep for commercial/terminat/law/govern/train/output/weapon/military/defen/surveil/chang finds none in the body)."
+    },
+    {
+      "id": "anthropic-supported-regions-2026-11:Q08",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "Whole policy (header, two paragraphs, three cases, list) in s-ant-regions-live; PDF and captures 2026-10-08 20:12 to 2026-11-24 same wording except the header; no passage meeting the criterion (grep for commercial/terminat/law/govern/train/output/weapon/military/defen/surveil/chang finds none in the body)."
+    },
+    {
+      "id": "anthropic-supported-regions-2026-11:Q09",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "Whole policy (header, two paragraphs, three cases, list) in s-ant-regions-live; PDF and captures 2026-10-08 20:12 to 2026-11-24 same wording except the header; no passage meeting the criterion (grep for commercial/terminat/law/govern/train/output/weapon/military/defen/surveil/chang finds none in the body)."
+    },
+    {
+      "id": "anthropic-supported-regions-2026-11:Q11",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "Whole policy (header, two paragraphs, three cases, list) in s-ant-regions-live; PDF and captures 2026-10-08 20:12 to 2026-11-24 same wording except the header; no passage meeting the criterion (grep for commercial/terminat/law/govern/train/output/weapon/military/defen/surveil/chang finds none in the body)."
+    },
+    {
+      "id": "anthropic-supported-regions-2026-11:Q12",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "Whole policy (header, two paragraphs, three cases, list) in s-ant-regions-live; PDF and captures 2026-10-08 20:12 to 2026-11-24 same wording except the header; no passage meeting the criterion (grep for commercial/terminat/law/govern/train/output/weapon/military/defen/surveil/chang finds none in the body)."
+    },
+    {
+      "id": "anthropic-supported-regions-2026-11:Q13",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "Whole policy (header, two paragraphs, three cases, list) in s-ant-regions-live; PDF and captures 2026-10-08 20:12 to 2026-11-24 same wording except the header; no passage meeting the criterion (grep for commercial/terminat/law/govern/train/output/weapon/military/defen/surveil/chang finds none in the body)."
+    },
+    {
+      "id": "anthropic-supported-regions-2026-11:Q14",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "Whole policy (header, two paragraphs, three cases, list) in s-ant-regions-live; PDF and captures 2026-10-08 20:12 to 2026-11-24 same wording except the header; no passage meeting the criterion (grep for commercial/terminat/law/govern/train/output/weapon/military/defen/surveil/chang finds none in the body)."
+    },
+    {
+      "id": "anthropic-supported-regions-2026-11:Q15",
+      "ownStatus": "stated",
+      "packStatus": "stated",
+      "verdict": "uncertain",
+      "evidence": "'are available only in the countries and regions listed below'; 'Any country or region not listed is unsupported. This includes:' and three cases. Quotes exact; paraphrase faithful; 185 places matches regions-lists.json.",
+      "issue": "Status agreed. The note's 'Forbids use outside the listed places…' is stronger than this text, which says the products 'are available only' in listed places and calls other use 'unsupported'; 'prohibits' is the word of Anthropic's post and 'forbids' fits the Usage Policy. Proposed note: 'Restricts availability to the listed places and classes as unsupported use by physical location, by place of incorporation or headquarters, and by majority ownership or control, whatever the user’s own location. The Usage Policy effective 12 November 2026 forbids access “in violation of our Supported Regions Policy” and links this page.'"
+    },
+    {
+      "id": "anthropic-supported-regions-2026-11:Q16",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "Nothing on termination; list heading set aside correctly."
+    },
+    {
+      "id": "anthropic-supported-regions-2026-11:Q17",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "Nothing on changes; 'Version history' link correctly treated as navigation."
+    },
+    {
+      "id": "anthropic-supported-regions-2026-11:Q18",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "Whole policy (header, two paragraphs, three cases, list) in s-ant-regions-live; PDF and captures 2026-10-08 20:12 to 2026-11-24 same wording except the header; no passage meeting the criterion (grep for commercial/terminat/law/govern/train/output/weapon/military/defen/surveil/chang finds none in the body)."
+    },
+    {
+      "id": "anthropic-supported-regions-2026-11:Q19",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "Whole policy (header, two paragraphs, three cases, list) in s-ant-regions-live; PDF and captures 2026-10-08 20:12 to 2026-11-24 same wording except the header; no passage meeting the criterion (grep for commercial/terminat/law/govern/train/output/weapon/military/defen/surveil/chang finds none in the body)."
+    },
+    {
+      "id": "xai-government-announcement-2025-07:Q01",
+      "ownStatus": "stated",
+      "packStatus": "stated",
+      "verdict": "confirmed",
+      "evidence": "Dateline 'July 14, 2025' (cap-s-xai-news-20250714182325); 'Jul 14, 2025' in the 2026-11-16 capture and the served page."
+    },
+    {
+      "id": "xai-government-announcement-2025-07:Q11",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "Whole announcement read; no weapons named."
+    },
+    {
+      "id": "xai-government-announcement-2025-07:Q12",
+      "ownStatus": "stated",
+      "packStatus": "stated",
+      "verdict": "confirmed",
+      "evidence": "'Custom models for national security and critical science applications available to specific customers.'; national security customers; $200M ceiling contract with the US Department of Defense. Quote exact; note keeps the ceiling distinct from an amount paid."
+    },
+    {
+      "id": "xai-government-announcement-2025-07:Q13",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "Whole announcement read."
+    },
+    {
+      "id": "xai-government-announcement-2025-07:Q14",
+      "ownStatus": "partly",
+      "packStatus": "partly",
+      "verdict": "confirmed",
+      "evidence": "Separate suite and purchasing route for US government customers, custom models, 'Models soon available in classified and other restricted environments'; no AUP named, no exception or other terms. Quotes exact."
+    },
+    {
+      "id": "xai-government-announcement-2025-07:Q17",
+      "ownStatus": "not-found",
+      "packStatus": "not-found",
+      "verdict": "confirmed",
+      "evidence": "Whole announcement read."
+    }
+  ],
+  "changes": [
+    {
+      "id": "anthropic-supported-regions-2025-09-changes-ownership-statement",
+      "verdict": "confirmed",
+      "evidence": "Post 'Updating restrictions of sales to unsupported regions', dated Sep 4, 2025, third body paragraph; quote exact. The summary correctly says the post names its Terms of Service, not this page. publisher_statement/explicit consistent."
+    },
+    {
+      "id": "anthropic-supported-regions-2025-09-changes-ownership-text",
+      "verdict": "confirmed",
+      "evidence": "cmp 2025-09-02 -> 2025-09-05: ownership sentence added, sub-heading gains a full stop, Ukraine entry changes in both lists; regions-lists.json shows no other addition or removal. Both quotes exact. document_comparison/inferred consistent; premises correct."
+    },
+    {
+      "id": "anthropic-supported-regions-2026-11-changes-statement",
+      "verdict": "confirmed",
+      "evidence": "s-ant-post-usage-2026-10, 'Clarifying our Supported Regions Policy'; paraphrase faithful to the following sentence. publisher_statement/explicit consistent.",
+      "issue": "Typographic only: the source prints a straight apostrophe (\"We've\", HTML &#x27;); the pack quote has a curly one (“We’ve”). Fix if quotes are meant to be character-exact; otherwise leave."
+    },
+    {
+      "id": "anthropic-supported-regions-2026-11-changes-text",
+      "verdict": "confirmed",
+      "evidence": "cmp 2026-10-08 07:07 -> 20:12 confirms the restructuring; the 07:07 API and Claude.ai lists are identical (185 each) and equal the 185-item single list (regions-lists.json records no change); the header date sequence (none on 10-08 20:12, May 12 on 10-13/10-16, Nov 12 from 10-23) confirmed. Quote exact.",
+      "issue": "Minor: the summary's 'It prints an effective date; the earlier versions print none' could add that the first capture of the new wording (2026-10-08 20:12) also prints none; premise 3 implies it without saying so."
+    }
+  ],
+  "supersedes": [
+    {
+      "newer": "anthropic-supported-regions-2025-09",
+      "older": "anthropic-supported-regions-2023-05",
+      "verdict": "confirmed",
+      "evidence": "Version history in s-ant-regions-live: entry d392c743 (effective 2025-09-04) has previousVersionId cd634bbe (2023-05-12, 'Supported countries and regions'). Ownership sentence absent on 2025-09-02, present on 2025-09-05."
+    },
+    {
+      "newer": "anthropic-supported-regions-2026-11",
+      "older": "anthropic-supported-regions-2025-09",
+      "verdict": "uncertain",
+      "evidence": "Version history: ec08a1e7 (2026-11-12) previousVersionId d392c743 (2025-09-04). Supersession confirmed.",
+      "issue": "The second evidence paraphrase attaches a 2026-11-25 observation ('that address answers HTTP 308') to the capture cap-s-ant-sc-20261008201228, which cannot show it; the 308 appears only as a preparer note on s-ant-regions-live and in no cached metadata. Proposed: limit the capture paraphrase to the new wording, and record the 308 as the preparer's dated retrieval observation on the source (or cache the redirect response). The supersession itself stands on the version history."
+    }
+  ],
+  "published": [
+    {
+      "text": "openai-genai-mil-2026-02",
+      "verdict": "confirmed",
+      "evidence": "Printed 'February 9, 2026'; earliest capture 2026-02-09 23:00. Printed and published kinds kept apart."
+    },
+    {
+      "text": "anthropic-supported-regions-2023-05",
+      "verdict": "confirmed",
+      "evidence": "Version history effectiveDate 2023-05-12T16:00Z; capture 2023-05-12 02:59 serves the page. Effective (version history) and attested (capture) kept as separate kinds.",
+      "issue": "Not verified offline that 2023-05-12 02:59 is the earliest capture. For the record: the capture precedes the version history's timestamp (16:00 UTC) by about 13 hours; immaterial at day precision."
+    },
+    {
+      "text": "anthropic-supported-regions-2025-09",
+      "verdict": "confirmed",
+      "evidence": "Version history 2025-09-04T16:00Z; post dated Sep 4, 2025 (quote exact); wording absent 2025-09-02, present 2025-09-05."
+    },
+    {
+      "text": "anthropic-supported-regions-2026-11",
+      "verdict": "confirmed",
+      "evidence": "Announcement 2026-10-08 (post 'Oct 8, 2026'), first attestation 2026-10-08 20:12, effective 2026-11-12 printed; three kinds distinguished in dateBasis.",
+      "issue": "Same apostrophe point as the changes-statement quote."
+    },
+    {
+      "text": "xai-government-announcement-2025-07",
+      "verdict": "confirmed",
+      "evidence": "Printed 'July 14, 2025'; earliest capture 2025-07-14 18:23."
+    }
+  ],
+  "texts": [
+    {
+      "id": "openai-genai-mil-2026-02",
+      "verdict": "confirmed",
+      "issue": "silentEdits confirmed: 2026-04-01 identical; 2026-11-15 and the served page differ only by the 'Loading…' placeholder. dates confirmed."
+    },
+    {
+      "id": "anthropic-supported-regions-2023-05",
+      "verdict": "correct",
+      "issue": "No silentEdits field, although the edition's wording changes across the captures read: the heading becomes 'Supported countries and regions: API' and the sentence adds 'commercial API' (by 2023-11-29); by 2024-05-10 the page is restructured ('Supported countries & regions', 'Commercial API access and Claude.ai', separate API and Claude.ai lists); list contents change (regions-lists.json). These are mentioned piecemeal in the Q03 set-aside and the Q15 paraphrase but not recorded on the text. Proposed: add a silentEdits entry listing these changes and stating that the cells read the 2023-05-12 capture. dates confirmed."
+    },
+    {
+      "id": "anthropic-supported-regions-2025-09",
+      "verdict": "correct",
+      "issue": "No silentEdits field, although the page heading changes from 'Supported countries & regions' (2025-09-05 to 2026-06-04) to 'Supported Regions Policy' (2026-09-30, 2026-10-08 07:07) and the lists grow from 175 to 185. Proposed: add a silentEdits entry. dates confirmed."
+    },
+    {
+      "id": "anthropic-supported-regions-2026-11",
+      "verdict": "correct",
+      "issue": "No silentEdits field; the header changes across captures (no header date on 2026-10-08 20:12; 'Effective May 12, 2026' on 10-13 and 10-16; 'Effective Nov 12, 2026' with Type/Audience from 10-23; 'Version history' link by 11-12). The facts are in the Q01 note, dates.printed.label and change premise 3, so this is a recording gap, not an error of fact. Proposed: add a silentEdits entry. dates confirmed (printed, effective and published kinds kept apart)."
+    },
+    {
+      "id": "xai-government-announcement-2025-07",
+      "verdict": "correct",
+      "issue": "silentEdits miscounts the renaming: the earliest capture has 'Grok for Government' in the title and 'Grok For Government' three times in the text (subtitle sentence, first paragraph, 'Under the umbrella of …'), four places in all; from 2025-10-12 all four read xAI (cmp shows three changed lines because title and subtitle fall on one line). Proposed: '(“Grok For Government” three times in the text); from the capture of 2025-10-12 the four places read …'. Also, the 'Jul 14, 2025' date form and the SpaceX Super Intelligence LLC footer already appear in the capture of 2026-11-16, not only in the page served on 2026-11-25 (the 2026-04-23 capture still prints 'July'). The same count error is in pack.md (silent-edits line for xAI)."
+    }
+  ],
+  "outsideScope": [
+    "regions-lists.mjs output is not byte-identical to the committed regions-lists.json (array formatting only; content identical). Either commit the script's own output or make the script format as committed, so the reproducibility check can be byte-level.",
+    "The 2023-05 Q15 note's statement about the 2024 Usage Policy and the 2025-09/2026-11 notes' 'links this page' rest on Pack 1 records; the quoted wording matches Pack 1 pack.json, but the link itself could not be checked from the cache here.",
+    "The version history's internalName for the current entry is 'Supported Regions Policy [2026-10-16]' (page data); not used by the pack and not evidence of a date, but consistent with the header edit between 13 and 23 October.",
+    "Anthropic's 2025-09-04 post locates the restriction in its Terms of Service; the 2025-09 cell note and change records keep this distinct correctly."
+  ]
+}

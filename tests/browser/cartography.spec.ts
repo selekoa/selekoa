@@ -266,7 +266,7 @@ test('mobile reduced-motion keyboard route returns to the exact chooser and pass
     page
       .getByLabel('Claims list')
       .locator(
-        '[data-claim-id]:not([data-claim-id^="lg-"]):not([data-claim-id^="fl-"]):not([data-claim-id^="cpo-"]):not([data-claim-id^="ab-"]):not([data-claim-id^="aib-"]):not([data-claim-id^="pp-"]):not([data-claim-id^="lg2-"]):not([data-claim-id^="mc-"])',
+        '[data-claim-id]:not([data-claim-id^="lg-"]):not([data-claim-id^="fl-"]):not([data-claim-id^="cpo-"]):not([data-claim-id^="ab-"]):not([data-claim-id^="aib-"]):not([data-claim-id^="pp-"]):not([data-claim-id^="lg2-"]):not([data-claim-id^="mc-"]):not([data-claim-id^="rt-"])',
       ),
     // 48 before week 4b, plus Anthropic's Frontier Compliance Framework
     // announcement, plus week 4c's eleven Anthropic control-structure
@@ -277,6 +277,7 @@ test('mobile reduced-motion keyboard route returns to the exact chooser and pass
     // (ab-), the 2026-10-31 AI in biology records (aib-) and the 2026-10-31
     // people records (pp-) are left out of this count, and so are the
     // 2026-11-01 second lab genealogy records (lg2-) and the 2026-11-03
-    // model-cards records (mc-).
+    // model-cards records (mc-) and the 2026-11-24 release-terms records
+    // (rt-).
   ).toHaveCount(64);
 });

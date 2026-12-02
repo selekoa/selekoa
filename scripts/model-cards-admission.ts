@@ -15,7 +15,12 @@
 // (map "held"), with the answers of 2026-11-05. Part 5 admits packs 4 and 5
 // (research/model-cards-4 and -5, prepared by Claude and checked by Codex in
 // one cross-family check) together, with the answers of 2026-11-10, and
-// applies the map's "corrections" to admitted cells (decision B).
+// applies the map's "corrections" to admitted cells (decision B). Part 6
+// admits the sixth pack (research/model-cards-6, prepared by Codex under
+// decision H9 and checked by Claude), corrected after the check in the pack
+// itself (research/model-cards-6/corrections.json), with the answers of
+// 2026-11-16; its check lists one finding per cell, and two of its cards
+// were read in Internet Archive captures.
 //
 //   pnpm tsx scripts/model-cards-admission.ts --part 1            write the records and the before-snapshot
 //   pnpm tsx scripts/model-cards-admission.ts --part 1 --check    compare with the stored records
@@ -45,7 +50,7 @@ const read = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
 const args = process.argv.slice(2);
 const check = args.includes('--check');
 const part = args.includes('--part') ? args[args.indexOf('--part') + 1] : '1';
-if (!['1', '2', '3', '4', '5'].includes(part))
+if (!['1', '2', '3', '4', '5', '6'].includes(part))
   throw new Error('Unknown part: ' + part);
 const mapFile = readdirSync('review').find((f) =>
   f.startsWith(`model-cards-admission-${part}-map-`),
@@ -123,6 +128,7 @@ const allowed: Record<string, string[]> = {
     'versionDate',
     'versionNote',
     'canonicalUrl',
+    'evidenceUrl',
     'archived',
   ],
   published: ['id', 'statement', 'time', 'qualification', 'passages'],
@@ -251,7 +257,16 @@ const packCards = new Map<string, Json>(
 const packSources = new Map<string, Json>(
   (pack.sources as Json[]).map((s) => [
     s.key,
-    { ...s, retrievedAt: String(s.retrievedAt).slice(0, 10) },
+    {
+      ...s,
+      retrievedAt: String(s.retrievedAt).slice(0, 10),
+      // The sixth pack lists the dataset's sources at the same address.
+      datasetSource:
+        s.datasetSource ??
+        (s.datasetSourceCandidates?.length === 1
+          ? s.datasetSourceCandidates[0]
+          : undefined),
+    },
   ]),
 );
 const cellOf = new Map<string, Json>(
@@ -267,35 +282,41 @@ const perQuote = new Map<string, Json>(
 // "direct" (Part B).
 const nested = (x: Json) => x.cellId === undefined;
 const itemOf = new Map<string, Json>(
-  crossCheck.items
-    ? Object.values(crossCheck.items as Json).map((x: Json) => {
-        if (!nested(x)) return [x.cellId, x];
-        const [cellId, y] = Object.entries(x as Json)[0] as [string, Json];
-        if (Object.keys(x).length !== 1 || y.cellId !== cellId)
-          throw new Error('Unexpected check item: ' + cellId);
-        const severity = (y.comparison ?? y.direct)?.severity;
-        if (!severity) throw new Error('No severity: ' + cellId);
-        return [
-          cellId,
-          {
-            number: y.item,
+  Array.isArray(crossCheck)
+    ? // Part 6: one finding per cell, numbered, with the adjudicated verdict.
+      (crossCheck as Json[]).map((x) => [
+        x.id,
+        { number: x.n, cellId: x.id, outcome: x.verdict },
+      ])
+    : crossCheck.items
+      ? Object.values(crossCheck.items as Json).map((x: Json) => {
+          if (!nested(x)) return [x.cellId, x];
+          const [cellId, y] = Object.entries(x as Json)[0] as [string, Json];
+          if (Object.keys(x).length !== 1 || y.cellId !== cellId)
+            throw new Error('Unexpected check item: ' + cellId);
+          const severity = (y.comparison ?? y.direct)?.severity;
+          if (!severity) throw new Error('No severity: ' + cellId);
+          return [
             cellId,
-            outcome: severity === 'agree' ? 'agree' : severity,
-          },
-        ];
-      })
-    : [...(crossCheck.partA as Json[]), ...(crossCheck.partB as Json[])].map(
-        (x: Json) => [
-          x.cell,
-          {
-            number: x.item,
-            cellId: x.cell,
-            outcome: String(x.comparison ?? x.result).startsWith('agree')
-              ? 'agree'
-              : String(x.comparison ?? x.result),
-          },
-        ],
-      ),
+            {
+              number: y.item,
+              cellId,
+              outcome: severity === 'agree' ? 'agree' : severity,
+            },
+          ];
+        })
+      : [...(crossCheck.partA as Json[]), ...(crossCheck.partB as Json[])].map(
+          (x: Json) => [
+            x.cell,
+            {
+              number: x.item,
+              cellId: x.cell,
+              outcome: String(x.comparison ?? x.result).startsWith('agree')
+                ? 'agree'
+                : String(x.comparison ?? x.result),
+            },
+          ],
+        ),
 );
 // Cards the maintainer held (part 4): exactly the pack's held cards; they
 // and their cells are not admitted.
@@ -356,7 +377,7 @@ function evidenceRow(
   const verdict = item?.comparison?.verdict ?? item?.outcome;
   const dirOfCard = dirOf.get(cardId) ?? dir;
   const matched = v?.found
-    ? `The quotation (${words(quote)} words) matched the card’s text retrieved for the candidate pack on ${s.retrievedAt} (SHA-256 ${s.sha256}) ${map.matchedAgain ?? 'and again on 2026-11-03 in a fresh retrieval with the same SHA-256'}.${v.textLayer ? ` It was matched in the raw reading order of the PDF text (${v.textLayer}), because the default text layer interleaves the printed lines.` : ''}`
+    ? `The quotation (${words(quote)} words) matched the card’s text retrieved for the candidate pack on ${s.retrievedAt} (SHA-256 ${s.sha256}) ${map.matchedAgain ?? 'and again on 2026-11-03 in a fresh retrieval with the same SHA-256'}.${v.textLayer && v.textLayer !== map.defaultTextLayer ? (map.defaultTextLayer ? ` It was matched in the second text layer (${v.textLayer}), because it does not run continuously in the first (${map.defaultTextLayer}).` : ` It was matched in the raw reading order of the PDF text (${v.textLayer}), because the default text layer interleaves the printed lines.`) : ''}`
     : `The quotation (${words(quote)} words) matched the card’s text retrieved for the candidate pack on ${earlier.date} (SHA-256 ${s.sha256}). ${earlier.reason}`;
   const note = [
     `Candidate pack passage, model cards compared (${dirOfCard}).`,
@@ -366,7 +387,9 @@ function evidenceRow(
       ? 'Abridged quotation: the ellipsis marks omitted words, so it is not one continuous string.'
       : '',
     p.link
-      ? `Edition identified by link annotation: the hyperlink on these words points to ${p.link}. The quotation check cannot verify a link; the drafting pass read its target on ${map.linkReadOn ?? '2026-11-02'}${linkConfirmed.has(cardId) ? `, and the cross-family check of ${checkDate} read and confirmed it` : ''} (maintainer decision 4a of 2026-11-03).`
+      ? map.linkText
+        ? `Edition identified by link annotation: the hyperlink on these words points to ${p.link}. ${map.linkText} (Maintainer decision 4a of 2026-11-03.)`
+        : `Edition identified by link annotation: the hyperlink on these words points to ${p.link}. The quotation check cannot verify a link; the drafting pass read its target on ${map.linkReadOn ?? '2026-11-02'}${linkConfirmed.has(cardId) ? `, and the cross-family check of ${checkDate} read and confirmed it` : ''} (maintainer decision 4a of 2026-11-03).`
       : '',
     item
       ? item.status === 'excluded'
@@ -391,8 +414,18 @@ function evidenceRow(
     verification: 'machine_checked',
     checkedAt: v?.found ? (map.checkedAt ?? '2026-11-03') : earlier.date,
     note,
-    retrievalRoute: 'direct',
+    ...routeOf(sourceId),
   };
+}
+
+/** Read directly from the publisher, unless the expression read is an archive capture (schema 2.15 has no route for that). */
+function routeOf(sourceId: string): Json {
+  const row =
+    added.sources.find((r) => r.id === sourceId) ??
+    existing('sources', sourceId);
+  return String(row?.evidenceUrl ?? '').startsWith('https://web.archive.org/')
+    ? {}
+    : { retrievalRoute: 'direct' };
 }
 
 /** Citations of framework editions already in the dataset. */
@@ -494,7 +527,9 @@ function admitCards() {
     keysOk('source', src, cardId);
     const earlier = earlierMatch[cardId];
     const version = [
-      `Retrieved for the candidate pack on ${s.retrievedAt} (SHA-256 ${s.sha256}) directly from the publisher’s host${s.finalUrl && s.finalUrl !== s.url ? `; the request redirected to ${s.finalUrl}` : ''}.`,
+      String(s.finalUrl ?? '').startsWith('https://web.archive.org/')
+        ? `Retrieved for the candidate pack on ${s.retrievedAt} (SHA-256 ${s.sha256}) from the Internet Archive capture ${s.finalUrl}.`
+        : `Retrieved for the candidate pack on ${s.retrievedAt} (SHA-256 ${s.sha256}) directly from the publisher’s host${s.finalUrl && s.finalUrl !== s.url ? `; the request redirected to ${s.finalUrl}` : ''}.`,
       earlier
         ? earlier.sourceNote
         : (map.retrievedAgain ??
@@ -545,7 +580,7 @@ function admitCards() {
       ...(src.versionDate ? { versionDate: src.versionDate } : {}),
       version,
       canonicalUrl: src.canonicalUrl ?? s.url,
-      evidenceUrl: s.url,
+      evidenceUrl: src.evidenceUrl ?? s.url,
       language: 'en',
       ...(src.archived
         ? { archivedUrl: src.archived.url, archivedAt: src.archived.at }
@@ -799,6 +834,7 @@ function admitCells() {
     added[n].find((r) => r.id === id) ?? existing(n, id);
   const applied = new Set<string>();
   let emptyNotes = 0;
+  let emptyStatedNotes = 0;
   for (const packCell of pack.cells as Json[]) {
     if (held.has(packCell.card)) continue;
     const cellId = `${packCell.card}:${packCell.question}`;
@@ -810,6 +846,17 @@ function admitCells() {
     if (map.emptyNote && cell.status === 'not-found' && !cell.note?.trim()) {
       cell.note = map.emptyNote;
       emptyNotes += 1;
+    }
+    // A stated cell the pack left without a note takes its question's
+    // sentence from the map (map "emptyStatedNotes", part 6).
+    if (
+      map.emptyStatedNotes &&
+      cell.status === 'stated' &&
+      !cell.note?.trim()
+    ) {
+      cell.note = map.emptyStatedNotes[cell.question];
+      if (!cell.note) throw new Error('No sentence for ' + cellId);
+      emptyStatedNotes += 1;
     }
     // Exact replacements in a cell's note, each of which must apply.
     for (const [from, to] of (map.noteEdits?.[cellId] ?? []) as string[][]) {
@@ -892,7 +939,9 @@ function admitCells() {
       : '';
     const decision = o?.decision
       ? `Maintainer decision ${o.decision} of ${decidedOn}.`
-      : '';
+      : cell.correction
+        ? `${map.correctionText} (${cell.correction}${cell.draftStatus ? `; drafted as ${String(cell.draftStatus).replace('-', ' ')}` : ''}).`
+        : '';
     const attributes = (status?: string) => ({
       provision: {
         kind: cardFacetKind,
@@ -992,7 +1041,7 @@ function admitCells() {
         verification: 'machine_checked',
         checkedAt: item ? checkDate : pack.checkDate,
         note: `Absence recorded for the model-cards candidate pack (${dirOf.get(cell.card) ?? dir}) on ${pack.checkDate} ${map.absenceBy ?? 'by an automated research assistant and audited in a fresh context by the same model family'}.${checked} No human editorial review.`,
-        retrievalRoute: 'direct',
+        ...routeOf(sourceId),
       });
       addOnce('claims', {
         id,
@@ -1015,6 +1064,10 @@ function admitCells() {
       });
     } else throw new Error(`Unknown status ${cell.status}: ${cellId}`);
   }
+  if (map.emptyStatedNotes && emptyStatedNotes !== map.emptyStatedNoteCount)
+    throw new Error(
+      `${emptyStatedNotes} stated cells without a note, not ${map.emptyStatedNoteCount}`,
+    );
   if (map.emptyNote && emptyNotes !== map.emptyNoteCount)
     throw new Error(
       `${emptyNotes} absences without a note, not ${map.emptyNoteCount}`,
@@ -1165,6 +1218,7 @@ if (check) {
     writeFileSync(path, JSON.stringify(value, null, 2) + '\n');
   execFileSync('pnpm', ['prettier', '--write', ...Object.keys(outputs)], {
     stdio: 'ignore',
+    shell: process.platform === 'win32',
   });
   console.log(
     `Added ${names.map((n) => `${added[n].length} ${n}`).join(', ')}; changed ${names.map((n) => `${changed[n].size} ${n}`).join(', ')}.`,

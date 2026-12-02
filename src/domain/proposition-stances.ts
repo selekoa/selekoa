@@ -9,6 +9,7 @@
 import type { Dataset, Register, ThoughtRole, Tier } from './schema';
 import {
   authorKey,
+  bylineNames,
   propositionsView,
   recordDates,
   registerLabels,
@@ -146,9 +147,11 @@ export function propositionStances(
   const rows = groups.flatMap((g) => g.propositions.flatMap((p) => p.rows));
   // Authors: each name on a text's own byline, joined by the same key as
   // the rest of the site ("Eliezer S. Yudkowsky" and "Eliezer Yudkowsky").
+  // The mark of a cut-short list ("and others") stays on the row's byline
+  // and is not an author.
   const byKey = new Map<string, { names: string[]; rows: StanceRow[] }>();
   for (const r of rows)
-    for (const name of r.bylines) {
+    for (const name of bylineNames(r.bylines)) {
       const key = authorKey(name);
       const held = byKey.get(key) ?? { names: [], rows: [] };
       byKey.set(key, held);

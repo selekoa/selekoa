@@ -5,6 +5,10 @@
  */
 export const pageCode: Record<string, string[]> = {
   about: ['About'],
+  // The three hubs (src/ui/HubPage.tsx).
+  governance: ['HubPage'],
+  ideas: ['HubPage'],
+  institutions: ['HubPage'],
   search: ['Search'],
   dossier: ['Dossier'],
   person: ['PersonPage'],
@@ -18,6 +22,10 @@ export const pageCode: Record<string, string[]> = {
   stances: ['PropositionStances'],
   year: ['Chronicle'],
   years: ['Chronicle'],
+  people: ['PeopleIndex'],
+  // The complete A–Z lists (src/ui/RecordIndex.tsx).
+  organisations: ['RecordIndex'],
+  'documents-index': ['RecordIndex'],
   // A question is a guided reading or a question starter.
   question: ['QuestionStarter', 'ResearchPath'],
   reading: ['QuestionStarter', 'ResearchPath'],
@@ -32,7 +40,12 @@ export const pageCodeById: Record<string, string[]> = {
   'control/side-by-side': ['ControlTimelines'],
   'compare/model-cards': ['ModelCards'],
   'compare/laws-compared': ['LawsCompared'],
+  'compare/model-release-terms': ['ReleaseTerms'],
   'predictions/predictions-on-record': ['Predictions'],
+  'labs/people-and-labs': ['PeopleAndLabs'],
+  'kinds/technical-history': ['KindsOfAi'],
+  'guide/kinds-of-ai': ['KindsOfAiGuide'],
+  'papers/key-papers': ['KeyPapers'],
 };
 
 /** The page code of a path, by name. */
@@ -53,6 +66,7 @@ export const propositionModules: Record<string, string> = {
   'risk-debate': 'src/reading/risk-debate.ts',
   'yudkowsky-arguments': 'src/reading/yudkowsky-arguments.ts',
   'machine-succession': 'src/reading/machine-succession.ts',
+  'philosophy-of-ai': 'src/reading/philosophy-of-ai.ts',
   'economics-of-machine-intelligence': 'src/reading/economics.ts',
   'orbital-compute-arguments': 'src/reading/orbital-compute.ts',
   'ai-bio-arguments': 'src/reading/ai-bio-arguments.ts',

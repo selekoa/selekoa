@@ -2,7 +2,8 @@ import { StrictMode } from 'react';
 import type { Dataset } from './domain/schema';
 import type { CollectionIndex } from './domain/collection-index';
 import { createRoot, hydrateRoot } from 'react-dom/client';
-import App from './App';
+import App, { loadWorkspace } from './App';
+import { pages } from './ui/page-modules';
 import { legacyHashPath, normalisePath } from './domain/addresses';
 import { currentAddress } from './ui/location';
 import {
@@ -11,7 +12,7 @@ import {
   provideRecords,
   repositoryOf,
 } from './ui/records';
-import { corePath, unpackSlice } from './domain/slices';
+import { corePath, drawnApart, unpackSlice } from './domain/slices';
 import facts from 'virtual:site-facts';
 import { indexSearchSource, provideSearch } from './ui/search-source';
 import { noteLinks, pageFailed } from './ui/page-failure';
@@ -120,11 +121,24 @@ const app = (address: string) => (
 // inspected claim. Any other page (the start page reached by an earlier hash
 // address, the not-found page, or the development server's empty page) is
 // drawn afresh.
+//
+// A dossier's map is not what its path's page draws (the dossier): it is
+// drawn afresh from its own slice, once the workspace, the map's code and
+// the slice have loaded, and the built dossier stays in view until then
+// (src/domain/slices.ts, `drawnApart`).
 const path = normalisePath(window.location.pathname);
-if (root.dataset.path === path) {
+const built = root.dataset.path === path;
+if (built && !drawnApart(currentAddress())) {
   holdClicks();
   hydrateRoot(root, app(path), options);
-} else createRoot(root, options).render(app(currentAddress()));
+} else if (built)
+  void Promise.all([loadWorkspace(), pages.Network.preload()])
+    .catch(() => {})
+    .then(draw);
+else draw();
+function draw() {
+  createRoot(root, options).render(app(currentAddress()));
+}
 
 /**
  * A button or disclosure summary pressed on a built page before the page

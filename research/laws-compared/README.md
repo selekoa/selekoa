@@ -6,6 +6,8 @@ Admitted in two parts: the effect rule of New York Chapter 699 on 2026-11-04 (re
 
 It is a candidate research pack outside application data. It was machine-prepared and audited by the same model family (Claude), checked by another family (Codex, 2026-11-02) and adjudicated on branch `laws-compared-apply`; nothing in it is editorially accepted or human-reviewed. It changes nothing in `data/`, the application, the schema or any release. The review note is [`review/laws-compared-pack-2026-11-02.md`](../../review/laws-compared-pack-2026-11-02.md).
 
+**Second round (2026-11-19).** Korea, Japan, China's deep-synthesis and algorithmic-recommendation provisions and Colorado are read in a separate candidate pack, [round-2/](round-2/README.md), with its blind cross-family brief in [cross-family-brief-2026-11-19/](cross-family-brief-2026-11-19/00-start.md). It uses this folder's questions and draft format and changes nothing here.
+
 ## Files
 
 - [scope.md](scope.md): question, unit of record, rows and rules, written before drafting.

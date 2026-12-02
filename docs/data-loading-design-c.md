@@ -22,8 +22,11 @@ items, 1,037 sources, 1,202 entities, 4,294 pre-rendered pages.
    `?section=`, `?claim=`, start-page links and old hash forms keep working.
 4. **Unchanged:** exports, research starters, release files,
    `pnpm release --check`, reading without scripts.
-5. **Hosting:** at most 20,000 files and 25 MiB per file; the 15,000-file
-   budget in `scripts/prerender.ts` stays. New hashed files go under
+5. **Hosting:** at most 20,000 files per site on Cloudflare Pages' free plan
+   (100,000 on paid plans) and 25 MiB per file, as checked 2026-11-18; the
+   file budget in `scripts/prerender.ts` (15,000 when this design was
+   written, 18,000 since 2026-11-18, a margin of 2,000 under the free-plan
+   limit) stays. New hashed files go under
    `/assets/` (immutable rule already present). Any unhashed file gets an
    explicit `public/_headers` rule.
 
@@ -190,6 +193,11 @@ Two kinds of shared value need care:
   processors; spread over threads, with reads of the core not noted and a
   page drawn once for both widths when no width query differs, it takes
   about 36 s (`review/data-loading-c3-2026-10-30.md`, "Build time").
+- **Values the build computes for itself**, such as the whole collection
+  index that slices take their entries from, are computed with `untraced`
+  (`src/prerender/trace.ts`): their reads count for no page, whichever page
+  is being drawn when they are first needed
+  (`review/interface-stances-slice-2026-11-18.md`).
 
 Workspace-level values computed from every record (`years`, `latestCheck`,
 topic counts) come from `virtual:site-facts` (c1).
@@ -211,8 +219,11 @@ topic counts) come from `virtual:site-facts` (c1).
   `slices/map/dossier/<id>.json` and `slices/map/person/<id>.json`, the
   positions of the map centred on each organisation and person as its page
   draws it, keyed by the records drawn (`layoutKey` in `src/ui/layout.ts`).
-  They are not slices: records stay in the page's slice or the whole
-  records.
+  From 2026-11-18 a dossier's file also holds its map's slice (section
+  3c). From 2026-11-28 a person's positions are written into the person
+  page's own slice (`slices/person/<id>.json`, field `layouts`) and
+  `slices/map/person/` is gone: one file per person instead of two, to keep
+  `dist/` under the file budget (held persons admission).
 - **Headers.** Slices are not hashed (a page must find the next page's slice by
   its path), so they get one rule: `/slices/*  Cache-Control: no-cache`, as
   pages have. Pages and slices change together on a deploy.
@@ -270,7 +281,8 @@ is replaced by the records chunk, before hydration as after it.
 whole), the core, the slice with its collection index entries and, for
 `?inspect=`, the bucket before `hydrateRoot`, so the first render
 reads what the build's check rendered. The build checks every page; the
-unit test (`src/prerender/hydration.test.ts`) checks a sample of every page
+unit test (`src/prerender/hydration-suite.ts`, run as
+`hydration-1.test.ts` to `hydration-3.test.ts`) checks a sample of every page
 type, the same pages with three other pages' slices held as well, and claim
 panels drawn from their buckets.
 
@@ -412,8 +424,9 @@ records its slice does not hold):
    tabs, selects, fields, buttons such as Close, map and timeline switches,
    exports and research starters (`src/ui/hold-until-records.ts`).
 2. Links to addresses without a slice: the start page (`/`); any query other
-   than `inspect` (a section, an edition, a bookmarked claim, a dossier's
-   map); the explorer's search and timeline addresses (`/explore#…`).
+   than `inspect` (a section, an edition, a bookmarked claim; a dossier's
+   map has its own slice from 2026-11-18, section 3c); the explorer's
+   search and timeline addresses (`/explore#…`).
 3. Records without a page of their own, drawn as buttons rather than links
    (such as an organisation in the explorer, which becomes its focus).
 4. On the search page: the claim panel and any change of page that is not a
@@ -424,6 +437,44 @@ records its slice does not hold):
 
 Once the whole records are held, every change of page is made in place, as
 before c5.
+
+## 3c. A dossier's map (2026-11-18)
+
+Backlog I4; record: `review/interface-dossier-map-phone-2026-11-18.md`.
+`/dossier/<id>?view=map` loaded the whole records before it answered (about
+27 s to interactive on the phone profile). It now has a slice of its own.
+
+- **Traced from its address.** The build draws each dossier's map address
+  (`sliceAddresses` in `src/prerender/render.tsx`) as it draws a page, as
+  built and in the browser at both widths, and checks the drawings from the
+  slice alone against the whole dataset, like any page's slice. The map's
+  canvas and drawing layer are drawn in effects, which the renderer does not
+  run; they read only fields the drawing itself reads (names, types, short
+  names, stages and, for a line of one claim, the hover text computed with
+  the drawing, `claimTexts` in `src/ui/Network.tsx`), or the relation core.
+  A field read only in such an effect would be missing from the slice. The
+  renderer gives Sigma an empty stand-in for the WebGL constants it reads
+  when its modules load.
+- **One file.** The slice is written into the file of the map's stored
+  layout, `slices/map/dossier/<id>.json` (`mapSlicePath`), which then holds
+  the packed slice and its `layouts`, so the deployment gains no file (it
+  was within 60 files of the then 15,000-file budget). The map reads its layouts
+  from the same fetch (`src/ui/fetched-parts.ts`). A map opened from the
+  whole records (the Map button) fetches the same file and reads only its
+  layouts.
+- **Drawn afresh, not taken over.** The page built at the path is the
+  dossier, so the browser does not hydrate it at a map address
+  (`drawnApart`): it loads the workspace, the map's code and the slice, then
+  draws the address with `createRoot`, the built dossier staying in view
+  until then. A link or a step back to a map address mounts the workspace at
+  the whole address (`src/ui/page-visits.ts`).
+- **Preload.** A dossier's HTML chooses its preload by a short script in
+  the head: the map file at `?view=map`, the dossier's slice otherwise.
+  The dossier page measured the same with the script as with the written
+  link.
+- **Input.** The map's zoom and Fit buttons act at once (`data-in-page`);
+  any other input (filters, the claim groups, Claims and Timeline) loads
+  the whole records first, as on other pages drawn from slices.
 
 ## 4. Consumers and their migration
 
@@ -466,7 +517,8 @@ records chunk while it is loaded) and the data files of a sample page (slice,
 bucket, search facets). Limits sit about 5–10% above each stage's result; a
 stage lowers them, and raising one is a commit of its own.
 
-**Hydration identity** (`src/prerender/hydration.test.ts`): for a sample of
+**Hydration identity** (`src/prerender/hydration-suite.ts`, run as
+`hydration-1.test.ts` to `hydration-3.test.ts`): for a sample of
 every page type, render the page with the full dataset and with what the
 browser holds at hydration (`browserData(path)`: c0 the records chunk for every
 page but the start page; c1 nothing for `/search`; c2 the slice), and require

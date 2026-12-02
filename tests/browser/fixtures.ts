@@ -1,4 +1,9 @@
-import { test as base, type BrowserContext } from '@playwright/test';
+import {
+  test as base,
+  expect,
+  type BrowserContext,
+  type Locator,
+} from '@playwright/test';
 
 /**
  * Analytics hosts the production build may load (see analyticsTag in
@@ -48,7 +53,7 @@ export const test = base.extend({
   },
 });
 
-export { expect } from '@playwright/test';
+export { expect };
 export type { Page } from '@playwright/test';
 
 /**
@@ -58,3 +63,28 @@ export type { Page } from '@playwright/test';
  * that task is done, not a size budget.
  */
 export const MAP_FIRST_DRAW_TIMEOUT = 60_000;
+
+/**
+ * A search result group with every hit listed. A group shows its first 20
+ * hits and a “Show all” button; which hits make the first 20 depends on
+ * ranking across the whole corpus, so a test that looks for one record
+ * expands the group first rather than relying on its rank (whistleblower,
+ * 2026-11-20). Whether the button appears is itself a corpus fact. Call it
+ * once the search status names the query: earlier results stay in view
+ * while a new query is looked up.
+ */
+export async function allHits(group: Locator) {
+  const more = group.getByRole('button', { name: /^Show all/ });
+  const hits = group.locator(':scope > ol > li');
+  // The full list holds as many hits as the group's heading counts.
+  await expect(async () => {
+    if (await more.count()) await more.click({ timeout: 5_000 });
+    const total = Number(
+      await group.locator('h2 .search-count').textContent({ timeout: 5_000 }),
+    );
+    expect(total).toBeGreaterThan(0);
+    await expect(more).toHaveCount(0, { timeout: 1_000 });
+    await expect(hits).toHaveCount(total, { timeout: 1_000 });
+  }).toPass();
+  return group;
+}

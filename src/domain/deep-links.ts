@@ -1,6 +1,7 @@
+import { recordIndexIds, recordIndexPaths } from '../reading/record-index-page';
 import type { Dataset } from './schema';
 import { researchPaths } from './research-path';
-import { documentHistories } from '../reading/frontier-safety-frameworks';
+import { documentHistoryFrames } from '../reading/frontier-safety-frameworks-frame';
 import { frameworkComparison } from '../reading/framework-comparison';
 import { comparisonFacets, facetById } from './framework-comparison';
 import { frameworkVersions } from './versions';
@@ -11,12 +12,21 @@ import {
   lawsComparedEarlierTexts,
   lawsComparedId,
 } from '../reading/laws-compared-page';
+import { releaseTermsId } from '../reading/release-terms-page';
+import { releaseTermsFrame } from '../reading/release-terms-frame';
+import {
+  releaseTermsFacetsFor,
+  releaseTermsKindsCompared,
+} from './release-terms-questions';
 import { predictionsId } from '../reading/predictions-page';
-import { controlStructures } from '../reading/control-structures';
+import { peopleAndLabsId } from '../reading/people-and-labs-page';
+import { kindsOfAiId } from '../reading/kinds-of-ai-page';
+import { keyPapersId } from '../reading/key-papers-page';
+import { controlStructureFrames } from '../reading/control-structures-frame';
 import { controlTimelinesId } from '../reading/control-timelines-page';
-import { commitmentCollections } from '../reading/commitments';
+import { commitmentFrames } from '../reading/commitments-frame';
 import { guideIds } from '../reading/guides';
-import { questionStarters } from '../reading/self-governance';
+import { questionStarterFrames } from '../reading/self-governance-frame';
 import { propositionFrames } from '../reading/proposition-frames';
 import { parseYearPageId } from './chronicle-index';
 import {
@@ -78,6 +88,10 @@ export function resolveReference(
   }
   if (ref === '/about') return { target: { kind: 'about' }, notice: null };
   if (ref === '/years') return { target: { kind: 'years' }, notice: null };
+  if (ref === '/people') return { target: { kind: 'people' }, notice: null };
+  for (const id of recordIndexIds)
+    if (ref === recordIndexPaths[id])
+      return { target: { kind: 'index', id }, notice: null };
   if (ref === '/stances') return { target: { kind: 'stances' }, notice: null };
   const invalid = {
     target: null,
@@ -113,13 +127,15 @@ export function resolveReference(
         ? cardFacets
         : question[1] === lawsComparedId
           ? lawFacets
-          : comparisonFacets
+          : question[1] === releaseTermsId
+            ? releaseTermsFacetsFor(releaseTermsKindsCompared)
+            : comparisonFacets
       ).find((f) => facetSlug(f.id) === question[2])
     : undefined;
   if (question && !facetPage) return invalid;
   const match = question
     ? [ref, 'compare', question[1], question[3]]
-    : /^\/(claim|dossier|reading|question|documents|compare|document|person|control|commitments|guide|propositions|predictions|stances|year)\/([^/?]+)(?:\?(.*))?$/.exec(
+    : /^\/(claim|dossier|reading|question|documents|compare|document|person|control|commitments|guide|propositions|predictions|labs|kinds|papers|stances|year)\/([^/?]+)(?:\?(.*))?$/.exec(
         ref,
       );
   if (!match) return invalid;
@@ -138,7 +154,8 @@ export function resolveReference(
         ? []
         : kind === 'compare' && id === modelCardsId
           ? ['developer', 'inspect']
-          : kind === 'compare' && id === lawsComparedId
+          : kind === 'compare' &&
+              (id === lawsComparedId || id === releaseTermsId)
             ? ['edition', 'inspect']
             : kind === 'compare'
               ? ['facet', 'edition', 'frameworks', 'inspect']
@@ -168,7 +185,7 @@ export function resolveReference(
   const inspect = params.get('inspect') ?? undefined;
   if (inspect && !hasClaim(inspect)) return invalid;
   if (kind === 'documents')
-    return documentHistories.some((d) => d.id === id)
+    return documentHistoryFrames.some((d) => d.id === id)
       ? { target: { kind, id, inspect }, notice: null }
       : invalid;
   if (kind === 'compare' && id === modelCardsId) {
@@ -187,16 +204,40 @@ export function resolveReference(
         }
       : invalid;
   }
-  if (kind === 'compare' && id === lawsComparedId) {
-    // An earlier text in place of a column's latest (New York as signed).
+  // Laws compared and Model release terms compared: the table and a page
+  // per question. Laws compared may show an earlier text in place of a
+  // column's latest (New York as signed); release terms an earlier text of
+  // any family, at most one per family, in the table's order.
+  if (kind === 'compare' && (id === lawsComparedId || id === releaseTermsId)) {
     const edition = params.get('edition') ?? undefined;
-    return !edition || lawsComparedEarlierTexts.includes(edition)
+    const editions = edition?.split(',') ?? [];
+    const earlier = releaseTermsFrame.columns.flatMap((c) =>
+      c.texts.slice(0, -1),
+    );
+    const valid =
+      id === lawsComparedId
+        ? editions.length < 2 &&
+          editions.every((e) => lawsComparedEarlierTexts.includes(e))
+        : editions.every(
+            (e, i) =>
+              earlier.includes(e) &&
+              (i === 0 ||
+                earlier.indexOf(editions[i - 1]) < earlier.indexOf(e)) &&
+              !editions.some(
+                (other) =>
+                  other !== e &&
+                  releaseTermsFrame.columns.some(
+                    (c) => c.texts.includes(e) && c.texts.includes(other),
+                  ),
+              ),
+          );
+    return valid
       ? {
           target: {
             kind,
             id,
             facet: facetPage?.id,
-            ...(edition ? { editions: [edition] } : {}),
+            ...(edition ? { editions } : {}),
             inspect,
           },
           notice: null,
@@ -243,12 +284,12 @@ export function resolveReference(
       : invalid;
   }
   if (kind === 'control')
-    return controlStructures.some((d) => d.id === id) ||
+    return controlStructureFrames.some((d) => d.id === id) ||
       id === controlTimelinesId
       ? { target: { kind, id, inspect }, notice: null }
       : invalid;
   if (kind === 'commitments')
-    return commitmentCollections.some((d) => d.id === id)
+    return commitmentFrames.some((d) => d.id === id)
       ? { target: { kind, id, inspect }, notice: null }
       : invalid;
   if (kind === 'guide')
@@ -257,6 +298,18 @@ export function resolveReference(
       : invalid;
   if (kind === 'predictions')
     return id === predictionsId
+      ? { target: { kind, id, inspect }, notice: null }
+      : invalid;
+  if (kind === 'labs')
+    return id === peopleAndLabsId
+      ? { target: { kind, id, inspect }, notice: null }
+      : invalid;
+  if (kind === 'kinds')
+    return id === kindsOfAiId
+      ? { target: { kind, id, inspect }, notice: null }
+      : invalid;
+  if (kind === 'papers')
+    return id === keyPapersId
       ? { target: { kind, id, inspect }, notice: null }
       : invalid;
   if (kind === 'propositions' || kind === 'stances')
@@ -285,7 +338,7 @@ export function resolveReference(
   const section = params.get('section') ?? undefined;
   const claim = params.get('claim') ?? undefined;
   // A question starter has sections but no reading position.
-  const starter = questionStarters.find((s) => s.id === id);
+  const starter = questionStarterFrames.find((s) => s.id === id);
   if (starter)
     return claim || (section && !starter.sections.some((s) => s.id === section))
       ? invalid

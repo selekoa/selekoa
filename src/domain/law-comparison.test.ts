@@ -33,6 +33,8 @@ import { frontierFrameworksAndLaw as frameworksAndLaw } from '../reading/framewo
 import pack from '../../research/laws-compared/pack.json';
 import questions from '../../research/laws-compared/questions.json';
 import map from '../../review/laws-compared-admission-2-map-2026-11-05.json';
+import pack2 from '../../research/laws-compared/round-2/pack.json';
+import map3 from '../../review/laws-compared-admission-3-map-2026-11-20.json';
 
 const data = repository.data;
 const view = lawsComparedView(data, lawsCompared);
@@ -43,6 +45,7 @@ const issues = (d: Dataset) => {
   return result.success ? [] : result.error.issues.map((i) => i.message);
 };
 const rows = map.rows as Record<string, string>;
+const rows2 = map3.rows as Record<string, string>;
 const cellAt = (d: Dataset, id: string) => d.claims.find((c) => c.id === id)!;
 
 describe('laws compared (schema 2.31)', () => {
@@ -61,17 +64,30 @@ describe('laws compared (schema 2.31)', () => {
         (cell.claim && corrected[cell.claim.id]) || c.status,
       );
     }
-    expect(cells).toHaveLength(150 - 5 - 1);
-    expect(
-      view.claimIds
-        .filter(
-          (id) =>
-            !lawsCompared.columns.some((c) => c.standingClaimIds.includes(id)),
-        )
-        .sort(),
-    ).toEqual(
-      [...cells.map((c) => c.id), 'lc-ny-ch699-effect-computed'].sort(),
+    // The second round (2026-11-20): deep synthesis Q06 was held and
+    // decided partly (decision 12).
+    expect(pack2.cells).toHaveLength(90);
+    for (const c of pack2.cells) {
+      const cell = view.cell(rows2[c.instrument], 'L.' + c.question);
+      expect(cell.status).toBe(
+        (c as { held?: { preparerStatus: string } }).held
+          ? map3.decided[c.id as keyof typeof map3.decided].status
+          : c.status,
+      );
+    }
+    expect(cells).toHaveLength(150 - 5 - 1 + 90 - 5);
+    // The second round's columns show their standing by their own Q10 and
+    // Q11 cells, so the standing records overlap the cells.
+    expect([...view.claimIds].sort()).toEqual(
+      [
+        ...new Set([
+          ...cells.map((c) => c.id),
+          'lc-ny-ch699-effect-computed',
+          ...lawsCompared.columns.flatMap((c) => c.standingClaimIds),
+        ]),
+      ].sort(),
     );
+    expect(new Set(view.claimIds).size).toBe(view.claimIds.length);
   });
 
   it('puts the pack’s questions and criteria verbatim, with labels and non-colliding identifiers', () => {
@@ -83,7 +99,17 @@ describe('laws compared (schema 2.31)', () => {
         criterion: q.criterion,
       });
     }
-    expect(lawsCompared.partlyRules).toEqual(questions.partlyRules);
+    // Rule 3 was extended to 及时 (maintainer decision 7 of 2026-11-20).
+    expect(lawsCompared.partlyRules).toEqual(
+      questions.partlyRules.map((r, i) =>
+        i === 2
+          ? r.replace(
+              /\.$/,
+              ', and so does the Chinese “及时” (“promptly”) where it qualifies the report itself.',
+            )
+          : r,
+      ),
+    );
     for (const f of lawFacets) {
       expect(facetById(f.id)).toBeUndefined();
       expect(cardFacetById(f.id)).toBeUndefined();
@@ -96,16 +122,24 @@ describe('laws compared (schema 2.31)', () => {
     }
   });
 
-  it('orders columns by group, with the revoked and announced texts last', () => {
+  it('orders columns by group, with the revoked and announced texts after the laws in force and Colorado last', () => {
     expect(
       view.groups.flatMap((g) => g.columns.map((c) => c.column.id)),
     ).toEqual(lawsCompared.columns.map((c) => c.id));
-    expect(view.groups.at(-1)!.heading).toBe(
+    expect(view.groups.at(-2)!.heading).toBe(
       'Revoked, or rescission announced',
     );
-    expect(view.groups.at(-1)!.columns.map((c) => c.column.id)).toEqual([
+    expect(view.groups.at(-2)!.columns.map((c) => c.column.id)).toEqual([
       'us-eo14110',
       'us-bis-ifr',
+    ]);
+    // Decision 1 of 2026-11-20: Colorado in a group of its own, after the
+    // laws on frontier and general-purpose models.
+    expect(view.groups.at(-1)!.heading).toBe(
+      'Laws on AI in consequential decisions',
+    );
+    expect(view.groups.at(-1)!.columns.map((c) => c.column.id)).toEqual([
+      'co-consequential-decisions',
     ]);
     // The frame shared code reads is the definition's.
     expect(
@@ -140,6 +174,31 @@ describe('laws compared (schema 2.31)', () => {
     expect(q11.claim!.attributes!.provision!.computed).toBe(true);
   });
 
+  it('shows Colorado as one column, SB 26-189 by default, with SB 24-205 as amended as the earlier version', () => {
+    const co = view.columns.find(
+      (c) => c.column.id === 'co-consequential-decisions',
+    )!;
+    expect(co.texts).toEqual(['colorado-sb-24-205', 'colorado-sb-26-189']);
+    expect(co.text).toBe('colorado-sb-26-189');
+    const earlier = lawsComparedView(data, lawsCompared, [
+      'colorado-sb-24-205',
+    ]).columns.find((c) => c.column.id === 'co-consequential-decisions')!;
+    expect(earlier.text).toBe('colorado-sb-24-205');
+    expect(earlier.earlier).toBe(true);
+    // Each new column's standing records are its own Q10 and Q11 cells.
+    for (const col of view.columns.filter((c) =>
+      c.texts.some((t) => Object.values(rows2).includes(t)),
+    ))
+      for (const id of col.standing) {
+        const c = data.claims.find((x) => x.id === id)!;
+        expect(isLawCell(c)).toBe(true);
+        expect(['L.Q10', 'L.Q11']).toContain(
+          c.attributes!.provision!.facet!.id,
+        );
+        expect(col.texts).toContain(c.subject);
+      }
+  });
+
   it('records every column’s standing from data, never the announcement as a rescission', () => {
     expect(checkLawsCompared(data, lawsCompared)).toEqual([]);
     for (const col of view.columns)
@@ -156,23 +215,27 @@ describe('laws compared (schema 2.31)', () => {
       .filter((c) => c.attributes!.provision!.facet!.paraphrased)
       .map((c) => c.id)
       .sort();
+    // Eight cells paraphrased under the quotation limits quote their
+    // provision since the reuse basis of 2026-11-26 (schema 2.37).
     expect(paraphrased).toEqual([
-      'lc-cell-ca-sb53-q05',
-      'lc-cell-ca-sb53-q06',
-      'lc-cell-ca-sb53-q10',
-      'lc-cell-eu-ai-act-q09',
+      // The record was read only in the cross-family checker's copy.
       'lc-cell-il-aisma-q10',
-      // Stated as a paraphrase after the audit of 2026-11-09 (F1).
-      'lc-cell-ny-ch96-q09',
-      'lc-cell-ny-ch96-q13',
-      'lc-cell-ny-ch96-q14',
-      'lc-cell-us-bis-ifr-q14',
+      // A structured database record, paraphrased (2026-11-20).
+      'lc-cell-jp-ai-promotion-act-q11',
     ]);
-    const chinese = data.evidence.filter(
-      (e) => e.id.startsWith('lc-ev-cn-') && e.passageType === 'quote',
-    );
-    expect(chinese.length).toBeGreaterThan(0);
-    for (const e of chinese) expect(e.translation).toBeTruthy();
+    // Chinese, Japanese and Korean quotations carry their translation in
+    // its own field (the second round: Korean, Japanese, both Chinese rows).
+    for (const prefix of [
+      'lc-ev-cn-',
+      'lc-ev-kr-ai-basic-act-',
+      'lc-ev-jp-ai-promotion-act-',
+    ]) {
+      const quotes = data.evidence.filter(
+        (e) => e.id.startsWith(prefix) && e.passageType === 'quote',
+      );
+      expect(quotes.length, prefix).toBeGreaterThan(0);
+      for (const e of quotes) expect(e.translation, e.id).toBeTruthy();
+    }
   });
 
   it('rejects a law cell with another kind, key, label or a second cell, and a stray paraphrase mark', () => {
@@ -201,7 +264,7 @@ describe('laws compared (schema 2.31)', () => {
       'One law cell per text and question: california-sb-53 L.Q01',
     );
     d = clone();
-    delete cellAt(d, 'lc-cell-ca-sb53-q05').attributes!.provision!.facet!
+    delete cellAt(d, 'lc-cell-il-aisma-q10').attributes!.provision!.facet!
       .paraphrased;
     expect(issues(d)).toContain(
       'A law cell resting on a paraphrase is marked as paraphrased, and only then',
@@ -238,7 +301,7 @@ describe('laws compared (schema 2.31)', () => {
 
   it('writes one CSV row per text and question', () => {
     const csvRows = lawsComparedCsvRows(data, lawsCompared);
-    expect(csvRows).toHaveLength(10 * 15);
+    expect(csvRows).toHaveLength(16 * 15);
     const cn = csvRows.find(
       (r) =>
         r.instrument.startsWith('China, generative') && r.question_id === 'Q01',

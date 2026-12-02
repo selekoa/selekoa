@@ -4,6 +4,7 @@ import { relationLabel } from '../domain/predicates';
 import { timeLabel } from '../domain/query';
 import { derivationLabels, resolutionLabels } from '../domain/epistemics';
 import { NavLink, RecordLink } from './NavLink';
+import { referencePath } from '../domain/addresses';
 
 export type ClaimCollection = {
   title: string;
@@ -21,12 +22,15 @@ export function ClaimPage({
   repository,
   collections,
   onEntity,
+  onDossier,
   onExplore,
 }: {
   claim: Claim;
   repository: Repository;
   collections: ClaimCollection[];
   onEntity: (id: string) => void;
+  /** Opens an organisation's dossier, which holds every record naming it. */
+  onDossier: (id: string) => void;
   onExplore: () => void;
 }) {
   const subject = repository.entities.get(claim.subject)!;
@@ -34,6 +38,11 @@ export function ClaimPage({
     claim.object.kind === 'entity'
       ? repository.entities.get(claim.object.entityId)
       : undefined;
+  // The dossiers that hold the claim: those of the organisations it names.
+  const dossiers = [subject, object].filter(
+    (e, i, all): e is NonNullable<typeof e> =>
+      !!e && e.type === 'organisation' && all.indexOf(e) === i,
+  );
   return (
     <article
       className="record-page claim-page"
@@ -72,7 +81,7 @@ export function ClaimPage({
       </section>
       <section aria-labelledby="claim-page-collections">
         <h2 id="claim-page-collections">Where it appears</h2>
-        {collections.length ? (
+        {collections.length + dossiers.length > 0 ? (
           <ul className="claim-page-collections">
             {collections.map((c) => (
               <li key={c.href}>
@@ -82,6 +91,17 @@ export function ClaimPage({
                   onOpen={c.onOpen}
                 >
                   {c.title} →
+                </NavLink>
+              </li>
+            ))}
+            {dossiers.map((d) => (
+              <li key={d.id}>
+                <NavLink
+                  className="text-button record-explore"
+                  href={referencePath({ kind: 'dossier', id: d.id })}
+                  onOpen={() => onDossier(d.id)}
+                >
+                  The dossier of {d.name} →
                 </NavLink>
               </li>
             ))}

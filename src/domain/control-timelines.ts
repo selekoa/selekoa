@@ -5,7 +5,7 @@ import {
   controlEntries,
   type ControlEntryKind,
 } from './control-structures';
-import { controlStructures } from '../reading/control-structures';
+import { controlStructureFrames } from '../reading/control-structures-frame';
 
 /**
  * One organisation's row: the records of its control-structure page, or,
@@ -243,7 +243,7 @@ export function controlTimelines(
     let records: { claim: Claim; kind: TimelineKind }[];
     let collection = null;
     if ('controlId' in lane) {
-      collection = controlStructures.find((c) => c.id === lane.controlId);
+      collection = controlStructureFrames.find((c) => c.id === lane.controlId);
       if (!collection)
         throw new Error('Missing control structure: ' + lane.controlId);
       records = controlEntries(data, collection)

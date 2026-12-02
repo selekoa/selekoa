@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import corrections from '../../review/corrections-2026-11-06-before-2026-11-06.json';
+import releaseTerms1 from '../../review/model-release-terms-1-before-2026-11-24.json';
+import releaseTerms1Part2 from '../../review/model-release-terms-1-part-2-before-2026-11-24.json';
+import releaseTermsSupplement from '../../review/model-release-terms-supplement-before-2026-11-25.json';
+import releaseTerms2 from '../../review/model-release-terms-2-before-2026-11-27.json';
+import corrections1128 from '../../review/corrections-2026-11-28-before-2026-11-28.json';
 import auditFollowups from '../../review/audit-followups-before-2026-11-02.json';
 import {
   questionPath,
@@ -32,6 +37,7 @@ import modelCards1 from '../../review/model-cards-admission-1-before-2026-11-03.
 import modelCards3 from '../../review/model-cards-admission-3-before-2026-11-05.json';
 import modelCards4 from '../../review/model-cards-admission-4-before-2026-11-05.json';
 import modelCards5 from '../../review/model-cards-admission-5-before-2026-11-10.json';
+import modelCards6 from '../../review/model-cards-admission-6-before-2026-11-16.json';
 const data = repository.data;
 // Records of the 2026-10-17 lab genealogy, left out of the earlier counts.
 // The genealogy records, including the five admitted on 2026-10-26, and the
@@ -56,12 +62,13 @@ const fromGenealogy = new Set([
   // The 2026-11-01 lab genealogy 2 records (founders, moves and rounds,
   // 2023–2026) are left out of the frozen counts too.
   ...labGenealogy2.added.claims,
-  // The 2026-11-03, 2026-11-05 and 2026-11-10 model-cards records (card
-  // publication, citations and cells).
+  // The 2026-11-03, 2026-11-05, 2026-11-10 and 2026-11-16 model-cards
+  // records (card publication, citations and cells).
   ...modelCards1.added.claims,
   ...modelCards3.added.claims,
   ...modelCards4.added.claims,
   ...modelCards5.added.claims,
+  ...modelCards6.added.claims,
   // The 2026-11-02 audit follow-ups (Christiano's initial-Trustee snapshot).
   ...auditFollowups.added.claims,
 ]);
@@ -76,9 +83,22 @@ const path = researchPath(data, 'anthropic')!;
 // as is Christiano's authorship of "Takeoff speeds" (corrections of
 // 2026-11-06).
 const keyPaperRows = new Set(
-  [keyPapers1, keyPapers2, keyPapers3, labGenealogy2, corrections].flatMap(
-    (s) => [...s.added.claims, ...s.added.entities],
-  ),
+  [
+    keyPapers1,
+    keyPapers2,
+    keyPapers3,
+    labGenealogy2,
+    corrections,
+    // The 2026-11-24 release-terms admission and its supplement of
+    // 2026-11-25: the developers' usage policies and their records.
+    releaseTerms1,
+    releaseTerms1Part2,
+    releaseTermsSupplement,
+    releaseTerms2,
+    // The corrections of 2026-11-28 join Tom B. Brown's two OpenAI 2020
+    // credits to Tom Brown, a person of both dossiers.
+    corrections1128,
+  ].flatMap((s) => [...s.added.claims, ...s.added.entities]),
 );
 const beforeKeyPapers = {
   ...data,

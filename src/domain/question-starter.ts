@@ -1,13 +1,14 @@
 import { isComparisonCell } from './framework-comparison';
 import { isLawCell } from './law-questions';
+import { isReleaseTermsCell } from './release-terms-questions';
 import type { Claim, Dataset, Entity, Evidence, Source } from './schema';
 import type { Predicate } from './predicates';
 import { dateOf } from './query';
 import { provisionKinds } from './document-history';
 import { frameworkLabels, frameworkVersions } from './versions';
 import type { StopItem } from './control-structures';
-import { commitmentCollections } from '../reading/commitments';
-import { documentHistories } from '../reading/frontier-safety-frameworks';
+import type { CommitmentsCollection } from './commitments';
+import type { DocumentHistoryCollection } from './document-history';
 
 /** Stored claims chosen by rule: every listed condition must hold. */
 export type RecordMatch = {
@@ -72,6 +73,37 @@ export type QuestionStarterDefinition = {
   limits: string[];
 };
 
+/**
+ * What shared code reads of a question starter: its identity and the records
+ * it selects (each group's title names an empty group), without its reader
+ * text: scope, limits, section titles and descriptions, and what each gap
+ * says (src/reading/self-governance-frame.ts).
+ */
+export type QuestionStarterFrame = Omit<
+  QuestionStarterDefinition,
+  'scope' | 'limits' | 'sections' | 'gaps'
+> & {
+  sections: { id: string; groups: StarterGroup[] }[];
+  gaps: Pick<StarterGap, 'id' | 'claimIds' | 'computed'>[];
+};
+
+/** A section as a starter's view gives it: its groups with their records. */
+type StarterSection<D extends QuestionStarterFrame> = Omit<
+  D['sections'][number],
+  'groups'
+> & { groups: { title: string; claims: Claim[] }[] };
+
+/** A gap as a starter's view gives it, with any list computed from the records. */
+type StarterGapView<D extends QuestionStarterFrame> = D['gaps'][number] & {
+  detail: { text: string; claimIds: string[] } | null;
+};
+
+/** The collections whose open questions a starter reuses, whole. */
+export type StarterSources = {
+  commitments: readonly CommitmentsCollection[];
+  histories: readonly DocumentHistoryCollection[];
+};
+
 const targets = (c: Claim, ids: string[]) =>
   c.object.kind === 'entity' && ids.includes(c.object.entityId);
 
@@ -84,7 +116,8 @@ function matches(claim: Claim, m: RecordMatch) {
     !m.except?.includes(claim.id) &&
     // Comparison cells belong to the comparison page.
     !isComparisonCell(claim) &&
-    !isLawCell(claim)
+    !isLawCell(claim) &&
+    !isReleaseTermsCell(claim)
   );
 }
 
@@ -129,9 +162,9 @@ export function claimSources(data: Dataset, claim: Claim) {
  * Resolve a question starter against the dataset. It returns original Claim
  * objects in a stated order and adds no assertion of its own.
  */
-export function questionStarterView(
+export function questionStarterView<D extends QuestionStarterFrame>(
   data: Dataset,
-  definition: QuestionStarterDefinition,
+  definition: D,
 ) {
   const entities = new Map(data.entities.map((e) => [e.id, e]));
   const byId = new Map(data.claims.map((c) => [c.id, c]));
@@ -167,11 +200,10 @@ export function questionStarterView(
         throw new Error('Empty question group: ' + group.title);
       return { title: group.title, claims };
     }),
-  }));
+  })) as StarterSection<D>[];
   const claimIds = sections.flatMap((s) =>
     s.groups.flatMap((g) => g.claims.map((c) => c.id)),
   );
-  const onPage = new Set(claimIds);
   const all = claimIds.map((id) => byId.get(id)!);
   const name = (id: string) => {
     const e = entities.get(id)!;
@@ -265,25 +297,6 @@ export function questionStarterView(
       };
     });
 
-  // Open questions and questions set aside on other pages, where they
-  // concern a record listed here. Their text is reused, not rewritten.
-  const concerns = (ids: string[]) => ids.some((id) => onPage.has(id));
-  const openQuestions = [
-    ...commitmentCollections.flatMap((c) =>
-      c.openQuestions
-        .filter((q) => concerns(q.claimIds))
-        .map((q) => ({ id: q.id, text: q.text, claimIds: q.claimIds })),
-    ),
-    ...documentHistories.flatMap((c) =>
-      c.openQuestions
-        .filter((q) => concerns(q.claimIds))
-        .map((q) => ({ id: q.id, text: q.text, claimIds: q.claimIds })),
-    ),
-  ];
-  const setAside: StopItem[] = commitmentCollections.flatMap((c) =>
-    c.stops.filter((s) => concerns(s.claimIds)),
-  );
-
   const families = definition.families.map((family) => ({
     family,
     label: frameworkLabels[family] ?? family,
@@ -361,14 +374,12 @@ export function questionStarterView(
       };
     }
     return { ...gap, detail };
-  });
+  }) as StarterGapView<D>[];
 
   return {
     definition,
     sections,
     chronology,
-    openQuestions,
-    setAside,
     gaps,
     claimIds,
     disputed: all.filter((c) => c.resolution !== 'supported'),
@@ -383,6 +394,37 @@ export function questionStarterView(
   };
 }
 
-export type QuestionStarterView = ReturnType<typeof questionStarterView>;
+/**
+ * Open questions and questions set aside on other pages, where they concern
+ * a record the starter lists. Their text is reused, not rewritten: read by
+ * the starter's page and its export, from the whole collections.
+ */
+export function starterQuestions(
+  view: { claimIds: readonly string[] },
+  sources: StarterSources,
+) {
+  const onPage = new Set(view.claimIds);
+  const concerns = (ids: string[]) => ids.some((id) => onPage.has(id));
+  const openQuestions = [
+    ...sources.commitments.flatMap((c) =>
+      c.openQuestions
+        .filter((q) => concerns(q.claimIds))
+        .map((q) => ({ id: q.id, text: q.text, claimIds: q.claimIds })),
+    ),
+    ...sources.histories.flatMap((c) =>
+      c.openQuestions
+        .filter((q) => concerns(q.claimIds))
+        .map((q) => ({ id: q.id, text: q.text, claimIds: q.claimIds })),
+    ),
+  ];
+  const setAside: StopItem[] = sources.commitments.flatMap((c) =>
+    c.stops.filter((s) => concerns(s.claimIds)),
+  );
+  return { openQuestions, setAside };
+}
+
+export type QuestionStarterView = ReturnType<
+  typeof questionStarterView<QuestionStarterDefinition>
+>;
 export type ChronologyEntry = QuestionStarterView['chronology'][number];
 export type { Entity, Evidence, Source };

@@ -122,3 +122,54 @@ test('a page whose slice cannot load is drawn from the records', async ({
   );
   expect(seen.records()).toBe(true);
 });
+
+test("a dossier's map is drawn from its own slice, and returned to from it", async ({
+  page,
+}) => {
+  const seen = requests(page);
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('/dossier/anthropic?view=map');
+  await expect(page.locator('.map-node').first()).toBeAttached();
+  await expect(page).toHaveURL(/\/dossier\/anthropic\?view=map$/);
+  // Its own slice, not the whole records (the built dossier's slice is
+  // preloaded by its HTML, but not held).
+  expect(seen.slices()).toContain('/slices/map/dossier/anthropic.json');
+  expect(seen.records()).toBe(false);
+  // Everything the map writes, and says when a line of one claim is
+  // pointed at, comes from the slice.
+  await expect(page.locator('svg.map-drawing')).not.toContainText('undefined');
+  const single = page.locator(
+    '.map-edge[data-claim-ids]:not([data-claim-ids*=" "])',
+  );
+  for (let i = 0; i < Math.min(5, await single.count()); i++) {
+    await single.nth(i).dispatchEvent('mouseenter');
+    await expect(page.locator('.map-tooltip')).toContainText(' · ');
+    await expect(page.locator('.map-tooltip')).not.toContainText('undefined');
+    await single.nth(i).dispatchEvent('mouseleave');
+  }
+  expect(seen.records()).toBe(false);
+  // The camera needs no records.
+  await page.getByRole('button', { name: 'Zoom in' }).click();
+  await page.getByRole('button', { name: 'Reset map position' }).click();
+  expect(seen.records()).toBe(false);
+  // A link to a page with a slice, and back: the map from its slice again.
+  await page
+    .getByRole('navigation')
+    .getByRole('link', { name: 'Governance', exact: true })
+    .first()
+    .click();
+  await expect(page).toHaveURL(/\/governance$/);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/dossier\/anthropic\?view=map$/);
+  await expect(page.locator('.map-node').first()).toBeAttached();
+  await expect(
+    page.getByRole('button', { name: 'Map', exact: true }),
+  ).toHaveAttribute('aria-pressed', 'true');
+  expect(seen.records()).toBe(false);
+  // Any other input loads the whole records and then acts.
+  await page.getByRole('button', { name: 'Claims', exact: true }).click();
+  await expect(page.getByLabel('Claims list')).toBeVisible();
+  expect(seen.records()).toBe(true);
+  expect(errors).toEqual([]);
+});

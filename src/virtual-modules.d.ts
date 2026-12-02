@@ -3,6 +3,12 @@ declare module 'virtual:landing-summary' {
   export default summary;
 }
 
+declare module 'virtual:hub-summary' {
+  /** The hub pages' lists (src/domain/landing.ts, `hubSummary`). */
+  const summary: import('./domain/landing').HubSummary;
+  export default summary;
+}
+
 declare module 'virtual:site' {
   /** Latest dataset release in this build, such as "0.4.0"; null if none. */
   export const releaseVersion: string | null;
@@ -46,4 +52,10 @@ declare module 'virtual:records-core' {
 declare module 'virtual:records-content' {
   const content: import('./domain/slices').Content;
   export default content;
+}
+
+declare module 'virtual:record-lists' {
+  /** Every organisation and document, A–Z (src/domain/record-lists.ts). */
+  const lists: import('./domain/record-lists').RecordLists;
+  export default lists;
 }

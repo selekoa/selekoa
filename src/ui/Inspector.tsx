@@ -10,6 +10,7 @@ import {
 import { referencePath } from '../domain/addresses';
 import { StatedReason } from './RecordMarks';
 import { quoted } from './quote';
+import { quotationLang, Translation } from './Translation';
 import {
   frameworkVersions,
   versionNeighbours,
@@ -636,10 +637,13 @@ export function Inspector({
                 {e.contextOnly && ' · shown only with its context'}
               </span>
               {e.passageType === 'quote' ? (
-                <blockquote>{quoted(e.passage)}</blockquote>
+                <blockquote lang={quotationLang(e, s)}>
+                  {quoted(e.passage)}
+                </blockquote>
               ) : (
                 <p className="passage">{e.passage}</p>
               )}
+              <Translation evidence={e} />
               {e.contextOnly && (
                 <div className="context-only" role="note">
                   <p>

@@ -65,6 +65,10 @@ describe('length-scaled quotation rule (2026-10-15)', () => {
     expect(withinQuotationLimit(120, [sentence])).toBe(false);
     expect(withinQuotationLimit(120, [sentence + '.', 'Another.'])).toBe(false);
     expect(withinQuotationLimit(120, [sentence + ' w24 w25.'])).toBe(false);
+    // A one-sentence post quoted whole needs no final punctuation, since the
+    // passage is the whole document (2026-11-17); a part of one does.
+    expect(withinQuotationLimit(24, [sentence])).toBe(true);
+    expect(withinQuotationLimit(30, [sentence])).toBe(false);
     // From 2,000 words the scaled limit applies, with no sentence allowance.
     expect(withinQuotationLimit(2000, [sentence + '.'])).toBe(true);
   });
@@ -78,6 +82,8 @@ describe('length-scaled quotation rule (2026-10-15)', () => {
     expect(quoted.size).toBeGreaterThan(40);
     for (const id of quoted) {
       const source = repository.sources.get(id)!;
+      // A source with a reuse basis (schema 2.37) has no limit.
+      if (source.reuse.basis) continue;
       expect(source.documentWords, id).toBeDefined();
       const passages = data.evidence
         .filter((e) => e.sourceId === id && e.passageType === 'quote')
@@ -88,8 +94,46 @@ describe('length-scaled quotation rule (2026-10-15)', () => {
       ).toBe(true);
       expect(source.reuse.note).not.toMatch(/five quotes/);
     }
-    for (const e of data.evidence.filter((e) => e.passageType === 'quote'))
+    for (const e of data.evidence.filter(
+      (e) =>
+        e.passageType === 'quote' &&
+        !repository.sources.get(e.sourceId)!.reuse.basis,
+    ))
       expect(words(e.passage), e.id).toBeLessThanOrEqual(50);
+  });
+
+  it('lifts the limits only for a source with a reuse basis (schema 2.37)', () => {
+    const long = Array.from({ length: 120 }, (_, i) => 'w' + i).join(' ');
+    // A quotation from the AI Act, reusable under Decision 2011/833/EU.
+    const eu = clone();
+    const euQuote = eu.evidence.find(
+      (e) =>
+        e.sourceId === 'source-eu-ai-act-2024' && e.passageType === 'quote',
+    )!;
+    euQuote.passage = long;
+    expect(parses(eu)).toBe(true);
+    // Without the basis the 50-word cap applies again.
+    delete eu.sources.find((s) => s.id === 'source-eu-ai-act-2024')!.reuse
+      .basis;
+    expect(parses(eu)).toBe(false);
+    // An EU basis names the decision.
+    const unnamed = clone();
+    unnamed.sources.find(
+      (s) => s.id === 'source-eu-ai-act-2024',
+    )!.reuse.basis!.rule = 'Reuse permitted with acknowledgement.';
+    expect(parses(unnamed)).toBe(false);
+    // Recorded only where the policy's list covers the source: a company
+    // framework keeps the limits.
+    expect(repository.sources.get('source-rsp-2-0')!.reuse.basis).toBe(
+      undefined,
+    );
+    const kinds = new Set(data.sources.map((s) => s.reuse.basis?.kind));
+    expect([...kinds].sort()).toEqual([
+      'eu_reuse_decision',
+      'official_text',
+      'term_expired',
+      undefined,
+    ]);
   });
 
   it('rejects a missing length, an exceeded limit and a long quote', () => {

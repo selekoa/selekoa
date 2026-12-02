@@ -46,6 +46,28 @@ export function Network({
   const chooser = useRef<HTMLDivElement>(null);
   const bundles = useMemo(() => compactClaims(claims), [claims]);
   const bundle = bundles.find((b) => b.id === bundleId);
+  /**
+   * What hovering over a line of one claim adds to its title: its relation
+   * and statement. Read while drawing, not in the drawing layer's effect, so
+   * that the build's trace of a dossier's map counts the statements
+   * (src/prerender/render.tsx, `sliceAddresses`).
+   */
+  const claimTexts = useMemo(
+    () =>
+      new Map(
+        bundles.flatMap((b) =>
+          b.claims.length === 1
+            ? [
+                [
+                  b.id,
+                  `${relationLabel(b.claims[0])} · ${b.claims[0].statement}`,
+                ],
+              ]
+            : [],
+        ),
+      ),
+    [bundles],
+  );
   const byName = useMemo(
     () => [...entities].sort((a, b) => a.name.localeCompare(b.name)),
     [entities],
@@ -172,7 +194,10 @@ export function Network({
         renderLabels: false,
         renderEdgeLabels: false,
         enableEdgeEvents: false,
-        stagePadding: 65,
+        // The margin round the records: on a phone a wide one would leave a
+        // star of many records about 230 px across (mapDrawing.ts draws
+        // their symbols smaller where they crowd).
+        stagePadding: container.current.clientWidth < 600 ? 28 : 65,
         minCameraRatio: 0.15,
         maxCameraRatio: 3,
         allowInvalidContainer: true,
@@ -206,6 +231,7 @@ export function Network({
           sigma,
           entities,
           bundles,
+          claimTexts,
           anchors,
           focusId,
           selected.current,
@@ -233,6 +259,7 @@ export function Network({
     anchors,
     focusId,
     bundles,
+    claimTexts,
     onEntity,
     onClaim,
   ]);
@@ -291,14 +318,25 @@ export function Network({
             filters.
           </p>
         )}
+        {/* The camera needs no records: on a map drawn from its slice these
+            act at once (src/ui/hold-until-records.ts). */}
         <div className="graph-controls" aria-label="Map controls">
-          <button onClick={() => moveCamera('in')} aria-label="Zoom in">
+          <button
+            data-in-page
+            onClick={() => moveCamera('in')}
+            aria-label="Zoom in"
+          >
             +
           </button>
-          <button onClick={() => moveCamera('out')} aria-label="Zoom out">
+          <button
+            data-in-page
+            onClick={() => moveCamera('out')}
+            aria-label="Zoom out"
+          >
             −
           </button>
           <button
+            data-in-page
             onClick={() => moveCamera('reset')}
             aria-label="Reset map position"
           >
@@ -451,8 +489,9 @@ export function Network({
         <p>
           The core institutions anchor the layout. Positions and equal-size
           symbols help navigation. They do not show clusters, affiliation or
-          importance. Focusing on a name shows only the directly connected
-          claims that pass the filters.
+          importance. On a crowded map, such as a large dossier on a phone, the
+          symbols are drawn smaller until you zoom in. Focusing on a name shows
+          only the directly connected claims that pass the filters.
         </p>
       </div>
     </>
